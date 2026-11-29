@@ -31,16 +31,29 @@ const PRICE_NOTE =
 
 const H2 = "font-serif text-[clamp(30px,3.06vw,44px)] font-medium leading-[1.15] text-obsidian";
 
+/** Hexagon badge. "green" = layered glass-metal badge with a soft glow; "light" = white badge. */
 function Hex({ icon: Icon, tone }: { icon: LucideIcon; tone: "green" | "light" }) {
+  const size = "h-[52px] w-[52px] xl:h-[clamp(46px,4vw,60px)] xl:w-[clamp(46px,4vw,60px)]";
+  const icon = "h-[22px] w-[22px] xl:h-[clamp(20px,1.8vw,26px)] xl:w-[clamp(20px,1.8vw,26px)]";
+  if (tone === "light") {
+    return (
+      <span aria-hidden className={`grid shrink-0 place-items-center bg-white text-racing shadow-[0_8px_20px_rgba(10,56,33,0.12)] ${size}`} style={{ clipPath: HEX }}>
+        <Icon strokeWidth={1.5} className={icon} />
+      </span>
+    );
+  }
   return (
-    <span
-      aria-hidden
-      className={`grid h-[50px] w-[50px] shrink-0 place-items-center xl:h-[clamp(46px,4vw,60px)] xl:w-[clamp(46px,4vw,60px)] ${
-        tone === "green" ? "bg-[linear-gradient(160deg,#1E6F4C,#0A3821)] text-white" : "bg-white text-racing shadow-[0_8px_20px_rgba(10,56,33,0.12)]"
-      }`}
-      style={{ clipPath: HEX }}
-    >
-      <Icon strokeWidth={1.5} className="h-[22px] w-[22px] xl:h-[clamp(20px,1.8vw,26px)] xl:w-[clamp(20px,1.8vw,26px)]" />
+    <span aria-hidden className="shrink-0 drop-shadow-[0_6px_10px_rgba(10,56,33,0.28)] transition-transform duration-300 group-hover:scale-105">
+      {/* outer ring: light-to-dark green */}
+      <span className={`grid place-items-center bg-[linear-gradient(145deg,#7FD1A4,#1E6F4C_45%,#06231A)] p-[2px] ${size}`} style={{ clipPath: HEX }}>
+        {/* inner badge with a soft highlight */}
+        <span
+          className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_20%,#2F8F63,#14573A_55%,#0A3821)] text-white"
+          style={{ clipPath: HEX }}
+        >
+          <Icon strokeWidth={1.6} className={icon} />
+        </span>
+      </span>
     </span>
   );
 }
@@ -67,14 +80,22 @@ const HeadB = () => (
 
 const Ledger = () => (
   <ul data-reveal className="flex flex-col gap-2.5 xl:gap-[clamp(6px,0.7vw,10px)]">
-    {SCOPE.map((r) => (
-      <li key={r.label} className="glass-frosted flex items-center gap-4 !rounded-[18px] px-4 py-3 sm:px-5 xl:gap-[clamp(10px,1.2vw,18px)] xl:py-[clamp(6px,0.7vw,10px)]">
+    {SCOPE.map((r, i) => (
+      <li
+        key={r.label}
+        className="group relative flex items-center gap-4 overflow-hidden rounded-[20px] border border-white bg-[linear-gradient(100deg,rgba(255,255,255,0.97),rgba(255,255,255,0.78)_60%,rgba(240,246,242,0.7))] py-3 pl-5 pr-4 shadow-[0_10px_28px_rgba(10,56,33,0.08),inset_0_1px_0_#fff] ring-1 ring-racing/10 backdrop-blur-md transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-[0_16px_34px_rgba(10,56,33,0.14),inset_0_1px_0_#fff] sm:pr-6 xl:gap-[clamp(10px,1.2vw,18px)] xl:py-[clamp(6px,0.7vw,10px)]"
+      >
+        {/* green accent edge */}
+        <span aria-hidden className="absolute inset-y-3 left-0 w-[3px] rounded-r-full bg-gradient-to-b from-[#3FA877] to-racing" />
+        {/* soft green glow in the corner */}
+        <span aria-hidden className="pointer-events-none absolute -right-10 -top-10 h-28 w-28 rounded-full bg-[#1E6F4C]/10 blur-2xl transition-opacity duration-300 group-hover:opacity-100" />
         <Hex icon={r.icon} tone="green" />
-        <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-center sm:gap-5">
-          <p className="shrink-0 font-sans text-[15px] font-medium leading-[1.4] text-racing sm:w-[9rem] xl:w-[clamp(7rem,10.5vw,10.5rem)] xl:text-[clamp(13px,1.04vw,15px)]">{r.label}</p>
-          <span aria-hidden className="hidden h-9 w-px shrink-0 bg-black/15 sm:block" />
-          <p className="font-sans text-[14px] leading-[1.5] text-graphite xl:text-[clamp(12px,0.97vw,14px)]">{r.text}</p>
+        <div className="relative flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:gap-5">
+          <p className="shrink-0 font-serif text-[21px] font-medium leading-[1.15] text-racing sm:w-[10rem] xl:w-[clamp(7.5rem,11vw,11rem)] xl:text-[clamp(17px,1.55vw,22px)]">{r.label}</p>
+          <span aria-hidden className="hidden h-9 w-px shrink-0 bg-gradient-to-b from-transparent via-racing/30 to-transparent sm:block" />
+          <p className="font-sans text-[14px] leading-[1.55] text-graphite xl:text-[clamp(12px,0.97vw,14px)]">{r.text}</p>
         </div>
+        <span aria-hidden className="relative hidden font-serif text-[22px] italic leading-none text-racing/25 sm:block xl:text-[clamp(18px,1.7vw,26px)]">0{i + 1}</span>
       </li>
     ))}
   </ul>
@@ -165,7 +186,7 @@ export default function RebuildScope() {
 
         <HeadB />
         <div data-reveal className="mx-auto mt-6 max-w-[620px] overflow-hidden rounded-[24px] shadow-[0_14px_40px_rgba(20,24,28,0.10)]">
-          <Image src="/images/sec-four-car.png" alt="Land Rover Defender" width={704} height={488} sizes="(min-width: 640px) 620px, 100vw" className="h-auto w-full" />
+          <Image src="/images/hero-phon.png" alt="Land Rover Defender" width={704} height={488} sizes="(min-width: 640px) 620px, 100vw" className="h-auto w-full" />
         </div>
         <div className="mt-6"><Price /></div>
         <div className="mt-10"><Info /></div>

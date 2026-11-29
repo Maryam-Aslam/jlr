@@ -162,7 +162,7 @@ export default function Hero() {
             {/* phones & tablets: its own artwork (phone-hero.png) right after description */}
             <div data-reveal className="mx-auto mt-6 w-full max-w-[560px] overflow-hidden rounded-2xl shadow-[0_10px_30px_rgba(10,56,33,0.12)] min-[1360px]:hidden lg:mx-0 lg:max-w-[540px]">
               <Image
-                src="/images/hero-phon.png"
+                src="/images/sec-four-car.png"
                 alt="Dark green Land Rover Defender 110 in an architectural studio"
                 width={PHONE_W}
                 height={PHONE_H}
