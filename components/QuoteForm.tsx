@@ -1,0 +1,209 @@
+"use client";
+import { useId, useState } from "react";
+import { ArrowRight, Car, Check, Info, LayoutGrid } from "lucide-react";
+import { GENERATIONS, SERVICES, type Generation, type Service } from "@/lib/catalogue";
+
+type Mode = "registration" | "model";
+
+type Props = {
+  service: Service;
+  onServiceChange: (s: Service) => void;
+};
+
+/** SVG Union Jack: emoji flags do not render on Windows. */
+function UkFlag() {
+  const id = useId().replace(/:/g, "");
+  return (
+    <svg aria-hidden width="22" height="11" viewBox="0 0 60 30">
+      <clipPath id={`${id}s`}><path d="M0 0v30h60V0z" /></clipPath>
+      <clipPath id={`${id}t`}><path d="M30 15h30v15zv15H0V15zH0V0zV0h30z" /></clipPath>
+      <g clipPath={`url(#${id}s)`}>
+        <path d="M0 0v30h60V0z" fill="#012169" />
+        <path d="M0 0l60 30M60 0L0 30" stroke="#fff" strokeWidth="6" />
+        <path d="M0 0l60 30M60 0L0 30" clipPath={`url(#${id}t)`} stroke="#C8102E" strokeWidth="4" />
+        <path d="M30 0v30M0 15h60" stroke="#fff" strokeWidth="10" />
+        <path d="M30 0v30M0 15h60" stroke="#C8102E" strokeWidth="6" />
+      </g>
+    </svg>
+  );
+}
+
+/**
+ * Hero quote module (handover: Level 01 premium liquid glass).
+ * Glass CSS lives in globals.css as .glass-premium (rgba 255/.48, blur 28px, radius 26px, padding 32px).
+ * Heights follow the spec: input 54px, button 48px.
+ */
+export default function QuoteForm({ service, onServiceChange }: Props) {
+  const [mode, setMode] = useState<Mode>("registration");
+  const [reg, setReg] = useState("");
+  const [gen, setGen] = useState<Generation>("L663");
+  const [variant, setVariant] = useState("");
+  const [error, setError] = useState("");
+  const [sent, setSent] = useState(false);
+
+  const engineOnly = service === "engine-only";
+  const cta = engineOnly ? "Request Current Price & Availability" : "Request My Engine Quote";
+
+  function submit(e: React.FormEvent) {
+    e.preventDefault();
+    if (mode === "registration" && reg.trim().length < 2) {
+      setError("Please enter your registration.");
+      return;
+    }
+    if (mode === "model" && !variant) {
+      setError("Please choose your variant.");
+      return;
+    }
+    setError("");
+    // TODO: send { mode, reg | gen + variant, service } to your quote endpoint / CRM.
+    setSent(true);
+  }
+
+  return (
+    <form
+      id="quote"
+      onSubmit={submit}
+      noValidate
+      aria-labelledby="quote-title"
+      className="glass-premium scroll-mt-28 !p-5 sm:!p-6 xl:!p-8"
+    >
+      <h2
+        id="quote-title"
+        className="text-center font-serif text-[26px] font-medium leading-[1.2] tracking-[-0.01em] text-obsidian sm:text-[28px] xl:text-[30px]"
+      >
+        Request Your Free Engine Quote
+      </h2>
+
+      {/* Tabs */}
+      <div role="tablist" aria-label="How to identify your Defender" className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-white/50 p-1">
+        {([
+          ["registration", "Registration", Car],
+          ["model", "Choose your model & variant", LayoutGrid],
+        ] as const).map(([id, label, Icon]) => (
+          <button
+            key={id}
+            type="button"
+            role="tab"
+            aria-selected={mode === id}
+            onClick={() => {
+              setMode(id);
+              setError("");
+            }}
+            className={`flex min-h-[46px] items-center justify-center gap-2 rounded-lg px-2 text-center font-sans text-[12.5px] font-medium leading-[1.2] transition-colors sm:text-[13.5px] ${
+              mode === id ? "bg-cta text-white shadow-sm" : "text-obsidian hover:bg-white/70"
+            }`}
+          >
+            <Icon size={18} aria-hidden className="shrink-0" />
+            <span>{label}</span>
+          </button>
+        ))}
+      </div>
+
+      {/* Tab panel */}
+      <div className="mt-4" role="tabpanel">
+        {mode === "registration" ? (
+          <label className="flex h-[54px] overflow-hidden rounded-lg border border-hairline bg-white/80 focus-within:ring-2 focus-within:ring-racing">
+            <span className="grid w-[54px] shrink-0 place-items-center bg-racing text-[11px] font-medium leading-none text-white">
+              <span className="flex flex-col items-center gap-1">
+                <UkFlag />
+                UK
+              </span>
+            </span>
+            <span className="sr-only">Vehicle registration</span>
+            <input
+              value={reg}
+              onChange={(e) => setReg(e.target.value.toUpperCase())}
+              placeholder="e.g. AB12 CDE"
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              maxLength={9}
+              className="w-full min-w-0 bg-transparent px-4 font-sans text-[17px] font-medium uppercase tracking-wider text-obsidian outline-none placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-obsidian/40"
+            />
+          </label>
+        ) : (
+          <div className="grid gap-3 sm:grid-cols-2">
+            <label className="block">
+              <span className="sr-only">Generation</span>
+              <select
+                value={gen}
+                onChange={(e) => {
+                  setGen(e.target.value as Generation);
+                  setVariant("");
+                }}
+                className="h-[54px] w-full rounded-lg border border-hairline bg-white/80 px-3 font-sans text-[14px] text-obsidian"
+              >
+                {Object.entries(GENERATIONS).map(([k, g]) => (
+                  <option key={k} value={k}>{g.label}</option>
+                ))}
+              </select>
+            </label>
+            <label className="block">
+              <span className="sr-only">Variant</span>
+              <select
+                value={variant}
+                onChange={(e) => setVariant(e.target.value)}
+                className="h-[54px] w-full rounded-lg border border-hairline bg-white/80 px-3 font-sans text-[14px] text-obsidian"
+              >
+                <option value="">Choose variant</option>
+                {GENERATIONS[gen].variants.map((v) => (
+                  <option key={v} value={v}>{v}</option>
+                ))}
+              </select>
+            </label>
+          </div>
+        )}
+      </div>
+
+      {/* Service */}
+      <fieldset className="mt-4">
+        <legend className="sr-only">Service</legend>
+        <div className="grid grid-cols-3 gap-2">
+          {SERVICES.map((s) => {
+            const on = service === s.id;
+            return (
+              <label
+                key={s.id}
+                className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-1.5 text-center font-sans text-[12.5px] font-medium leading-[1.2] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-racing sm:text-[13.5px] ${
+                  on ? "border-cta bg-white text-obsidian" : "border-transparent bg-white/60 text-obsidian/80 hover:bg-white/80"
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="service"
+                  value={s.id}
+                  checked={on}
+                  onChange={() => onServiceChange(s.id)}
+                  className="sr-only"
+                />
+                {on && <Check size={16} aria-hidden className="hidden shrink-0 rounded-full bg-cta p-[3px] text-white sm:block" />}
+                {s.label}
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+
+      {error && (
+        <p role="alert" className="mt-3 font-sans text-[13px] text-[#8a1c1c]">
+          {error}
+        </p>
+      )}
+
+      {sent ? (
+        <p role="status" className="mt-4 rounded-lg bg-white/80 p-4 text-center font-sans text-[14px] leading-[1.5] text-obsidian">
+          Thank you. We will confirm your engine code, price and warranty in writing.
+        </p>
+      ) : (
+        <button type="submit" className="btn-cta mt-4 h-[48px] w-full font-serif !text-[17px] sm:!text-[19px]">
+          {cta} <ArrowRight size={18} aria-hidden />
+        </button>
+      )}
+
+      <p className="mt-4 flex items-start justify-center gap-2 text-center font-sans text-[12px] leading-[1.5] sm:items-center sm:text-[13px]">
+        <Info size={14} aria-hidden className="mt-[3px] shrink-0 sm:mt-0" />
+        Final quote subject to engine identification and agreed scope.
+      </p>
+    </form>
+  );
+}

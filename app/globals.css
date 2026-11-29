@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+/* ---------- Design tokens (JLR handover PDF, sections 01-06) ---------- */
+@theme {
+  --color-white-arch: #f8f4f1;      /* primary background */
+  --color-alabaster: #f9f5f2;       /* secondary surfaces */
+  --color-header-white: #f4f0eb;    /* navigation background */
+  --color-layer: #e9e4e1;           /* background layers */
+  --color-racing: #0a3821;          /* British Racing Green */
+  --color-heritage: #0e3f26;        /* trust badges, feature strips */
+  --color-cta: #0f4328;             /* primary buttons */
+  --color-highlight: #174f31;       /* restrained gradients */
+  --color-obsidian: #1b1c1c;        /* headings */
+  --color-graphite: #202122;        /* body text */
+  --color-frost: #e0dcd6;
+  --color-hairline: #e5e5e0;
+
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-sans: "Albert Sans", system-ui, sans-serif;
+
+  --breakpoint-xs: 30rem;
+}
+
+:root {
+  --page-max: 1320px;
+  --page-margin: 60px;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  background: var(--color-white-arch);
+  color: var(--color-graphite);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: lining-nums;
+}
+
+@layer components {
+/* ---------- Typography scale (desktop; scales down on small screens) ---------- */
+.h1, .h2, .h3, .h4 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--color-obsidian);
+}
+.h1 { font-size: clamp(38px, 4.4vw, 62px); line-height: 1.04; letter-spacing: -0.02em; }
+.h2 { font-size: clamp(30px, 3.4vw, 46px); line-height: 1.1; letter-spacing: -0.015em; }
+.h3 { font-size: clamp(24px, 2.4vw, 32px); line-height: 1.15; letter-spacing: -0.01em; }
+.h4 { font-size: 24px; line-height: 1.25; }
+.em-green { font-style: italic; color: var(--color-racing); }
+.intro { font-size: 17px; line-height: 1.6; }
+.price-fig { font-family: var(--font-serif); font-weight: 500; font-size: 32px; line-height: 1.15; color: var(--color-racing); white-space: nowrap; }
+.eyebrow { font-size: 12px; font-weight: 500; line-height: 1.4; letter-spacing: 0.22em; text-transform: uppercase; color: var(--color-obsidian); }
+.note { font-size: 13px; line-height: 1.5; }
+/* ---------- Layout ---------- */
+.container-page {
+  width: 100%;
+  max-width: calc(var(--page-max) + var(--page-margin) * 2);
+  margin-inline: auto;
+  padding-inline: var(--page-margin);
+}
+@media (max-width: 1023px) { :root { --page-margin: 32px; } }
+@media (max-width: 639px)  { :root { --page-margin: 20px; } }
+
+/* ---------- Glass (three levels) ---------- */
+.glass-premium { /* Level 01: hero quote panel */
+  background: rgba(255, 255, 255, 0.48);
+  backdrop-filter: blur(28px) saturate(110%);
+  -webkit-backdrop-filter: blur(28px) saturate(110%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 26px;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9), 0 12px 36px rgba(0, 0, 0, 0.07);
+  padding: 32px;
+}
+.glass-frosted { /* Level 02: cards */
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.8), 0 4px 14px rgba(0, 0, 0, 0.04);
+}
+.glass-soft { /* Level 03: tables, notes */
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--color-hairline);
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.03);
+}
+
+/* ---------- Buttons ---------- */
+.btn-cta {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding-inline: 24px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--color-highlight), var(--color-cta));
+  color: #fff;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.4;
+  transition: background-color 0.2s, transform 0.2s;
+}
+.btn-cta:hover { background: var(--color-racing); }
+.btn-cta:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--color-racing);
+  outline-offset: 2px;
+}
+/* subtle light sweep across the button */
+.btn-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.22) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+  pointer-events: none;
+}
+.btn-cta:hover::after { transform: translateX(120%); }
+@media (prefers-reduced-motion: reduce) {
+  .btn-cta::after { display: none; }
+}
+
+}
