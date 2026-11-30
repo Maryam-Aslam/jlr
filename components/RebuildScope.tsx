@@ -153,22 +153,22 @@ export default function RebuildScope() {
           1. UPPER SPLIT: COMPLETE BRITISH RACING GREEN BACKGROUND
          ===================================================================== */}
       <div className="grid bg-[#0A3821] text-[#FAF7F2] lg:min-h-[620px] lg:grid-cols-2">
-        {/* Left: Framed hero-car.png */}
-        <div className="flex min-w-0 items-center justify-center p-6 sm:p-10 lg:p-12">
-          <div className="relative h-[300px] w-full overflow-hidden rounded-[20px] border border-[#FAF7F2]/20 bg-[#FCFBF8] sm:h-[400px] lg:h-[520px]">
+        {/* Left: Framed hero-car.png (full fit on phone) */}
+        <div className="flex min-w-0 items-center justify-center p-4 sm:p-10 lg:p-12">
+          <div className="relative h-[260px] w-full overflow-hidden rounded-[20px] border border-[#FAF7F2]/20 bg-[#FCFBF8] p-2 sm:h-[400px] sm:p-0 lg:h-[520px]">
             <Image
               src="/images/hero-car.png"
               alt="Land Rover Defender in scenic landscape"
               fill
               priority
               sizes="(min-width: 1024px) 46vw, 92vw"
-              className="object-cover object-center"
+              className="object-contain object-center sm:object-cover"
             />
           </div>
         </div>
 
         {/* Right: Heading + Numbered Scope Ledger on Solid Green Background */}
-        <div className="flex min-w-0 flex-col justify-center px-4 py-12 sm:px-8 lg:px-12 xl:px-16">
+        <div className="flex min-w-0 flex-col justify-center px-4 py-10 sm:px-8 sm:py-12 lg:px-12 xl:px-16">
           <div className="mx-auto w-full max-w-[680px]">
             <div className="flex items-center gap-3">
               <span className="h-[2px] w-10 bg-[#FAF7F2]/65" aria-hidden />
@@ -303,7 +303,7 @@ export default function RebuildScope() {
                 height={currentView.height}
                 priority
                 sizes="(min-width: 1024px) 46vw, 92vw"
-                className="relative z-10 max-h-full w-auto max-w-[90%] object-contain mix-blend-multiply"
+                className="relative z-10 max-h-full w-auto max-w-[90%] object-contain"
               />
             </div>
 
