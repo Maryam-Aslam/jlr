@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ArrowRight, ChevronDown, Menu, X } from "lucide-react";
 
 const NAV = [
@@ -11,9 +11,9 @@ const NAV = [
   { label: "Contact", href: "#contact" },
 ];
 
-/** Same wrapper as Hero.tsx so the logo and hero edges line up (60px margins from 1440px). */
+/** Same wrapper as Hero.tsx so the logo and hero edges line up. */
 const WRAP = "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
-/** Upright serif wordmark + divider + tracked two-line descriptor (matches the approved hero). */
+
 export function Logo() {
   return (
     <a href="/" className="flex shrink-0 items-center gap-3 sm:gap-4" aria-label="JLR Engine Specialists home">
@@ -30,13 +30,29 @@ export function Logo() {
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  // clear at the top (the hero background shows through), solid frosted bar after scrolling
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const solid = scrolled || open;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-hairline bg-header-white/90 backdrop-blur-md">
+    <header
+      className={`sticky top-0 z-40 -mb-[65px] border-b sm:-mb-[77px] transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ${
+        solid
+          ? "border-hairline bg-header-white/90 shadow-[0_6px_24px_rgba(10,56,33,0.07)] backdrop-blur-md"
+          : "border-transparent bg-transparent"
+      }`}
+    >
       <div className={`${WRAP} flex h-[64px] items-center justify-between gap-4 sm:h-[76px] lg:gap-4 xl:gap-8`}>
         <Logo />
 
-        {/* Navigation: 14px / 500 / 1.4 per handover */}
         <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-7 2xl:gap-9">
           {NAV.map((n) => (
             <a
@@ -51,7 +67,6 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          {/* CTA: 15px / 500, 48px high */}
           <a href="#quote" className="btn-cta !min-h-[48px] shrink-0 whitespace-nowrap !px-4 max-sm:hidden xl:!px-5">
             Request a Quote <ArrowRight size={16} aria-hidden />
           </a>

@@ -15,8 +15,8 @@
   --color-frost: #e0dcd6;
   --color-hairline: #e5e5e0;
 
-  --font-serif: "Newsreader", Georgia, serif;
-  --font-sans: "Albert Sans", system-ui, sans-serif;
+   --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Montserrat", system-ui, sans-serif;
 
   --breakpoint-xs: 30rem;
 }

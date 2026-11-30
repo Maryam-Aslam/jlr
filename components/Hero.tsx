@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
 import Image from "next/image";
 import { Cog, ShieldCheck, Truck, UserCog, Wrench } from "lucide-react";
 import QuoteForm from "./QuoteForm";
@@ -14,19 +15,19 @@ const ROWS = [
   {
     icon: Cog,
     label: "Engine rebuild:",
-    value: "from £4,794.",
+    value: { pre: "from £", num: 4794, post: "." },
     text: "Your own engine, rebuilt by dedicated JLR engine technicians. 12-month unlimited-mileage warranty.",
   },
   {
     icon: Wrench,
     label: "Supply & fit:",
-    value: "from £5,340.",
+    value: { pre: "from £", num: 5340, post: "." },
     text: "A replacement engine matched to your registration, supplied and fitted at our Billericay workshop.",
   },
   {
     icon: Cog,
     label: "Engine only:",
-    value: "UK delivery.",
+    value: { text: "UK delivery." },
     text: "Request Current Price & Availability for the engine without fitting.",
   },
 ] as const;
@@ -38,68 +39,49 @@ const TRUST = [
   { icon: Truck, a: "UK-wide", b: "collection and delivery" },
 ] as const;
 
-/**
-- Hero artwork size in pixels (public/images/hero-bg.png).
-- If you export the image at a different size, change ONLY these two numbers.
-- Recommended: 2400 x 1792 (4:3).
- */
-const HERO_W = 2400;
-const HERO_H = 1792;
+/** Hero artwork: public/images/hero-bg.png (studio) and public/images/hero-car.png (transparent car, 773 x 509). */
+const CAR_W = 773;
+const CAR_H = 509;
 
-/**
-- Where the car's tyres end inside hero-bg.png, as a fraction of the image height (0.79 = 79% down).
-- The hero is cut just below this point. Gap under the car too big? Lower it. Car cut off? Raise it.
- */
-const HERO_CAR_BOTTOM = 0.81;
-
-/**
-- Phone / tablet artwork (public/images/phone-hero.png): a tighter crop of the car.
-- Recommended: 1200 x 1000 px. If you export a different size, change only these two numbers.
- */
-const PHONE_W = 1200;
-const PHONE_H = 1000;
-
-/** Page wrapper, shared with Header.tsx: content capped at 1380px (1500px incl. 60px margins) so big screens keep generous side space. */
+/** Page wrapper, shared with Header.tsx (60px side margins from 1440px). */
 const WRAP = "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 
 /**
-- Curved section divider (handover section 05): shallow overlapping layers with one thin
-- British Racing Green edge. The front layer's colours match the top of the next section's artwork
-- (top-border.png) so the join is seamless.
+ * Curved section divider (handover section 05): shallow overlapping layers with one thin
+ * British Racing Green edge. The front layer's colours match the top of the next section's artwork
+ * (top-border.png) so the join is seamless.
  */
 function HeroDivider() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-px z-0 h-[44px] sm:h-[64px] lg:h-[92px]">
       <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="h-full w-full" fill="none">
         <defs>
-          {/* desktop: matches the full-width top artwork */}
-          <linearGradient id="hd-front-lg" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#E8EAE9" />
-            <stop offset="0.2" stopColor="#E2E2E2" />
-            <stop offset="0.4" stopColor="#EEF0EF" />
-            <stop offset="0.6" stopColor="#FDFDFD" />
-            <stop offset="0.93" stopColor="#FFFFFF" />
-            <stop offset="0.945" stopColor="#A7CFB4" />
-            <stop offset="0.975" stopColor="#005627" />
-          </linearGradient>
-          {/* mobile / tablet: the artwork is zoomed to its right side */}
-          <linearGradient id="hd-front-sm" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#F4F4F3" />
-            <stop offset="0.8" stopColor="#FFFFFF" />
-            <stop offset="0.88" stopColor="#A7CFB4" />
-            <stop offset="0.93" stopColor="#005627" />
-          </linearGradient>
-          <linearGradient id="hd-green" x1="520" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
-            <stop offset="0" stopColor="#0A3821" stopOpacity="0" />
-            <stop offset="0.4" stopColor="#0A3821" stopOpacity="0.55" />
-            <stop offset="1" stopColor="#0A3821" />
+          <linearGradient id="hd-warm-base" x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="#F3ECE3" />
+            <stop offset="0.5" stopColor="#FAF7F2" />
+            <stop offset="1" stopColor="#F2EAE0" />
           </linearGradient>
         </defs>
-        <path d="M0 62C260 18 560 90 860 52S1290 8 1440 22V110H0Z" fill="#E9E4E1" fillOpacity="0.85" />
-        <path d="M0 80C300 40 620 98 920 66S1300 28 1440 40V110H0Z" fill="#F4F0EB" />
-        <path className="lg:hidden" d="M0 94C340 66 700 108 1000 84S1330 54 1440 60V110H0Z" fill="url(#hd-front-sm)" />
-        <path className="hidden lg:block" d="M0 94C340 66 700 108 1000 84S1330 54 1440 60V110H0Z" fill="url(#hd-front-lg)" />
-        <path d="M520 102C740 106 960 92 1140 76S1360 56 1440 52" stroke="url(#hd-green)" strokeWidth="2.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+
+        <path
+          d="M0 54C280 18 540 84 880 48S1260 14 1440 28V110H0Z"
+          fill="#E4DBD0"
+          fillOpacity="0.75"
+        />
+        <path
+          d="M0 72C320 42 640 94 960 64S1310 34 1440 44V110H0Z"
+          fill="#EFE8DD"
+        />
+        <path
+          d="M0 86C360 62 720 102 1040 76S1320 52 1440 58V110H0Z"
+          fill="url(#hd-warm-base)"
+        />
+        <path
+          d="M0 86C360 62 720 102 1040 76S1320 52 1440 58"
+          stroke="#14573A"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+        />
       </svg>
     </div>
   );
@@ -108,7 +90,67 @@ function HeroDivider() {
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const [service, setService] = useState<Service>("rebuild");
+  const bgRef = useRef<HTMLDivElement>(null);
+  const carRef = useRef<HTMLDivElement>(null);
   useReveal(root);
+
+  // ---- hero animations (all switched off for visitors who prefer reduced motion) ----
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const mm = gsap.matchMedia();
+
+    mm.add("(prefers-reduced-motion: no-preference)", () => {
+      // studio slowly settles in
+      if (bgRef.current) gsap.fromTo(bgRef.current, { scale: 1.1 }, { scale: 1, duration: 2.4, ease: "power2.out" });
+
+      // headline: words rise one by one, then the green rule draws in
+      gsap.from(el.querySelectorAll("[data-word]"), { yPercent: 115, duration: 0.95, ease: "power3.out", stagger: 0.07, delay: 0.15 });
+      gsap.from(el.querySelectorAll("[data-line]"), { scaleX: 0, transformOrigin: "left center", duration: 0.9, ease: "power3.inOut", delay: 0.5 });
+
+      // the Defender drives in from the right and settles on the studio floor
+      if (carRef.current) {
+        gsap.fromTo(
+          carRef.current,
+          { x: 140, opacity: 0, scale: 0.94 },
+          { x: 0, opacity: 1, scale: 1, duration: 1.5, ease: "power3.out", delay: 0.45 },
+        );
+      }
+
+      // price figures count up
+      el.querySelectorAll<HTMLElement>("[data-count]").forEach((n) => {
+        const target = Number(n.dataset.count);
+        const o = { v: 0 };
+        gsap.to(o, {
+          v: target,
+          duration: 1.6,
+          ease: "power2.out",
+          delay: 0.7,
+          onUpdate: () => { n.textContent = Math.round(o.v).toLocaleString("en-GB"); },
+          onComplete: () => { n.textContent = target.toLocaleString("en-GB"); },
+        });
+      });
+    });
+
+    // gentle mouse parallax (desktop with a mouse only)
+    mm.add("(prefers-reduced-motion: no-preference) and (min-width: 1024px) and (hover: hover)", () => {
+      const carX = carRef.current ? gsap.quickTo(carRef.current, "x", { duration: 1, ease: "power3.out" }) : null;
+      const carY = carRef.current ? gsap.quickTo(carRef.current, "y", { duration: 1, ease: "power3.out" }) : null;
+      const bgX = bgRef.current ? gsap.quickTo(bgRef.current, "x", { duration: 1.4, ease: "power3.out" }) : null;
+      const bgY = bgRef.current ? gsap.quickTo(bgRef.current, "y", { duration: 1.4, ease: "power3.out" }) : null;
+      const move = (e: MouseEvent) => {
+        const r = el.getBoundingClientRect();
+        const nx = (e.clientX - r.left) / r.width - 0.5;
+        const ny = (e.clientY - r.top) / r.height - 0.5;
+        carX?.(nx * -18); carY?.(ny * -10);
+        bgX?.(nx * 8); bgY?.(ny * 5);
+      };
+      el.addEventListener("mousemove", move);
+      return () => el.removeEventListener("mousemove", move);
+    });
+
+    return () => mm.revert();
+  }, []);
 
   /** Choose-your-service links: preselect the enquiry type and jump to the quote module. */
   function pick(s: Service) {
@@ -119,39 +161,71 @@ export default function Hero() {
   return (
     <section
       ref={root}
-      style={{ "--hero-ratio": HERO_H / HERO_W, "--hero-car": HERO_CAR_BOTTOM } as React.CSSProperties}
-      className="relative isolate overflow-x-clip bg-white pb-14 pt-8 sm:pb-14 sm:pt-10 lg:pb-[60px] lg:pt-11 min-[1360px]:flex min-[1360px]:min-h-[calc(var(--hero-ratio)*min(100vw,1600px)*var(--hero-car)+217px)] min-[1360px]:flex-col min-[1360px]:overflow-clip"
+      /* The header overlaps the top of the hero (negative margin in Header.tsx), so the top padding includes the header height (64px phone / 76px desktop). */
+      className="relative isolate overflow-x-clip bg-[#EEE8E5] pb-14 pt-[calc(64px+20px)] sm:pb-14 sm:pt-[calc(76px+32px)] lg:pb-[60px] lg:pt-[calc(76px+36px)]"
     >
-      {/* Hero artwork (desktop): the studio and the Defender are one image (hero-bg.png) */}
-      <div aria-hidden style={{ aspectRatio: `${HERO_W} / ${HERO_H}` }} className="absolute right-0 top-0 -z-10 hidden w-full max-w-[1600px] min-[1360px]:block">
-        <Image
-          src="/images/main.png"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 1600px) 1600px, 100vw"
-          className="object-cover object-[right_bottom]"
-        />
+      {/* Studio background. Phone: top part of the page, fading into the page colour. Desktop: fills the whole hero. */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 top-0 -z-10 h-[1060px] [mask-image:linear-gradient(to_bottom,#000_84%,transparent)] sm:h-[1180px] lg:inset-0 lg:h-auto lg:[mask-image:none]"
+      >
+        <div ref={bgRef} className="absolute -inset-3 will-change-transform">
+          <Image
+            src="/images/hero-bg.png"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[76%_100%] lg:object-[right_bottom]"
+          />
+        </div>
+        {/* keeps the text side clean and readable on large screens */}
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(247,240,236,0.55),transparent_55%)] lg:block" />
       </div>
       <HeroDivider />
 
-      <div className={`${WRAP} relative z-10 min-[1360px]:flex min-[1360px]:flex-1 min-[1360px]:flex-col`}>
+      {/* the car is a transparent PNG (hero-car.png) so it sits naturally on the studio floor */}
+      <div className={`${WRAP} relative`}>
         <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-6 xl:gap-10">
-          {/* LEFT: editorial column */}
-          <div className="min-w-0">
+          {/* RIGHT on desktop / FIRST on phones: quote module, then the Defender on the studio floor */}
+          <div className="relative order-1 flex min-w-0 flex-col lg:order-2">
+            <div data-reveal className="relative z-10 w-full lg:ml-auto lg:max-w-[540px]">
+              <QuoteForm service={service} onServiceChange={setService} />
+            </div>
+
+            <div ref={carRef} className="relative -mb-2 mt-1 w-full will-change-transform lg:ml-auto lg:mt-8 lg:max-w-[620px] xl:mt-10">
+              <Image
+                src="/images/hero-car.png"
+                alt="Green Land Rover Defender 90 in an architectural studio"
+                width={CAR_W}
+                height={CAR_H}
+                priority
+                sizes="(min-width: 1024px) 640px, 100vw"
+                className="h-auto w-full drop-shadow-[0_18px_22px_rgba(10,20,14,0.18)]"
+              />
+            </div>
+          </div>
+
+          {/* LEFT on desktop / SECOND on phones: editorial column */}
+          <div className="order-2 min-w-0 lg:order-1">
             <p data-reveal className="eyebrow flex items-center gap-3 !text-[11px] sm:gap-4 sm:!text-[12px]">
-              <span aria-hidden className="h-px w-8 shrink-0 bg-racing sm:w-11" />
+              <span data-line aria-hidden className="h-px w-8 shrink-0 bg-racing sm:w-11" />
               Land Rover Defender Engine Specialists
             </p>
 
             {/* H1: 58px / 500 / 1.10 at desktop, scales down on smaller screens */}
             <h1
-              data-reveal
-              className="mt-5 max-w-[600px] font-serif text-[36px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian sm:text-[46px] lg:text-[52px] xl:text-[58px] xl:leading-[1.1]"
+              className="mt-5 max-w-[600px] font-serif text-[40px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian sm:text-[50px] lg:text-[54px] xl:text-[58px] xl:leading-[1.1]"
             >
-              Land Rover Defender Replacement Engines for Sale
+              {"Land Rover Defender Replacement Engines for Sale".split(" ").map((w, i) => (
+                <span key={i}>
+                  <span className="inline-block overflow-hidden pb-[0.14em] align-bottom -mb-[0.14em]">
+                    <span data-word className="inline-block">{w}</span>
+                  </span>{" "}
+                </span>
+              ))}
             </h1>
-            <span data-reveal aria-hidden className="mt-5 block h-[2px] w-20 bg-racing" />
+            <span data-line aria-hidden className="mt-5 block h-[2px] w-20 bg-racing" />
 
             {/* Intro: 17px / 400 / 1.6 */}
             <p data-reveal className="mt-5 max-w-[540px] font-sans text-[16px] leading-[1.6] text-graphite xl:text-[17px]">
@@ -159,26 +233,12 @@ export default function Hero() {
               every Defender, from the 2.2 Puma to the supercharged V8.
             </p>
 
-            {/* phones & tablets: its own artwork (phone-hero.png) right after description */}
-            <div data-reveal className="mx-auto mt-6 w-full max-w-[560px] overflow-hidden rounded-2xl shadow-[0_10px_30px_rgba(10,56,33,0.12)] min-[1360px]:hidden lg:mx-0 lg:max-w-[540px]">
-              <Image
-                src="/images/sec-four-car.png"
-                alt="Dark green Land Rover Defender 110 in an architectural studio"
-                width={PHONE_W}
-                height={PHONE_H}
-                priority
-                sizes="(min-width: 1024px) 540px, (min-width: 640px) 560px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
-
             {/* Service and price rows */}
-            <ul className="mt-7 max-w-[680px]">
+            <ul data-reveal className="glass-frosted mt-7 max-w-[680px] !rounded-[20px] px-5 py-1 shadow-[0_14px_36px_rgba(10,56,33,0.08)] sm:px-6">
               {ROWS.map((r) => (
                 <li
                   key={r.label}
-                  data-reveal
-                  className="grid grid-cols-[36px_1px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-frost py-4 first:pt-0 last:border-b-0 sm:grid-cols-[40px_1px_minmax(0,215px)_1px_minmax(0,1fr)] sm:gap-x-4"
+                  className="grid grid-cols-[36px_1px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-frost py-4 last:border-b-0 sm:grid-cols-[40px_1px_minmax(0,215px)_1px_minmax(0,1fr)] sm:gap-x-4"
                 >
                   <r.icon size={34} strokeWidth={1.3} aria-hidden className="text-racing" />
                   <span aria-hidden className="h-12 w-px bg-obsidian/20" />
@@ -186,17 +246,25 @@ export default function Hero() {
                     <p className="font-serif text-[20px] font-medium leading-[1.2] text-obsidian sm:text-[22px]">{r.label}</p>
                     {/* Pricing figures: 32px / 500 / 1.15 */}
                     <p className="whitespace-nowrap font-serif text-[27px] font-medium leading-[1.15] text-racing sm:text-[30px] xl:text-[32px]">
-                      {r.value}
+                      {"text" in r.value ? (
+                        r.value.text
+                      ) : (
+                        <>
+                          {r.value.pre}
+                          <span data-count={r.value.num}>{r.value.num.toLocaleString("en-GB")}</span>
+                          {r.value.post}
+                        </>
+                      )}
                     </p>
                   </div>
                   <span aria-hidden className="hidden h-12 w-px bg-obsidian/20 sm:block" />
                   {/* Card description: 14px / 400 */}
-                  <p className="col-span-3 font-sans text-[14px] leading-[1.5] text-graphite sm:col-span-1">{r.text}</p>
+                  <p className="col-span-3 font-sans text-[14px] leading-[1.6] text-graphite sm:col-span-1">{r.text}</p>
                 </li>
               ))}
             </ul>
 
-            <p data-reveal className="mt-5 max-w-[600px] font-serif text-[17px] italic leading-[1.35] text-obsidian sm:text-[18px]">
+            <p data-reveal className="mt-5 max-w-[600px] font-serif text-[18px] italic leading-[1.35] text-obsidian sm:text-[20px]">
               Prices are starting prices and vary with the engine; your exact price is confirmed from
               your registration.
             </p>
@@ -206,17 +274,10 @@ export default function Hero() {
               <strong className="font-medium text-racing">Price note:</strong> {PRICE_NOTE}
             </p>
           </div>
-
-          {/* RIGHT: quote module (on desktop the Defender is part of the background artwork) */}
-          <div className="relative flex min-w-0 flex-col">
-            <div data-reveal className="relative z-10 w-full lg:ml-auto lg:max-w-[540px]">
-              <QuoteForm service={service} onServiceChange={setService} />
-            </div>
-          </div>
         </div>
 
         {/* Full-width trust strip */}
-        <ul data-reveal className="mt-7 grid overflow-hidden rounded-xl bg-heritage text-white min-[1360px]:mt-auto sm:grid-cols-2 xl:grid-cols-4">
+        <ul data-reveal className="mt-8 grid overflow-hidden rounded-xl bg-heritage text-white shadow-[0_16px_36px_rgba(10,56,33,0.22)] sm:grid-cols-2 xl:grid-cols-4">
           {TRUST.map((t) => (
             <li
               key={t.a}
