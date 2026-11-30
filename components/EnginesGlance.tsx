@@ -34,7 +34,7 @@ const SHOWCASE_VIEWS = [
     height: 560,
   },
   {
-    src: encodeURI("/images/mthree.png"),
+    src: encodeURI("/images/threee.png"),
     angle: "135° Rear Three-Quarter",
     alt: "Land Rover Defender 90 Heritage Edition — rear three-quarter view",
     width: 831,

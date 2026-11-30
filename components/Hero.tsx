@@ -215,7 +215,7 @@ export default function Hero() {
 
             {/* H1: 58px / 500 / 1.10 at desktop, scales down on smaller screens */}
             <h1
-              className="mt-5 max-w-[600px] font-serif text-[40px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian sm:text-[50px] lg:text-[54px] xl:text-[58px] xl:leading-[1.1]"
+              className="mt-5 max-w-[600px] font-serif text-[40px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian  lg:text-[54px] xl:text-[58px] xl:leading-[1.1]"
             >
               {"Land Rover Defender Replacement Engines for Sale".split(" ").map((w, i) => (
                 <span key={i}>
