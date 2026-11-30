@@ -195,7 +195,7 @@ export default function Hero() {
 
             <div ref={carRef} className="relative -mb-2 mt-1 w-full will-change-transform lg:ml-auto lg:mt-8 lg:max-w-[620px] xl:mt-10">
               <Image
-                src="/images/hero-car.png"
+                src="/images/four.png"
                 alt="Green Land Rover Defender 90 in an architectural studio"
                 width={CAR_W}
                 height={CAR_H}
