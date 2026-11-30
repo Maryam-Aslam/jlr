@@ -40,7 +40,6 @@ const SHOWCASE_VIEWS = [
     width: 831,
     height: 452,
   },
-
 ] as const;
 
 /** Outline engine icon (lucide has no engine glyph). */
@@ -87,7 +86,8 @@ const INFO = [
 
 /**
  * Clean one-by-one animated Defender showcase on a warm cream stage.
- * Dark British Racing Green slanted band stays behind the vehicle image with smooth motion.
+ * Slanted British Racing Green accent stays strictly in the top-right corner
+ * without overlapping the vehicle image.
  */
 function Stage() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -114,9 +114,9 @@ function Stage() {
       gsap.killTweensOf([currentEl, nextEl]);
 
       gsap.to(currentEl, {
-        x: direction * -28,
+        x: direction * -24,
         opacity: 0,
-        duration: 0.4,
+        duration: 0.35,
         ease: "power2.inOut",
         onComplete: () => {
           gsap.set(currentEl, { pointerEvents: "none" });
@@ -126,14 +126,14 @@ function Stage() {
       gsap.fromTo(
         nextEl,
         {
-          x: direction * 32,
+          x: direction * 24,
           opacity: 0,
           pointerEvents: "auto",
         },
         {
           x: 0,
           opacity: 1,
-          duration: 0.55,
+          duration: 0.45,
           ease: "power2.out",
         }
       );
@@ -161,7 +161,7 @@ function Stage() {
         const darkBand = stage.querySelector<HTMLElement>("[data-dark-band]");
         if (darkBand) {
           gsap.to(darkBand, {
-            xPercent: -4,
+            xPercent: -3,
             duration: 4.8,
             ease: "sine.inOut",
             yoyo: true,
@@ -182,44 +182,37 @@ function Stage() {
     <div
       ref={stageRef}
       data-stage
-      className="relative mx-auto w-full max-w-[580px] sm:max-w-[680px] lg:ml-auto lg:max-w-[760px]"
+      className="relative mx-auto w-full min-w-0 max-w-[580px] sm:max-w-[680px] lg:ml-auto lg:max-w-[760px]"
     >
-      <div className="relative overflow-hidden rounded-[24px] border border-[#E6DDD0] bg-[linear-gradient(145deg,#FFFDF9_0%,#F6F0E6_55%,#EDE4D5_100%)] shadow-[0_20px_50px_rgba(10,56,33,0.12),inset_0_1px_0_rgba(255,255,255,0.95)] sm:rounded-[34px]">
-        {/* Background Layer (z-0): Dark British Racing Green Animated Slanted Band */}
+      <div className="relative overflow-hidden rounded-[24px] border border-[#E6DDD0] bg-[linear-gradient(145deg,#FFFDF9_0%,#F6F0E6_55%,#EDE4D5_100%)] shadow-[0_14px_34px_rgba(10,56,33,0.08)] sm:rounded-[32px]">
+        {/* Decorative top-right green accent kept above the image stage */}
         <div
           aria-hidden
           data-dark-band
-          className="pointer-events-none inset-y-0 -right-2 z-0 w-[40%] bg-[linear-gradient(165deg,#12482E_0%,#0A3821_48%,#041A10_100%)] sm:w-[44%] absolute will-change-transform"
-          style={{ clipPath: SLANT }}
-        />
-
-        <div
-          aria-hidden
-          className="pointer-events-none inset-y-0 right-[30%] z-0 w-[10%] bg-[linear-gradient(160deg,rgba(10,56,33,0.16),rgba(4,26,16,0.04))] sm:right-[34%] absolute"
+          className="pointer-events-none right-0 top-0 z-0 h-20 w-[46%] bg-[linear-gradient(165deg,#12482E_0%,#0A3821_55%,#041A10_100%)] opacity-90 sm:h-24 sm:w-[44%] absolute"
           style={{ clipPath: SLANT }}
         />
 
         {/* Top Badges (z-20) */}
         <div className="relative z-20 flex flex-wrap items-center justify-between gap-2 px-4 pt-4 sm:px-7 sm:pt-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#E5DCCD] bg-[#FFFDF9]/95 px-3 py-1.5 font-sans text-[11.5px] font-medium text-racing shadow-[0_4px_14px_rgba(10,56,33,0.06)] backdrop-blur-md sm:px-3.5 sm:text-[12px]">
-            <span aria-hidden className="h-2 w-2 rounded-full bg-[#1E6F4C]" />
-            <span>L316 Heritage 90</span>
+          <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-[#E5DCCD] bg-[#FFFDF9] px-3 py-1.5 font-sans text-[11.5px] font-medium text-racing shadow-[0_2px_8px_rgba(10,56,33,0.06)] sm:px-3.5 sm:text-[12px]">
+            <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-[#1E6F4C]" />
+            <span className="truncate">L316 Heritage 90</span>
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-[#041A10]/95 px-3 py-1.5 font-sans text-[11px] font-medium tracking-wide text-[#FAF7F2] shadow-[0_6px_16px_rgba(4,26,16,0.28)] backdrop-blur-md sm:px-3.5 sm:text-[12px]">
-            <span>{currentView.angle}</span>
+          <div className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-white/20 bg-[#0A3821] px-3 py-1.5 font-sans text-[11px] font-medium tracking-wide text-[#FAF7F2] shadow-[0_4px_12px_rgba(4,26,16,0.22)] sm:px-3.5 sm:text-[12px]">
+            <span className="truncate">{currentView.angle}</span>
           </div>
         </div>
 
-        {/* Vehicle Viewport Above Green Band (z-10) */}
+        {/* Clean Vehicle Viewport (no dark band or blend mode over the car) */}
         <div
           data-showcase-viewport
-          className="relative z-10 mx-auto flex aspect-[16/10] w-full items-center justify-center px-4 pb-6 pt-2 sm:aspect-[16/9.5] sm:px-8 sm:pb-8"
+          className="relative z-10 mx-auto flex aspect-[16/10] w-full items-center justify-center bg-[#FAF7F2]/80 px-4 pb-6 pt-3 sm:aspect-[16/9.5] sm:px-8 sm:pb-8"
         >
-          {/* Ground Shadow Under Vehicle */}
           <div
             aria-hidden
-            className="pointer-events-none bottom-[12%] left-1/2 h-5 w-[68%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(ellipse_at_center,rgba(4,26,16,0.24)_0%,rgba(10,56,33,0.06)_55%,transparent_75%)] blur-[3px] absolute"
+            className="pointer-events-none bottom-[10%] left-1/2 h-4 w-[66%] -translate-x-1/2 rounded-[100%] bg-[radial-gradient(ellipse_at_center,rgba(10,56,33,0.18)_0%,rgba(10,56,33,0.04)_60%,transparent_80%)] blur-[3px] absolute"
           />
 
           {SHOWCASE_VIEWS.map((view, idx) => {
@@ -235,19 +228,17 @@ function Stage() {
                   opacity: isFirst ? 1 : 0,
                   pointerEvents: isFirst ? "auto" : "none",
                 }}
-                className="absolute inset-0 flex items-center justify-center px-5 pb-6 pt-2 sm:px-10 sm:pb-8"
+                className="absolute inset-0 flex items-center justify-center px-5 pb-6 pt-3 sm:px-10 sm:pb-8"
               >
-                <div className="flex h-full w-full items-center justify-center [mask-image:radial-gradient(ellipse_82%_80%_at_50%_50%,#000_76%,transparent_100%)]">
-                  <Image
-                    src={view.src}
-                    alt={view.alt}
-                    width={view.width}
-                    height={view.height}
-                    priority={isFirst}
-                    sizes="(min-width: 1024px) 620px, (min-width: 640px) 85vw, 94vw"
-                    className="max-h-full w-auto max-w-[92%] object-contain drop-shadow-[0_14px_18px_rgba(4,26,16,0.22)] sm:max-w-[86%]"
-                  />
-                </div>
+                <Image
+                  src={view.src}
+                  alt={view.alt}
+                  width={view.width}
+                  height={view.height}
+                  priority={isFirst}
+                  sizes="(min-width: 1024px) 620px, (min-width: 640px) 85vw, 94vw"
+                  className="max-h-full w-auto max-w-[90%] rounded-xl object-contain sm:max-w-[84%]"
+                />
               </div>
             );
           })}
@@ -260,8 +251,8 @@ function Stage() {
 function EngineCard({ e }: { e: EngineEntry }) {
   const FuelIcon = e.fuel === "Hybrid" ? Zap : Fuel;
   return (
-    <li className="group relative">
-      <div className="relative flex h-full flex-col overflow-hidden rounded-[18px] border border-[#E5DCCD] bg-[linear-gradient(155deg,#FFFDF9_0%,#F6F0E6_100%)] p-4 pt-12 shadow-[0_6px_20px_rgba(10,56,33,0.05),inset_0_1px_0_#FFFFFF] transition-colors duration-200 group-hover:border-racing/30 sm:p-5 sm:pt-6">
+    <li className="relative min-w-0">
+      <div className="relative flex h-full flex-col overflow-hidden rounded-[18px] border border-[#E5DCCD] bg-[linear-gradient(155deg,#FFFDF9_0%,#F6F0E6_100%)] p-4 pt-12 shadow-[0_6px_20px_rgba(10,56,33,0.05),inset_0_1px_0_#FFFFFF] transition-colors duration-200 hover:border-racing/35 sm:p-5 sm:pt-6">
         <span
           className="right-4 top-0 flex h-8 items-center bg-gradient-to-b from-highlight to-cta pl-7 pr-8 font-sans text-[12.5px] leading-none tracking-[0.01em] text-[#FAF7F2] shadow-[0_4px_10px_rgba(10,56,33,0.16)] sm:right-5 sm:pl-8 sm:pr-9 sm:text-[13.5px] absolute"
           style={{
@@ -310,7 +301,7 @@ function EngineCard({ e }: { e: EngineEntry }) {
           </p>
           <span
             aria-hidden
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#E2D8C8] bg-[#FFFDF9] text-racing transition-colors group-hover:border-cta group-hover:bg-cta group-hover:text-white"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#E2D8C8] bg-[#FFFDF9] text-racing transition-colors hover:border-cta hover:bg-cta hover:text-white"
           >
             <ArrowRight size={17} />
           </span>
@@ -379,8 +370,8 @@ export default function EnginesGlance({ fitmentNote }: Props) {
 
         <div className={WRAP}>
           {/* OVERVIEW */}
-          <div className="grid items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-8 xl:gap-12">
-            <div>
+          <div className="grid min-w-0 items-center gap-6 sm:gap-8 lg:grid-cols-[minmax(0,0.88fr)_minmax(0,1.12fr)] lg:gap-8 xl:gap-12">
+            <div className="min-w-0">
               <p className="eyebrow flex items-center gap-3">
                 <span aria-hidden className="h-px w-8 bg-racing sm:w-11" />
                 Two vehicles, one name
@@ -410,11 +401,11 @@ export default function EnginesGlance({ fitmentNote }: Props) {
           </div>
 
           {/* FOUR INFORMATION CARDS (NO POP-UP / NO LIFT ANIMATION) */}
-          <ul className="mt-8 grid gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-3.5 lg:mt-12 xl:grid-cols-4 xl:gap-4">
+          <ul className="mt-8 grid min-w-0 gap-3 sm:mt-10 sm:grid-cols-2 sm:gap-3.5 lg:mt-12 xl:grid-cols-4 xl:gap-4">
             {INFO.map((c, i) => (
               <li
                 key={c.title}
-                className="relative overflow-hidden rounded-[18px] border border-[#E6DDD0] bg-[linear-gradient(145deg,#FFFDF9_0%,#F4EDE1_100%)] p-4 shadow-[0_8px_22px_rgba(10,56,33,0.05),inset_0_1px_0_#FFFFFF]"
+                className="relative min-w-0 overflow-hidden rounded-[18px] border border-[#E6DDD0] bg-[linear-gradient(145deg,#FFFDF9_0%,#F4EDE1_100%)] p-4 shadow-[0_8px_22px_rgba(10,56,33,0.05),inset_0_1px_0_#FFFFFF]"
               >
                 <span
                   aria-hidden
@@ -464,7 +455,7 @@ export default function EnginesGlance({ fitmentNote }: Props) {
             </p>
           </div>
 
-          <ul className="mt-6 grid gap-3.5 sm:mt-7 sm:gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-4 xl:gap-5">
+          <ul className="mt-6 grid min-w-0 gap-3.5 sm:mt-7 sm:gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-4 xl:gap-5">
             {ENGINES.map((e) => (
               <EngineCard key={e.slug} e={e} />
             ))}
