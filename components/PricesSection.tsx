@@ -4,8 +4,17 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
-import { ArrowUpRight, CalendarDays, Car, Gauge, Info, Layers, Settings, Sparkles, Wrench } from "lucide-react";
-import { useScrollReveal } from "@/lib/useScrollReveal";
+import {
+  ArrowUpRight,
+  CalendarDays,
+  Car,
+  Gauge,
+  Info,
+  Layers,
+  Settings,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
 
 /** Same wrapper as Header / Hero / EnginesGlance. */
 const WRAP = "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
@@ -89,9 +98,7 @@ export default function PricesSection() {
   const root = useRef<HTMLElement>(null);
   const featureRef = useRef<HTMLDivElement>(null);
   const tableRef = useRef<HTMLDivElement>(null);
-  const [focusedCol, setFocusedCol] = useState<"rebuild" | "supply">("rebuild");
-
-  useScrollReveal(root);
+  const [focusedCol, setFocusedCol] = useState<"rebuild" | "supply-fit">("rebuild");
 
   useEffect(() => {
     const el = root.current;
@@ -101,76 +108,92 @@ export default function PricesSection() {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Ambient floating drift on decorative orbs & badges
-      el.querySelectorAll<HTMLElement>("[data-drift]").forEach((node, idx) => {
-        gsap.to(node, {
-          y: idx % 2 === 0 ? -10 : 10,
-          x: idx % 2 === 0 ? 6 : -6,
-          duration: 3.4 + idx * 0.6,
-          ease: "sine.inOut",
-          yoyo: true,
-          repeat: -1,
-        });
-      });
-
-      // Continuous glass sheen sweep across engine showcase card
-      const sheen = el.querySelector<HTMLElement>("[data-sheen]");
-      if (sheen) {
-        gsap.fromTo(
-          sheen,
-          { xPercent: -140, opacity: 0 },
-          {
-            xPercent: 240,
-            opacity: 1,
-            duration: 1.5,
-            ease: "power2.inOut",
+      const ctx = gsap.context(() => {
+        el.querySelectorAll<HTMLElement>("[data-drift]").forEach((node, idx) => {
+          gsap.to(node, {
+            y: idx % 2 === 0 ? -10 : 10,
+            x: idx % 2 === 0 ? 6 : -6,
+            duration: 3.4 + idx * 0.6,
+            ease: "sine.inOut",
+            yoyo: true,
             repeat: -1,
-            repeatDelay: 3.8,
+          });
+        });
+
+        const sheen = el.querySelector<HTMLElement>("[data-sheen]");
+        if (sheen) {
+          gsap.fromTo(
+            sheen,
+            { xPercent: -140, opacity: 0 },
+            {
+              xPercent: 240,
+              opacity: 1,
+              duration: 1.5,
+              ease: "power2.inOut",
+              repeat: -1,
+              repeatDelay: 3.8,
+            }
+          );
+        }
+
+        if (featureRef.current) {
+          gsap.fromTo(
+            featureRef.current,
+            { y: 24, opacity: 0.35, scale: 0.98 },
+            {
+              y: 0,
+              opacity: 1,
+              scale: 1,
+              duration: 0.9,
+              ease: "power3.out",
+              scrollTrigger: {
+                trigger: featureRef.current,
+                start: "top 86%",
+                once: true,
+              },
+            }
+          );
+
+          const engineImg = featureRef.current.querySelector("[data-engine-img]");
+          if (engineImg) {
+            gsap.to(engineImg, {
+              yPercent: -5,
+              scale: 1.04,
+              ease: "none",
+              scrollTrigger: {
+                trigger: featureRef.current,
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.75,
+              },
+            });
           }
-        );
-      }
+        }
 
-      if (featureRef.current) {
-        gsap.from(featureRef.current, {
-          y: 34,
-          opacity: 0,
-          scale: 0.97,
-          duration: 1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: featureRef.current,
-            start: "top 84%",
-            once: true,
-          },
-        });
+        if (tableRef.current) {
+          const rows = tableRef.current.querySelectorAll("[data-price-row]");
+          if (rows.length > 0) {
+            gsap.fromTo(
+              rows,
+              { y: 18, opacity: 0.35 },
+              {
+                y: 0,
+                opacity: 1,
+                duration: 0.65,
+                stagger: 0.1,
+                ease: "power3.out",
+                scrollTrigger: {
+                  trigger: tableRef.current,
+                  start: "top 88%",
+                  once: true,
+                },
+              }
+            );
+          }
+        }
+      }, el);
 
-        gsap.to(featureRef.current.querySelector("[data-engine-img]"), {
-          yPercent: -5,
-          scale: 1.04,
-          ease: "none",
-          scrollTrigger: {
-            trigger: featureRef.current,
-            start: "top bottom",
-            end: "bottom top",
-            scrub: 0.75,
-          },
-        });
-      }
-
-      if (tableRef.current) {
-        gsap.from(tableRef.current.querySelectorAll("[data-price-row]"), {
-          y: 22,
-          opacity: 0,
-          duration: 0.7,
-          stagger: 0.12,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: tableRef.current,
-            start: "top 85%",
-            once: true,
-          },
-        });
-      }
+      return () => ctx.revert();
     });
 
     return () => mm.revert();
@@ -182,7 +205,6 @@ export default function PricesSection() {
       ref={root}
       className="relative isolate overflow-x-clip bg-[linear-gradient(180deg,#FAF7F2_0%,#F4EDE1_48%,#FAF7F2_100%)] pb-14 pt-12 sm:pb-16 sm:pt-14 lg:pb-24 lg:pt-20"
     >
-      {/* Ambient creamy-green lighting orbs (pure CSS, zero image borders/bg) */}
       <div
         aria-hidden
         data-drift
@@ -195,32 +217,27 @@ export default function PricesSection() {
       />
 
       <div className={WRAP}>
-        {/* TOP SPLIT: HEADING + 3 SUMMARY CARDS ON LEFT, ANIMATED ENGINE SHOWCASE ON RIGHT */}
         <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-10 xl:gap-14">
           <div className="min-w-0">
-            <p data-reveal className="eyebrow flex items-center gap-3">
+            <p className="eyebrow flex items-center gap-3">
               <span aria-hidden className="h-px w-8 bg-racing sm:w-11" />
               <Gauge size={14} className="text-racing" aria-hidden />
               Transparent Starting Rates
             </p>
 
-            <h2
-              data-reveal
-              className="mt-3.5 font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.015em] text-obsidian sm:mt-4 sm:text-[38px] xl:text-[44px] xl:leading-[1.15]"
-            >
+            <h2 className="mt-3.5 font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.015em] text-obsidian sm:mt-4 sm:text-[38px] xl:text-[44px] xl:leading-[1.15]">
               Land Rover Defender Engine
               <span className="block italic text-racing">Rebuild and Supply &amp; Fit Prices</span>
             </h2>
 
-            <div data-reveal className="mt-4 flex items-center gap-4">
+            <div className="mt-4 flex items-center gap-4">
               <span aria-hidden className="h-[2px] w-16 shrink-0 bg-racing" />
               <p className="font-sans text-[15.5px] leading-[1.55] text-graphite sm:text-[16px] xl:text-[17px]">
                 Prices depend on the engine and the service you choose.
               </p>
             </div>
 
-            {/* 3 INTERACTIVE SERVICE SUMMARY CARDS */}
-            <ul data-reveal className="mt-7 grid gap-3.5 sm:grid-cols-3 sm:gap-4 lg:mt-9">
+            <ul className="mt-7 grid gap-3.5 sm:grid-cols-3 sm:gap-4 lg:mt-9">
               {SUMMARY.map((s) => {
                 const isSelectable = s.id === "rebuild" || s.id === "supply-fit";
                 const isActive = isSelectable && focusedCol === s.id;
@@ -237,7 +254,6 @@ export default function PricesSection() {
                         : "border-[#E6DDD0] bg-[linear-gradient(150deg,#FFFDF9_0%,#F4EDE1_100%)] shadow-[0_8px_24px_rgba(10,56,33,0.06),inset_0_1px_0_#FFFFFF] hover:border-racing/35 hover:shadow-[0_14px_32px_rgba(10,56,33,0.12)]"
                     }`}
                   >
-                    {/* Animated top accent bar */}
                     <span
                       aria-hidden
                       className={`absolute inset-x-0 top-0 h-[3px] origin-left bg-gradient-to-r from-[#2E8B5F] via-racing to-[#0A3821] transition-transform duration-500 ${
@@ -245,7 +261,6 @@ export default function PricesSection() {
                       }`}
                     />
 
-                    {/* Subtle corner glow on hover */}
                     <span
                       aria-hidden
                       className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-[#1E6F4C]/10 opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-100"
@@ -279,7 +294,11 @@ export default function PricesSection() {
                         className="mx-auto mt-3.5 inline-flex min-h-[38px] items-center gap-1 rounded-full border border-racing bg-[#FFFDF9] px-4 font-serif text-[14.5px] font-medium italic text-racing transition-all duration-300 hover:bg-racing hover:text-[#FAF7F2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-racing sm:text-[15.5px]"
                       >
                         <span>Request Current Price</span>
-                        <ArrowUpRight size={14} className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+                        <ArrowUpRight
+                          size={14}
+                          className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden
+                        />
                       </a>
                     )}
 
@@ -290,10 +309,8 @@ export default function PricesSection() {
             </ul>
           </div>
 
-          {/* RIGHT SHOWCASE CARD FOR engine-new.png WITH ANIMATED SHEEN & FLOATING SPEC PILLS */}
           <div ref={featureRef} className="min-w-0">
             <div className="group relative overflow-hidden rounded-[24px] border border-[#E6DDD0] bg-[linear-gradient(155deg,#FFFDF9_0%,#F1E8D8_100%)] p-3 shadow-[0_22px_54px_rgba(10,56,33,0.12),inset_0_1px_0_#FFFFFF] sm:rounded-[30px] sm:p-4">
-              {/* Sweeping light beam */}
               <div
                 aria-hidden
                 data-sheen
@@ -311,7 +328,6 @@ export default function PricesSection() {
                   />
                 </div>
 
-                {/* Rich British Racing Green & warm obsidian gradient scrim */}
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#072918]/85 via-[#0A3821]/35 to-transparent"
@@ -352,13 +368,10 @@ export default function PricesSection() {
           </div>
         </div>
 
-        {/* APPLICATION PRICING TABLE WITH INTERACTIVE COLUMN HIGHLIGHT */}
         <div
           ref={tableRef}
-          data-reveal
           className="mt-9 overflow-hidden rounded-[20px] border border-[#E6DDD0] bg-[linear-gradient(180deg,#FFFDF9_0%,#F8F3EA_100%)] shadow-[0_16px_40px_rgba(10,56,33,0.09),inset_0_1px_0_#FFFFFF] lg:mt-12"
         >
-          {/* Quick interactive focus switcher for Rebuild vs Supply & Fit */}
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E6DDD0] bg-[#F4EDE1]/80 px-4 py-2.5 sm:px-6">
             <span className="font-sans text-[12px] font-medium text-graphite">
               Highlight starting column:
@@ -377,9 +390,9 @@ export default function PricesSection() {
               </button>
               <button
                 type="button"
-                onClick={() => setFocusedCol("supply")}
+                onClick={() => setFocusedCol("supply-fit")}
                 className={`rounded-full px-3 py-1 font-sans text-[11.5px] font-medium transition-all ${
-                  focusedCol === "supply"
+                  focusedCol === "supply-fit"
                     ? "bg-racing text-[#FAF7F2] shadow-sm"
                     : "text-graphite hover:text-racing"
                 }`}
@@ -389,14 +402,13 @@ export default function PricesSection() {
             </div>
           </div>
 
-          <table role="table" className="w-full border-collapse text-left max-sm:block">
+          <table className="w-full border-collapse text-left max-sm:block">
             <caption className="sr-only">
               Land Rover Defender engine rebuild and supply and fit starting prices by application
             </caption>
-            <thead role="rowgroup" className="max-sm:sr-only">
-              <tr role="row" className="bg-gradient-to-r from-[#0A3821] via-[#14573A] to-[#0A3821] text-[#FAF7F2]">
+            <thead className="max-sm:sr-only">
+              <tr className="bg-gradient-to-r from-[#0A3821] via-[#14573A] to-[#0A3821] text-[#FAF7F2]">
                 <th
-                  role="columnheader"
                   scope="col"
                   className="w-[36%] px-4 py-4 font-sans text-[14.5px] font-medium tracking-wide sm:px-6 sm:text-[15.5px]"
                 >
@@ -406,7 +418,6 @@ export default function PricesSection() {
                   </span>
                 </th>
                 <th
-                  role="columnheader"
                   scope="col"
                   className="w-[16%] px-2 py-4 text-center font-sans text-[14.5px] font-medium tracking-wide sm:text-[15.5px]"
                 >
@@ -416,7 +427,6 @@ export default function PricesSection() {
                   </span>
                 </th>
                 <th
-                  role="columnheader"
                   scope="col"
                   onClick={() => setFocusedCol("rebuild")}
                   className={`w-[24%] cursor-pointer px-3 py-4 text-center font-sans text-[14.5px] font-medium tracking-wide transition-colors sm:text-[15.5px] ${
@@ -429,11 +439,10 @@ export default function PricesSection() {
                   </span>
                 </th>
                 <th
-                  role="columnheader"
                   scope="col"
-                  onClick={() => setFocusedCol("supply")}
+                  onClick={() => setFocusedCol("supply-fit")}
                   className={`w-[24%] cursor-pointer px-3 py-4 text-center font-sans text-[14.5px] font-medium tracking-wide transition-colors sm:text-[15.5px] ${
-                    focusedCol === "supply" ? "bg-white/10 text-white" : "text-[#FAF7F2]/80 hover:text-white"
+                    focusedCol === "supply-fit" ? "bg-white/10 text-white" : "text-[#FAF7F2]/80 hover:text-white"
                   }`}
                 >
                   <span className="inline-flex items-center gap-2">
@@ -443,16 +452,14 @@ export default function PricesSection() {
                 </th>
               </tr>
             </thead>
-            <tbody role="rowgroup" className="max-sm:block">
+            <tbody className="max-sm:block">
               {ROWS.map((r) => (
                 <tr
                   key={r.app}
-                  role="row"
                   data-price-row
                   className="group/row border-t border-[#E6DDD0] transition-colors duration-200 first:border-t-0 hover:bg-[#F2E9DA]/80 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:gap-y-3 max-sm:p-4 max-sm:[&:not(:first-child)]:border-t"
                 >
                   <th
-                    role="rowheader"
                     scope="row"
                     className="px-4 py-4 align-middle sm:px-6 sm:py-5 max-sm:col-span-2 max-sm:p-0"
                   >
@@ -474,7 +481,6 @@ export default function PricesSection() {
                   </th>
 
                   <td
-                    role="cell"
                     data-label="Years"
                     className="whitespace-nowrap px-2 py-4 text-center align-middle font-sans text-[14.5px] tabular-nums text-graphite sm:text-[15.5px] max-sm:col-span-2 max-sm:p-0 max-sm:text-left max-sm:before:mr-2 max-sm:before:text-[12.5px] max-sm:before:font-medium max-sm:before:text-racing/80 max-sm:before:content-[attr(data-label)_':']"
                   >
@@ -482,7 +488,6 @@ export default function PricesSection() {
                   </td>
 
                   <td
-                    role="cell"
                     data-label="Rebuild from"
                     className={`whitespace-nowrap px-3 py-4 text-center align-middle font-serif text-[20px] font-medium tabular-nums transition-all duration-300 sm:text-[22px] xl:text-[26px] max-sm:rounded-xl max-sm:border max-sm:p-3 max-sm:text-left max-sm:before:mb-1 max-sm:before:block max-sm:before:font-sans max-sm:before:text-[12px] max-sm:before:font-normal max-sm:before:text-graphite max-sm:before:content-[attr(data-label)] ${
                       focusedCol === "rebuild"
@@ -494,10 +499,9 @@ export default function PricesSection() {
                   </td>
 
                   <td
-                    role="cell"
                     data-label="Supply & Fit from"
                     className={`whitespace-nowrap px-3 py-4 text-center align-middle font-serif text-[20px] font-medium tabular-nums transition-all duration-300 sm:text-[22px] xl:text-[26px] max-sm:rounded-xl max-sm:border max-sm:p-3 max-sm:text-left max-sm:before:mb-1 max-sm:before:block max-sm:before:font-sans max-sm:before:text-[12px] max-sm:before:font-normal max-sm:before:text-graphite max-sm:before:content-[attr(data-label)] ${
-                      focusedCol === "supply"
+                      focusedCol === "supply-fit"
                         ? "bg-racing/[0.05] text-racing max-sm:border-racing/30 max-sm:bg-[#FFFDF9] max-sm:shadow-[0_4px_14px_rgba(10,56,33,0.08)]"
                         : "text-racing/80 max-sm:border-[#E6DDD0] max-sm:bg-[#FFFDF9]"
                     }`}
@@ -510,8 +514,7 @@ export default function PricesSection() {
           </table>
         </div>
 
-        {/* NOTES BENEATH THE TABLE */}
-        <div data-reveal className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-6">
+        <div className="mt-6 grid gap-4 lg:grid-cols-2 lg:gap-6">
           <div className="flex items-start gap-4 rounded-[16px] border border-[#E6DDD0] bg-[#FFFDF9]/90 p-4 font-sans text-[14px] leading-[1.55] text-graphite shadow-[0_4px_14px_rgba(10,56,33,0.04)] transition-colors duration-200 hover:border-racing/25 sm:p-5">
             <Info size={26} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-racing" />
             <p className="border-l border-racing/25 pl-4">{REGISTRATION_NOTE}</p>
@@ -519,7 +522,7 @@ export default function PricesSection() {
 
           <div className="flex flex-col gap-3 rounded-[16px] border border-[#E6DDD0] bg-[#FFFDF9]/90 p-4 font-sans text-[13.5px] leading-[1.55] text-graphite shadow-[0_4px_14px_rgba(10,56,33,0.04)] transition-colors duration-200 hover:border-racing/25 sm:flex-row sm:items-center sm:gap-5 sm:p-5">
             <span
-              className="inline-flex shrink-0 items-center self-start bg-gradient-to-b from-highlight to-racing px-6 py-2 font-serif text-[17px] font-medium italic text-[#FAF7F2] shadow-sm"
+              className="inline-flex shrink-0 items-center self-start bg-gradient-to-b from-[#1E6F4C] to-racing px-6 py-2 font-serif text-[17px] font-medium italic text-[#FAF7F2] shadow-sm"
               style={{ clipPath: "polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)" }}
             >
               Price note:
