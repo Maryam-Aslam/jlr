@@ -124,7 +124,7 @@ function RoundedEngineHexShowcase() {
         {/* Clipped Defender showcase image */}
         <g clipPath="url(#rounded-hex-clip)">
           <image
-            href="/images/hero-car.png"
+            href="/images/sec-four-engine.png"
             x="0"
             y="0"
             width="440"
@@ -368,7 +368,7 @@ export default function RebuildScope() {
           >
             <div className="relative flex w-full items-center justify-center">
               <Image
-                src="/images/hero-car.png"
+                src="/images/newc.png"
                 alt="Land Rover Defender replacement engine application"
                 width={900}
                 height={640}
