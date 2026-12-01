@@ -83,10 +83,15 @@ function HexIconBadge({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span
       aria-hidden
-      className="grid h-12 w-12 shrink-0 place-items-center bg-[linear-gradient(145deg,#196940,#0A3821)] text-[#FAF7F2] shadow-[0_6px_14px_rgba(10,56,33,0.18)]"
+      className="grid h-11 w-11 shrink-0 place-items-center bg-[linear-gradient(145deg,#196940,#0A3821)] text-[#FAF7F2] shadow-[0_6px_14px_rgba(10,56,33,0.18)] sm:h-12 sm:w-12"
       style={{ clipPath: HEX }}
     >
-      <Icon size={22} strokeWidth={1.8} aria-hidden />
+      <Icon
+        size={20}
+        strokeWidth={1.8}
+        className="sm:h-[22px] sm:w-[22px]"
+        aria-hidden
+      />
     </span>
   );
 }
@@ -185,7 +190,7 @@ export default function DefenderEngineSale() {
     <section
       id="defender-engines-for-sale"
       ref={rootRef}
-      className="relative isolate overflow-x-clip bg-[#F8F8F4] py-12 text-[#111915] sm:py-14 lg:py-16"
+      className="relative isolate overflow-x-clip bg-[#F8F8F4] py-10 text-[#111915] sm:py-14 lg:py-16"
     >
       {/* Section background image mybg.png */}
       <Image
@@ -201,107 +206,126 @@ export default function DefenderEngineSale() {
         {/* =====================================================================
             TOP BAND: LEFT ENGINE-ONLY DETAILS | RIGHT DEFENDER BOX + QUOTE CARD
            ===================================================================== */}
-        <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.34fr)] xl:gap-10">
+        <div className="grid min-w-0 items-center gap-7 sm:gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.45fr)] xl:gap-10">
           {/* Left Column: Kicker + Title + 5 Details */}
           <div className="min-w-0">
             <div data-fade-up>
-              <div className="flex items-center gap-3">
-                <span className="h-[2.5px] w-7 bg-[#0A3821]" aria-hidden />
-                <span className="font-sans text-[11px] font-bold uppercase tracking-[0.22em] text-[#111915]">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <span
+                  className="h-[2.5px] w-6 bg-[#0A3821] sm:w-7"
+                  aria-hidden
+                />
+                <span className="font-sans text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#111915] sm:text-[11px] sm:tracking-[0.22em]">
                   LAND ROVER DEFENDER
                 </span>
               </div>
 
-              <h2 className="mt-2.5 font-serif text-[32px] font-semibold leading-[1.08] tracking-[-0.02em] text-[#111915] sm:text-[40px] xl:text-[44px]">
+              <h2 className="mt-2 font-serif text-[27px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#111915] min-[380px]:text-[30px] sm:mt-2.5 sm:text-[40px] sm:leading-[1.08] xl:text-[44px]">
                 Defender Engines for Sale:
-                <span className="block font-serif italic font-semibold text-[#0A3821]">
+                <span className="mt-0.5 block font-serif italic font-semibold text-[#0A3821] sm:mt-0">
                   Engine Only with UK Delivery
                 </span>
               </h2>
 
               <span
                 aria-hidden
-                className="mt-3 block h-[2.5px] w-14 bg-[#0A3821]"
+                className="mt-3 block h-[2.5px] w-12 bg-[#0A3821] sm:w-14"
               />
             </div>
 
-            <ul className="mt-5 flex min-w-0 flex-col gap-2.5">
+            <ul className="mt-4 flex min-w-0 flex-col gap-2.5 sm:mt-5">
               {ENGINE_ONLY_POINTS.map((item) => {
                 const Icon = item.icon;
                 return (
                   <li
                     key={item.label}
                     data-sale-row
-                    className="grid min-w-0 grid-cols-[auto_minmax(0,126px)_1px_minmax(0,1fr)] items-center gap-3 rounded-[16px] border border-white/90 bg-white/94 px-3.5 py-2.5 shadow-[0_8px_22px_rgba(17,25,21,0.06)] backdrop-blur-md sm:grid-cols-[auto_minmax(0,152px)_1px_minmax(0,1fr)] sm:gap-3.5"
+                    className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-[16px] border border-white/90 bg-white/95 px-3.5 py-3 shadow-[0_8px_22px_rgba(17,25,21,0.06)] backdrop-blur-md sm:grid-cols-[auto_minmax(0,144px)_1px_minmax(0,1fr)] sm:items-center sm:gap-3.5 sm:py-2.5"
                   >
                     <span
                       aria-hidden
-                      className="grid h-11 w-11 shrink-0 place-items-center text-[#0A3821]"
+                      className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-[#0A3821]/[0.06] text-[#0A3821] sm:h-11 sm:w-11 sm:bg-transparent"
                     >
-                      <Icon size={26} strokeWidth={1.75} aria-hidden />
+                      <Icon
+                        size={20}
+                        strokeWidth={1.8}
+                        className="sm:h-[26px] sm:w-[26px] sm:stroke-[1.75]"
+                        aria-hidden
+                      />
                     </span>
-                    <span className="font-serif text-[14.5px] font-semibold italic leading-tight text-[#0A3821] sm:text-[15px]">
-                      {item.label}
-                    </span>
-                    <span aria-hidden className="h-7 w-px bg-[#DCE4DF]" />
-                    <p className="font-sans text-[12px] leading-[1.45] text-[#23312A] sm:text-[12.5px]">
-                      {item.text}
-                    </p>
+
+                    <div className="min-w-0 sm:contents">
+                      <span className="block font-serif text-[14.5px] font-semibold italic leading-snug text-[#0A3821] sm:text-[15px] sm:leading-tight">
+                        {item.label}
+                      </span>
+                      <span
+                        aria-hidden
+                        className="hidden h-7 w-px bg-[#DCE4DF] sm:block"
+                      />
+                      <p className="mt-0.5 font-sans text-[12.5px] leading-[1.48] text-[#23312A] sm:mt-0">
+                        {item.text}
+                      </p>
+                    </div>
                   </li>
                 );
               })}
             </ul>
           </div>
 
-          {/* Right Column: Wider Defender Box + Slimmer Overlapping Quote Card */}
+          {/* Right Column: Wider Defender Box + Overlapping Quote Card Shifted Right */}
           <div data-fade-up className="relative min-w-0">
-            <div className="relative flex min-h-[500px] flex-col items-center justify-center md:flex-row md:items-center md:justify-start xl:min-h-[540px]">
+            <div className="relative flex flex-col items-center justify-center md:min-h-[500px] md:flex-row md:items-center md:justify-start xl:min-h-[540px]">
               {/* Wider Defender LXV Panel */}
-              <div className="relative flex h-[360px] w-full max-w-[440px] items-center justify-center overflow-hidden rounded-[24px] border border-white/85 bg-[linear-gradient(145deg,#ECF2EE_0%,#E2EAE5_60%,#D9E3DD_100%)] px-4 py-6 shadow-[0_18px_38px_rgba(17,25,21,0.1)] sm:h-[420px] md:h-[500px] md:w-[60%] md:max-w-none xl:h-[540px]">
+              <div className="relative flex h-[240px] w-full items-center justify-center overflow-hidden rounded-[22px] border border-white/85 bg-[linear-gradient(145deg,#ECF2EE_0%,#E2EAE5_60%,#D9E3DD_100%)] px-4 py-4 shadow-[0_18px_38px_rgba(17,25,21,0.1)] min-[400px]:h-[280px] sm:h-[370px] sm:rounded-[24px] sm:py-6 md:h-[500px] md:w-[68%] xl:h-[540px]">
                 {/* Slanted dark & emerald green accent ribbons */}
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -left-8 top-0 h-full w-20 -skew-x-[18deg] bg-[linear-gradient(180deg,#196940_0%,#0A3821_100%)] shadow-md"
+                  className="pointer-events-none absolute -left-10 top-0 h-full w-16 -skew-x-[18deg] bg-[linear-gradient(180deg,#196940_0%,#0A3821_100%)] shadow-md sm:-left-8 sm:w-20"
                 />
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute left-8 top-0 h-full w-3 -skew-x-[18deg] bg-[#062616]/85"
+                  className="pointer-events-none absolute left-4 top-0 h-full w-2.5 -skew-x-[18deg] bg-[#062616]/85 sm:left-8 sm:w-3"
                 />
 
                 <Image
                   src="/images/mthree.png"
                   alt="Black Land Rover Defender LXV"
-                  width={680}
-                  height={460}
+                  width={760}
+                  height={500}
                   priority
-                  sizes="(min-width: 1280px) 480px, (min-width: 1024px) 420px, 90vw"
-                  className="relative z-10 h-auto w-full scale-105 object-contain drop-shadow-[0_20px_28px_rgba(10,56,33,0.24)] sm:scale-115 md:-translate-x-2"
+                  sizes="(min-width: 1280px) 620px, (min-width: 1024px) 540px, 95vw"
+                  className="relative z-10 h-full w-auto max-w-[94%] object-contain drop-shadow-[0_16px_22px_rgba(10,56,33,0.24)] sm:h-auto sm:w-full sm:max-w-none sm:scale-110 sm:drop-shadow-[0_20px_28px_rgba(10,56,33,0.24)] md:-translate-x-4"
                 />
               </div>
 
-              {/* Slimmer Translucent Frosted Quote Card */}
-              <div className="relative z-20 -mt-8 w-full max-w-[390px] rounded-[24px] border border-white/85 bg-[#F7F6F0]/80 p-4.5 text-[#111915] shadow-[0_18px_36px_rgba(17,25,21,0.12)] backdrop-blur-md sm:p-5 md:mt-0 md:-ml-[16%] md:w-[54%] md:max-w-none">
-                <h3 className="font-serif text-[26px] font-normal leading-[1.12] text-[#111915] sm:text-[30px]">
-                  Request Your Free
-                  <span className="block">Engine</span>
-                  <span className="block">Quote</span>
+              {/* Translucent Frosted Quote Card Overlapping on the Right */}
+              <div className="relative z-20 -mt-9 w-[calc(100%-12px)] max-w-[450px] rounded-[22px] border border-white/90 bg-[#F7F6F0]/92 p-4 text-[#111915] shadow-[0_18px_36px_rgba(17,25,21,0.13)] backdrop-blur-md min-[400px]:-mt-11 min-[400px]:w-[calc(100%-20px)] min-[400px]:p-5 sm:rounded-[24px] sm:bg-[#F7F6F0]/85 md:mt-0 md:-ml-[16%] md:w-[48%] md:max-w-none md:bg-[#F7F6F0]/80">
+                <h3 className="font-serif text-[23px] font-normal leading-[1.14] text-[#111915] min-[380px]:text-[26px] sm:text-[30px] sm:leading-[1.12]">
+                  Request Your Free{" "}
+                  <span className="inline md:block">Engine</span>{" "}
+                  <span className="inline md:block">Quote</span>
                 </h3>
 
                 {/* Mode Switcher */}
-                <div className="mt-4 grid grid-cols-2 gap-2.5">
+                <div className="mt-3.5 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2 sm:mt-4 sm:gap-2.5">
                   <button
                     type="button"
                     onClick={() => {
                       setLookupTab("reg");
                       setSubmittedNotice(null);
                     }}
-                    className={`flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] px-3 py-2 font-sans text-[12px] font-semibold ${
+                    className={`flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] px-3 py-2 font-sans text-[12px] font-semibold transition-colors sm:min-h-[44px] ${
                       lookupTab === "reg"
                         ? "bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] text-white shadow-sm"
-                        : "border border-[#CFD8D2]/90 bg-white/75 text-[#1A2620]"
+                        : "border border-[#CFD8D2]/90 bg-white/80 text-[#1A2620]"
                     }`}
                   >
-                    <Car size={15} strokeWidth={1.8} aria-hidden />
+                    <Car
+                      size={15}
+                      strokeWidth={1.8}
+                      className="shrink-0"
+                      aria-hidden
+                    />
                     <span>Registration</span>
                   </button>
 
@@ -311,10 +335,10 @@ export default function DefenderEngineSale() {
                       setLookupTab("model");
                       setSubmittedNotice(null);
                     }}
-                    className={`flex min-h-[44px] items-center justify-center gap-2 rounded-[10px] px-2.5 py-2 font-sans text-[11px] font-semibold leading-tight ${
+                    className={`flex min-h-[42px] items-center justify-center gap-2 rounded-[10px] px-2.5 py-2 font-sans text-[11px] font-semibold leading-tight transition-colors sm:min-h-[44px] ${
                       lookupTab === "model"
                         ? "bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] text-white shadow-sm"
-                        : "border border-[#CFD8D2]/90 bg-white/75 text-[#1A2620]"
+                        : "border border-[#CFD8D2]/90 bg-white/80 text-[#1A2620]"
                     }`}
                   >
                     <Layers
@@ -330,8 +354,11 @@ export default function DefenderEngineSale() {
                 </div>
 
                 {/* Form */}
-                <form onSubmit={handleQuoteSubmit} className="mt-3.5 space-y-3">
-                  <div className="flex items-stretch overflow-hidden rounded-[10px] border border-[#CFD8D2]/90 bg-white/85">
+                <form
+                  onSubmit={handleQuoteSubmit}
+                  className="mt-3 space-y-3 sm:mt-3.5"
+                >
+                  <div className="flex items-stretch overflow-hidden rounded-[10px] border border-[#CFD8D2]/90 bg-white/90 focus-within:border-[#0A3821] focus-within:ring-2 focus-within:ring-[#0A3821]/15">
                     <span className="flex shrink-0 items-center justify-center bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-3 font-sans text-[11px] font-bold tracking-[0.08em] text-white">
                       UK
                     </span>
@@ -348,12 +375,12 @@ export default function DefenderEngineSale() {
                           : "Model / VIN / Engine code"
                       }
                       aria-label="Vehicle registration or model details"
-                      className="w-full bg-transparent px-3.5 py-2.5 font-sans text-[13px] text-[#111915] placeholder:text-[#7E8A84] focus:outline-none"
+                      className="min-w-0 w-full bg-transparent px-3 py-2.5 font-sans text-[16px] text-[#111915] placeholder:text-[#7E8A84] focus:outline-none sm:px-3.5 sm:text-[13px]"
                     />
                   </div>
 
                   {/* Condition Selection Pills */}
-                  <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                  <div className="flex flex-wrap gap-1.5 min-[380px]:grid min-[380px]:grid-cols-3 sm:gap-2">
                     {(["Engine only", "Used", "Reconditioned"] as const).map(
                       (option) => {
                         const active = selectedCondition === option;
@@ -362,10 +389,10 @@ export default function DefenderEngineSale() {
                             key={option}
                             type="button"
                             onClick={() => setSelectedCondition(option)}
-                            className={`flex items-center justify-center gap-1 rounded-full border px-2 py-1.5 font-sans text-[10.5px] font-medium sm:text-[11px] ${
+                            className={`flex min-h-[34px] flex-1 items-center justify-center gap-1.5 rounded-full border px-2.5 py-1.5 font-sans text-[11px] font-medium transition-colors min-[380px]:px-1.5 sm:gap-1 sm:px-2 ${
                               active
-                                ? "border-[#0A3821] bg-[#E5F1EA]/90 font-semibold text-[#0A3821]"
-                                : "border-[#CFD8D2]/90 bg-white/80 text-[#23312A]"
+                                ? "border-[#0A3821] bg-[#E5F1EA]/95 font-semibold text-[#0A3821]"
+                                : "border-[#CFD8D2]/90 bg-white/85 text-[#23312A]"
                             }`}
                           >
                             {active ? (
@@ -378,7 +405,7 @@ export default function DefenderEngineSale() {
                                 aria-hidden
                               />
                             )}
-                            <span className="truncate">{option}</span>
+                            <span className="whitespace-nowrap">{option}</span>
                           </button>
                         );
                       }
@@ -388,7 +415,7 @@ export default function DefenderEngineSale() {
                   {/* Primary CTA */}
                   <button
                     type="submit"
-                    className="flex w-full items-center justify-center gap-2.5 rounded-[12px] bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-4 py-3 font-sans text-[12.5px] font-semibold leading-snug text-white shadow-[0_10px_22px_rgba(10,56,33,0.24)]"
+                    className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[12px] bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-4 py-3 font-sans text-[12.5px] font-semibold leading-snug text-white shadow-[0_10px_22px_rgba(10,56,33,0.24)] active:scale-[0.99] sm:gap-2.5"
                   >
                     <span className="text-center">
                       Request Current Price &amp; Availability
@@ -404,7 +431,7 @@ export default function DefenderEngineSale() {
                   {submittedNotice && (
                     <p
                       role="status"
-                      className="rounded-[10px] border border-[#0A3821]/20 bg-[#EEF6F1]/90 px-3 py-2 font-sans text-[11.5px] text-[#0A3821]"
+                      className="rounded-[10px] border border-[#0A3821]/20 bg-[#EEF6F1]/95 px-3 py-2 font-sans text-[11.5px] leading-snug text-[#0A3821]"
                     >
                       {submittedNotice}
                     </p>
@@ -416,7 +443,7 @@ export default function DefenderEngineSale() {
         </div>
 
         {/* Section divider with slanted green mark */}
-        <div className="my-7 flex items-center gap-3 sm:my-8">
+        <div className="my-6 flex items-center gap-3 sm:my-8">
           <span className="h-px flex-1 bg-[#111915]/15" aria-hidden />
           <span
             className="h-2.5 w-6 bg-[#0A3821]"
@@ -430,7 +457,7 @@ export default function DefenderEngineSale() {
             LOWER BAND: USED / RECONDITIONED / REBUILT + BOTTOM CONFIRMATION BAR
            ===================================================================== */}
         <div data-fade-up className="text-left">
-          <h3 className="font-serif text-[28px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#111915] sm:text-[34px] xl:text-[38px]">
+          <h3 className="font-serif text-[25px] font-semibold leading-[1.15] tracking-[-0.015em] text-[#111915] min-[380px]:text-[28px] sm:text-[34px] sm:leading-[1.12] xl:text-[38px]">
             Used, Reconditioned and Rebuilt Land Rover Defender{" "}
             <span className="font-serif italic font-semibold text-[#0A3821]">
               Engines
@@ -438,21 +465,24 @@ export default function DefenderEngineSale() {
           </h3>
           <span
             aria-hidden
-            className="mt-2.5 block h-[2.5px] w-14 bg-[#0A3821]"
+            className="mt-2.5 block h-[2.5px] w-12 bg-[#0A3821] sm:w-14"
           />
         </div>
 
-        <ul className="mt-5 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
+        <ul className="mt-4 grid min-w-0 grid-cols-1 gap-3.5 sm:mt-5 sm:gap-4 md:grid-cols-3 md:gap-5">
           {ENGINE_TYPES.map((item) => (
             <li
               key={item.title}
               data-type-col
-              className="relative flex min-w-0 items-center gap-3.5 rounded-tl-[26px] rounded-tr-[14px] rounded-bl-[14px] rounded-br-[28px] border-r-[3px] border-b-[3px] border-r-[#0A3821] border-b-[#196940] bg-white/95 px-5 py-4 shadow-[0_10px_24px_rgba(17,25,21,0.07)] backdrop-blur-md"
+              className="relative flex min-w-0 items-center gap-3 rounded-tl-[22px] rounded-tr-[12px] rounded-bl-[12px] rounded-br-[24px] border-r-[3px] border-b-[3px] border-r-[#0A3821] border-b-[#196940] bg-white/95 px-4 py-3.5 shadow-[0_10px_24px_rgba(17,25,21,0.07)] backdrop-blur-md sm:gap-3.5 sm:rounded-tl-[26px] sm:rounded-tr-[14px] sm:rounded-bl-[14px] sm:rounded-br-[28px] sm:px-5 sm:py-4"
             >
               <HexIconBadge icon={item.icon} />
-              <span aria-hidden className="h-12 w-px bg-[#D7E0DB]" />
+              <span
+                aria-hidden
+                className="h-11 w-px shrink-0 bg-[#D7E0DB] sm:h-12"
+              />
               <div className="min-w-0">
-                <h4 className="font-sans text-[14px] font-bold text-[#111915]">
+                <h4 className="font-sans text-[13.5px] font-bold text-[#111915] sm:text-[14px]">
                   {item.title}
                 </h4>
                 <p className="mt-0.5 font-sans text-[12px] leading-[1.48] text-[#2F3B35]">
@@ -464,15 +494,21 @@ export default function DefenderEngineSale() {
         </ul>
 
         {/* Bottom Confirmation Strip */}
-        <div className="mt-5 flex min-w-0 flex-col gap-2.5 rounded-[24px] border border-white/95 bg-white/98 p-1.5 pr-5 shadow-[0_8px_22px_rgba(17,25,21,0.08)] backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:rounded-full">
+        <div className="mt-4 flex min-w-0 flex-col gap-2.5 rounded-[20px] border border-white/95 bg-white/98 p-2 shadow-[0_8px_22px_rgba(17,25,21,0.08)] backdrop-blur-md sm:mt-5 sm:flex-row sm:items-center sm:gap-4 sm:rounded-full sm:p-1.5 sm:pr-5">
           <span
-            className="inline-flex shrink-0 items-center justify-center rounded-l-[20px] bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-6 py-2.5 text-[#FAF7F2] shadow-sm sm:rounded-l-full"
+            className="inline-flex w-full shrink-0 items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-5 py-2 text-[#FAF7F2] shadow-sm sm:w-auto sm:rounded-l-full sm:px-6 sm:py-2.5"
             style={{ clipPath: SLANT_BADGE }}
           >
-            <ShieldCheck size={20} strokeWidth={2} aria-hidden />
+            <ShieldCheck size={19} strokeWidth={2} aria-hidden />
+            <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.14em] sm:hidden">
+              Quote Guarantee
+            </span>
           </span>
-          <span aria-hidden className="hidden h-5 w-px bg-[#D7E0DB] sm:block" />
-          <p className="px-2 font-sans text-[13px] font-medium italic leading-[1.45] text-[#1D2B24] sm:px-0">
+          <span
+            aria-hidden
+            className="hidden h-5 w-px bg-[#D7E0DB] sm:block"
+          />
+          <p className="px-2 pb-1 text-center font-sans text-[12.5px] font-medium italic leading-[1.48] text-[#1D2B24] sm:px-0 sm:pb-0 sm:text-left sm:text-[13px]">
             {BOTTOM_CONFIRMATION}
           </p>
         </div>

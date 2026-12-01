@@ -78,20 +78,25 @@ function HexIconBadge({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span
       aria-hidden
-      className="grid h-10 w-10 shrink-0 place-items-center bg-[linear-gradient(145deg,#196940,#0A3821)] text-[#FAF7F2] shadow-[0_6px_14px_rgba(10,56,33,0.22)]"
+      className="grid h-9 w-9 shrink-0 place-items-center bg-[linear-gradient(145deg,#196940,#0A3821)] text-[#FAF7F2] shadow-[0_6px_14px_rgba(10,56,33,0.22)] sm:h-10 sm:w-10"
       style={{ clipPath: HEX }}
     >
-      <Icon size={17} strokeWidth={1.8} aria-hidden />
+      <Icon
+        size={16}
+        strokeWidth={1.8}
+        className="sm:h-[17px] sm:w-[17px]"
+        aria-hidden
+      />
     </span>
   );
 }
 
 function RoundedEngineHexShowcase() {
   return (
-    <div className="relative mx-auto flex aspect-[1.06/1] w-full max-w-[380px] items-center justify-center sm:max-w-[430px] xl:max-w-[460px]">
+    <div className="relative mx-auto flex aspect-[1.06/1] w-full max-w-[310px] items-center justify-center overflow-hidden min-[400px]:max-w-[350px] sm:max-w-[430px] sm:overflow-visible xl:max-w-[460px]">
       <svg
         viewBox="0 0 440 410"
-        className="h-full w-full overflow-visible drop-shadow-[0_20px_34px_rgba(10,56,33,0.22)]"
+        className="h-full w-full overflow-visible drop-shadow-[0_18px_30px_rgba(10,56,33,0.22)] sm:drop-shadow-[0_20px_34px_rgba(10,56,33,0.22)]"
         role="img"
         aria-label="Land Rover Defender engine rebuild showcase"
       >
@@ -227,7 +232,7 @@ export default function RebuildScope() {
     <section
       id="rebuild-scope"
       ref={rootRef}
-      className="relative isolate overflow-x-clip bg-[#FAF7F2] py-12 text-[#111915] sm:py-14 lg:py-16"
+      className="relative isolate overflow-x-clip bg-[#FAF7F2] py-10 text-[#111915] sm:py-14 lg:py-16"
     >
       {/* Background image sectionbg.png */}
       <Image
@@ -246,12 +251,12 @@ export default function RebuildScope() {
         <div className="grid min-w-0 items-center gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-2 xl:gap-3">
           {/* Left: JLR Brand + Rebuild Cost Title */}
           <div data-fade-up className="min-w-0 lg:pr-4">
-            <div className="flex flex-wrap items-center gap-3.5">
-              <div className="flex items-center gap-3">
-                <span className="font-serif text-[26px] font-medium tracking-[0.04em] text-[#111915]">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-3.5">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <span className="font-serif text-[23px] font-medium tracking-[0.04em] text-[#111915] sm:text-[26px]">
                   JLR
                 </span>
-                <span className="h-6 w-px bg-[#111915]/25" aria-hidden />
+                <span className="h-5 w-px bg-[#111915]/25 sm:h-6" aria-hidden />
                 <span className="font-sans text-[10px] font-semibold uppercase leading-[1.25] tracking-[0.18em] text-[#111915]/85">
                   ENGINE
                   <span className="block">SPECIALISTS</span>
@@ -263,17 +268,17 @@ export default function RebuildScope() {
               />
             </div>
 
-            <h2 className="mt-4 font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.02em] text-[#111915] sm:text-[40px] xl:text-[44px]">
+            <h2 className="mt-3.5 font-serif text-[28px] font-normal leading-[1.1] tracking-[-0.02em] text-[#111915] min-[380px]:text-[31px] sm:mt-4 sm:text-[40px] sm:leading-[1.08] xl:text-[44px]">
               Land Rover Defender
               <span className="block">Engine Rebuild Cost</span>
-              <span className="mt-1 block font-serif text-[26px] italic font-medium leading-[1.15] text-[#0A3821] sm:text-[32px] xl:text-[35px]">
+              <span className="mt-1 block font-serif text-[22px] italic font-medium leading-[1.18] text-[#0A3821] min-[380px]:text-[25px] sm:text-[32px] sm:leading-[1.15] xl:text-[35px]">
                 What the Starting Price Covers
               </span>
             </h2>
 
             <span
               aria-hidden
-              className="mt-3.5 block h-[2.5px] w-14 bg-[#0A3821]"
+              className="mt-3 block h-[2.5px] w-12 bg-[#0A3821] sm:mt-3.5 sm:w-14"
             />
           </div>
 
@@ -288,23 +293,28 @@ export default function RebuildScope() {
               <li
                 key={item.label}
                 data-scope-row
-                className="grid min-w-0 grid-cols-[auto_minmax(0,118px)_1px_minmax(0,1fr)] items-center gap-3 rounded-[16px] border border-white/85 bg-[#FCFBF8]/95 px-3.5 py-2.5 text-[#111915] shadow-[0_10px_24px_rgba(10,56,33,0.09)] backdrop-blur-md sm:grid-cols-[auto_minmax(0,132px)_1px_minmax(0,1fr)] sm:gap-3.5"
+                className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-2.5 rounded-[16px] border border-white/85 bg-[#FCFBF8]/95 px-3.5 py-3 text-[#111915] shadow-[0_10px_24px_rgba(10,56,33,0.09)] backdrop-blur-md sm:grid-cols-[auto_minmax(0,132px)_1px_minmax(0,1fr)] sm:items-center sm:gap-3.5 sm:px-3.5 sm:py-2.5"
               >
                 <HexIconBadge icon={item.icon} />
-                <span className="font-sans text-[13px] font-bold leading-tight text-[#0A3821] sm:text-[13.5px]">
-                  {item.label}
-                </span>
-                <span aria-hidden className="h-7 w-px bg-[#D6DFDA]" />
-                <p className="font-sans text-[12px] leading-[1.42] text-[#23312A] sm:text-[12.5px]">
-                  {item.text}
-                </p>
+                <div className="min-w-0 sm:contents">
+                  <span className="block font-sans text-[13px] font-bold leading-snug text-[#0A3821] sm:text-[13.5px] sm:leading-tight">
+                    {item.label}
+                  </span>
+                  <span
+                    aria-hidden
+                    className="hidden h-7 w-px bg-[#D6DFDA] sm:block"
+                  />
+                  <p className="mt-0.5 font-sans text-[12px] leading-[1.45] text-[#23312A] sm:mt-0 sm:text-[12.5px] sm:leading-[1.42]">
+                    {item.text}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
         </div>
 
         {/* Section divider */}
-        <div className="my-7 flex items-center gap-3 sm:my-8">
+        <div className="my-6 flex items-center gap-3 sm:my-8">
           <span className="h-px flex-1 bg-[#0A3821]/25" aria-hidden />
           <span
             className="h-2.5 w-6 bg-[#0A3821]"
@@ -317,28 +327,31 @@ export default function RebuildScope() {
         {/* =====================================================================
             MIDDLE BAND: HEADING + 4 COLUMNS LEFT | FULL CAR + UNBOXED PRICE RIGHT
            ===================================================================== */}
-        <div className="grid min-w-0 items-center gap-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.22fr)_minmax(0,1.02fr)] xl:gap-10">
+        <div className="grid min-w-0 items-center gap-6 sm:gap-7 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] xl:grid-cols-[minmax(0,1.22fr)_minmax(0,1.02fr)] xl:gap-10">
           {/* Left: Heading + 4-Column Supply & Fit Strip */}
           <div className="min-w-0">
             <div data-fade-up>
-              <h3 className="font-serif text-[28px] font-normal leading-[1.08] tracking-[-0.015em] text-[#111915] sm:text-[34px] xl:text-[38px]">
+              <h3 className="font-serif text-[26px] font-normal leading-[1.1] tracking-[-0.015em] text-[#111915] min-[380px]:text-[28px] sm:text-[34px] sm:leading-[1.08] xl:text-[38px]">
                 Land Rover Defender
                 <span className="block">Replacement Engine</span>
-                <span className="mt-0.5 inline-flex items-center gap-3 font-serif text-[25px] italic font-medium leading-[1.15] text-[#0A3821] sm:text-[30px] xl:text-[34px]">
+                <span className="mt-0.5 flex flex-wrap items-center gap-2.5 font-serif text-[22px] italic font-medium leading-[1.18] text-[#0A3821] min-[380px]:text-[25px] sm:inline-flex sm:gap-3 sm:text-[30px] sm:leading-[1.15] xl:text-[34px]">
                   <span>Supply &amp; Fit Cost</span>
-                  <span aria-hidden className="h-[2.5px] w-14 bg-[#0A3821]" />
+                  <span
+                    aria-hidden
+                    className="h-[2.5px] w-10 bg-[#0A3821] sm:w-14"
+                  />
                 </span>
               </h3>
             </div>
 
-            <ul className="mt-5 grid min-w-0 grid-cols-1 divide-y divide-[#DCE5DF] rounded-[18px] border border-[#DCE5DF] bg-white/88 px-4 py-4 shadow-[0_10px_26px_rgba(10,56,33,0.07)] backdrop-blur-md sm:grid-cols-2 sm:divide-x sm:divide-y-0 xl:grid-cols-4">
+            <ul className="mt-4 grid min-w-0 grid-cols-1 divide-y divide-[#DCE5DF] rounded-[18px] border border-[#DCE5DF] bg-white/88 px-4 py-2 shadow-[0_10px_26px_rgba(10,56,33,0.07)] backdrop-blur-md sm:mt-5 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:py-4 xl:grid-cols-4">
               {SUPPLY_FIT.map((item, idx) => {
                 const Icon = item.icon;
                 return (
                   <li
                     key={item.title}
                     data-supply-col
-                    className={`flex min-w-0 flex-col items-center py-3 text-center sm:px-3.5 sm:py-1 ${
+                    className={`flex min-w-0 flex-col items-center py-3.5 text-center sm:px-3.5 sm:py-1 ${
                       idx === 0 ? "sm:pl-0" : ""
                     } ${idx === SUPPLY_FIT.length - 1 ? "sm:pr-0" : ""}`}
                   >
@@ -349,7 +362,7 @@ export default function RebuildScope() {
                     >
                       <Icon size={17} strokeWidth={1.8} aria-hidden />
                     </span>
-                    <h4 className="mt-2.5 font-sans text-[14px] font-bold text-[#0A3821]">
+                    <h4 className="mt-2.5 font-sans text-[13.5px] font-bold text-[#0A3821] sm:text-[14px]">
                       {item.title}
                     </h4>
                     <p className="mt-1 font-sans text-[12px] leading-[1.48] text-[#2F3B35]">
@@ -377,15 +390,15 @@ export default function RebuildScope() {
               />
             </div>
 
-            <div className="-mt-3 flex flex-col items-center text-center">
+            <div className="-mt-2 flex flex-col items-center text-center sm:-mt-3">
               <span
-                className="inline-flex items-center justify-center bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-6 py-1 font-serif text-[16px] italic font-medium text-[#FAF7F2] shadow-sm"
+                className="inline-flex items-center justify-center bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-5 py-1 font-serif text-[15px] italic font-medium text-[#FAF7F2] shadow-sm sm:px-6 sm:text-[16px]"
                 style={{ clipPath: SLANT_BADGE }}
               >
                 Price:
               </span>
               <div
-                className="-mt-0.5 inline-flex items-center justify-center bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-7 py-2.5 font-sans text-[22px] font-bold tracking-[-0.01em] text-white shadow-[0_12px_24px_rgba(10,56,33,0.28)] sm:text-[25px]"
+                className="-mt-0.5 inline-flex items-center justify-center bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-6 py-2 font-sans text-[20px] font-bold tracking-[-0.01em] text-white shadow-[0_12px_24px_rgba(10,56,33,0.28)] min-[380px]:text-[22px] sm:px-7 sm:py-2.5 sm:text-[25px]"
                 style={{ clipPath: SLANT_BADGE }}
               >
                 £5,340 – £9,300
@@ -402,15 +415,15 @@ export default function RebuildScope() {
            ===================================================================== */}
         <div
           data-fade-up
-          className="mt-7 flex min-w-0 flex-col gap-2.5 rounded-[28px] border border-[#DCE5DF] bg-white/88 p-1.5 pr-5 shadow-[0_8px_22px_rgba(10,56,33,0.08)] backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:rounded-full"
+          className="mt-6 flex min-w-0 flex-col gap-2.5 rounded-[20px] border border-[#DCE5DF] bg-white/88 p-2 shadow-[0_8px_22px_rgba(10,56,33,0.08)] backdrop-blur-md sm:mt-7 sm:flex-row sm:items-center sm:gap-4 sm:rounded-full sm:p-1.5 sm:pr-5"
         >
           <span
-            className="inline-flex shrink-0 items-center justify-center rounded-l-[22px] bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-6 py-2.5 font-serif text-[15.5px] italic font-medium text-[#FAF7F2] sm:rounded-l-full"
+            className="inline-flex w-full shrink-0 items-center justify-center rounded-[14px] bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-6 py-2 font-serif text-[15px] italic font-medium text-[#FAF7F2] sm:w-auto sm:rounded-l-full sm:py-2.5 sm:text-[15.5px]"
             style={{ clipPath: SLANT_BADGE }}
           >
             Price note:
           </span>
-          <p className="px-2 font-sans text-[12px] leading-[1.45] text-[#23312A] sm:px-0">
+          <p className="px-2 pb-1 text-center font-sans text-[12px] leading-[1.48] text-[#23312A] sm:px-0 sm:pb-0 sm:text-left sm:leading-[1.45]">
             {PRICE_NOTE}
           </p>
         </div>
