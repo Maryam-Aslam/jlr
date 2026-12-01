@@ -122,8 +122,8 @@ export default function DefenderEngineSale() {
             ease: "none",
             scrollTrigger: {
               trigger: item,
-              start: "top 92%",
-              end: "top 70%",
+              start: "top 95%",
+              end: "top 78%",
               scrub: 0.5,
             },
           }
@@ -464,10 +464,7 @@ export default function DefenderEngineSale() {
         </ul>
 
         {/* Bottom Confirmation Strip */}
-        <div
-          data-fade-up
-          className="mt-5 flex min-w-0 flex-col gap-2.5 rounded-[24px] border border-white/90 bg-white/95 p-1.5 pr-5 shadow-[0_8px_22px_rgba(17,25,21,0.07)] backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:rounded-full"
-        >
+        <div className="mt-5 flex min-w-0 flex-col gap-2.5 rounded-[24px] border border-white/95 bg-white/98 p-1.5 pr-5 shadow-[0_8px_22px_rgba(17,25,21,0.08)] backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:rounded-full">
           <span
             className="inline-flex shrink-0 items-center justify-center rounded-l-[20px] bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-6 py-2.5 text-[#FAF7F2] shadow-sm sm:rounded-l-full"
             style={{ clipPath: SLANT_BADGE }}
@@ -475,7 +472,7 @@ export default function DefenderEngineSale() {
             <ShieldCheck size={18} strokeWidth={2} aria-hidden />
           </span>
           <span aria-hidden className="hidden h-5 w-px bg-[#D7E0DB] sm:block" />
-          <p className="px-2 font-sans text-[12.5px] italic leading-[1.45] text-[#23312A] sm:px-0">
+          <p className="px-2 font-sans text-[13px] font-medium italic leading-[1.45] text-[#1D2B24] sm:px-0">
             {BOTTOM_CONFIRMATION}
           </p>
         </div>
