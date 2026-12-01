@@ -83,10 +83,10 @@ function HexIconBadge({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span
       aria-hidden
-      className="grid h-10 w-10 shrink-0 place-items-center bg-[linear-gradient(145deg,#196940,#0A3821)] text-[#FAF7F2] shadow-[0_6px_14px_rgba(10,56,33,0.18)]"
+      className="grid h-12 w-12 shrink-0 place-items-center bg-[linear-gradient(145deg,#196940,#0A3821)] text-[#FAF7F2] shadow-[0_6px_14px_rgba(10,56,33,0.18)]"
       style={{ clipPath: HEX }}
     >
-      <Icon size={17} strokeWidth={1.8} aria-hidden />
+      <Icon size={22} strokeWidth={1.8} aria-hidden />
     </span>
   );
 }
@@ -212,9 +212,9 @@ export default function DefenderEngineSale() {
                 </span>
               </div>
 
-              <h2 className="mt-2.5 font-serif text-[32px] font-normal leading-[1.08] tracking-[-0.02em] text-[#111915] sm:text-[40px] xl:text-[44px]">
+              <h2 className="mt-2.5 font-serif text-[32px] font-semibold leading-[1.08] tracking-[-0.02em] text-[#111915] sm:text-[40px] xl:text-[44px]">
                 Defender Engines for Sale:
-                <span className="block font-serif italic font-medium text-[#0A3821]">
+                <span className="block font-serif italic font-semibold text-[#0A3821]">
                   Engine Only with UK Delivery
                 </span>
               </h2>
@@ -226,22 +226,30 @@ export default function DefenderEngineSale() {
             </div>
 
             <ul className="mt-5 flex min-w-0 flex-col gap-2.5">
-              {ENGINE_ONLY_POINTS.map((item) => (
-                <li
-                  key={item.label}
-                  data-sale-row
-                  className="grid min-w-0 grid-cols-[auto_minmax(0,126px)_1px_minmax(0,1fr)] items-center gap-3 rounded-[16px] border border-white/90 bg-white/94 px-3.5 py-2.5 shadow-[0_8px_22px_rgba(17,25,21,0.06)] backdrop-blur-md sm:grid-cols-[auto_minmax(0,152px)_1px_minmax(0,1fr)] sm:gap-3.5"
-                >
-                  <HexIconBadge icon={item.icon} />
-                  <span className="font-serif text-[14.5px] font-semibold italic leading-tight text-[#0A3821] sm:text-[15px]">
-                    {item.label}
-                  </span>
-                  <span aria-hidden className="h-7 w-px bg-[#DCE4DF]" />
-                  <p className="font-sans text-[12px] leading-[1.45] text-[#23312A] sm:text-[12.5px]">
-                    {item.text}
-                  </p>
-                </li>
-              ))}
+              {ENGINE_ONLY_POINTS.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <li
+                    key={item.label}
+                    data-sale-row
+                    className="grid min-w-0 grid-cols-[auto_minmax(0,126px)_1px_minmax(0,1fr)] items-center gap-3 rounded-[16px] border border-white/90 bg-white/94 px-3.5 py-2.5 shadow-[0_8px_22px_rgba(17,25,21,0.06)] backdrop-blur-md sm:grid-cols-[auto_minmax(0,152px)_1px_minmax(0,1fr)] sm:gap-3.5"
+                  >
+                    <span
+                      aria-hidden
+                      className="grid h-11 w-11 shrink-0 place-items-center text-[#0A3821]"
+                    >
+                      <Icon size={26} strokeWidth={1.75} aria-hidden />
+                    </span>
+                    <span className="font-serif text-[14.5px] font-semibold italic leading-tight text-[#0A3821] sm:text-[15px]">
+                      {item.label}
+                    </span>
+                    <span aria-hidden className="h-7 w-px bg-[#DCE4DF]" />
+                    <p className="font-sans text-[12px] leading-[1.45] text-[#23312A] sm:text-[12.5px]">
+                      {item.text}
+                    </p>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
@@ -261,7 +269,7 @@ export default function DefenderEngineSale() {
                 />
 
                 <Image
-                  src="/images/defender-lxv.png"
+                  src="/images/mthree.png"
                   alt="Black Land Rover Defender LXV"
                   width={680}
                   height={460}
@@ -422,9 +430,9 @@ export default function DefenderEngineSale() {
             LOWER BAND: USED / RECONDITIONED / REBUILT + BOTTOM CONFIRMATION BAR
            ===================================================================== */}
         <div data-fade-up className="text-left">
-          <h3 className="font-serif text-[28px] font-normal leading-[1.12] tracking-[-0.015em] text-[#111915] sm:text-[34px] xl:text-[38px]">
+          <h3 className="font-serif text-[28px] font-semibold leading-[1.12] tracking-[-0.015em] text-[#111915] sm:text-[34px] xl:text-[38px]">
             Used, Reconditioned and Rebuilt Land Rover Defender{" "}
-            <span className="font-serif italic font-medium text-[#0A3821]">
+            <span className="font-serif italic font-semibold text-[#0A3821]">
               Engines
             </span>
           </h3>
@@ -435,32 +443,24 @@ export default function DefenderEngineSale() {
         </div>
 
         <ul className="mt-5 grid min-w-0 grid-cols-1 gap-4 md:grid-cols-3 md:gap-5">
-          {ENGINE_TYPES.map((item) => {
-            const Icon = item.icon;
-            return (
-              <li
-                key={item.title}
-                data-type-col
-                className="relative flex min-w-0 items-center gap-3.5 rounded-tl-[26px] rounded-tr-[14px] rounded-bl-[14px] rounded-br-[28px] border-r-[3px] border-b-[3px] border-r-[#0A3821] border-b-[#196940] bg-white/95 px-5 py-4 shadow-[0_10px_24px_rgba(17,25,21,0.07)] backdrop-blur-md"
-              >
-                <span
-                  aria-hidden
-                  className="grid h-11 w-11 shrink-0 place-items-center text-[#0A3821]"
-                >
-                  <Icon size={28} strokeWidth={1.7} aria-hidden />
-                </span>
-                <span aria-hidden className="h-12 w-px bg-[#D7E0DB]" />
-                <div className="min-w-0">
-                  <h4 className="font-sans text-[14px] font-bold text-[#111915]">
-                    {item.title}
-                  </h4>
-                  <p className="mt-0.5 font-sans text-[12px] leading-[1.48] text-[#2F3B35]">
-                    {item.text}
-                  </p>
-                </div>
-              </li>
-            );
-          })}
+          {ENGINE_TYPES.map((item) => (
+            <li
+              key={item.title}
+              data-type-col
+              className="relative flex min-w-0 items-center gap-3.5 rounded-tl-[26px] rounded-tr-[14px] rounded-bl-[14px] rounded-br-[28px] border-r-[3px] border-b-[3px] border-r-[#0A3821] border-b-[#196940] bg-white/95 px-5 py-4 shadow-[0_10px_24px_rgba(17,25,21,0.07)] backdrop-blur-md"
+            >
+              <HexIconBadge icon={item.icon} />
+              <span aria-hidden className="h-12 w-px bg-[#D7E0DB]" />
+              <div className="min-w-0">
+                <h4 className="font-sans text-[14px] font-bold text-[#111915]">
+                  {item.title}
+                </h4>
+                <p className="mt-0.5 font-sans text-[12px] leading-[1.48] text-[#2F3B35]">
+                  {item.text}
+                </p>
+              </div>
+            </li>
+          ))}
         </ul>
 
         {/* Bottom Confirmation Strip */}
@@ -469,7 +469,7 @@ export default function DefenderEngineSale() {
             className="inline-flex shrink-0 items-center justify-center rounded-l-[20px] bg-[linear-gradient(135deg,#196940_0%,#0A3821_100%)] px-6 py-2.5 text-[#FAF7F2] shadow-sm sm:rounded-l-full"
             style={{ clipPath: SLANT_BADGE }}
           >
-            <ShieldCheck size={18} strokeWidth={2} aria-hidden />
+            <ShieldCheck size={20} strokeWidth={2} aria-hidden />
           </span>
           <span aria-hidden className="hidden h-5 w-px bg-[#D7E0DB] sm:block" />
           <p className="px-2 font-sans text-[13px] font-medium italic leading-[1.45] text-[#1D2B24] sm:px-0">
