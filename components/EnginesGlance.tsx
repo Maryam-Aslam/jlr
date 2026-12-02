@@ -12,7 +12,6 @@ import { useScrollReveal } from "@/lib/useScrollReveal";
 /** Same wrapper as Header.tsx and Hero.tsx. */
 const WRAP = "mx-auto w-full max-w-[1500px] px-3.5 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 
-const HEX = "polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)";
 const SLANT = "polygon(34% 0,100% 0,66% 100%,0 100%)";
 
 const PRICE_NOTE =
@@ -398,46 +397,27 @@ export default function EnginesGlance({ fitmentNote }: Props) {
             <Stage />
           </div>
 
-          {/* FOUR INFORMATION CARDS (NO POP-UP / NO LIFT ANIMATION) */}
+          {/* FOUR INFORMATION CARDS */}
           <ul className="mt-3 grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-3.5 lg:-mt-2 xl:grid-cols-4 xl:gap-4">
-            {INFO.map((c, i) => (
+            {INFO.map((c) => (
               <li
                 key={c.title}
-                className="relative min-w-0 overflow-hidden rounded-[18px] border border-[#E6DDD0] bg-[linear-gradient(145deg,#FFFDF9_0%,#F4EDE1_100%)] p-3.5 shadow-[0_8px_22px_rgba(10,56,33,0.05),inset_0_1px_0_#FFFFFF] sm:p-4"
+                className="flex min-w-0 items-center gap-3.5 rounded-[16px] border border-[#E2E7E3] bg-white px-4 py-4 shadow-[0_6px_18px_rgba(17,25,21,0.05)] sm:gap-4 sm:px-5"
               >
-                <span
+                <c.icon
+                  {...({ size: 40, strokeWidth: 1.6 } as object)}
+                  className="h-10 w-10 shrink-0 text-[#1E7A3E] sm:h-11 sm:w-11"
                   aria-hidden
-                  className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-[#3FA877] to-racing"
                 />
-                <div className="relative flex items-start gap-3 sm:gap-3.5">
-                  <span aria-hidden className="shrink-0">
-                    <span
-                      className="grid h-[44px] w-[44px] place-items-center bg-[linear-gradient(145deg,#7FD1A4,#1E6F4C_45%,#06231A)] p-[2px] sm:h-[50px] sm:w-[50px]"
-                      style={{ clipPath: HEX }}
-                    >
-                      <span
-                        className="grid h-full w-full place-items-center bg-[radial-gradient(circle_at_30%_20%,#2F8F63,#14573A_55%,#0A3821)] text-[#FAF7F2]"
-                        style={{ clipPath: HEX }}
-                      >
-                        <c.icon {...({ size: 20, strokeWidth: 1.5 } as object)} className="h-5 w-5 sm:h-6 sm:w-6" aria-hidden />
-                      </span>
-                    </span>
-                  </span>
-                  <div className="min-w-0 pr-5">
-                    <h3 className="font-serif text-[18.5px] font-medium leading-[1.2] text-racing sm:text-[21px]">
-                      {c.title}
-                    </h3>
-                    <p className="mt-1 font-sans text-[12.5px] leading-[1.52] text-graphite sm:mt-1.5 sm:text-[13px] sm:leading-[1.55]">
-                      {c.text}
-                    </p>
-                  </div>
+                <span aria-hidden className="h-14 w-[2px] shrink-0 self-center rounded-full bg-[#1E7A3E]" />
+                <div className="min-w-0">
+                  <h3 className="font-sans text-[14.5px] font-semibold leading-[1.25] text-obsidian sm:text-[15px]">
+                    {c.title}
+                  </h3>
+                  <p className="mt-1 font-sans text-[12px] leading-[1.5] text-graphite sm:text-[12.5px]">
+                    {c.text}
+                  </p>
                 </div>
-                <span
-                  aria-hidden
-                  className="absolute bottom-2 right-3.5 font-serif text-[28px] italic leading-none text-racing/10 sm:right-4 sm:text-[34px]"
-                >
-                  0{i + 1}
-                </span>
               </li>
             ))}
           </ul>

@@ -361,115 +361,136 @@ export default function RebuildScope() {
         </div>
 
         {/* =====================================================================
-            BOTTOM BAND: CAR LEFT | HEADING + PRICE + 4 COLUMNS RIGHT
+            BOTTOM BAND: twobg.png BACKDROP + CAR LEFT | HEADING + PRICE + 4 COLS
            ===================================================================== */}
-        <div className="grid min-w-0 items-center gap-5 sm:gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)] xl:grid-cols-[minmax(0,0.88fr)_minmax(0,1.5fr)] xl:gap-6">
-          {/* Left: Defender car with slanted cut and green edge ribbon */}
+        <div className="relative overflow-hidden rounded-[26px] border border-white/85 bg-[#F5F6F4]/90 p-4 shadow-[0_12px_30px_rgba(10,56,33,0.08)] sm:p-6 lg:p-7">
+          {/* Background image twobg.png across the second band */}
+          <Image
+            src="/images/twobg.png"
+            alt=""
+            fill
+            sizes="(min-width: 1500px) 1380px, 95vw"
+            className="pointer-events-none -z-10 object-cover object-left"
+          />
+          {/* Subtle light wash so text and 4 columns stay sharp over twobg.png's cream waves */}
           <div
-            data-fade-up
-            className="relative flex w-full items-center justify-center lg:min-h-[320px]"
-          >
-            <span
-              aria-hidden
-              className={`pointer-events-none absolute -right-3 top-[-6%] hidden h-[112%] w-[54px] lg:block ${GREEN_GRADIENT}`}
-              style={{ clipPath: "polygon(55% 0,100% 0,45% 100%,0 100%)" }}
-            />
-            <div className="relative w-full max-w-[360px] sm:max-w-none lg:-ml-10 xl:-ml-[60px]">
-              <Image
-                src="/images/newc.png"
-                alt="Land Rover Defender replacement engine application"
-                width={900}
-                height={640}
-                sizes="(min-width: 1280px) 540px, (min-width: 1024px) 460px, 95vw"
-                className="h-auto w-full object-contain drop-shadow-[0_18px_30px_rgba(10,56,33,0.2)]"
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-[5] bg-[linear-gradient(90deg,rgba(255,255,255,0.04)_0%,rgba(248,250,249,0.72)_38%,rgba(248,250,249,0.88)_100%)]"
+          />
+
+          <div className="grid min-w-0 items-center gap-5 sm:gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.48fr)] xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)] xl:gap-6">
+            {/* Left: Defender car with slanted green edge ribbon */}
+            <div
+              data-fade-up
+              className="relative flex w-full items-center justify-center lg:min-h-[320px]"
+            >
+              <span
+                aria-hidden
+                className="pointer-events-none absolute -right-5 top-[2%] hidden h-[96%] w-[34px] bg-white/80 lg:block"
+                style={{ clipPath: "polygon(36% 0,100% 0,64% 100%,0 100%)" }}
               />
-            </div>
-          </div>
-
-          {/* Right: heading + price on one row, then the 4 columns */}
-          <div className="min-w-0">
-            <div className="grid min-w-0 items-center gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
-              <div data-fade-up>
-                <h3 className="font-serif text-[25px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#111915] min-[380px]:text-[28px] sm:text-[34px] xl:text-[40px]">
-                  Land Rover Defender
-                  <span className="block">Replacement Engine</span>
-                  <span className="mt-1 flex flex-wrap items-center gap-2.5 font-serif text-[22px] italic font-extrabold leading-[1.14] text-[#0A5A33] min-[380px]:text-[25px] sm:gap-3 sm:text-[30px] sm:leading-[1.15] xl:text-[36px]">
-                    <span>Supply &amp; Fit Cost</span>
-                    <span
-                      aria-hidden
-                      className="h-[2.5px] w-12 bg-[#0A3821] sm:w-20"
-                    />
-                  </span>
-                </h3>
-              </div>
-
-              {/* Layered slanted price lockup */}
-              <div
-                data-fade-up
-                className="flex flex-col items-center text-center sm:items-end sm:pr-1"
-              >
-                <div className="relative flex flex-col items-center bg-transparent px-3 pb-2 pt-2 sm:px-4">
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-0 bottom-0 top-2 -z-10 rounded-[26px] bg-[#FAF7F2]/90 shadow-[0_10px_24px_rgba(10,56,33,0.09)] ring-1 ring-[#111915]/10"
-                    style={{
-                      clipPath:
-                        "polygon(18px 0,100% 0,calc(100% - 14px) 100%,0 100%)",
-                    }}
-                  />
-                  <span
-                    className={`inline-flex items-center justify-center self-start px-6 py-1 font-serif text-[15px] italic font-semibold text-[#FAF7F2] shadow-sm sm:-ml-8 sm:px-7 sm:py-1.5 sm:text-[18px] ${GREEN_GRADIENT}`}
-                    style={{ clipPath: SLANT_BADGE }}
-                  >
-                    Price:
-                  </span>
-                  <div
-                    className={`-mt-0.5 inline-flex items-center justify-center px-6 py-2 font-sans text-[21px] font-bold tracking-[-0.01em] text-white shadow-[0_12px_24px_rgba(10,56,33,0.28)] sm:px-9 sm:py-3 sm:text-[26px] xl:text-[30px] ${GREEN_GRADIENT}`}
-                    style={{ clipPath: SLANT_BADGE }}
-                  >
-                    £5,340 – £9,300
-                  </div>
-                  <p className="mt-1 font-sans text-[11.5px] font-medium text-[#39453F] sm:mt-1.5 sm:text-[12px]">
-                    (depending on the engine)
-                  </p>
-                </div>
+              <span
+                aria-hidden
+                className={`pointer-events-none absolute -right-1 top-[4%] hidden h-[92%] w-[24px] lg:block ${GREEN_GRADIENT}`}
+                style={{ clipPath: "polygon(36% 0,100% 0,64% 100%,0 100%)" }}
+              />
+              <div className="relative w-full max-w-[360px] sm:max-w-none lg:-ml-8 xl:-ml-[48px]">
+                <Image
+                  src="/images/newc.png"
+                  alt="Land Rover Defender replacement engine application"
+                  width={900}
+                  height={640}
+                  sizes="(min-width: 1280px) 540px, (min-width: 1024px) 460px, 95vw"
+                  className="h-auto w-full object-contain drop-shadow-[0_14px_22px_rgba(10,56,33,0.16)]"
+                />
               </div>
             </div>
 
-            {/* 2-col compact cards on phone, 4-col strip with fine vertical dividers on sm+/xl */}
-            <ul className="mt-4 grid min-w-0 grid-cols-2 gap-2.5 sm:mt-6 sm:gap-0 sm:divide-x sm:divide-[#0A3821]/15 xl:grid-cols-4">
-              {SUPPLY_FIT.map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <li
-                    key={item.title}
-                    data-supply-col
-                    className={`flex min-w-0 flex-col items-center rounded-[18px] border border-white/80 bg-white/75 p-3 text-center shadow-[0_6px_18px_rgba(10,56,33,0.06)] backdrop-blur-md sm:rounded-none sm:border-0 sm:bg-transparent sm:px-3.5 sm:py-1 sm:shadow-none sm:backdrop-blur-none ${
-                      idx === 0 ? "sm:pl-0" : ""
-                    } ${idx === SUPPLY_FIT.length - 1 ? "sm:pr-0" : ""}`}
-                  >
-                    <span
-                      aria-hidden
-                      className="grid h-11 w-11 place-items-center bg-white text-[#0A5A33] drop-shadow-[0_6px_10px_rgba(10,56,33,0.16)] sm:h-14 sm:w-14"
-                      style={{ clipPath: HEX }}
-                    >
-                      <Icon
-                        size={20}
-                        strokeWidth={1.8}
-                        className="sm:h-[26px] sm:w-[26px]"
+            {/* Right: heading + price on one row, then the 4 columns */}
+            <div className="min-w-0">
+              <div className="grid min-w-0 items-center gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6">
+                <div data-fade-up>
+                  <h3 className="font-serif text-[25px] font-extrabold leading-[1.08] tracking-[-0.02em] text-[#111915] min-[380px]:text-[28px] sm:text-[34px] xl:text-[40px]">
+                    Land Rover Defender
+                    <span className="block">Replacement Engine</span>
+                    <span className="mt-1 flex flex-wrap items-center gap-2.5 font-serif text-[22px] italic font-extrabold leading-[1.14] text-[#0A5A33] min-[380px]:text-[25px] sm:gap-3 sm:text-[30px] sm:leading-[1.15] xl:text-[36px]">
+                      <span>Supply &amp; Fit Cost</span>
+                      <span
                         aria-hidden
+                        className="h-[2.5px] w-12 bg-[#0A3821] sm:w-20"
                       />
                     </span>
-                    <h4 className="mt-2 font-sans text-[13.5px] font-bold text-[#0A5A33] sm:mt-2.5 sm:text-[16px]">
-                      {item.title}
-                    </h4>
-                    <p className="mt-1 font-sans text-[11.5px] leading-[1.42] text-[#23312A] sm:mt-1.5 sm:text-[13px] sm:leading-[1.45]">
-                      {item.text}
+                  </h3>
+                </div>
+
+                {/* Layered slanted price lockup */}
+                <div
+                  data-fade-up
+                  className="flex flex-col items-center text-center sm:items-end sm:pr-1"
+                >
+                  <div className="relative flex flex-col items-center bg-transparent px-3 pb-2 pt-2 sm:px-4">
+                    <span
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-0 bottom-0 top-2 -z-10 rounded-[26px] bg-white/90 shadow-[0_10px_24px_rgba(10,56,33,0.08)] ring-1 ring-[#111915]/10"
+                      style={{
+                        clipPath:
+                          "polygon(18px 0,100% 0,calc(100% - 14px) 100%,0 100%)",
+                      }}
+                    />
+                    <span
+                      className={`inline-flex items-center justify-center self-start px-6 py-1 font-serif text-[15px] italic font-semibold text-[#FAF7F2] shadow-sm sm:-ml-8 sm:px-7 sm:py-1.5 sm:text-[18px] ${GREEN_GRADIENT}`}
+                      style={{ clipPath: SLANT_BADGE }}
+                    >
+                      Price:
+                    </span>
+                    <div
+                      className={`-mt-0.5 inline-flex items-center justify-center px-6 py-2 font-sans text-[21px] font-bold tracking-[-0.01em] text-white shadow-[0_12px_24px_rgba(10,56,33,0.28)] sm:px-9 sm:py-3 sm:text-[26px] xl:text-[30px] ${GREEN_GRADIENT}`}
+                      style={{ clipPath: SLANT_BADGE }}
+                    >
+                      £5,340 – £9,300
+                    </div>
+                    <p className="mt-1 font-sans text-[11.5px] font-medium text-[#39453F] sm:mt-1.5 sm:text-[12px]">
+                      (depending on the engine)
                     </p>
-                  </li>
-                );
-              })}
-            </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* 4-column strip matching the reference container */}
+              <ul className="mt-4 grid min-w-0 grid-cols-2 gap-2.5 rounded-[22px] border border-white/90 bg-white/75 p-3 shadow-[0_8px_22px_rgba(10,56,33,0.06)] backdrop-blur-md sm:mt-6 sm:gap-0 sm:divide-x sm:divide-[#0A3821]/15 sm:px-4 sm:py-4 xl:grid-cols-4">
+                {SUPPLY_FIT.map((item, idx) => {
+                  const Icon = item.icon;
+                  return (
+                    <li
+                      key={item.title}
+                      data-supply-col
+                      className={`flex min-w-0 flex-col items-center rounded-[18px] bg-white/80 p-3 text-center sm:rounded-none sm:bg-transparent sm:px-3.5 sm:py-1 ${
+                        idx === 0 ? "sm:pl-0" : ""
+                      } ${idx === SUPPLY_FIT.length - 1 ? "sm:pr-0" : ""}`}
+                    >
+                      <span
+                        aria-hidden
+                        className="grid h-11 w-11 place-items-center bg-white text-[#0A5A33] drop-shadow-[0_6px_12px_rgba(10,56,33,0.16)] sm:h-14 sm:w-14"
+                        style={{ clipPath: HEX }}
+                      >
+                        <Icon
+                          size={20}
+                          strokeWidth={1.8}
+                          className="sm:h-[26px] sm:w-[26px]"
+                          aria-hidden
+                        />
+                      </span>
+                      <h4 className="mt-2 font-sans text-[13.5px] font-bold text-[#0A5A33] sm:mt-2.5 sm:text-[16px]">
+                        {item.title}
+                      </h4>
+                      <p className="mt-1 font-sans text-[11.5px] leading-[1.42] text-[#23312A] sm:mt-1.5 sm:text-[13px] sm:leading-[1.45]">
+                        {item.text}
+                      </p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
           </div>
         </div>
 
@@ -478,10 +499,10 @@ export default function RebuildScope() {
            ===================================================================== */}
         <div
           data-fade-up
-          className="mt-5 flex min-w-0 flex-col gap-2.5 rounded-[20px] border border-white/70 bg-white/60 p-2 shadow-[0_8px_22px_rgba(10,56,33,0.08)] backdrop-blur-md sm:mt-6 sm:flex-row sm:items-center sm:gap-5 sm:rounded-full sm:p-1.5 sm:pr-6 lg:ml-[60px]"
+          className="mt-5 flex min-w-0 flex-col gap-2.5 rounded-[20px] border border-white/90 bg-white/85 p-2 shadow-[0_8px_22px_rgba(10,56,33,0.08)] backdrop-blur-md sm:mt-6 sm:flex-row sm:items-center sm:gap-5 sm:rounded-full sm:p-1.5 sm:pr-6 lg:ml-[60px]"
         >
           <span
-            className={`inline-flex w-full shrink-0 items-center justify-center rounded-[14px] px-7 py-2.5 font-serif text-[16px] italic font-semibold text-[#FAF7F2] sm:w-auto sm:rounded-none sm:px-9 sm:py-3 sm:text-[19px] ${GREEN_GRADIENT}`}
+            className={`inline-flex w-full shrink-0 items-center justify-center rounded-[14px] px-7 py-2.5 font-serif text-[16px] italic font-semibold text-[#FAF7F2] sm:w-auto sm:rounded-l-full sm:rounded-r-none sm:px-9 sm:py-3 sm:text-[19px] ${GREEN_GRADIENT}`}
             style={{ clipPath: SLANT_BADGE }}
           >
             Price note:
