@@ -14,9 +14,10 @@ export default function Page() {
       <main>
         <Hero />
         <EnginesGlance />
+        {/* Section 03: rebuild and supply & fit prices */}
         <PricesSection />
         <RebuildScope />
-        <EngineSupply />
+
         <DefenderEngineSale />
         <DefenderEngineCatalogue />
         {/* Sections 4-11 follow */}

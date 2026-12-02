@@ -268,17 +268,17 @@ export default function RebuildScope() {
               />
             </div>
 
-            <h2 className="mt-3.5 font-serif text-[28px] font-normal leading-[1.1] tracking-[-0.02em] text-[#111915] min-[380px]:text-[31px] sm:mt-4 sm:text-[40px] sm:leading-[1.08] xl:text-[44px]">
+            <h2 className="mt-3.5 font-serif text-[28px] font-bold leading-[1.06] tracking-[-0.01em] text-[#15221B] min-[380px]:text-[31px] sm:mt-4 sm:text-[38px] xl:text-[42px]">
               Land Rover Defender
               <span className="block">Engine Rebuild Cost</span>
-              <span className="mt-1 block font-serif text-[22px] italic font-medium leading-[1.18] text-[#0A3821] min-[380px]:text-[25px] sm:text-[32px] sm:leading-[1.15] xl:text-[35px]">
+              <span className="mt-0.5 block font-serif text-[28px] font-bold italic leading-[1.08] text-[#0A4D2C] min-[380px]:text-[31px] sm:text-[38px] xl:text-[42px]">
                 What the Starting Price Covers
               </span>
             </h2>
 
             <span
               aria-hidden
-              className="mt-3 block h-[2.5px] w-12 bg-[#0A3821] sm:mt-3.5 sm:w-14"
+              className="mt-3 block h-[2.5px] w-14 bg-[#0A4D2C] sm:mt-3.5 sm:w-16"
             />
           </div>
 
@@ -331,17 +331,18 @@ export default function RebuildScope() {
           {/* Left: Heading + 4-Column Supply & Fit Strip */}
           <div className="min-w-0">
             <div data-fade-up>
-              <h3 className="font-serif text-[26px] font-normal leading-[1.1] tracking-[-0.015em] text-[#111915] min-[380px]:text-[28px] sm:text-[34px] sm:leading-[1.08] xl:text-[38px]">
+              <h3 className="font-serif text-[26px] font-bold leading-[1.06] tracking-[-0.01em] text-[#15221B] min-[380px]:text-[28px] sm:text-[34px] xl:text-[38px]">
                 Land Rover Defender
                 <span className="block">Replacement Engine</span>
-                <span className="mt-0.5 flex flex-wrap items-center gap-2.5 font-serif text-[22px] italic font-medium leading-[1.18] text-[#0A3821] min-[380px]:text-[25px] sm:inline-flex sm:gap-3 sm:text-[30px] sm:leading-[1.15] xl:text-[34px]">
+                <span className="mt-0.5 flex flex-wrap items-center gap-2.5 font-serif text-[26px] font-bold italic leading-[1.08] text-[#0A4D2C] min-[380px]:text-[28px] sm:inline-flex sm:gap-3 sm:text-[34px] xl:text-[38px]">
                   <span>Supply &amp; Fit Cost</span>
-                  <span
-                    aria-hidden
-                    className="h-[2.5px] w-10 bg-[#0A3821] sm:w-14"
-                  />
                 </span>
               </h3>
+
+              <span
+                aria-hidden
+                className="mt-3 block h-[2.5px] w-14 bg-[#0A4D2C] sm:mt-3.5 sm:w-16"
+              />
             </div>
 
             <ul className="mt-4 grid min-w-0 grid-cols-1 divide-y divide-[#DCE5DF] rounded-[18px] border border-[#DCE5DF] bg-white/88 px-4 py-2 shadow-[0_10px_26px_rgba(10,56,33,0.07)] backdrop-blur-md sm:mt-5 sm:grid-cols-2 sm:divide-x sm:divide-y-0 sm:py-4 xl:grid-cols-4">

@@ -65,7 +65,7 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       onSubmit={submit}
       noValidate
       aria-labelledby="quote-title"
-      className="glass-premium scroll-mt-28 !p-5 sm:!p-6 xl:!p-8"
+      className="glass-premium scroll-mt-28 !px-4 !pb-2.5 !pt-2.5 sm:!px-5 sm:!pb-3 sm:!pt-3 xl:!px-7 xl:!pb-3 xl:!pt-3"
     >
       <h2
         id="quote-title"
@@ -75,7 +75,11 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       </h2>
 
       {/* Tabs */}
-      <div role="tablist" aria-label="How to identify your Defender" className="mt-5 grid grid-cols-2 gap-1 rounded-xl bg-white/50 p-1">
+      <div
+        role="tablist"
+        aria-label="How to identify your Defender"
+        className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-white/50 p-1"
+      >
         {([
           ["registration", "Registration", Car],
           ["model", "Choose your model & variant", LayoutGrid],
@@ -89,7 +93,7 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
               setMode(id);
               setError("");
             }}
-            className={`flex min-h-[46px] items-center justify-center gap-2 rounded-lg px-2 text-center font-sans text-[12.5px] font-medium leading-[1.2] transition-colors sm:text-[13.5px] ${
+            className={`flex min-h-[42px] items-center justify-center gap-2 rounded-lg px-2 text-center font-sans text-[12.5px] font-medium leading-[1.2] transition-colors sm:text-[13.5px] ${
               mode === id ? "bg-cta text-white shadow-sm" : "text-obsidian hover:bg-white/70"
             }`}
           >
@@ -100,7 +104,7 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       </div>
 
       {/* Tab panel */}
-      <div className="mt-4" role="tabpanel">
+      <div className="mt-2.5" role="tabpanel">
         {mode === "registration" ? (
           <label className="flex h-[54px] overflow-hidden rounded-lg border border-hairline bg-white/80 focus-within:ring-2 focus-within:ring-racing">
             <span className="grid w-[54px] shrink-0 place-items-center bg-racing text-[11px] font-medium leading-none text-white">
@@ -156,7 +160,7 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       </div>
 
       {/* Service */}
-      <fieldset className="mt-4">
+      <fieldset className="mt-2.5">
         <legend className="sr-only">Service</legend>
         <div className="grid grid-cols-3 gap-2">
           {SERVICES.map((s) => {
@@ -164,8 +168,10 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
             return (
               <label
                 key={s.id}
-                className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-1.5 text-center font-sans text-[12.5px] font-medium leading-[1.2] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-racing sm:text-[13.5px] ${
-                  on ? "border-cta bg-white text-obsidian" : "border-transparent bg-white/60 text-obsidian/80 hover:bg-white/80"
+                className={`flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-1.5 text-center font-sans text-[12.5px] font-medium leading-[1.2] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-racing sm:text-[13.5px] ${
+                  on
+                    ? "border-cta bg-white text-obsidian"
+                    : "border-transparent bg-white/60 text-obsidian/80 hover:bg-white/80"
                 }`}
               >
                 <input
@@ -195,12 +201,12 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
           Thank you. We will confirm your engine code, price and warranty in writing.
         </p>
       ) : (
-        <button type="submit" className="btn-cta mt-4 h-[48px] w-full font-serif !text-[17px] sm:!text-[19px]">
+        <button type="submit" className="btn-cta mt-2.5 h-[44px] w-full font-serif !text-[17px] sm:!text-[19px]">
           {cta} <ArrowRight size={18} aria-hidden />
         </button>
       )}
 
-      <p className="mt-4 flex items-start justify-center gap-2 text-center font-sans text-[12px] leading-[1.5] sm:items-center sm:text-[13px]">
+      <p className="mt-2.5 flex items-start justify-center gap-2 text-center font-sans text-[12px] leading-[1.5] sm:items-center sm:text-[13px]">
         <Info size={14} aria-hidden className="mt-[3px] shrink-0 sm:mt-0" />
         Final quote subject to engine identification and agreed scope.
       </p>

@@ -32,7 +32,6 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
-  // clear at the top (the hero background shows through), solid frosted bar after scrolling
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
     onScroll();
@@ -40,14 +39,12 @@ export default function Header() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const solid = scrolled || open;
-
   return (
     <header
-      className={`sticky top-0 z-40 -mb-[65px] border-b sm:-mb-[77px] transition-[background-color,box-shadow,border-color,backdrop-filter] duration-300 ${
-        solid
-          ? "border-hairline bg-header-white/90 shadow-[0_6px_24px_rgba(10,56,33,0.07)] backdrop-blur-md"
-          : "border-transparent bg-transparent"
+      className={`sticky top-0 z-40 -mb-[65px] border-b border-hairline bg-header-white/98 backdrop-blur-xs transition-[box-shadow,border-color,background-color] duration-300 sm:-mb-[77px] ${
+        scrolled || open
+          ? "border-[#D8E0DA] bg-header-white shadow-[0_10px_28px_rgba(10,56,33,0.11),0_2px_6px_rgba(17,25,21,0.05)]"
+          : "shadow-[0_8px_24px_rgba(10,56,33,0.08),0_2px_6px_rgba(17,25,21,0.04)]"
       }`}
     >
       <div className={`${WRAP} flex h-[64px] items-center justify-between gap-4 sm:h-[76px] lg:gap-4 xl:gap-8`}>
@@ -71,7 +68,7 @@ export default function Header() {
             Request a Quote <ArrowRight size={16} aria-hidden />
           </a>
           <button
-            className="grid h-11 w-11 place-items-center rounded-lg border border-hairline lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-lg border border-hairline bg-white/70 text-obsidian transition-colors hover:bg-white lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -83,7 +80,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-hairline bg-header-white lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-hairline bg-header-white shadow-[0_12px_24px_rgba(10,56,33,0.1)] lg:hidden">
           <ul className={`${WRAP} flex flex-col py-3`}>
             {NAV.map((n) => (
               <li key={n.label} className="border-b border-hairline last:border-0">

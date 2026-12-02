@@ -53,7 +53,7 @@ const WRAP = "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:p
  */
 function HeroDivider() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-px z-0 h-[44px] sm:h-[64px] lg:h-[92px]">
+    <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-px z-0 h-[32px] sm:h-[40px] lg:h-[40px]">
       <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="h-full w-full" fill="none">
         <defs>
           <linearGradient id="hd-warm-base" x1="0" x2="1" y1="0" y2="0">
@@ -162,7 +162,7 @@ export default function Hero() {
     <section
       ref={root}
       /* The header overlaps the top of the hero (negative margin in Header.tsx), so the top padding includes the header height (64px phone / 76px desktop). */
-      className="relative isolate overflow-x-clip bg-[#EEE8E5] pb-14 pt-[calc(64px+20px)] sm:pb-14 sm:pt-[calc(76px+32px)] lg:pb-[60px] lg:pt-[calc(76px+36px)]"
+      className="relative isolate overflow-x-clip bg-[#EEE8E5] pb-10 pt-[calc(64px+16px)] sm:pb-10 sm:pt-[calc(76px+24px)] lg:pb-9 lg:pt-[calc(76px+20px)]"
     >
       {/* Studio background. Phone: top part of the page, fading into the page colour. Desktop: fills the whole hero. */}
       <div
@@ -186,14 +186,14 @@ export default function Hero() {
 
       {/* the car is a transparent PNG (hero-car.png) so it sits naturally on the studio floor */}
       <div className={`${WRAP} relative`}>
-        <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-6 xl:gap-10">
+        <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-6 xl:gap-10">
           {/* RIGHT on desktop / FIRST on phones: quote module, then the Defender on the studio floor */}
           <div className="relative order-1 flex min-w-0 flex-col lg:order-2">
             <div data-reveal className="relative z-10 w-full lg:ml-auto lg:max-w-[540px]">
               <QuoteForm service={service} onServiceChange={setService} />
             </div>
 
-            <div ref={carRef} className="relative -mb-2 mt-1 w-full will-change-transform lg:ml-auto lg:mt-8 lg:max-w-[620px] xl:mt-10">
+            <div ref={carRef} className="relative -mb-6 mt-0 w-full will-change-transform lg:-mb-14 lg:ml-auto lg:-mt-1 lg:max-w-[600px]">
               <Image
                 src="/images/four.png"
                 alt="Green Land Rover Defender 90 in an architectural studio"
@@ -215,7 +215,7 @@ export default function Hero() {
 
             {/* H1: 58px / 500 / 1.10 at desktop, scales down on smaller screens */}
             <h1
-              className="mt-5 max-w-[600px] font-serif text-[40px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian  lg:text-[54px] xl:text-[58px] xl:leading-[1.1]"
+              className="mt-4 max-w-[600px] font-serif text-[40px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian  lg:text-[54px] xl:text-[58px] xl:leading-[1.1]"
             >
               {"Land Rover Defender Replacement Engines for Sale".split(" ").map((w, i) => (
                 <span key={i}>
@@ -225,20 +225,21 @@ export default function Hero() {
                 </span>
               ))}
             </h1>
-            <span data-line aria-hidden className="mt-5 block h-[2px] w-20 bg-racing" />
+            {/* Green rule: tightened from mt-4 to mt-1.5 */}
+            <span data-line aria-hidden className="mt-1.5 block h-[2px] w-20 bg-racing" />
 
-            {/* Intro: 17px / 400 / 1.6 */}
-            <p data-reveal className="mt-5 max-w-[540px] font-sans text-[16px] leading-[1.6] text-graphite xl:text-[17px]">
+            {/* Intro: 17px / 400 / 1.6. Tightened from mt-4 to mt-3 */}
+            <p data-reveal className="mt-3 max-w-[540px] font-sans text-[16px] leading-[1.6] text-graphite xl:text-[17px]">
               Billericay JLR engine specialists. We rebuild, supply and fit, and source engines for
               every Defender, from the 2.2 Puma to the supercharged V8.
             </p>
 
-            {/* Service and price rows */}
-            <ul data-reveal className="glass-frosted mt-7 max-w-[680px] !rounded-[20px] px-5 py-1 shadow-[0_14px_36px_rgba(10,56,33,0.08)] sm:px-6">
+            {/* Service and price rows. Tightened from mt-5 to mt-3 */}
+            <ul data-reveal className="glass-frosted mt-3 max-w-[680px] !rounded-[20px] px-5 py-0 shadow-[0_14px_36px_rgba(10,56,33,0.08)] sm:px-6">
               {ROWS.map((r) => (
                 <li
                   key={r.label}
-                  className="grid grid-cols-[36px_1px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-frost py-4 last:border-b-0 sm:grid-cols-[40px_1px_minmax(0,215px)_1px_minmax(0,1fr)] sm:gap-x-4"
+                  className="grid grid-cols-[36px_1px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-frost py-2.5 last:border-b-0 sm:grid-cols-[40px_1px_minmax(0,215px)_1px_minmax(0,1fr)] sm:gap-x-4"
                 >
                   <r.icon size={34} strokeWidth={1.3} aria-hidden className="text-racing" />
                   <span aria-hidden className="h-12 w-px bg-obsidian/20" />
@@ -264,24 +265,24 @@ export default function Hero() {
               ))}
             </ul>
 
-            <p data-reveal className="mt-5 max-w-[600px] font-serif text-[18px] italic leading-[1.35] text-obsidian sm:text-[20px]">
+            <p data-reveal className="mt-3 max-w-[600px] font-serif text-[18px] italic leading-[1.35] text-obsidian sm:text-[20px]">
               Prices are starting prices and vary with the engine; your exact price is confirmed from
               your registration.
             </p>
 
             {/* Notes and disclaimers: 13px / 400 / 1.5 */}
-            <p data-reveal className="note mt-4 max-w-[640px] border-l-2 border-racing pl-4 font-sans text-graphite">
+            <p data-reveal className="note mt-3 max-w-[640px] border-l-2 border-racing pl-4 font-sans text-graphite">
               <strong className="font-medium text-racing">Price note:</strong> {PRICE_NOTE}
             </p>
           </div>
         </div>
 
         {/* Full-width trust strip */}
-        <ul data-reveal className="mt-8 grid overflow-hidden rounded-xl bg-heritage text-white shadow-[0_16px_36px_rgba(10,56,33,0.22)] sm:grid-cols-2 xl:grid-cols-4">
+        <ul data-reveal className="mt-3 grid overflow-hidden rounded-xl bg-heritage text-white shadow-[0_16px_36px_rgba(10,56,33,0.22)] sm:grid-cols-2 xl:grid-cols-4">
           {TRUST.map((t) => (
             <li
               key={t.a}
-              className="flex items-center gap-3 border-t border-white/15 px-5 py-4 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(even)]:border-white/15 xl:border-t-0 xl:[&:not(:first-child)]:border-l xl:[&:not(:first-child)]:border-white/15"
+              className="flex items-center gap-3 border-t border-white/15 px-5 py-3 first:border-t-0 sm:[&:nth-child(2)]:border-t-0 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(even)]:border-white/15 xl:border-t-0 xl:[&:not(:first-child)]:border-l xl:[&:not(:first-child)]:border-white/15"
             >
               {t.icon ? (
                 <t.icon size={32} strokeWidth={1.25} aria-hidden className="shrink-0" />
@@ -303,7 +304,7 @@ export default function Hero() {
         </ul>
 
         {/* Choose your service: preselects the quote module */}
-        <div data-reveal className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[14px] text-graphite">
+        <div data-reveal className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-sans text-[14px] text-graphite">
           <span className="inline-flex items-center gap-2 font-medium text-racing">
             <span aria-hidden className="inline-block h-4 w-[2px] bg-racing" />
             Choose your service:
