@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import SectionDivider, { CurvedInlineDivider } from "./SectionDivider";
 import {
   AlertTriangle,
   FileText,
@@ -15,17 +16,17 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** Brand palette: Forest #063C29, Emerald #08794D, Near Black #121816 */
-const FOREST = "#063C29";
-const EMERALD = "#08794D";
+/** Brand palette: British Racing Green #0A3821, Green Highlight #174F31, Obsidian #1B1C1C */
+const FOREST = "#0A3821";
+const EMERALD = "#174F31";
 
 const WRAP =
-  "mx-auto w-full max-w-[1500px] px-3 sm:px-5 lg:px-8 min-[1440px]:px-[48px]";
+  "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 const HEX = "polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)";
 const SLANT_BADGE =
   "polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)";
 const GREEN_GRADIENT =
-  "bg-[linear-gradient(135deg,#08794D_0%,#063C29_100%)]";
+  "bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)]";
 
 /** Left overlap of each scope row (desktop) so rows tuck over the hexagon's slanted edge. */
 const ROW_OVERLAP = [
@@ -90,28 +91,7 @@ const SUPPLY_FIT: { icon: LucideIcon; title: string; text: string }[] = [
 const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
 
-/** "JLR | ENGINE SPECIALISTS" lockup with a fading rule. */
-function BrandLockup() {
-  return (
-    <div className="mb-3 flex items-center gap-3 sm:mb-4 lg:mb-5">
-      <div className="flex shrink-0 items-center gap-2 sm:gap-2.5">
-        <span className="font-serif text-[25px] font-medium leading-none tracking-[-0.02em] text-[#121816] sm:text-[29px]">
-          JLR
-        </span>
-        <span aria-hidden className="h-5 w-px bg-[#121816]/30 sm:h-6" />
-        <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.18em] text-[#121816]/85">
-          Engine
-          <br />
-          Specialists
-        </span>
-      </div>
-      <span
-        aria-hidden
-        className="h-px max-w-[220px] flex-1 bg-gradient-to-r from-[#121816]/55 to-transparent"
-      />
-    </div>
-  );
-}
+
 
 /** Green hexagon badge used in the scope rows. */
 function HexIconBadge({ icon: Icon }: { icon: LucideIcon }) {
@@ -157,14 +137,14 @@ function RoundedEngineHexShowcase() {
           >
             <stop offset="0%" stopColor={EMERALD} />
             <stop offset="55%" stopColor={FOREST} />
-            <stop offset="100%" stopColor="#041A10" />
+            <stop offset="100%" stopColor="#0E3F26" />
           </linearGradient>
         </defs>
 
         {/* Layered green ribbons along the left-hand facets */}
         <path
           d="M112 8 L130 4 L44 176 Q36 205 46 234 L106 378 L88 372 L24 226 Q14 202 25 174 Z"
-          fill="#04261A"
+          fill="#0E3F26"
           opacity="0.88"
         />
         <path
@@ -207,16 +187,16 @@ function CodeLeftBackdrop() {
         className="relative h-[220px] w-full overflow-hidden sm:h-[255px] lg:h-[285px] xl:h-[310px] lg:[clip-path:polygon(0_0,89%_0,71%_100%,0_100%)]"
         style={{
           background:
-            "linear-gradient(128deg, #063C29 0%, #08794D 38%, #2E6850 56%, #DCE3DC 72%, #F6F5F2 88%, #F8F4F1 100%)",
+            "linear-gradient(128deg, #0A3821 0%, #174F31 38%, #0E3F26 56%, #E9E4E1 72%, #F9F5F2 88%, #F8F4F1 100%)",
         }}
       >
-        {/* Deep forest & emerald left-edge anchor */}
+        {/* Deep forest & racing green left-edge anchor */}
         <div
           aria-hidden
           className="absolute inset-y-0 left-0 w-[68%]"
           style={{
             background:
-              "linear-gradient(150deg, #074730 0%, #063C29 58%, #042519 100%)",
+              "linear-gradient(150deg, #174F31 0%, #0A3821 58%, #0E3F26 100%)",
             clipPath: "polygon(0 0, 88% 0, 62% 100%, 0 100%)",
           }}
         />
@@ -227,7 +207,7 @@ function CodeLeftBackdrop() {
           className="absolute inset-y-0 left-[24%] w-[44%] opacity-75"
           style={{
             background:
-              "linear-gradient(135deg, #08794D 0%, rgba(8,121,77,0.45) 55%, rgba(248,244,241,0) 100%)",
+              "linear-gradient(135deg, #174F31 0%, rgba(23,79,49,0.45) 55%, rgba(248,244,241,0) 100%)",
             clipPath: "polygon(36% 0, 100% 0, 74% 100%, 0 100%)",
           }}
         />
@@ -348,11 +328,11 @@ export default function RebuildScope() {
   }, []);
 
   return (
-    <div id="rebuild-scope" ref={rootRef} className="font-sans text-[#121816]">
+    <div id="rebuild-scope" ref={rootRef} className="font-sans text-[#202122]">
       {/* =================================================
           TOP PART: ENGINE REBUILD COST & SCOPE (/images/sectionone.png)
       ================================================= */}
-      <section className="relative isolate overflow-x-clip bg-[#F8F4F1] py-6 sm:py-8 lg:py-9">
+      <section className="relative isolate overflow-x-clip bg-[#F8F4F1] pb-4 pt-6 sm:pb-6 sm:pt-8 lg:pb-8 lg:pt-9">
         {/* Soft silk background: /images/sectionone.png */}
         <div
           aria-hidden="true"
@@ -381,7 +361,7 @@ export default function RebuildScope() {
             key={pos}
             aria-hidden
             viewBox="0 0 100 100"
-            className={`pointer-events-none absolute -z-[5] hidden h-[120px] w-[120px] text-[#08794D]/15 lg:block ${pos}`}
+            className={`pointer-events-none absolute -z-[5] hidden h-[120px] w-[120px] text-[#0A3821]/15 lg:block ${pos}`}
             fill="none"
             stroke="currentColor"
             strokeWidth="1.4"
@@ -394,21 +374,21 @@ export default function RebuildScope() {
           {/* ===== TOP BAND: brand + heading | hexagon | scope rows ===== */}
           <div className="grid min-w-0 items-center gap-3.5 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,0.78fr)_minmax(0,1.52fr)] lg:gap-1.5 xl:gap-2">
             <div data-fade-up className="min-w-0 lg:pr-3">
-              <BrandLockup />
+
 
               {/* H2 section heading: Cormorant Garamond 44px on 1440px, weight 500, line-height 1.15 */}
-              <h2 className="font-serif text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#121816] sm:text-[38px] xl:text-[44px]">
+              <h2 className="font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[32px] sm:text-[38px] lg:text-[34px] xl:text-[44px]">
                 Land Rover Defender
                 <span className="block">Engine Rebuild Cost</span>
                 {/* Green italic heading: Cormorant Garamond Italic, same size & weight 500 as heading */}
-                <span className="mt-2 block font-serif text-[26px] font-medium italic leading-[1.15] tracking-[-0.015em] text-[#08794D] sm:text-[32px] xl:text-[36px]">
+                <span className="mt-1 block font-serif text-[30px] font-medium italic leading-[1.15] tracking-[-0.02em] text-[#0A3821] min-[375px]:text-[32px] sm:text-[38px] lg:text-[34px] xl:text-[44px]">
                   What the Starting Price Covers
                 </span>
               </h2>
 
               <span
                 aria-hidden
-                className="mt-3.5 block h-[3px] w-[68px] bg-[#08794D] sm:mt-4 sm:w-20"
+                className="mt-3.5 block h-[3px] w-[68px] bg-[#0A3821] sm:mt-4 sm:w-20"
               />
             </div>
 
@@ -424,20 +404,20 @@ export default function RebuildScope() {
                 <li
                   key={item.label}
                   data-scope-row
-                  className={`grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-2.5 rounded-[18px] border border-white/80 bg-white/85 px-2.5 py-2 shadow-[0_8px_24px_rgba(6,60,41,0.1),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl sm:grid-cols-[auto_minmax(0,150px)_1px_minmax(0,1fr)] sm:items-center sm:gap-3.5 sm:rounded-full sm:py-1.5 sm:pl-2.5 sm:pr-5 ${ROW_OVERLAP[i]}`}
+                  className={`grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-2.5 rounded-[18px] border border-white/80 bg-white/85 px-2.5 py-2 shadow-[0_8px_24px_rgba(10,56,33,0.08),inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-xl sm:grid-cols-[auto_minmax(0,145px)_1px_minmax(0,1fr)] sm:items-center sm:gap-3.5 sm:rounded-[28px] sm:py-2 sm:pl-2.5 sm:pr-5 lg:grid-cols-[auto_minmax(0,130px)_1px_minmax(0,1fr)] lg:rounded-full lg:py-1.5 xl:grid-cols-[auto_minmax(0,150px)_1px_minmax(0,1fr)] ${ROW_OVERLAP[i]}`}
                 >
                   <HexIconBadge icon={item.icon} />
                   <div className="min-w-0 sm:contents">
                     {/* Eyebrows & labels: Montserrat 12px-14px, weight 500, line-height 1.40 */}
-                    <span className="block font-sans text-[14px] font-medium leading-[1.4] tracking-[-0.01em] text-[#063C29]">
+                    <span className="block font-sans text-[14px] font-medium leading-[1.4] tracking-[-0.01em] text-[#0A3821]">
                       {item.label}
                     </span>
                     <span
                       aria-hidden
-                      className="hidden h-7 w-px bg-[#063C29]/25 sm:block"
+                      className="hidden h-7 w-px bg-[#0A3821]/25 sm:block"
                     />
                     {/* Card descriptions: Montserrat 14px, weight 400, line-height 1.60 */}
-                    <p className="mt-0.5 font-sans text-[14px] font-normal leading-[1.6] text-[#121816]/85 sm:mt-0">
+                    <p className="mt-0.5 font-sans text-[14px] font-normal leading-[1.6] text-[#202122] sm:mt-0">
                       {item.text}
                     </p>
                   </div>
@@ -445,25 +425,14 @@ export default function RebuildScope() {
               ))}
             </ul>
           </div>
-
-          {/* Divider with small slanted green mark */}
-          <div className="mt-4 sm:mt-5 lg:mt-6" aria-hidden>
-            <div className="flex items-center">
-              <span className="h-px flex-[0.9] bg-[#121816]/20" />
-              <span
-                className={`h-[3px] w-16 shrink-0 ${GREEN_GRADIENT}`}
-                style={{ clipPath: SLANT_BADGE }}
-              />
-              <span className="h-px flex-1 bg-[#121816]/15" />
-            </div>
-          </div>
         </div>
+        <CurvedInlineDivider className="mt-6 -mb-4 sm:mt-8 sm:-mb-6 lg:mt-10 lg:-mb-8" />
       </section>
 
       {/* =================================================
           SECOND PART: REPLACEMENT ENGINE SUPPLY & FIT
       ================================================= */}
-      <section className="relative isolate overflow-x-clip bg-[#F8F4F1] py-6 sm:py-8 lg:py-9">
+      <section className="relative isolate overflow-x-clip bg-[#F8F4F1] pb-14 pt-6 sm:pb-16 sm:pt-8 lg:pb-24 lg:pt-9">
         {/* Warm architectural white silk backdrop across the right side */}
         <div
           aria-hidden="true"
@@ -484,7 +453,7 @@ export default function RebuildScope() {
             {/* Left slanted backdrop touching the left edge of the viewport on desktop */}
             <div
               data-fade-up
-              className="relative -mx-3 sm:-mx-5 lg:mx-0 lg:w-[calc(100%+2rem)] lg:-ml-8 min-[1440px]:w-[calc(100%+3rem)] min-[1440px]:-ml-[48px]"
+              className="relative -mx-4 sm:-mx-6 lg:mx-0 lg:w-[calc(100%+2.5rem)] lg:-ml-10 min-[1440px]:w-[calc(100%+3.75rem)] min-[1440px]:-ml-[60px]"
             >
               <CodeLeftBackdrop />
             </div>
@@ -493,15 +462,15 @@ export default function RebuildScope() {
               <div className="grid min-w-0 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
                 <div data-fade-up>
                   {/* H3 subsection heading: Cormorant Garamond 30px, weight 500, line-height 1.20 */}
-                  <h3 className="font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-[#121816] sm:text-[30px]">
+                  <h3 className="font-serif text-[28px] font-medium leading-[1.2] tracking-[-0.02em] text-[#1B1C1C] sm:text-[30px]">
                     Land Rover Defender
                     <span className="block">Replacement Engine</span>
                     {/* Green italic heading: Cormorant Garamond Italic, weight 500, line-height 1.20 */}
-                    <span className="mt-1 flex flex-wrap items-center gap-2.5 font-serif text-[28px] font-medium italic leading-[1.2] tracking-[-0.015em] text-[#08794D] sm:text-[30px]">
+                    <span className="mt-1 flex flex-wrap items-center gap-2.5 font-serif text-[28px] font-medium italic leading-[1.2] tracking-[-0.015em] text-[#0A3821] sm:text-[30px]">
                       <span>Supply &amp; Fit Cost</span>
                       <span
                         aria-hidden
-                        className="h-[2px] w-12 bg-[#063C29] sm:w-20"
+                        className="h-[2px] w-12 bg-[#0A3821] sm:w-20"
                       />
                     </span>
                   </h3>
@@ -519,33 +488,32 @@ export default function RebuildScope() {
                     Price:
                   </span>
                   <div
-                    className={`-mt-0.5 inline-flex items-center justify-center whitespace-nowrap px-7 py-2 font-serif text-[28px] font-medium leading-[1.15] tabular-nums text-white shadow-[0_12px_24px_rgba(6,60,41,0.28)] sm:px-8 sm:py-2.5 xl:text-[32px] ${GREEN_GRADIENT}`}
+                    className={`-mt-0.5 inline-flex items-center justify-center whitespace-nowrap px-7 py-2 font-serif text-[26px] font-medium leading-[1.15] tabular-nums text-white shadow-[0_12px_24px_rgba(10,56,33,0.24)] sm:px-8 sm:py-2.5 lg:px-6 lg:text-[25px] xl:px-8 xl:text-[32px] ${GREEN_GRADIENT}`}
                     style={{ clipPath: SLANT_BADGE }}
                   >
                     £5,340 – £9,300
                   </div>
                   {/* Notes and disclaimers: Montserrat 13px, weight 400, line-height 1.50 */}
-                  <p className="mt-1 font-sans text-[13px] font-normal leading-[1.5] text-[#121816]/80">
+                  <p className="mt-1 font-sans text-[13px] font-normal leading-[1.5] text-[#202122]/80">
                     (depending on the engine)
                   </p>
                 </div>
               </div>
 
               {/* 4 columns: no outer card, fine dividers only */}
-              <ul className="mt-3.5 grid min-w-0 grid-cols-2 gap-x-3 gap-y-4 lg:mt-4 xl:grid-cols-4 xl:gap-y-0 xl:divide-x xl:divide-[#063C29]/15">
+              <ul className="mt-3.5 grid min-w-0 grid-cols-1 gap-x-3 gap-y-4 min-[400px]:grid-cols-2 lg:mt-4 xl:grid-cols-4 xl:gap-y-0 xl:divide-x xl:divide-[#0A3821]/15">
                 {SUPPLY_FIT.map((item, idx) => {
                   const Icon = item.icon;
                   return (
                     <li
                       key={item.title}
                       data-supply-col
-                      className={`flex min-w-0 flex-col items-center text-center xl:px-3 ${
-                        idx === 0 ? "xl:pl-0" : ""
-                      } ${idx === SUPPLY_FIT.length - 1 ? "xl:pr-0" : ""}`}
+                      className={`flex min-w-0 flex-col items-center text-center xl:px-3 ${idx === 0 ? "xl:pl-0" : ""
+                        } ${idx === SUPPLY_FIT.length - 1 ? "xl:pr-0" : ""}`}
                     >
                       <span
                         aria-hidden
-                        className="grid h-11 w-11 place-items-center bg-white text-[#08794D] drop-shadow-[0_6px_12px_rgba(6,60,41,0.18)] sm:h-12 sm:w-12"
+                        className="grid h-11 w-11 place-items-center bg-white text-[#0A3821] drop-shadow-[0_6px_12px_rgba(10,56,33,0.16)] sm:h-12 sm:w-12"
                         style={{ clipPath: HEX }}
                       >
                         <Icon
@@ -556,11 +524,11 @@ export default function RebuildScope() {
                         />
                       </span>
                       {/* H4 card heading: Cormorant Garamond 24px, weight 500, line-height 1.25 */}
-                      <h4 className="mt-2 font-serif text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-[#08794D] xl:text-[24px]">
+                      <h4 className="mt-2 font-serif text-[22px] font-medium leading-[1.25] tracking-[-0.01em] text-[#0A3821] xl:text-[24px]">
                         {item.title}
                       </h4>
                       {/* Card descriptions: Montserrat 14px, weight 400, line-height 1.60 */}
-                      <p className="mt-1 font-sans text-[14px] font-normal leading-[1.6] text-[#121816]/85">
+                      <p className="mt-1 font-sans text-[14px] font-normal leading-[1.6] text-[#202122]">
                         {item.text}
                       </p>
                     </li>
@@ -573,7 +541,7 @@ export default function RebuildScope() {
           {/* ===== PRICE NOTE PILL (Notes and disclaimers: Montserrat 13px, weight 400, line-height 1.50) ===== */}
           <div
             data-fade-up
-            className="mt-4 flex min-w-0 flex-col gap-2.5 rounded-[18px] border border-white/90 bg-white/85 p-2 shadow-[0_8px_22px_rgba(6,60,41,0.08)] backdrop-blur-md sm:mt-5 sm:flex-row sm:items-center sm:gap-5 sm:rounded-full sm:py-1.5 sm:pl-2 sm:pr-6 lg:ml-[4%] lg:mr-[2%]"
+            className="mt-4 flex min-w-0 flex-col gap-2.5 rounded-[18px] border border-white/90 bg-white/85 p-2 shadow-[0_8px_22px_rgba(10,56,33,0.08)] backdrop-blur-md sm:mt-5 sm:flex-row sm:items-center sm:gap-5 sm:rounded-[28px] sm:p-2 sm:pr-6 lg:ml-[4%] lg:mr-[2%] lg:rounded-full lg:py-1.5 lg:pl-2"
           >
             <span
               className={`inline-flex w-full shrink-0 items-center justify-center px-7 py-2 font-serif text-[19px] font-medium italic leading-[1.25] text-white sm:w-auto sm:px-8 ${GREEN_GRADIENT}`}
@@ -581,11 +549,12 @@ export default function RebuildScope() {
             >
               Price note:
             </span>
-            <p className="px-2 pb-1 font-sans text-[13px] font-normal leading-[1.5] text-[#121816]/85 sm:px-0 sm:pb-0">
+            <p className="px-2 pb-1 font-sans text-[13px] font-normal leading-[1.5] text-[#202122] sm:px-0 sm:pb-0">
               {PRICE_NOTE}
             </p>
           </div>
         </div>
+        <SectionDivider position="bottom" />
       </section>
     </div>
   );

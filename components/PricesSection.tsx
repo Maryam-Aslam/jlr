@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import SectionDivider from "./SectionDivider";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -107,31 +108,6 @@ function EngineIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/* =========================================================
-   BRAND LOCKUP
-========================================================= */
-
-function BrandLockup() {
-  return (
-    <div className="flex min-w-0 items-center gap-4">
-      <div className="flex shrink-0 items-center gap-3">
-        <span className="font-serif text-[27px] font-medium leading-none tracking-tight text-[#151719] sm:text-[30px]">
-          JLR
-        </span>
-
-        <span className="h-8 w-px bg-[#151719]/35" />
-
-        <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.2em] text-[#25292A]">
-          Engine
-          <br />
-          Specialists
-        </span>
-      </div>
-
-      <span className="h-px max-w-[350px] flex-1 bg-gradient-to-r from-[#151719]/60 to-transparent" />
-    </div>
-  );
-}
 
 /* =========================================================
    HEXAGON ENGINE IMAGE
@@ -147,8 +123,8 @@ function EngineHexagon({
     <div
       className={
         mobile
-          ? "relative mx-auto aspect-[1.12/1] w-full max-w-[390px] sm:max-w-[460px] lg:hidden"
-          : "absolute right-[-10px] top-[-8px] z-[1] hidden aspect-[1.12/1] w-[390px] xl:right-[-5px] xl:top-[-8px] xl:w-[440px] lg:block"
+          ? "relative mx-auto aspect-[1.12/1] w-full max-w-[340px] sm:max-w-[420px] lg:hidden"
+          : "absolute right-[-10px] top-[-8px] z-[1] hidden aspect-[1.12/1] w-[340px] xl:right-[-5px] xl:top-[-8px] xl:w-[440px] lg:block"
       }
     >
       {/* SOFT SILK & BRITISH RACING GREEN BACKING */}
@@ -158,7 +134,7 @@ function EngineHexagon({
           absolute inset-[-12px]
           bg-gradient-to-br
           from-[#F8F4F1]
-          via-[#E6ECE8]
+          via-[#E9E4E1]
           to-[#0A3821]
         "
         style={{
@@ -259,9 +235,9 @@ function EngineHexagon({
 ========================================================= */
 
 const PRICE_CELL =
-  "min-w-0 border-l border-[#DDE4DF] px-3 py-3 text-center align-middle font-serif font-medium tabular-nums text-[#07583B] sm:whitespace-nowrap sm:text-[24px] leading-[1.25] xl:text-[32px] xl:leading-[1.15] " +
-  "max-sm:rounded-xl max-sm:border max-sm:border-[#DDE4DF] max-sm:bg-white/85 max-sm:px-2.5 max-sm:py-3 max-sm:text-left max-sm:text-[18px] max-sm:leading-[1.2] " +
-  "max-sm:before:mb-1 max-sm:before:block max-sm:before:font-sans max-sm:before:text-[12px] max-sm:before:font-medium max-sm:before:leading-[1.4] max-sm:before:text-[#555D59] max-sm:before:content-[attr(data-label)]";
+  "min-w-0 border-l border-[#E5E5E0] px-2.5 py-3 text-center align-middle font-serif font-medium tabular-nums text-[#0A3821] md:whitespace-nowrap md:text-[20px] lg:text-[24px] leading-[1.25] xl:px-3 xl:text-[32px] xl:leading-[1.15] " +
+  "max-md:rounded-xl max-md:border max-md:border-[#E5E5E0] max-md:bg-white/85 max-md:px-2.5 max-md:py-3 max-md:text-left max-md:text-[16px] min-[375px]:max-md:text-[18px] max-md:leading-[1.2] " +
+  "max-md:before:mb-1 max-md:before:block max-md:before:font-sans max-md:before:text-[12px] max-md:before:font-medium max-md:before:leading-[1.4] max-md:before:text-[#202122]/80 max-md:before:content-[attr(data-label)]";
 
 /* =========================================================
    COMPONENT PROPS
@@ -286,9 +262,9 @@ export default function PricesSection({
         overflow-hidden
         bg-[#F8F4F1]
         font-sans
-        pb-10 pt-8
-        sm:pb-12 sm:pt-12
-        lg:pb-20 lg:pt-12
+        pb-14 pt-8
+        sm:pb-16 sm:pt-12
+        lg:pb-24 lg:pt-12
       "
     >
       {/* =================================================
@@ -333,11 +309,11 @@ export default function PricesSection({
             className="
               relative z-[2]
               min-w-0
-              lg:w-[79%]
+              lg:w-[76%]
               xl:w-[79%]
             "
           >
-            <BrandLockup />
+
 
             {/* MAIN HEADING (H2 section heading: 44px on 1440px, weight 500, line-height 1.15) */}
             <h2
@@ -345,11 +321,12 @@ export default function PricesSection({
                 mt-5
                 max-w-[950px]
                 font-serif
-                text-[32px]
+                text-[30px]
                 font-medium
                 leading-[1.15]
                 tracking-[-0.025em]
-                text-[#151719]
+                text-[#1B1C1C]
+                min-[375px]:text-[32px]
                 sm:text-[38px]
                 lg:mt-6
                 xl:text-[44px]
@@ -360,12 +337,13 @@ export default function PricesSection({
                 className="
                   mt-0.5 block
                   font-serif
-                  text-[32px]
+                  text-[30px]
                   font-medium
                   italic
                   leading-[1.15]
                   tracking-[-0.025em]
-                  text-[#07583B]
+                  text-[#0A3821]
+                  min-[375px]:text-[32px]
                   sm:text-[38px]
                   xl:text-[44px]
                 "
@@ -376,9 +354,9 @@ export default function PricesSection({
 
             {/* SUBTITLE (Introductory paragraph: 17px, weight 400, line-height 1.60) */}
             <div className="mt-4 flex items-center gap-4">
-              <span className="h-[3px] w-12 shrink-0 bg-[#07583B] sm:w-16" />
+              <span className="h-[3px] w-12 shrink-0 bg-[#0A3821] sm:w-16" />
 
-              <p className="font-sans text-[15px] font-normal leading-[1.6] tracking-[-0.01em] text-[#343A37] sm:text-[17px]">
+              <p className="font-sans text-[15px] font-normal leading-[1.6] tracking-[-0.01em] text-[#202122] sm:text-[17px]">
                 Prices depend on the engine and the service you choose.
               </p>
             </div>
@@ -391,15 +369,15 @@ export default function PricesSection({
                 mt-7
                 grid min-w-0
                 grid-cols-1
-                divide-y divide-[#07583B]/15
+                divide-y divide-[#E5E5E0]
                 overflow-hidden
                 rounded-[22px]
                 border border-white/90
                 bg-white/80
-                shadow-[0_14px_38px_rgba(10,56,33,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]
+                shadow-[0_14px_38px_rgba(10,56,33,0.08),inset_0_1px_0_rgba(255,255,255,0.95)]
                 backdrop-blur-xl
-                sm:grid-cols-3
-                sm:divide-x sm:divide-y-0
+                md:grid-cols-3
+                md:divide-x md:divide-y-0
                 lg:mt-8
               "
             >
@@ -411,35 +389,39 @@ export default function PricesSection({
                     flex-col
                     items-center
                     justify-center
-                    px-3 py-4
+                    px-4 py-4
                     text-center
-                    sm:px-3 sm:py-5
-                    lg:px-4 lg:py-6
+                    md:px-2.5 md:py-5
+                    lg:px-3 lg:py-6
+                    xl:px-4
                   "
                 >
                   {/* Card heading (H4: 24px, weight 500, line-height 1.25) */}
                   <h4
                     className="
-                      flex items-center justify-center gap-2.5
+                      flex items-center justify-center gap-2
                       font-serif
                       text-[20px]
                       font-medium
                       leading-[1.25]
                       tracking-[-0.015em]
-                      text-[#171C19]
-                      sm:text-[22px]
+                      text-[#1B1C1C]
+                      md:text-[20px]
+                      lg:text-[22px]
+                      xl:gap-2.5
                       xl:text-[24px]
                     "
                   >
-                    <span className="grid h-9 w-9 shrink-0 place-items-center text-[#07583B]">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center text-[#0A3821] xl:h-9 xl:w-9">
                       {s.icon ? (
                         <s.icon
-                          size={28}
-                          strokeWidth={2}
+                          size={24}
+                          strokeWidth={1.8}
                           aria-hidden="true"
+                          className="xl:h-[28px] xl:w-[28px]"
                         />
                       ) : (
-                        <EngineIcon className="h-[30px] w-[30px]" />
+                        <EngineIcon className="h-[26px] w-[26px] xl:h-[30px] xl:w-[30px]" />
                       )}
                     </span>
 
@@ -455,17 +437,19 @@ export default function PricesSection({
                         items-center justify-center
                         whitespace-nowrap
                         rounded-full
-                        bg-[#E0EEE5]
+                        border border-[#0A3821]/15
+                        bg-[#F9F5F2]
                         px-4 py-1.5
                         font-serif
-                        text-[22px]
+                        text-[24px]
                         font-medium
                         leading-[1.15]
                         tabular-nums
-                        text-[#07583B]
-                        shadow-[0_0_20px_rgba(29,142,84,0.13)]
-                        sm:text-[26px]
-                        xl:px-5 xl:text-[32px]
+                        text-[#0A3821]
+                        shadow-[0_4px_14px_rgba(10,56,33,0.06)]
+                        md:px-3 md:text-[20px]
+                        lg:px-3.5 lg:text-[22px]
+                        xl:px-5 xl:text-[30px]
                       "
                     >
                       {s.price}
@@ -480,27 +464,29 @@ export default function PricesSection({
                         items-center justify-center gap-1.5
                         whitespace-nowrap
                         rounded-full
-                        border-[1.5px] border-[#07583B]
+                        border-[1.5px] border-[#0A3821]
                         bg-white/90
                         px-4
                         font-sans
-                        text-[15px]
+                        text-[14px]
                         font-medium
                         leading-[1.4]
-                        text-[#07583B]
+                        text-[#0A3821]
                         transition-all duration-300
-                        hover:bg-[#07583B]
+                        hover:bg-[#0A3821]
                         hover:text-white
-                        xl:px-5
+                        md:px-3 md:text-[12.5px]
+                        lg:px-3.5 lg:text-[13px]
+                        xl:px-5 xl:text-[15px]
                       "
                     >
                       Request Current Price
-                      <ArrowUpRight size={15} strokeWidth={2.2} />
+                      <ArrowUpRight size={15} strokeWidth={2} className="shrink-0" />
                     </a>
                   )}
 
                   {/* Card description (Montserrat: 14px, weight 400, line-height 1.60) */}
-                  <p className="mt-2.5 font-sans text-[14px] font-normal leading-[1.6] text-[#454D48]">
+                  <p className="mt-2.5 font-sans text-[14px] font-normal leading-[1.6] text-[#202122] md:text-[13px] xl:text-[14px]">
                     {s.note}
                   </p>
                 </li>
@@ -529,51 +515,51 @@ export default function PricesSection({
             lg:mt-5
           "
         >
-          <table className="w-full border-collapse text-left max-sm:block">
+          <table className="w-full border-collapse text-left max-md:block">
             <caption className="sr-only">
               Land Rover Defender engine rebuild and supply and fit starting
               prices by application
             </caption>
 
             {/* Table headings (Montserrat: 15px, weight 500, line-height 1.40) */}
-            <thead className="max-sm:sr-only">
-              <tr className="bg-gradient-to-r from-[#063C29] via-[#07583B] to-[#06432F] text-white">
+            <thead className="max-md:sr-only">
+              <tr className="bg-gradient-to-r from-[#174F31] via-[#0A3821] to-[#0E3F26] text-white">
                 <th
                   scope="col"
-                  className="w-[41%] px-4 py-4 font-sans text-[15px] font-medium leading-[1.4] tracking-[-0.01em] sm:px-8"
+                  className="w-[38%] px-4 py-4 font-sans text-[14px] font-medium leading-[1.4] tracking-[-0.01em] md:px-6 lg:w-[41%] lg:px-8 lg:text-[15px]"
                 >
                   <span className="flex items-center gap-3">
-                    <Car size={24} strokeWidth={2} />
+                    <Car size={22} strokeWidth={1.8} className="shrink-0 lg:h-6 lg:w-6" />
                     Application
                   </span>
                 </th>
 
                 <th
                   scope="col"
-                  className="w-[14%] border-l border-white/15 px-2 py-4 text-center font-sans text-[15px] font-medium leading-[1.4] tracking-[-0.01em]"
+                  className="w-[16%] border-l border-white/15 px-2 py-4 text-center font-sans text-[14px] font-medium leading-[1.4] tracking-[-0.01em] lg:w-[14%] lg:text-[15px]"
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <CalendarDays size={20} />
+                  <span className="inline-flex items-center gap-1.5 lg:gap-2">
+                    <CalendarDays size={18} strokeWidth={1.8} className="shrink-0 lg:h-5 lg:w-5" />
                     Years
                   </span>
                 </th>
 
                 <th
                   scope="col"
-                  className="w-[22.5%] border-l border-white/15 px-3 py-4 text-center font-sans text-[15px] font-medium leading-[1.4] tracking-[-0.01em]"
+                  className="w-[23%] border-l border-white/15 px-3 py-4 text-center font-sans text-[14px] font-medium leading-[1.4] tracking-[-0.01em] lg:w-[22.5%] lg:text-[15px]"
                 >
-                  <span className="inline-flex items-center justify-center gap-2">
-                    <Wrench size={20} />
+                  <span className="inline-flex items-center justify-center gap-1.5 lg:gap-2">
+                    <Wrench size={18} strokeWidth={1.8} className="shrink-0 lg:h-5 lg:w-5" />
                     Rebuild from
                   </span>
                 </th>
 
                 <th
                   scope="col"
-                  className="w-[22.5%] border-l border-white/15 px-3 py-4 text-center font-sans text-[15px] font-medium leading-[1.4] tracking-[-0.01em]"
+                  className="w-[23%] border-l border-white/15 px-3 py-4 text-center font-sans text-[14px] font-medium leading-[1.4] tracking-[-0.01em] lg:w-[22.5%] lg:text-[15px]"
                 >
-                  <span className="inline-flex items-center justify-center gap-2">
-                    <Layers size={20} />
+                  <span className="inline-flex items-center justify-center gap-1.5 lg:gap-2">
+                    <Layers size={18} strokeWidth={1.8} className="shrink-0 lg:h-5 lg:w-5" />
                     Supply &amp; Fit from
                   </span>
                 </th>
@@ -581,20 +567,20 @@ export default function PricesSection({
             </thead>
 
             {/* Table content (Montserrat: 14px, weight 400, line-height 1.60) */}
-            <tbody className="max-sm:block">
+            <tbody className="max-md:block">
               {ROWS.map((r) => (
                 <tr
                   key={r.app}
                   className="
-                    border-t border-[#DDE4DF]/90
+                    border-t border-[#E5E5E0]
                     first:border-t-0
-                    max-sm:grid
-                    max-sm:min-w-0
-                    max-sm:grid-cols-2
-                    max-sm:gap-x-3
-                    max-sm:gap-y-2.5
-                    max-sm:p-3.5
-                    max-sm:[&:not(:first-child)]:border-t
+                    max-md:grid
+                    max-md:min-w-0
+                    max-md:grid-cols-2
+                    max-md:gap-x-3
+                    max-md:gap-y-2.5
+                    max-md:p-4
+                    max-md:[&:not(:first-child)]:border-t
                     lg:h-[68px]
                   "
                 >
@@ -604,15 +590,16 @@ export default function PricesSection({
                       min-w-0
                       px-4 py-3
                       align-middle
-                      sm:px-8 sm:py-3.5
-                      max-sm:col-span-2
-                      max-sm:p-0
+                      md:px-6 md:py-3.5
+                      lg:px-8
+                      max-md:col-span-2
+                      max-md:p-0
                     "
                   >
                     <span className="flex items-start gap-3">
                       <span
                         aria-hidden="true"
-                        className="mt-[6px] h-3 w-2.5 shrink-0 bg-[#16845B]"
+                        className="mt-[6px] h-3 w-2.5 shrink-0 bg-[#0A3821]"
                         style={{
                           clipPath: "polygon(0 0,100% 50%,0 100%)",
                         }}
@@ -626,13 +613,13 @@ export default function PricesSection({
                           font-normal
                           leading-[1.6]
                           tracking-[-0.01em]
-                          text-[#171C19]
+                          text-[#1B1C1C]
                         "
                       >
                         {r.app}
 
                         {r.sub && (
-                          <span className="mt-0.5 block font-sans text-[14px] font-normal leading-[1.6] tracking-normal text-[#555D59]">
+                          <span className="mt-0.5 block font-sans text-[14px] font-normal leading-[1.6] tracking-normal text-[#202122]/80">
                             {r.sub}
                           </span>
                         )}
@@ -644,22 +631,22 @@ export default function PricesSection({
                     data-label="Years"
                     className="
                       min-w-0
-                      border-l border-[#DDE4DF]
+                      border-l border-[#E5E5E0]
                       px-2 py-3
                       text-center align-middle
                       font-sans text-[14px]
                       font-normal
                       leading-[1.6]
-                      tabular-nums text-[#454D48]
-                      sm:whitespace-nowrap
-                      max-sm:col-span-2
-                      max-sm:border-l-0
-                      max-sm:p-0
-                      max-sm:text-left
-                      max-sm:before:mr-2
-                      max-sm:before:font-medium
-                      max-sm:before:text-[#07583B]
-                      max-sm:before:content-[attr(data-label)_':']
+                      tabular-nums text-[#202122]
+                      md:whitespace-nowrap
+                      max-md:col-span-2
+                      max-md:border-l-0
+                      max-md:p-0
+                      max-md:text-left
+                      max-md:before:mr-2
+                      max-md:before:font-medium
+                      max-md:before:text-[#0A3821]
+                      max-md:before:content-[attr(data-label)_':']
                     "
                   >
                     {r.years}
@@ -708,7 +695,7 @@ export default function PricesSection({
               text-[13px]
               font-normal
               leading-[1.5]
-              text-[#454D48]
+              text-[#202122]
               sm:items-center sm:gap-4
               lg:pr-6
             "
@@ -720,15 +707,15 @@ export default function PricesSection({
                 grid h-10 w-10
                 shrink-0 place-items-center
                 rounded-full
-                border-2 border-[#07583B]
-                text-[#07583B]
+                border-2 border-[#0A3821]
+                text-[#0A3821]
                 sm:mt-0 sm:h-11 sm:w-11
               "
             >
-              <Info size={22} strokeWidth={2.1} />
+              <Info size={22} strokeWidth={1.8} />
             </span>
 
-            <p className="min-w-0 border-l border-[#07583B]/25 pl-3 sm:pl-4">
+            <p className="min-w-0 border-l border-[#0A3821]/25 pl-3 sm:pl-4">
               {REGISTRATION_NOTE.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -738,7 +725,7 @@ export default function PricesSection({
           </div>
 
           {/* PRICE NOTE */}
-          <div className="min-w-0 lg:border-l lg:border-[#07583B]/20 lg:pl-6">
+          <div className="min-w-0 lg:border-l lg:border-[#0A3821]/20 lg:pl-6">
             <div
               className="
                 flex flex-col
@@ -751,15 +738,17 @@ export default function PricesSection({
                 text-[13px]
                 font-normal
                 leading-[1.5]
-                text-[#454D48]
-                shadow-[0_8px_22px_rgba(10,56,33,0.09)]
+                text-[#202122]
+                shadow-[0_8px_22px_rgba(10,56,33,0.08)]
                 backdrop-blur-md
                 sm:flex-row
                 sm:items-center
                 sm:gap-4
-                sm:rounded-full
-                sm:p-1.5
+                sm:rounded-[28px]
+                sm:p-2
                 sm:pr-6
+                lg:rounded-full
+                lg:p-1.5
               "
             >
               <span
@@ -768,8 +757,8 @@ export default function PricesSection({
                   items-center justify-center
                   self-start
                   bg-gradient-to-b
-                  from-[#16845B]
-                  to-[#063C29]
+                  from-[#174F31]
+                  to-[#0A3821]
                   px-7 py-2.5
                   font-serif
                   text-[19px]
@@ -777,7 +766,7 @@ export default function PricesSection({
                   italic
                   leading-[1.25]
                   text-white
-                  shadow-[0_6px_14px_rgba(10,56,33,0.22)]
+                  shadow-[0_6px_14px_rgba(10,56,33,0.2)]
                   sm:self-auto
                 "
                 style={{
@@ -792,6 +781,7 @@ export default function PricesSection({
           </div>
         </div>
       </div>
+      <SectionDivider position="bottom" />
     </section>
   );
 }

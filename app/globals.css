@@ -23,13 +23,20 @@
 
 :root {
   --page-max: 1320px;
-  --page-margin: 60px;
+  --page-margin: 16px;
 }
+@media (min-width: 640px) { :root { --page-margin: 24px; } }
+@media (min-width: 1024px) { :root { --page-margin: 40px; } }
+@media (min-width: 1440px) { :root { --page-margin: 60px; } }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 body {
+  overflow-x: clip;
   background: var(--color-white-arch);
   color: var(--color-graphite);
   font-family: var(--font-sans);
@@ -81,8 +88,6 @@ body {
   margin-inline: auto;
   padding-inline: var(--page-margin);
 }
-@media (max-width: 1023px) { :root { --page-margin: 32px; } }
-@media (max-width: 639px)  { :root { --page-margin: 20px; } }
 
 /* ---------- Glass (three levels) ---------- */
 .glass-premium { /* Level 01: hero quote panel */

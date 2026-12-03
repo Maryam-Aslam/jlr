@@ -69,7 +69,7 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
     >
       <h2
         id="quote-title"
-        className="text-center font-serif text-[26px] font-medium leading-[1.2] tracking-[-0.01em] text-obsidian sm:text-[28px] xl:text-[30px]"
+        className="text-center font-serif text-[23px] font-medium leading-[1.2] tracking-[-0.01em] text-obsidian min-[375px]:text-[26px] sm:text-[28px] xl:text-[30px]"
       >
         Request Your Free Engine Quote
       </h2>
@@ -78,7 +78,7 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       <div
         role="tablist"
         aria-label="How to identify your Defender"
-        className="mt-2 grid grid-cols-2 gap-1 rounded-xl bg-white/50 p-1"
+        className="mt-2 grid grid-cols-[0.82fr_1.18fr] gap-1 rounded-xl bg-white/50 p-1 sm:grid-cols-2"
       >
         {([
           ["registration", "Registration", Car],
@@ -93,11 +93,11 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
               setMode(id);
               setError("");
             }}
-            className={`flex min-h-[42px] items-center justify-center gap-2 rounded-lg px-2 text-center font-sans text-[12.5px] font-medium leading-[1.2] transition-colors sm:text-[13.5px] ${
+            className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-center font-sans text-[11.5px] font-medium leading-[1.2] transition-colors min-[375px]:text-[12.5px] sm:gap-2 sm:text-[13.5px] ${
               mode === id ? "bg-cta text-white shadow-sm" : "text-obsidian hover:bg-white/70"
             }`}
           >
-            <Icon size={18} aria-hidden className="shrink-0" />
+            <Icon size={16} aria-hidden className="hidden shrink-0 min-[375px]:block sm:h-[18px] sm:w-[18px]" />
             <span>{label}</span>
           </button>
         ))}
@@ -162,13 +162,13 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       {/* Service */}
       <fieldset className="mt-2.5">
         <legend className="sr-only">Service</legend>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           {SERVICES.map((s) => {
             const on = service === s.id;
             return (
               <label
                 key={s.id}
-                className={`flex min-h-[40px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-1.5 text-center font-sans text-[12.5px] font-medium leading-[1.2] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-racing sm:text-[13.5px] ${
+                className={`flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-1.5 py-1 text-center font-sans text-[11.5px] font-medium leading-[1.2] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-racing min-[375px]:text-[12.5px] sm:text-[13.5px] ${
                   on
                     ? "border-cta bg-white text-obsidian"
                     : "border-transparent bg-white/60 text-obsidian/80 hover:bg-white/80"
@@ -201,8 +201,8 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
           Thank you. We will confirm your engine code, price and warranty in writing.
         </p>
       ) : (
-        <button type="submit" className="btn-cta mt-2.5 h-[44px] w-full font-serif !text-[17px] sm:!text-[19px]">
-          {cta} <ArrowRight size={18} aria-hidden />
+        <button type="submit" className="btn-cta mt-2.5 min-h-[48px] w-full py-2.5 text-center font-serif !text-[16px] min-[375px]:!text-[17px] sm:!text-[19px]">
+          <span>{cta}</span> <ArrowRight size={18} aria-hidden className="shrink-0" />
         </button>
       )}
 

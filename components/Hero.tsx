@@ -189,13 +189,13 @@ export default function Hero() {
         <div className="grid items-start gap-5 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-6 xl:gap-10">
           {/* RIGHT on desktop / FIRST on phones: quote module, then the Defender on the studio floor */}
           <div className="relative order-1 flex min-w-0 flex-col lg:order-2">
-            <div data-reveal className="relative z-10 w-full lg:ml-auto lg:max-w-[540px]">
+            <div data-reveal className="relative z-10 mx-auto w-full max-w-[540px] lg:ml-auto lg:mr-0">
               <QuoteForm service={service} onServiceChange={setService} />
             </div>
 
-            <div ref={carRef} className="relative -mb-6 mt-0 w-full will-change-transform lg:-mb-14 lg:ml-auto lg:-mt-1 lg:max-w-[600px]">
+            <div ref={carRef} className="relative mx-auto -mb-4 mt-0 w-full max-w-[560px] will-change-transform sm:-mb-6 lg:-mb-14 lg:ml-auto lg:mr-0 lg:-mt-1 lg:max-w-[600px]">
               <Image
-                src="/images/four.png"
+                src="/images/mainhero.png"
                 alt="Green Land Rover Defender 90 in an architectural studio"
                 width={CAR_W}
                 height={CAR_H}
@@ -215,7 +215,7 @@ export default function Hero() {
 
             {/* H1: 58px / 500 / 1.10 at desktop, scales down on smaller screens */}
             <h1
-              className="mt-4 max-w-[600px] font-serif text-[40px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian  lg:text-[54px] xl:text-[58px] xl:leading-[1.1]"
+              className="mt-4 max-w-[600px] font-serif text-[34px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian min-[375px]:text-[40px] sm:text-[46px] lg:text-[52px] xl:text-[58px] xl:leading-[1.1]"
             >
               {"Land Rover Defender Replacement Engines for Sale".split(" ").map((w, i) => (
                 <span key={i}>
@@ -229,24 +229,24 @@ export default function Hero() {
             <span data-line aria-hidden className="mt-1.5 block h-[2px] w-20 bg-racing" />
 
             {/* Intro: 17px / 400 / 1.6. Tightened from mt-4 to mt-3 */}
-            <p data-reveal className="mt-3 max-w-[540px] font-sans text-[16px] leading-[1.6] text-graphite xl:text-[17px]">
+            <p data-reveal className="mt-3 max-w-[540px] font-sans text-[15px] leading-[1.6] text-graphite sm:text-[16px] xl:text-[17px]">
               Billericay JLR engine specialists. We rebuild, supply and fit, and source engines for
               every Defender, from the 2.2 Puma to the supercharged V8.
             </p>
 
             {/* Service and price rows. Tightened from mt-5 to mt-3 */}
-            <ul data-reveal className="glass-frosted mt-3 max-w-[680px] !rounded-[20px] px-5 py-0 shadow-[0_14px_36px_rgba(10,56,33,0.08)] sm:px-6">
+            <ul data-reveal className="glass-frosted mt-3 max-w-[680px] !rounded-[20px] px-4 py-0 shadow-[0_14px_36px_rgba(10,56,33,0.08)] sm:px-6">
               {ROWS.map((r) => (
                 <li
                   key={r.label}
-                  className="grid grid-cols-[36px_1px_minmax(0,1fr)] items-center gap-x-4 gap-y-2 border-b border-frost py-2.5 last:border-b-0 sm:grid-cols-[40px_1px_minmax(0,215px)_1px_minmax(0,1fr)] sm:gap-x-4"
+                  className="grid grid-cols-[32px_1px_minmax(0,1fr)] items-center gap-x-3 gap-y-2 border-b border-frost py-2.5 last:border-b-0 min-[375px]:grid-cols-[36px_1px_minmax(0,1fr)] min-[375px]:gap-x-4 sm:grid-cols-[38px_1px_minmax(0,185px)_1px_minmax(0,1fr)] lg:grid-cols-[34px_1px_minmax(0,175px)_1px_minmax(0,1fr)] xl:grid-cols-[40px_1px_minmax(0,210px)_1px_minmax(0,1fr)]"
                 >
-                  <r.icon size={34} strokeWidth={1.3} aria-hidden className="text-racing" />
+                  <r.icon size={32} strokeWidth={1.3} aria-hidden className="text-racing xl:h-[34px] xl:w-[34px]" />
                   <span aria-hidden className="h-12 w-px bg-obsidian/20" />
                   <div className="min-w-0">
-                    <p className="font-serif text-[20px] font-medium leading-[1.2] text-obsidian sm:text-[22px]">{r.label}</p>
+                    <p className="font-serif text-[19px] font-medium leading-[1.2] text-obsidian min-[375px]:text-[20px] sm:text-[21px] xl:text-[22px]">{r.label}</p>
                     {/* Pricing figures: 32px / 500 / 1.15 */}
-                    <p className="whitespace-nowrap font-serif text-[27px] font-medium leading-[1.15] text-racing sm:text-[30px] xl:text-[32px]">
+                    <p className="whitespace-nowrap font-serif text-[24px] font-medium leading-[1.15] text-racing min-[375px]:text-[27px] sm:text-[28px] lg:text-[26px] xl:text-[32px]">
                       {"text" in r.value ? (
                         r.value.text
                       ) : (

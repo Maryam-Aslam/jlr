@@ -16,12 +16,12 @@ const WRAP = "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:p
 
 export function Logo() {
   return (
-    <a href="/" className="flex shrink-0 items-center gap-3 sm:gap-4" aria-label="JLR Engine Specialists home">
-      <span className="font-serif text-[40px] font-medium leading-none tracking-[-0.03em] text-racing sm:text-[48px] xl:text-[52px]">
+    <a href="/" className="flex shrink-0 items-center gap-2.5 sm:gap-3.5 xl:gap-4" aria-label="JLR Engine Specialists home">
+      <span className="font-serif text-[34px] font-medium leading-none tracking-[-0.03em] text-racing min-[375px]:text-[40px] sm:text-[46px] xl:text-[52px]">
         JLR
       </span>
-      <span className="h-8 w-px bg-obsidian/35 sm:h-10" aria-hidden />
-      <span className="font-sans text-[11px] font-medium leading-[1.25] tracking-[0.24em] text-obsidian sm:text-[12.5px] sm:tracking-[0.24em] xl:text-[14px] xl:tracking-[0.26em]">
+      <span className="h-7 w-px bg-obsidian/35 min-[375px]:h-8 sm:h-10" aria-hidden />
+      <span className="font-sans text-[10px] font-medium leading-[1.25] tracking-[0.2em] text-obsidian min-[375px]:text-[11px] min-[375px]:tracking-[0.24em] sm:text-[12.5px] xl:text-[14px] xl:tracking-[0.26em]">
         ENGINE<br />SPECIALISTS
       </span>
     </a>
@@ -47,15 +47,15 @@ export default function Header() {
           : "shadow-[0_8px_24px_rgba(10,56,33,0.08),0_2px_6px_rgba(17,25,21,0.04)]"
       }`}
     >
-      <div className={`${WRAP} flex h-[64px] items-center justify-between gap-4 sm:h-[76px] lg:gap-4 xl:gap-8`}>
+      <div className={`${WRAP} flex h-[64px] items-center justify-between gap-3 sm:h-[76px] lg:gap-4 xl:gap-8`}>
         <Logo />
 
-        <nav aria-label="Main" className="hidden items-center gap-4 lg:flex xl:gap-7 2xl:gap-9">
+        <nav aria-label="Main" className="hidden items-center gap-3.5 lg:flex xl:gap-7 2xl:gap-9">
           {NAV.map((n) => (
             <a
               key={n.label}
               href={n.href}
-              className="inline-flex items-center gap-1 whitespace-nowrap font-sans text-[14px] font-medium leading-[1.4] text-obsidian transition-colors hover:text-racing"
+              className="inline-flex items-center gap-1 whitespace-nowrap font-sans text-[13.5px] font-medium leading-[1.4] text-obsidian transition-colors hover:text-racing xl:text-[14px]"
             >
               {n.label}
               {n.menu && <ChevronDown size={14} aria-hidden />}
@@ -64,7 +64,7 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <a href="#quote" className="btn-cta !min-h-[48px] shrink-0 whitespace-nowrap !px-4 max-sm:hidden xl:!px-5">
+          <a href="#quote" className="btn-cta !min-h-[44px] shrink-0 whitespace-nowrap !px-3.5 !text-[14px] max-sm:hidden lg:!min-h-[48px] xl:!px-5 xl:!text-[15px]">
             Request a Quote <ArrowRight size={16} aria-hidden />
           </a>
           <button
@@ -80,7 +80,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-hairline bg-header-white shadow-[0_12px_24px_rgba(10,56,33,0.1)] lg:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="max-h-[calc(100dvh-64px)] overflow-y-auto border-t border-hairline bg-header-white shadow-[0_12px_24px_rgba(10,56,33,0.1)] sm:max-h-[calc(100dvh-76px)] lg:hidden">
           <ul className={`${WRAP} flex flex-col py-3`}>
             {NAV.map((n) => (
               <li key={n.label} className="border-b border-hairline last:border-0">
