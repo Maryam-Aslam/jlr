@@ -41,6 +41,24 @@ body {
 }
 
 @layer components {
+/* Major model-page sections: 56px vertical padding, 80px from desktop. */
+.arch-section {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+  background-color: var(--color-white-arch);
+  color: var(--color-graphite);
+  padding-block: 56px;
+}
+@media (min-width: 1024px) {
+  .arch-section { padding-block: 80px; }
+}
+
+/* Approved British Racing Green ribbon (highlight into racing green). */
+.green-fill {
+  background: linear-gradient(135deg, var(--color-highlight) 0%, var(--color-racing) 100%);
+}
+
 /* ---------- Typography scale (desktop; scales down on small screens) ---------- */
 .h1, .h2, .h3, .h4 {
   font-family: var(--font-serif);

@@ -57,20 +57,20 @@ function HeroDivider() {
       <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="h-full w-full" fill="none">
         <defs>
           <linearGradient id="hd-warm-base" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#F3ECE3" />
-            <stop offset="0.5" stopColor="#FAF7F2" />
-            <stop offset="1" stopColor="#F2EAE0" />
+            <stop offset="0" stopColor="#F4F0EB" />
+            <stop offset="0.5" stopColor="#F8F4F1" />
+            <stop offset="1" stopColor="#F9F5F2" />
           </linearGradient>
         </defs>
 
         <path
           d="M0 54C280 18 540 84 880 48S1260 14 1440 28V110H0Z"
-          fill="#E4DBD0"
-          fillOpacity="0.75"
+          fill="#E9E4E1"
+          fillOpacity="0.9"
         />
         <path
           d="M0 72C320 42 640 94 960 64S1310 34 1440 44V110H0Z"
-          fill="#EFE8DD"
+          fill="#F4F0EB"
         />
         <path
           d="M0 86C360 62 720 102 1040 76S1320 52 1440 58V110H0Z"
@@ -78,7 +78,7 @@ function HeroDivider() {
         />
         <path
           d="M0 86C360 62 720 102 1040 76S1320 52 1440 58"
-          stroke="#14573A"
+          stroke="#0A3821"
           strokeWidth="1.75"
           strokeLinecap="round"
         />
@@ -162,7 +162,7 @@ export default function Hero() {
     <section
       ref={root}
       /* The header overlaps the top of the hero (negative margin in Header.tsx), so the top padding includes the header height (64px phone / 76px desktop). */
-      className="relative isolate overflow-x-clip bg-[#EEE8E5] pb-10 pt-[calc(64px+16px)] sm:pb-10 sm:pt-[calc(76px+24px)] lg:pb-9 lg:pt-[calc(76px+20px)]"
+      className="relative isolate overflow-x-clip bg-white-arch pb-14 pt-[calc(64px+16px)] sm:pb-14 sm:pt-[calc(76px+24px)] lg:pb-20 lg:pt-[calc(76px+28px)]"
     >
       {/* Studio background. Phone: top part of the page, fading into the page colour. Desktop: fills the whole hero. */}
       <div
@@ -180,7 +180,7 @@ export default function Hero() {
           />
         </div>
         {/* keeps the text side clean and readable on large screens */}
-        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(247,240,236,0.55),transparent_55%)] lg:block" />
+        <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(248,244,241,0.72),rgba(248,244,241,0.08)_58%)] lg:block" />
       </div>
       <HeroDivider />
 

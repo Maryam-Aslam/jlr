@@ -3,9 +3,10 @@ import Hero from "@/components/Hero";
 import EnginesGlance from "@/components/EnginesGlance";
 import PricesSection from "@/components/PricesSection";
 import RebuildScope from "@/components/RebuildScope";
-import EngineSupply from "@/components/EngineSupply";
 import DefenderEngineSale from "@/components/DefenderEngineSale";
 import DefenderEngineCatalogue from "@/components/DefenderEngineCatalogue";
+import DefenderDiagnosticsAndCosts from "@/components/DefenderDiagnosticsAndCosts";
+import FitmentAndRoutes from "@/components/FitmentAndRoutes";
 
 export default function Page() {
   return (
@@ -20,7 +21,11 @@ export default function Page() {
 
         <DefenderEngineSale />
         <DefenderEngineCatalogue />
+      
         {/* Sections 4-11 follow */}
+        <FitmentAndRoutes />
+
+          <DefenderDiagnosticsAndCosts />
       </main>
     </>
   );

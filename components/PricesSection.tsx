@@ -1,3 +1,6 @@
+"use client";
+
+import Image from "next/image";
 import {
   ArrowUpRight,
   CalendarDays,
@@ -8,15 +11,25 @@ import {
   Wrench,
 } from "lucide-react";
 
-/** Same wrapper as Header / Hero / EnginesGlance. */
-const WRAP = "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
-const SLANT_BADGE = "polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)";
+/* =========================================================
+   CONFIGURATION
+========================================================= */
 
-/** Icon sizing: summary panel icons are large and bold, table header icons are medium. */
-const SUMMARY_ICON_SIZE = 30;
-const SUMMARY_ICON_STROKE = 2.1;
-const HEADER_ICON_SIZE = 22;
-const HEADER_ICON_STROKE = 2;
+const WRAP =
+  "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
+
+const BACKGROUND = "/images/sectiontwoo.png";
+const ENGINE_IMAGE = "/images/engine-new.png";
+
+const HEX_CLIP =
+  "polygon(18% 0%, 82% 0%, 100% 50%, 82% 100%, 18% 100%, 0% 50%)";
+
+const SLANT_BADGE =
+  "polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)";
+
+/* =========================================================
+   DATA
+========================================================= */
 
 const PRICE_NOTE =
   "All starting prices include VAT. Final quotation confirms the agreed scope, with any extra repairs authorised separately.";
@@ -71,254 +84,555 @@ const ROWS = [
   },
 ] as const;
 
-/** Bold engine icon used for the "Engine Only" summary. */
+/* =========================================================
+   ICONS
+========================================================= */
+
 function EngineIcon({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={SUMMARY_ICON_STROKE}
+      strokeWidth={2.1}
       strokeLinecap="round"
       strokeLinejoin="round"
-      aria-hidden
+      aria-hidden="true"
       className={className}
     >
-      {/* left shaft */}
       <path d="M2 10.5v5M2 13h3" />
-      {/* engine block */}
       <path d="M5 9h3.5V7.5H15V9h2.5l1.5 1.5h2V17h-2l-1.5 1.5H9L5 14.5V9z" />
-      {/* top nub */}
       <path d="M9.5 7.5V5.5h4v2" />
     </svg>
   );
 }
 
-/** "JLR | ENGINE SPECIALISTS" lockup with a fading rule, as in the section 03 reference. */
+/* =========================================================
+   BRAND LOCKUP
+========================================================= */
+
 function BrandLockup() {
   return (
-    <div className="flex items-center gap-4">
+    <div className="flex min-w-0 items-center gap-4">
       <div className="flex shrink-0 items-center gap-3">
-        <span className="font-serif text-[26px] font-bold leading-none tracking-tight text-obsidian sm:text-[28px]">
+        <span className="font-serif text-[27px] font-medium leading-none tracking-tight text-[#151719] sm:text-[30px]">
           JLR
         </span>
-        <span aria-hidden className="h-7 w-px bg-obsidian/30" />
-        <span className="font-sans text-[9px] font-semibold uppercase leading-[1.25] tracking-[0.2em] text-graphite sm:text-[10px]">
+
+        <span className="h-8 w-px bg-[#151719]/35" />
+
+        <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.2em] text-[#25292A]">
           Engine
           <br />
           Specialists
         </span>
       </div>
-      <span
-        aria-hidden
-        className="h-px max-w-[300px] flex-1 bg-gradient-to-r from-obsidian/60 to-transparent"
+
+      <span className="h-px max-w-[350px] flex-1 bg-gradient-to-r from-[#151719]/60 to-transparent" />
+    </div>
+  );
+}
+
+/* =========================================================
+   HEXAGON ENGINE IMAGE
+   Matches reference silk/alabaster & British racing green backing
+========================================================= */
+
+function EngineHexagon({
+  mobile = false,
+}: {
+  mobile?: boolean;
+}) {
+  return (
+    <div
+      className={
+        mobile
+          ? "relative mx-auto aspect-[1.12/1] w-full max-w-[390px] sm:max-w-[460px] lg:hidden"
+          : "absolute right-[-10px] top-[-8px] z-[1] hidden aspect-[1.12/1] w-[390px] xl:right-[-5px] xl:top-[-8px] xl:w-[440px] lg:block"
+      }
+    >
+      {/* SOFT SILK & BRITISH RACING GREEN BACKING */}
+      <div
+        aria-hidden="true"
+        className="
+          absolute inset-[-12px]
+          bg-gradient-to-br
+          from-[#F8F4F1]
+          via-[#E6ECE8]
+          to-[#0A3821]
+        "
+        style={{
+          clipPath: HEX_CLIP,
+        }}
+      />
+
+      {/* CRISP LIGHT SILK / SILVER OUTER FRAME */}
+      <div
+        className="
+          absolute inset-0
+          bg-gradient-to-br
+          from-white
+          via-[#F8F4F1]
+          to-[#E0DCD6]
+          p-[8px]
+          shadow-[0_18px_40px_rgba(10,56,33,0.18)]
+        "
+        style={{
+          clipPath: HEX_CLIP,
+        }}
+      >
+        {/* SOFT ALABASTER & DEEP GREEN INNER FRAME */}
+        <div
+          className="
+            relative h-full w-full
+            overflow-hidden
+            bg-gradient-to-br
+            from-[#F8F4F1]
+            via-[#E9E4E1]
+            to-[#0A3821]
+            p-[7px]
+          "
+          style={{
+            clipPath: HEX_CLIP,
+          }}
+        >
+          {/* ENGINE IMAGE */}
+          <div
+            className="relative h-full w-full overflow-hidden bg-[#F8F4F1]"
+            style={{
+              clipPath: HEX_CLIP,
+            }}
+          >
+            <Image
+              src={ENGINE_IMAGE}
+              alt="Land Rover Defender engine"
+              fill
+              priority
+              sizes={
+                mobile
+                  ? "(min-width: 640px) 460px, 100vw"
+                  : "(min-width: 1280px) 440px, 390px"
+              }
+              className="
+                object-cover
+                object-center
+                transition-transform
+                duration-700
+                hover:scale-[1.035]
+              "
+            />
+
+            {/* SUBTLE SILK / SHADING OVERLAY */}
+            <div
+              aria-hidden="true"
+              className="
+                pointer-events-none
+                absolute inset-0
+                bg-gradient-to-tr
+                from-[#0A3821]/10
+                via-transparent
+                to-[#FFFFFF]/15
+              "
+            />
+          </div>
+        </div>
+      </div>
+
+      {/* SOFT SHADOW */}
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute -bottom-5 left-[18%]
+          h-7 w-[64%]
+          rounded-full
+          bg-[#0A3821]/15
+          blur-2xl
+        "
       />
     </div>
   );
 }
 
-/** Rounded hexagon engine photo with slim green ribbons on the right-hand facets. */
-function HexEngine() {
-  return (
-    <div className="relative mx-auto flex aspect-[1.06/1] w-full max-w-[300px] items-center justify-center sm:max-w-[400px] lg:ml-auto lg:mr-0 lg:max-w-[420px] xl:max-w-[470px]">
-      <svg
-        viewBox="0 0 440 410"
-        className="h-full w-full overflow-visible drop-shadow-[0_18px_30px_rgba(10,56,33,0.2)]"
-        role="img"
-        aria-label="Rebuilt Land Rover Defender engine"
-      >
-        <defs>
-          <path
-            id="pr-hex-shape"
-            d="M132 14 L308 14 Q329 14 340 32 L416 182 Q426 205 416 228 L340 378 Q329 396 308 396 L132 396 Q111 396 100 378 L24 228 Q14 205 24 182 L100 32 Q111 14 132 14 Z"
-          />
-          <clipPath id="pr-hex-clip">
-            <use href="#pr-hex-shape" />
-          </clipPath>
-          <linearGradient id="pr-emerald" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#1D8E54" />
-            <stop offset="55%" stopColor="#0C4A2B" />
-            <stop offset="100%" stopColor="#052314" />
-          </linearGradient>
-        </defs>
-
-        {/* Slim layered green ribbons, mirrored onto the right-hand facets */}
-        <g transform="translate(440 0) scale(-1 1)">
-          <path
-            d="M112 8 L130 4 L44 176 Q36 205 46 234 L106 378 L88 372 L24 226 Q14 202 25 174 Z"
-            fill="#07331D"
-            opacity="0.88"
-          />
-          <path
-            d="M92 22 L114 12 L28 180 Q20 205 30 230 L88 366 L70 360 L12 224 Q2 198 14 172 Z"
-            fill="url(#pr-emerald)"
-          />
-        </g>
-
-        <g clipPath="url(#pr-hex-clip)">
-          <image
-            href="/images/engine-new.png"
-            x="0"
-            y="0"
-            width="440"
-            height="410"
-            preserveAspectRatio="xMidYMid slice"
-          />
-          <use href="#pr-hex-shape" fill="none" stroke="#FFFFFF" strokeWidth="12" />
-        </g>
-        <use href="#pr-hex-shape" fill="none" stroke="#FFFFFF" strokeWidth="3.5" />
-      </svg>
-    </div>
-  );
-}
+/* =========================================================
+   PRICE CELL
+========================================================= */
 
 const PRICE_CELL =
-  "min-w-0 border-l border-frost px-3 py-3 text-center align-middle font-sans font-bold tabular-nums text-racing sm:whitespace-nowrap sm:text-[20px] xl:text-[22px] " +
-  "max-sm:rounded-xl max-sm:border max-sm:border-frost max-sm:bg-white-arch max-sm:px-2.5 max-sm:py-3 max-sm:text-left max-sm:text-[14.5px] max-sm:leading-snug min-[390px]:max-sm:px-3 min-[390px]:max-sm:text-[15.5px] " +
-  "max-sm:before:mb-1 max-sm:before:block max-sm:before:font-sans max-sm:before:text-[11.5px] max-sm:before:font-normal max-sm:before:text-graphite max-sm:before:content-[attr(data-label)]";
+  "min-w-0 border-l border-[#DDE4DF] px-3 py-3 text-center align-middle font-serif font-medium tabular-nums text-[#07583B] sm:whitespace-nowrap sm:text-[24px] leading-[1.25] xl:text-[32px] xl:leading-[1.15] " +
+  "max-sm:rounded-xl max-sm:border max-sm:border-[#DDE4DF] max-sm:bg-white/85 max-sm:px-2.5 max-sm:py-3 max-sm:text-left max-sm:text-[18px] max-sm:leading-[1.2] " +
+  "max-sm:before:mb-1 max-sm:before:block max-sm:before:font-sans max-sm:before:text-[12px] max-sm:before:font-medium max-sm:before:leading-[1.4] max-sm:before:text-[#555D59] max-sm:before:content-[attr(data-label)]";
 
-export default function PricesSection() {
+/* =========================================================
+   COMPONENT PROPS
+========================================================= */
+
+type PricesSectionProps = {
+  backgroundSrc?: string;
+};
+
+/* =========================================================
+   MAIN SECTION
+========================================================= */
+
+export default function PricesSection({
+  backgroundSrc = BACKGROUND,
+}: PricesSectionProps) {
   return (
     <section
       id="prices"
-      style={{
-        position: "relative",
-        overflowX: "clip",
-        backgroundImage: "url('/images/mybg.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
-      className="isolate pb-9 pt-8 sm:pb-10 sm:pt-11 lg:pb-12 lg:pt-14"
+      className="
+        relative isolate
+        overflow-hidden
+        bg-[#F8F4F1]
+        font-sans
+        pb-10 pt-8
+        sm:pb-12 sm:pt-12
+        lg:pb-20 lg:pt-12
+      "
     >
-      <div style={{ position: "relative", zIndex: 10 }} className={WRAP}>
-        {/* TOP SPLIT: BRAND + HEADING + GLASS SUMMARY PANEL | HEXAGON ENGINE PHOTO */}
-        <div className="grid min-w-0 items-center gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)] lg:gap-8 xl:gap-12">
-          <div className="min-w-0">
+      {/* =================================================
+          BACKGROUND
+      ================================================= */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <Image
+          src={backgroundSrc}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+      </div>
+
+      {/* =================================================
+          MAIN CONTENT
+      ================================================= */}
+      <div className={`${WRAP} relative z-10`}>
+        {/* ================================================
+            HEADING + ENGINE + SUMMARY
+        ================================================ */}
+        <div
+          className="
+            relative
+            grid min-w-0
+            gap-5
+            lg:min-h-[425px]
+            lg:block
+            xl:min-h-[445px]
+          "
+        >
+          {/* HEXAGON ENGINE — DESKTOP */}
+          <EngineHexagon />
+
+          {/* LEFT CONTENT */}
+          <div
+            className="
+              relative z-[2]
+              min-w-0
+              lg:w-[79%]
+              xl:w-[79%]
+            "
+          >
             <BrandLockup />
 
-            <h2 className="h2 mt-4 font-serif text-[30px] font-extrabold leading-[1.08] tracking-[-0.02em] text-obsidian min-[390px]:text-[32px] sm:mt-5 sm:text-[42px] sm:font-medium sm:leading-[1.05] lg:text-[46px] xl:text-[52px]">
+            {/* MAIN HEADING (H2 section heading: 44px on 1440px, weight 500, line-height 1.15) */}
+            <h2
+              className="
+                mt-5
+                max-w-[950px]
+                font-serif
+                text-[32px]
+                font-medium
+                leading-[1.15]
+                tracking-[-0.025em]
+                text-[#151719]
+                sm:text-[38px]
+                lg:mt-6
+                xl:text-[44px]
+              "
+            >
               Land Rover Defender Engine
-              <span className="block font-serif text-[32px] font-extrabold italic leading-[1.08] text-racing min-[390px]:text-[34px] sm:text-[44px] sm:font-bold lg:text-[48px] xl:text-[54px]">
+              <span
+                className="
+                  mt-0.5 block
+                  font-serif
+                  text-[32px]
+                  font-medium
+                  italic
+                  leading-[1.15]
+                  tracking-[-0.025em]
+                  text-[#07583B]
+                  sm:text-[38px]
+                  xl:text-[44px]
+                "
+              >
                 Rebuild and Supply &amp; Fit Prices
               </span>
             </h2>
 
-            <div className="mt-3 flex items-center gap-4">
-              <span aria-hidden className="h-[2px] w-10 shrink-0 bg-racing sm:w-12" />
-              <p className="intro text-graphite">
+            {/* SUBTITLE (Introductory paragraph: 17px, weight 400, line-height 1.60) */}
+            <div className="mt-4 flex items-center gap-4">
+              <span className="h-[3px] w-12 shrink-0 bg-[#07583B] sm:w-16" />
+
+              <p className="font-sans text-[15px] font-normal leading-[1.6] tracking-[-0.01em] text-[#343A37] sm:text-[17px]">
                 Prices depend on the engine and the service you choose.
               </p>
             </div>
 
-            {/* Three service summaries in one panel, separated by fine dividers */}
-            <ul className="mt-5 grid min-w-0 grid-cols-1 divide-y divide-racing/15 overflow-hidden rounded-[20px] border border-white/70 bg-white/60 shadow-[0_12px_30px_rgba(10,56,33,0.08),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-xl sm:grid-cols-3 sm:divide-x sm:divide-y-0 lg:mt-6">
+            {/* ==========================================
+                SERVICE SUMMARY CARDS
+            ========================================== */}
+            <ul
+              className="
+                mt-7
+                grid min-w-0
+                grid-cols-1
+                divide-y divide-[#07583B]/15
+                overflow-hidden
+                rounded-[22px]
+                border border-white/90
+                bg-white/80
+                shadow-[0_14px_38px_rgba(10,56,33,0.12),inset_0_1px_0_rgba(255,255,255,0.95)]
+                backdrop-blur-xl
+                sm:grid-cols-3
+                sm:divide-x sm:divide-y-0
+                lg:mt-8
+              "
+            >
               {SUMMARY.map((s) => (
                 <li
                   key={s.title}
-                  className="flex flex-col items-center justify-between px-4 py-4 text-center sm:px-4 sm:py-5"
+                  className="
+                    flex min-w-0
+                    flex-col
+                    items-center
+                    justify-center
+                    px-3 py-4
+                    text-center
+                    sm:px-3 sm:py-5
+                    lg:px-4 lg:py-6
+                  "
                 >
-                  <p className="flex items-center justify-center gap-3 font-sans text-[16px] font-semibold text-obsidian xl:text-[18px]">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center text-racing">
+                  {/* Card heading (H4: 24px, weight 500, line-height 1.25) */}
+                  <h4
+                    className="
+                      flex items-center justify-center gap-2.5
+                      font-serif
+                      text-[20px]
+                      font-medium
+                      leading-[1.25]
+                      tracking-[-0.015em]
+                      text-[#171C19]
+                      sm:text-[22px]
+                      xl:text-[24px]
+                    "
+                  >
+                    <span className="grid h-9 w-9 shrink-0 place-items-center text-[#07583B]">
                       {s.icon ? (
-                        <s.icon size={SUMMARY_ICON_SIZE} strokeWidth={SUMMARY_ICON_STROKE} aria-hidden />
+                        <s.icon
+                          size={28}
+                          strokeWidth={2}
+                          aria-hidden="true"
+                        />
                       ) : (
-                        <EngineIcon className="h-[32px] w-[32px]" />
+                        <EngineIcon className="h-[30px] w-[30px]" />
                       )}
                     </span>
-                    <span>{s.title}</span>
-                  </p>
+
+                    {s.title}
+                  </h4>
 
                   {s.price ? (
-                    <p className="price-fig mx-auto mt-3 inline-flex items-center justify-center rounded-full bg-[#DCEADF] px-3.5 py-1.5 text-[16px] min-[390px]:text-[17px] sm:px-3 sm:text-[17px] xl:px-4 xl:text-[20px]">
+                    /* Pricing figure (Cormorant Garamond: 32px, weight 500, line-height 1.15) */
+                    <p
+                      className="
+                        mx-auto mt-3
+                        inline-flex
+                        items-center justify-center
+                        whitespace-nowrap
+                        rounded-full
+                        bg-[#E0EEE5]
+                        px-4 py-1.5
+                        font-serif
+                        text-[22px]
+                        font-medium
+                        leading-[1.15]
+                        tabular-nums
+                        text-[#07583B]
+                        shadow-[0_0_20px_rgba(29,142,84,0.13)]
+                        sm:text-[26px]
+                        xl:px-5 xl:text-[32px]
+                      "
+                    >
                       {s.price}
                     </p>
                   ) : (
+                    /* CTA button (Montserrat: 15px, weight 500, line-height 1.40) */
                     <a
                       href="#quote"
-                      className="mx-auto mt-3 inline-flex min-h-[38px] items-center gap-1 rounded-full border border-racing bg-white-arch px-4 font-serif text-[14.5px] font-medium italic text-racing transition-colors duration-200 hover:bg-racing hover:text-white-arch sm:text-[15px]"
+                      className="
+                        mx-auto mt-3
+                        inline-flex min-h-[45px]
+                        items-center justify-center gap-1.5
+                        whitespace-nowrap
+                        rounded-full
+                        border-[1.5px] border-[#07583B]
+                        bg-white/90
+                        px-4
+                        font-sans
+                        text-[15px]
+                        font-medium
+                        leading-[1.4]
+                        text-[#07583B]
+                        transition-all duration-300
+                        hover:bg-[#07583B]
+                        hover:text-white
+                        xl:px-5
+                      "
                     >
-                      <span>Request Current Price</span>
-                      <ArrowUpRight size={14} strokeWidth={2} aria-hidden />
+                      Request Current Price
+                      <ArrowUpRight size={15} strokeWidth={2.2} />
                     </a>
                   )}
 
-                  <p className="note mt-2.5 text-graphite">{s.note}</p>
+                  {/* Card description (Montserrat: 14px, weight 400, line-height 1.60) */}
+                  <p className="mt-2.5 font-sans text-[14px] font-normal leading-[1.6] text-[#454D48]">
+                    {s.note}
+                  </p>
                 </li>
               ))}
             </ul>
           </div>
 
-          <HexEngine />
+          {/* HEXAGON ENGINE — MOBILE / TABLET */}
+          <EngineHexagon mobile />
         </div>
 
-        {/* APPLICATION PRICING TABLE */}
-        <div className="mt-6 min-w-0 overflow-hidden rounded-[18px] border border-white/70 bg-white/85 shadow-[0_12px_30px_rgba(10,56,33,0.07)] backdrop-blur-md lg:mt-7">
+        {/* ================================================
+            PRICING TABLE
+        ================================================ */}
+        <div
+          className="
+            relative z-10
+            mt-6
+            min-w-0
+            overflow-hidden
+            rounded-[22px]
+            border border-white/90
+            bg-white/90
+            shadow-[0_14px_38px_rgba(10,56,33,0.11)]
+            backdrop-blur-xl
+            lg:mt-5
+          "
+        >
           <table className="w-full border-collapse text-left max-sm:block">
             <caption className="sr-only">
-              Land Rover Defender engine rebuild and supply and fit starting prices by application
+              Land Rover Defender engine rebuild and supply and fit starting
+              prices by application
             </caption>
+
+            {/* Table headings (Montserrat: 15px, weight 500, line-height 1.40) */}
             <thead className="max-sm:sr-only">
-              <tr className="bg-[linear-gradient(90deg,#0A3821_0%,#14573A_100%)] text-white-arch">
+              <tr className="bg-gradient-to-r from-[#063C29] via-[#07583B] to-[#06432F] text-white">
                 <th
                   scope="col"
-                  className="w-[36%] px-4 py-3.5 font-sans text-[14.5px] font-medium tracking-wide sm:px-6 sm:text-[15.5px]"
+                  className="w-[41%] px-4 py-4 font-sans text-[15px] font-medium leading-[1.4] tracking-[-0.01em] sm:px-8"
                 >
                   <span className="flex items-center gap-3">
-                    <Car size={HEADER_ICON_SIZE + 2} strokeWidth={HEADER_ICON_STROKE} aria-hidden className="shrink-0" />
+                    <Car size={24} strokeWidth={2} />
                     Application
                   </span>
                 </th>
+
                 <th
                   scope="col"
-                  className="w-[16%] border-l border-white/15 px-2 py-3.5 text-center font-sans text-[14.5px] font-medium tracking-wide sm:text-[15.5px]"
+                  className="w-[14%] border-l border-white/15 px-2 py-4 text-center font-sans text-[15px] font-medium leading-[1.4] tracking-[-0.01em]"
                 >
                   <span className="inline-flex items-center gap-2">
-                    <CalendarDays size={HEADER_ICON_SIZE} strokeWidth={HEADER_ICON_STROKE} aria-hidden className="shrink-0" />
+                    <CalendarDays size={20} />
                     Years
                   </span>
                 </th>
+
                 <th
                   scope="col"
-                  className="w-[24%] border-l border-white/15 px-3 py-3.5 text-center font-sans text-[14.5px] font-medium tracking-wide sm:text-[15.5px]"
+                  className="w-[22.5%] border-l border-white/15 px-3 py-4 text-center font-sans text-[15px] font-medium leading-[1.4] tracking-[-0.01em]"
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <Wrench size={HEADER_ICON_SIZE} strokeWidth={HEADER_ICON_STROKE} aria-hidden className="shrink-0" />
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <Wrench size={20} />
                     Rebuild from
                   </span>
                 </th>
+
                 <th
                   scope="col"
-                  className="w-[24%] border-l border-white/15 px-3 py-3.5 text-center font-sans text-[14.5px] font-medium tracking-wide sm:text-[15.5px]"
+                  className="w-[22.5%] border-l border-white/15 px-3 py-4 text-center font-sans text-[15px] font-medium leading-[1.4] tracking-[-0.01em]"
                 >
-                  <span className="inline-flex items-center gap-2">
-                    <Layers size={HEADER_ICON_SIZE} strokeWidth={HEADER_ICON_STROKE} aria-hidden className="shrink-0" />
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <Layers size={20} />
                     Supply &amp; Fit from
                   </span>
                 </th>
               </tr>
             </thead>
 
+            {/* Table content (Montserrat: 14px, weight 400, line-height 1.60) */}
             <tbody className="max-sm:block">
               {ROWS.map((r) => (
                 <tr
                   key={r.app}
-                  className="border-t border-frost/70 first:border-t-0 max-sm:grid max-sm:min-w-0 max-sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] max-sm:gap-x-2.5 max-sm:gap-y-2.5 max-sm:p-3.5 min-[390px]:max-sm:gap-x-3 max-sm:[&:not(:first-child)]:border-t"
+                  className="
+                    border-t border-[#DDE4DF]/90
+                    first:border-t-0
+                    max-sm:grid
+                    max-sm:min-w-0
+                    max-sm:grid-cols-2
+                    max-sm:gap-x-3
+                    max-sm:gap-y-2.5
+                    max-sm:p-3.5
+                    max-sm:[&:not(:first-child)]:border-t
+                    lg:h-[68px]
+                  "
                 >
                   <th
                     scope="row"
-                    className="min-w-0 px-4 py-3 align-middle sm:px-6 sm:py-3.5 max-sm:col-span-2 max-sm:p-0"
+                    className="
+                      min-w-0
+                      px-4 py-3
+                      align-middle
+                      sm:px-8 sm:py-3.5
+                      max-sm:col-span-2
+                      max-sm:p-0
+                    "
                   >
-                    <span className="flex items-start gap-2.5 sm:gap-3">
+                    <span className="flex items-start gap-3">
                       <span
-                        aria-hidden
-                        className="mt-[6px] h-3 w-2.5 shrink-0 bg-racing"
-                        style={{ clipPath: "polygon(0 0,100% 50%,0 100%)" }}
+                        aria-hidden="true"
+                        className="mt-[6px] h-3 w-2.5 shrink-0 bg-[#16845B]"
+                        style={{
+                          clipPath: "polygon(0 0,100% 50%,0 100%)",
+                        }}
                       />
-                      <span className="min-w-0 font-sans text-[15px] font-semibold leading-[1.35] text-obsidian sm:text-[16px]">
+
+                      <span
+                        className="
+                          min-w-0
+                          font-sans
+                          text-[14px]
+                          font-normal
+                          leading-[1.6]
+                          tracking-[-0.01em]
+                          text-[#171C19]
+                        "
+                      >
                         {r.app}
+
                         {r.sub && (
-                          <span className="mt-0.5 block font-sans text-[13px] font-normal text-graphite sm:text-[13.5px]">
+                          <span className="mt-0.5 block font-sans text-[14px] font-normal leading-[1.6] tracking-normal text-[#555D59]">
                             {r.sub}
                           </span>
                         )}
@@ -328,16 +642,40 @@ export default function PricesSection() {
 
                   <td
                     data-label="Years"
-                    className="min-w-0 border-l border-frost px-2 py-3 text-center align-middle font-sans text-[14.5px] tabular-nums text-graphite sm:whitespace-nowrap sm:text-[15.5px] max-sm:col-span-2 max-sm:border-l-0 max-sm:p-0 max-sm:text-left max-sm:text-[13.5px] max-sm:before:mr-2 max-sm:before:text-[12px] max-sm:before:font-medium max-sm:before:text-racing/80 max-sm:before:content-[attr(data-label)_':']"
+                    className="
+                      min-w-0
+                      border-l border-[#DDE4DF]
+                      px-2 py-3
+                      text-center align-middle
+                      font-sans text-[14px]
+                      font-normal
+                      leading-[1.6]
+                      tabular-nums text-[#454D48]
+                      sm:whitespace-nowrap
+                      max-sm:col-span-2
+                      max-sm:border-l-0
+                      max-sm:p-0
+                      max-sm:text-left
+                      max-sm:before:mr-2
+                      max-sm:before:font-medium
+                      max-sm:before:text-[#07583B]
+                      max-sm:before:content-[attr(data-label)_':']
+                    "
                   >
                     {r.years}
                   </td>
 
-                  <td data-label="Rebuild from" className={PRICE_CELL}>
+                  <td
+                    data-label="Rebuild from"
+                    className={PRICE_CELL}
+                  >
                     {r.rebuild}
                   </td>
 
-                  <td data-label="Supply & Fit from" className={PRICE_CELL}>
+                  <td
+                    data-label="Supply & Fit from"
+                    className={PRICE_CELL}
+                  >
                     {r.supply}
                   </td>
                 </tr>
@@ -346,16 +684,51 @@ export default function PricesSection() {
           </table>
         </div>
 
-        {/* NOTES BENEATH THE TABLE */}
-        <div className="mt-5 grid min-w-0 items-center gap-4 lg:mt-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] lg:gap-0">
-          <div className="flex min-w-0 items-start gap-3 font-sans text-[13px] leading-[1.5] text-graphite sm:items-center sm:gap-4 sm:text-[13.5px] lg:pr-6">
+        {/* ================================================
+            BOTTOM INFORMATION (Notes and disclaimers: 13px, weight 400, line-height 1.50)
+        ================================================ */}
+        <div
+          className="
+            relative z-10
+            mt-6
+            grid min-w-0
+            items-center
+            gap-4
+            lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]
+            lg:gap-0
+          "
+        >
+          {/* REGISTRATION NOTE */}
+          <div
+            className="
+              flex min-w-0
+              items-start
+              gap-3
+              font-sans
+              text-[13px]
+              font-normal
+              leading-[1.5]
+              text-[#454D48]
+              sm:items-center sm:gap-4
+              lg:pr-6
+            "
+          >
             <span
-              aria-hidden
-              className="mt-0.5 grid h-9 w-9 shrink-0 place-items-center rounded-full border-2 border-racing text-racing sm:mt-0 sm:h-10 sm:w-10"
+              aria-hidden="true"
+              className="
+                mt-0.5
+                grid h-10 w-10
+                shrink-0 place-items-center
+                rounded-full
+                border-2 border-[#07583B]
+                text-[#07583B]
+                sm:mt-0 sm:h-11 sm:w-11
+              "
             >
-              <Info size={20} strokeWidth={2.1} className="sm:h-[22px] sm:w-[22px]" />
+              <Info size={22} strokeWidth={2.1} />
             </span>
-            <p className="min-w-0 border-l border-racing/25 pl-3 sm:pl-4">
+
+            <p className="min-w-0 border-l border-[#07583B]/25 pl-3 sm:pl-4">
               {REGISTRATION_NOTE.map((line) => (
                 <span key={line} className="block">
                   {line}
@@ -364,14 +737,56 @@ export default function PricesSection() {
             </p>
           </div>
 
-          <div className="min-w-0 lg:border-l lg:border-racing/20 lg:pl-6">
-            <div className="flex flex-col gap-2.5 rounded-[20px] border border-white/70 bg-white/60 p-2.5 font-sans text-[13px] leading-[1.5] text-graphite shadow-[0_8px_22px_rgba(10,56,33,0.07)] backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:rounded-full sm:p-1.5 sm:pr-5">
+          {/* PRICE NOTE */}
+          <div className="min-w-0 lg:border-l lg:border-[#07583B]/20 lg:pl-6">
+            <div
+              className="
+                flex flex-col
+                gap-2.5
+                rounded-[20px]
+                border border-white/90
+                bg-white/75
+                p-2.5
+                font-sans
+                text-[13px]
+                font-normal
+                leading-[1.5]
+                text-[#454D48]
+                shadow-[0_8px_22px_rgba(10,56,33,0.09)]
+                backdrop-blur-md
+                sm:flex-row
+                sm:items-center
+                sm:gap-4
+                sm:rounded-full
+                sm:p-1.5
+                sm:pr-6
+              "
+            >
               <span
-                className="inline-flex shrink-0 items-center justify-center self-start bg-gradient-to-b from-highlight to-racing px-6 py-2 font-serif text-[16px] font-medium italic text-white-arch sm:self-auto"
-                style={{ clipPath: SLANT_BADGE }}
+                className="
+                  inline-flex shrink-0
+                  items-center justify-center
+                  self-start
+                  bg-gradient-to-b
+                  from-[#16845B]
+                  to-[#063C29]
+                  px-7 py-2.5
+                  font-serif
+                  text-[19px]
+                  font-medium
+                  italic
+                  leading-[1.25]
+                  text-white
+                  shadow-[0_6px_14px_rgba(10,56,33,0.22)]
+                  sm:self-auto
+                "
+                style={{
+                  clipPath: SLANT_BADGE,
+                }}
               >
                 Price note:
               </span>
+
               <p>{PRICE_NOTE}</p>
             </div>
           </div>

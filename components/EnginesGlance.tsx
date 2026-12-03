@@ -10,9 +10,20 @@ import { ENGINES, gbp, type EngineEntry } from "@/lib/engines";
 import { useScrollReveal } from "@/lib/useScrollReveal";
 
 /** Same wrapper as Header.tsx and Hero.tsx. */
-const WRAP = "mx-auto w-full max-w-[1500px] px-3.5 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
+const WRAP = "container-page";
 
 const SLANT = "polygon(34% 0,100% 0,66% 100%,0 100%)";
+
+/**
+ * Light overlay (Architectural White #F8F4F1). Strongest behind the left-hand text, fading out
+ * to the right so the background image stays visible instead of looking washed out.
+ */
+const DEFAULT_OVERLAY =
+  "bg-[linear-gradient(90deg,rgba(248,244,241,0.5)_0%,rgba(248,244,241,0.18)_55%,rgba(248,244,241,0.04)_100%)]";
+
+/** Very light overlay for the engine-code directory background (sectionone.png is already pale and calm). */
+const DIRECTORY_OVERLAY =
+  "bg-[linear-gradient(180deg,rgba(248,244,241,0.2)_0%,rgba(248,244,241,0.05)_50%,rgba(248,244,241,0.15)_100%)]";
 
 const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
@@ -93,6 +104,8 @@ const INFO = [
 /**
  * Defender showcase displayed directly on the section background (no card or container).
  * A slanted British Racing Green strip sits behind the vehicle; the car is layered above it.
+ * The vehicle views change on a gentle timer (no arrows, dots or controls); it stays on the
+ * front view for visitors who prefer reduced motion.
  */
 function Stage() {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -145,10 +158,13 @@ function Stage() {
     }
   }, []);
 
+  // Automatic view change (skipped for reduced motion, paused while the tab is hidden)
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
     const timer = window.setInterval(() => {
-      const next = (prevIdxRef.current + 1) % SHOWCASE_VIEWS.length;
-      goToSlide(next);
+      if (document.hidden) return;
+      goToSlide((prevIdxRef.current + 1) % SHOWCASE_VIEWS.length);
     }, CYCLE_MS);
 
     return () => window.clearInterval(timer);
@@ -190,7 +206,7 @@ function Stage() {
       className="relative mx-auto w-full min-w-0 max-w-[500px] sm:max-w-[580px] lg:ml-auto lg:max-w-[650px]"
     >
       <div className="relative aspect-[16/10] w-full sm:aspect-[16/9] lg:aspect-[16/9]">
-        {/* Green strip sitting behind the vehicle (slanted, top-right, full height of the stage) */}
+        {/* Green strip sitting behind the vehicle (slanted, top-right) */}
         <div
           aria-hidden
           data-dark-band
@@ -198,24 +214,27 @@ function Stage() {
         >
           {/* soft pale offset strip */}
           <div
-            className="absolute inset-0 -translate-x-[14%] translate-y-[6%] bg-[#C9D3CB]/55"
+            className="absolute inset-0 -translate-x-[14%] translate-y-[6%] bg-layer/80"
             style={{ clipPath: SLANT }}
           />
           {/* main British Racing Green strip */}
           <div
-            className="absolute inset-0 bg-[linear-gradient(165deg,#12482E_0%,#0A3821_55%,#041A10_100%)] opacity-95"
+            className="absolute inset-0 bg-[linear-gradient(165deg,#174F31_0%,#0A3821_55%,#0E3F26_100%)] opacity-95"
             style={{ clipPath: SLANT }}
           />
         </div>
 
         {/* Badges (z-20) */}
         <div className="absolute inset-x-0 top-0 z-20 flex flex-wrap items-center justify-between gap-1.5 sm:gap-2">
-          <div className="inline-flex max-w-[48%] items-center gap-1.5 rounded-full border border-[#E5DCCD] bg-[#FFFDF9] px-2.5 py-1 font-sans text-[10.5px] font-medium text-racing shadow-[0_2px_8px_rgba(10,56,33,0.06)] sm:max-w-full sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[12px]">
+          <div className="inline-flex max-w-[48%] items-center gap-1.5 rounded-full border border-hairline bg-white px-2.5 py-1 font-sans text-[10.5px] font-medium text-racing shadow-[0_2px_8px_rgba(10,56,33,0.06)] sm:max-w-full sm:gap-2 sm:px-3 sm:py-1.5 sm:text-[12px]">
             <span aria-hidden className="h-2 w-2 shrink-0 rounded-full bg-[#1E6F4C]" />
             <span className="truncate">L316 110 Hard Top</span>
           </div>
 
-          <div className="inline-flex max-w-[48%] items-center gap-1.5 rounded-full border border-white/20 bg-[#0A3821] px-2.5 py-1 font-sans text-[10.5px] font-medium tracking-wide text-[#FAF7F2] shadow-[0_4px_12px_rgba(4,26,16,0.22)] sm:max-w-full sm:px-3 sm:py-1.5 sm:text-[12px]">
+          <div
+            className="inline-flex max-w-[48%] items-center gap-1.5 rounded-full border border-white/20 bg-racing px-2.5 py-1 font-sans text-[10.5px] font-medium tracking-wide text-white shadow-[0_4px_12px_rgba(10,56,33,0.22)] sm:max-w-full sm:px-3 sm:py-1.5 sm:text-[12px]"
+            aria-live="off"
+          >
             <span className="truncate">{currentView.angle}</span>
           </div>
         </div>
@@ -259,9 +278,9 @@ function EngineCard({ e }: { e: EngineEntry }) {
   const FuelIcon = e.fuel === "Hybrid" ? Zap : Fuel;
   return (
     <li className="relative min-w-0">
-      <div className="relative flex h-full flex-col overflow-hidden rounded-[18px] border border-[#E5DCCD] bg-[linear-gradient(155deg,#FFFDF9_0%,#F6F0E6_100%)] p-3 pt-10 shadow-[0_6px_20px_rgba(10,56,33,0.05),inset_0_1px_0_#FFFFFF] transition-colors duration-200 hover:border-racing/35 sm:p-3.5 sm:pt-10">
+      <div className="glass-frosted relative flex h-full flex-col overflow-hidden p-4 pt-10 shadow-[0_6px_20px_rgba(10,56,33,0.05)] transition-colors duration-200 hover:border-racing/35 sm:p-6 sm:pt-11">
         <span
-          className="absolute right-3 top-0 flex h-7 items-center bg-gradient-to-b from-highlight to-cta pl-5 pr-6 font-sans text-[11.5px] leading-none tracking-[0.01em] text-[#FAF7F2] shadow-[0_4px_10px_rgba(10,56,33,0.16)] sm:right-5 sm:h-8 sm:pl-8 sm:pr-9 sm:text-[13.5px]"
+          className="green-fill absolute right-3 top-0 flex h-7 items-center pl-5 pr-6 font-sans text-[11.5px] font-medium leading-none tracking-[0.01em] text-white shadow-[0_4px_10px_rgba(10,56,33,0.16)] sm:right-5 sm:h-8 sm:pl-8 sm:pr-9 sm:text-[13.5px]"
           style={{
             clipPath: "polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%)",
             borderRadius: "0 0 6px 6px",
@@ -300,10 +319,10 @@ function EngineCard({ e }: { e: EngineEntry }) {
         </div>
 
         {/* Price band: sits inside the card, "From:" inline with the price, filled arrow button */}
-        <div className="mt-2.5 flex items-center justify-between gap-2 rounded-xl bg-[#F1EADD]/80 px-2.5 py-1.5 sm:gap-3 sm:px-3.5">
+        <div className="mt-4 flex items-center justify-between gap-2 rounded-xl bg-alabaster px-3 py-2 sm:gap-3 sm:px-4">
           <p className="flex min-w-0 flex-wrap items-baseline gap-x-1.5 font-sans text-[12px] text-graphite sm:gap-x-2.5 sm:text-[13px]">
             <span>From:</span>
-            <span className="font-serif text-[16.5px] font-semibold leading-[1.15] text-racing min-[380px]:text-[18px] sm:whitespace-nowrap sm:text-[21px] xl:text-[23px]">
+            <span className="price-fig text-[20px] sm:text-[24px] xl:text-[28px]">
               {gbp(e.rebuild)} / {gbp(e.supplyFit)}
             </span>
           </p>
@@ -315,9 +334,10 @@ function EngineCard({ e }: { e: EngineEntry }) {
           </span>
         </div>
 
+        {/* Whole card links to its engine page */}
         <Link
           href={`/engines/${e.slug}`}
-          className="absolute inset-0 rounded-[18px]"
+          className="absolute inset-0 rounded-[18px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-racing"
           aria-label={`${e.name} ${e.detail}, ${e.generation} ${e.years}, code ${e.code}. Rebuild from ${gbp(e.rebuild)}, supply and fit from ${gbp(e.supplyFit)}`}
         />
       </div>
@@ -330,22 +350,38 @@ function SectionBottomStrip() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none relative inset-x-0 z-10 h-[32px] w-full overflow-hidden bg-[#FAF7F2] sm:h-[40px] lg:h-[48px]"
+      className="pointer-events-none relative inset-x-0 z-10 h-[28px] w-full overflow-hidden bg-white-arch sm:h-[32px] lg:h-[38px]"
     >
-      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="block h-full w-full" fill="none">
-        <path d="M0 36L460 92L940 78L1440 34V100H0V36Z" fill="#F2ECE1" />
-        <path d="M0 54L520 96L1020 86L1440 52V100H0V54Z" fill="#E8DFD0" />
-        <path d="M0 72L580 99L1080 93L1440 70V100H0V72Z" fill="#FAF7F2" />
+      <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="block h-full w-full" fill="none">
+        <path d="M0 54C280 18 540 84 880 48S1260 14 1440 28V110H0Z" fill="#E9E4E1" />
+        <path d="M0 72C320 42 640 94 960 64S1310 34 1440 44V110H0Z" fill="#F4F0EB" />
+        <path d="M0 86C360 62 720 102 1040 76S1320 52 1440 58V110H0Z" fill="#F8F4F1" />
+        <path d="M0 86C360 62 720 102 1040 76S1320 52 1440 58" stroke="#0A3821" strokeWidth="1.75" />
       </svg>
     </div>
   );
 }
 
 type Props = {
+  /** Fitment copy shown beneath the engine grid (above the price note). */
   fitmentNote?: string;
+  /** Background image slot (default /images/sectionbg.png). Pass "" to disable the image. */
+  backgroundSrc?: string;
+  /** Tailwind classes for the readability overlay on the background image. Pass "" to remove it. */
+  overlayClassName?: string;
+  /** Separate full-width background for the engine-code directory (cards) part. Pass "" to disable. */
+  directoryBackgroundSrc?: string;
+  /** Overlay classes for the directory background. Pass "" to remove it. */
+  directoryOverlayClassName?: string;
 };
 
-export default function EnginesGlance({ fitmentNote }: Props) {
+export default function EnginesGlance({
+  fitmentNote,
+  backgroundSrc = "/images/sectionbg.png",
+  overlayClassName = DEFAULT_OVERLAY,
+  directoryBackgroundSrc = "/images/sectionone.png",
+  directoryOverlayClassName = DIRECTORY_OVERLAY,
+}: Props) {
   const root = useRef<HTMLElement>(null);
   useScrollReveal(root);
 
@@ -354,11 +390,25 @@ export default function EnginesGlance({ fitmentNote }: Props) {
       <section
         id="engines"
         ref={root}
-        className="relative isolate overflow-x-clip bg-[linear-gradient(180deg,#FAF7F2_0%,#F6F1E7_52%,#FAF7F2_100%)] pb-3 pt-5 sm:pb-4 sm:pt-8 lg:pb-5 lg:pt-10"
+        className="arch-section relative isolate overflow-x-clip lg:!py-20"
       >
+        {/* Background image slot + readability overlay (behind everything else in the section) */}
+        {backgroundSrc && (
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
+            <Image
+              src={backgroundSrc}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+            {overlayClassName && <div className={`absolute inset-0 ${overlayClassName}`} />}
+          </div>
+        )}
+
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-24 right-[10%] -z-10 h-[420px] w-[420px] rounded-full bg-[#E8DEC8]/50 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-[10%] -z-10 h-[420px] w-[420px] rounded-full bg-layer/80 blur-3xl"
         />
 
         <svg
@@ -384,12 +434,12 @@ export default function EnginesGlance({ fitmentNote }: Props) {
                 <span aria-hidden className="h-px w-7 bg-racing sm:w-11" />
                 Two vehicles, one name
               </p>
-              <h2 className="mt-2.5 font-serif text-[28px] font-extrabold leading-[1.08] tracking-[-0.02em] text-obsidian min-[380px]:text-[30px] sm:mt-3 sm:text-[38px] xl:text-[42px] xl:leading-[1.12]">
+              <h2 className="mt-2.5 font-serif text-[28px] font-medium leading-[1.08] tracking-[-0.02em] text-obsidian min-[380px]:text-[30px] sm:mt-3 sm:text-[38px] xl:text-[42px] xl:leading-[1.12]">
                 Land Rover Defender Engines
-                <span className="block font-extrabold italic text-racing">at a Glance</span>
+                <span className="block font-medium italic text-racing">at a Glance</span>
               </h2>
               <span aria-hidden className="mt-3 block h-[2px] w-14 bg-racing sm:w-16" />
-              <p className="mt-3 max-w-[560px] font-sans text-[14.5px] leading-[1.6] text-graphite sm:text-[16px] sm:leading-[1.62] xl:text-[17px]">
+              <p className="mt-3 max-w-[560px] font-sans text-[14.5px] leading-[1.6] text-graphite sm:mt-4 sm:text-[16px] sm:leading-[1.62] xl:text-[17px]">
                 The Defender name covers two mechanically unrelated vehicles: the earlier L316 and the modern L663. Body length alone can&rsquo;t identify a replacement engine, so we match yours by build year, badge and engine number.
               </p>
             </div>
@@ -397,19 +447,19 @@ export default function EnginesGlance({ fitmentNote }: Props) {
             <Stage />
           </div>
 
-          {/* FOUR INFORMATION CARDS */}
-          <ul className="mt-3 grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-3.5 lg:-mt-2 xl:grid-cols-4 xl:gap-4">
+          {/* FOUR COMPACT INFORMATION CARDS */}
+          <ul className="mt-3 grid min-w-0 gap-3 sm:grid-cols-2 sm:gap-4 lg:-mt-2 lg:gap-6 xl:grid-cols-4">
             {INFO.map((c) => (
               <li
                 key={c.title}
-                className="flex min-w-0 items-center gap-3.5 rounded-[16px] border border-[#E2E7E3] bg-white px-4 py-4 shadow-[0_6px_18px_rgba(17,25,21,0.05)] sm:gap-4 sm:px-5"
+                className="glass-frosted flex min-w-0 items-center gap-4 px-5 py-4 sm:gap-5 sm:px-6 sm:py-6"
               >
                 <c.icon
                   {...({ size: 40, strokeWidth: 1.6 } as object)}
-                  className="h-10 w-10 shrink-0 text-[#1E7A3E] sm:h-11 sm:w-11"
+                  className="h-10 w-10 shrink-0 text-racing sm:h-11 sm:w-11"
                   aria-hidden
                 />
-                <span aria-hidden className="h-14 w-[2px] shrink-0 self-center rounded-full bg-[#1E7A3E]" />
+                <span aria-hidden className="h-14 w-[2px] shrink-0 self-center rounded-full bg-racing" />
                 <div className="min-w-0">
                   <h3 className="font-sans text-[14.5px] font-semibold leading-[1.25] text-obsidian sm:text-[15px]">
                     {c.title}
@@ -422,36 +472,60 @@ export default function EnginesGlance({ fitmentNote }: Props) {
             ))}
           </ul>
 
-          <hr className="my-7 border-[#E3D9C8] sm:my-9 lg:my-10" />
+          <hr className="my-7 border-hairline sm:my-10 lg:my-12" />
 
-          {/* ENGINE-CODE DIRECTORY */}
-          <div id="engine-directory" className="scroll-mt-24">
-            <h2 className="max-w-[1000px] font-serif text-[25px] font-extrabold leading-[1.1] tracking-[-0.02em] text-obsidian min-[380px]:text-[27px] sm:text-[34px] xl:text-[44px]">
-              Land Rover Defender Engines by Year, Generation and{" "}
-              <em className="font-extrabold italic text-racing">Engine Code</em>
-            </h2>
-            <span aria-hidden className="mt-3.5 block h-[2px] w-14 bg-racing sm:mt-4 sm:w-16" />
-            <p className="mt-3.5 font-sans text-[14.5px] leading-[1.6] text-graphite sm:mt-4 sm:text-[16px]">
-              Find your generation, year and engine code. The price column shows rebuild / supply &amp; fit starting prices.
-            </p>
-          </div>
-
-          <ul className="mt-5 grid min-w-0 gap-3 sm:mt-7 sm:gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-4 xl:gap-5">
-            {ENGINES.map((e) => (
-              <EngineCard key={e.slug} e={e} />
-            ))}
-          </ul>
-
-          {/* Fitment + price notes beneath the full grid */}
-          <div className="mt-5 space-y-2.5 sm:mt-6">
-            {fitmentNote && (
-              <p className="rounded-xl border border-[#E5DCCD] bg-[#FFFDF9]/90 px-3.5 py-3 font-sans text-[13.5px] leading-[1.5] text-graphite shadow-[0_4px_14px_rgba(10,56,33,0.04)] sm:px-5 sm:py-4 sm:text-[14px]">
-                {fitmentNote}
-              </p>
+          {/* ENGINE DIRECTORY AREA with its own full-width background (sectionone.png).
+              The image runs from just above the heading to the bottom of the section (lg: 80px padding),
+              fading in at the top so there is no hard edge. */}
+          <div className="relative">
+            {directoryBackgroundSrc && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -bottom-10 -top-6 left-1/2 -z-10 w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,transparent_0,#000_72px)] lg:-bottom-20"
+              >
+                <Image
+                  src={directoryBackgroundSrc}
+                  alt=""
+                  fill
+                  sizes="100vw"
+                  className="object-cover object-center"
+                />
+                {directoryOverlayClassName && (
+                  <div className={`absolute inset-0 ${directoryOverlayClassName}`} />
+                )}
+              </div>
             )}
-            <p className="rounded-xl border border-[#E5DCCD] border-l-4 border-l-racing bg-[#FFFDF9]/90 px-3.5 py-3 font-sans text-[13.5px] leading-[1.5] text-graphite shadow-[0_4px_14px_rgba(10,56,33,0.04)] sm:px-5 sm:py-4 sm:text-[14px]">
-              <strong className="font-medium text-racing">Price note:</strong> {PRICE_NOTE}
-            </p>
+
+            {/* ENGINE-CODE DIRECTORY: heading + description above the cards */}
+            <div id="engine-directory" className="scroll-mt-24">
+              <h2 className="max-w-[1000px] font-serif text-[25px] font-medium leading-[1.1] tracking-[-0.02em] text-obsidian min-[380px]:text-[27px] sm:text-[34px] xl:text-[44px]">
+                Land Rover Defender Engines by Year, Generation and{" "}
+                <em className="font-medium italic text-racing">Engine Code</em>
+              </h2>
+              <span aria-hidden className="mt-3.5 block h-[2px] w-14 bg-racing sm:mt-4 sm:w-16" />
+              <p className="mt-3.5 font-sans text-[14.5px] leading-[1.6] text-graphite sm:mt-4 sm:text-[16px]">
+                Find your generation, year and engine code. The price column shows rebuild / supply &amp; fit starting prices.
+              </p>
+            </div>
+
+            {/* STATIC GRID: no slider, arrows or dots. Every engine entry is shown (3 columns on desktop, wrapping into rows). */}
+            <ul className="mt-7 grid min-w-0 grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {ENGINES.map((e) => (
+                <EngineCard key={e.slug} e={e} />
+              ))}
+            </ul>
+
+            {/* Fitment + price notes beneath the full grid */}
+            <div className="mt-5 space-y-2.5 sm:mt-6">
+              {fitmentNote && (
+                <p className="glass-soft px-5 py-4 font-sans text-[13px] leading-[1.5] text-graphite sm:px-6 sm:py-5">
+                  {fitmentNote}
+                </p>
+              )}
+              <p className="glass-soft border-l-4 border-l-racing px-5 py-4 font-sans text-[13px] leading-[1.5] text-graphite sm:px-6 sm:py-5">
+                <strong className="font-medium text-racing">Price note:</strong> {PRICE_NOTE}
+              </p>
+            </div>
           </div>
         </div>
       </section>
