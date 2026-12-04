@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Info, RefreshCw, Zap } from "lucide-react";
+import SectionDivider from "./SectionDivider";
 
 const WRAP =
   "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
@@ -136,13 +137,19 @@ const L663_VARIANTS: EngineVariant[] = [
 const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
 
-function MiniEngineIcon({ className = "h-5 w-5" }: { className?: string }) {
+function MiniEngineIcon({
+  className = "h-5 w-5",
+  strokeWidth = 1.9,
+}: {
+  className?: string;
+  strokeWidth?: number;
+}) {
   return (
     <svg
       viewBox="0 0 28 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.7"
+      strokeWidth={strokeWidth}
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -154,35 +161,28 @@ function MiniEngineIcon({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-function VariantRow({
-  item,
-  highlightPricing = false,
-}: {
-  item: EngineVariant;
-  highlightPricing?: boolean;
-}) {
+function VariantRow({ item }: { item: EngineVariant }) {
   return (
-    <div className="flex flex-col justify-between gap-2 rounded-[10px] border border-[#E2EAE5] bg-white/95 px-3.5 py-2 shadow-[0_2px_8px_rgba(10,56,33,0.04)] transition-colors hover:border-[#0A3821]/45 lg:flex-row lg:items-center lg:gap-4 lg:px-4">
-      <div className="flex min-w-0 flex-wrap items-center gap-2.5 sm:gap-3">
-        <MiniEngineIcon className="h-5 w-5 shrink-0 text-[#0A3821]" />
-        <span className="inline-flex items-center rounded-[5px] border border-[#C6D4CC] bg-[#F4F8F6] px-2.5 py-1 font-sans text-[12px] font-semibold text-[#1B1C1C]">
+    <div className="flex flex-col justify-between gap-2.5 rounded-[10px] border border-[#DCE4DF] bg-white/95 px-3.5 py-2.5 shadow-[0_2px_8px_rgba(10,56,33,0.04)] transition-colors hover:border-[#0A3821]/45 sm:px-4 lg:flex-row lg:items-center lg:gap-4 lg:py-2.5">
+      <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+        <MiniEngineIcon
+          className="h-5 w-5 shrink-0 text-[#0A3821]"
+          strokeWidth={1.9}
+        />
+        <span className="inline-flex shrink-0 items-center rounded-[5px] border border-[#C5D4CB] bg-[#F3F8F5] px-2.5 py-1 font-sans text-[14px] font-medium leading-[1.4] text-[#1B1C1C]">
           {item.badge}
         </span>
-        <span className="font-sans text-[13px] text-[#3B3E3C]">{item.spec}</span>
+        <span className="min-w-0 font-sans text-[14px] font-normal leading-[1.6] text-[#2F3330]">
+          {item.spec}
+        </span>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 lg:justify-end">
-        <span className="rounded-[5px] border border-[#CBD6D0] bg-[#FAFBF9] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1B1C1C]">
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#E6ECE8] pt-2 sm:justify-start sm:gap-3 lg:justify-end lg:border-t-0 lg:pt-0">
+        <span className="shrink-0 rounded-[5px] border border-[#C5D4CB] bg-[#FAFBF9] px-2.5 py-0.5 font-mono text-[12px] font-medium leading-[1.4] text-[#1B1C1C]">
           {item.code}
         </span>
         <span className="hidden h-4 w-px bg-[#D5DDD8] lg:block" aria-hidden />
-        <span
-          className={
-            highlightPricing
-              ? "font-serif text-[14.5px] font-medium italic text-[#0A3821]"
-              : "font-sans text-[13px] font-medium text-[#1B1C1C]"
-          }
-        >
+        <span className="font-serif text-[16px] font-bold italic leading-[1.2] text-[#0A3821] sm:text-[18px]">
           {item.pricing}
         </span>
       </div>
@@ -204,44 +204,41 @@ export default function DefenderEngineCatalog() {
       : L663_VARIANTS.filter((v) => v.fuel === fuelFilter);
 
   return (
-    <div id="defender-engine-catalog" className="w-full text-[#1B1C1C]">
+    <div
+      id="defender-engine-catalog"
+      className="w-full overflow-x-clip text-[#1B1C1C]"
+    >
       {/* ================= PART 1: FULL CAR VISIBLE + MERGED TOP/BOTTOM/LEFT (bg: /images/image.png) ================= */}
       <section
         id="catalog-top-part"
         className="relative isolate overflow-hidden bg-[#F8F4F1] pb-2 pt-6 sm:pb-3 sm:pt-8"
       >
-        {/* Background image shifted down slightly so the car shows in full while top mountains merge */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-0 -z-10"
+          className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-[position:center_76%] bg-no-repeat opacity-45 sm:bg-[position:82%_76%] sm:opacity-75 lg:bg-[position:88%_76%] lg:opacity-100"
           style={{
             backgroundImage: `url('${TOP_BG_IMAGE}')`,
-            backgroundSize: "cover",
-            backgroundPosition: "86% 78%",
-            backgroundRepeat: "no-repeat",
           }}
         />
-        {/* Left & top merged fade into #F8F4F1 */}
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10"
           style={{
             background:
-              "linear-gradient(90deg, #F8F4F1 0%, rgba(248,244,241,0.88) 34%, rgba(248,244,241,0.22) 60%, rgba(248,244,241,0) 78%)",
+              "linear-gradient(90deg, rgba(248,244,241,0.96) 0%, rgba(248,244,241,0.88) 42%, rgba(248,244,241,0.34) 68%, rgba(248,244,241,0.04) 100%)",
           }}
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-16"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-14 sm:h-16"
           style={{
             background:
-              "linear-gradient(180deg, rgba(248,244,241,0.88) 0%, rgba(248,244,241,0) 100%)",
+              "linear-gradient(180deg, rgba(248,244,241,0.9) 0%, rgba(248,244,241,0) 100%)",
           }}
         />
-        {/* Bottom merged fade into Part 2 */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-20"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-16 sm:h-20"
           style={{
             background:
               "linear-gradient(180deg, rgba(248,244,241,0) 0%, rgba(248,244,241,0.96) 100%)",
@@ -249,22 +246,22 @@ export default function DefenderEngineCatalog() {
         />
 
         <div className={`${WRAP} relative z-10`}>
-          <div className="max-w-[560px]">
-            <div className="flex items-center gap-2.5">
-              <span aria-hidden className="h-[2px] w-6 bg-[#0A3821]" />
-              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1B1C1C]">
+          <div className="max-w-[600px]">
+            <div className="flex items-center gap-3">
+              <span aria-hidden className="h-[2px] w-7 bg-[#0A3821] sm:w-10" />
+              <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.22em] text-[#1B1C1C]">
                 Model &amp; Engine Catalogue
               </span>
             </div>
 
-            <h2 className="mt-2 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] sm:text-[42px]">
+            <h2 className="mt-3 font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] sm:text-[38px] lg:text-[44px]">
               Land Rover Defender Engines{" "}
-              <span className="block italic text-[#0A3821]">
+              <span className="block font-bold italic text-[#0A3821]">
                 by Badge and Variant
               </span>
             </h2>
 
-            <p className="mt-2.5 font-sans text-[13.5px] leading-[1.55] text-[#2F3330] sm:text-[14px]">
+            <p className="mt-3 font-sans text-[15px] font-normal leading-[1.6] text-[#2F3330] sm:text-[17px]">
               Pick your badge for its engine code, output, years and price. Use
               the model page to explore each badge; exact compatibility is
               confirmed by registration and engine number.
@@ -274,23 +271,23 @@ export default function DefenderEngineCatalog() {
           {/* Highlighted L316 Old Defender block inside Part 1 */}
           {filteredL316.length > 0 && (
             <div className="mt-5 rounded-[16px] border border-[#DCE4DF] bg-white/95 p-3 shadow-[0_10px_26px_rgba(10,56,33,0.06)] backdrop-blur-md sm:mt-6 sm:p-4">
-              <div className="flex flex-wrap items-center gap-3 rounded-[10px] border border-[#D4DFD8] bg-[#F4F8F6] px-3 py-1.5">
+              <div className="flex flex-col gap-2 rounded-[10px] border border-[#D4DFD8] bg-[#F4F8F6] px-3 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:py-1.5">
                 <div
-                  className="inline-flex items-center bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-4 py-1 text-white"
+                  className="inline-flex w-fit items-center bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-4 py-1 text-white"
                   style={{ clipPath: SLANT_BADGE }}
                 >
-                  <h3 className="font-serif text-[16px] font-medium italic sm:text-[17px]">
+                  <h3 className="font-serif text-[18px] font-bold italic leading-[1.2] sm:text-[20px]">
                     L316 Old Defender (2012–2016):
                   </h3>
                 </div>
-                <span className="font-sans text-[12.5px] font-medium text-[#2F3330]">
+                <span className="font-sans text-[14px] font-normal leading-[1.6] text-[#2F3330]">
                   90, 110, 130, Station Wagon, Pick-up, Hard Top, Chassis Cab
                 </span>
               </div>
 
-              <div className="mt-2 space-y-2">
+              <div className="mt-2.5 space-y-2">
                 {filteredL316.map((item) => (
-                  <VariantRow key={item.id} item={item} highlightPricing />
+                  <VariantRow key={item.id} item={item} />
                 ))}
               </div>
             </div>
@@ -302,27 +299,36 @@ export default function DefenderEngineCatalog() {
       <section
         id="catalog-bottom-part"
         className="relative isolate overflow-x-clip bg-[#F8F4F1] pb-14 pt-2 text-[#1B1C1C] sm:pb-16 sm:pt-3"
-        style={{
-          backgroundImage: `linear-gradient(180deg, rgba(248,244,241,0.94) 0%, rgba(248,244,241,0.88) 50%, rgba(248,244,241,0.95) 100%), url('${BOTTOM_BG_IMAGE}')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-        }}
       >
+        <img
+          src={BOTTOM_BG_IMAGE}
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10 h-full w-full object-cover object-center opacity-85"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(248,244,241,0.84) 0%, rgba(248,244,241,0.72) 50%, rgba(248,244,241,0.86) 100%)",
+          }}
+        />
+
         <div className={`${WRAP} relative z-10 space-y-6`}>
           {/* L663 TABLE BLOCK */}
           <div className="rounded-[16px] border border-[#DCE4DF] bg-white/95 p-3.5 shadow-[0_12px_30px_rgba(10,56,33,0.06)] backdrop-blur-md sm:p-5">
-            <div className="flex flex-col justify-between gap-3 rounded-[10px] border border-[#D4DFD8] bg-[#F4F8F6] px-3 py-2 sm:flex-row sm:items-center">
-              <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-col justify-between gap-2.5 rounded-[10px] border border-[#D4DFD8] bg-[#F4F8F6] px-3 py-2 sm:gap-3 md:flex-row md:items-center">
+              <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <div
-                  className="inline-flex items-center bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-4 py-1.5 text-white"
+                  className="inline-flex w-fit items-center bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-4 py-1 text-white sm:py-1.5"
                   style={{ clipPath: SLANT_BADGE }}
                 >
-                  <h3 className="font-serif text-[16px] font-medium italic sm:text-[18px]">
+                  <h3 className="font-serif text-[18px] font-bold italic leading-[1.2] sm:text-[20px]">
                     L663 (2020–2026):
                   </h3>
                 </div>
-                <span className="font-sans text-[12.5px] font-medium text-[#2F3330]">
+                <span className="font-sans text-[14px] font-normal leading-[1.6] text-[#2F3330]">
                   90, 110, 130, Hard Top
                 </span>
               </div>
@@ -341,7 +347,7 @@ export default function DefenderEngineCatalog() {
                         type="button"
                         onClick={() => setFuelFilter(tab)}
                         aria-pressed={active}
-                        className={`rounded-full px-3 py-1 font-sans text-[11.5px] font-medium transition-colors ${
+                        className={`rounded-full px-3.5 py-1.5 font-sans text-[12px] font-medium leading-[1.4] transition-colors sm:py-1 ${
                           active
                             ? "bg-[#0A3821] text-white shadow-xs"
                             : "border border-[#C9D6CE] bg-white text-[#1B1C1C] hover:border-[#0A3821]"
@@ -361,7 +367,7 @@ export default function DefenderEngineCatalog() {
                   <VariantRow key={item.id} item={item} />
                 ))
               ) : (
-                <p className="rounded-[10px] border border-[#E6ECE8] bg-white/90 px-4 py-4 text-center font-sans text-[13px] text-[#3B3E3C]">
+                <p className="rounded-[10px] border border-[#E6ECE8] bg-white/90 px-4 py-4 text-center font-sans text-[14px] font-normal leading-[1.6] text-[#3B3E3C]">
                   No L663 variants match the selected filter.
                 </p>
               )}
@@ -370,14 +376,15 @@ export default function DefenderEngineCatalog() {
             {/* Price Note Bar */}
             <div className="mt-4 flex items-start gap-3 rounded-[10px] border border-[#DCE4DF] bg-[#FAFBF9] px-4 py-3 sm:items-center">
               <Info
-                size={18}
+                size={20}
+                strokeWidth={2}
                 className="mt-0.5 shrink-0 text-[#0A3821] sm:mt-0"
                 aria-hidden
               />
-              <p className="font-sans text-[12px] leading-[1.5] text-[#3B3E3C]">
-                <strong className="font-semibold italic text-[#0A3821]">
+              <p className="font-sans text-[13px] font-normal leading-[1.5] text-[#3B3E3C]">
+                <span className="font-serif text-[16px] font-bold italic text-[#0A3821]">
                   Price note:{" "}
-                </strong>
+                </span>
                 {PRICE_NOTE}
               </p>
             </div>
@@ -385,46 +392,55 @@ export default function DefenderEngineCatalog() {
 
           {/* Technical Buying Advisory Section */}
           <div className="pt-4 sm:pt-6">
-            <div className="flex items-center gap-2.5">
-              <span aria-hidden className="h-[2px] w-6 bg-[#0A3821]" />
-              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0A3821]">
+            <div className="flex items-center gap-3">
+              <span aria-hidden className="h-[2px] w-7 bg-[#0A3821] sm:w-10" />
+              <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.22em] text-[#0A3821]">
                 Technical Buying Advisory
               </span>
             </div>
 
-            <h3 className="mt-2 font-serif text-[30px] font-medium leading-[1.15] text-[#1B1C1C] sm:text-[38px]">
+            <h3 className="mt-3 font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] sm:text-[38px] lg:text-[44px]">
               Defender Engine Notes:{" "}
-              <span className="block italic text-[#0A3821]">
+              <span className="block font-bold italic text-[#0A3821]">
                 What to Know Before You Order
               </span>
             </h3>
 
-            {/* Top Row: 2 Cards */}
-            <div className="mt-5 grid gap-4 md:grid-cols-2">
-              <div className="flex items-center gap-4 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:p-5">
-                <MiniEngineIcon className="h-9 w-9 shrink-0 text-[#0A3821]" />
-                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
-                <div>
-                  <h4 className="font-serif text-[19px] font-semibold text-[#1B1C1C]">
+            {/* Top Row: 2 Cards with Larger Bold Icons */}
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="flex items-start gap-4 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:items-center sm:p-5">
+                <MiniEngineIcon
+                  className="mt-0.5 h-11 w-11 shrink-0 text-[#0A3821] sm:mt-0 sm:h-12 sm:w-12"
+                  strokeWidth={2.25}
+                />
+                <span
+                  className="h-11 w-px shrink-0 bg-[#DCE4DF] sm:h-12"
+                  aria-hidden
+                />
+                <div className="min-w-0">
+                  <h4 className="font-serif text-[20px] font-medium leading-[1.25] text-[#1B1C1C] sm:text-[24px]">
                     Same badge, different engine
                   </h4>
-                  <p className="mt-1 font-sans text-[13px] leading-[1.55] text-[#3B3E3C]">
+                  <p className="mt-1.5 font-sans text-[14px] font-normal leading-[1.6] text-[#3B3E3C]">
                     A D200 can be a 2.0 four-cylinder (2020–2022) or a 3.0
                     six-cylinder (2021 onward).
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:p-5">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[7px] border-[1.75px] border-[#0A3821] font-sans text-[13px] font-bold text-[#0A3821]">
+              <div className="flex items-start gap-4 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:items-center sm:p-5">
+                <span className="mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-[8px] border-[2.25px] border-[#0A3821] bg-[#F4F8F6] font-sans text-[15px] font-medium text-[#0A3821] sm:mt-0 sm:h-12 sm:w-12 sm:text-[16px]">
                   V8
                 </span>
-                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
-                <div>
-                  <h4 className="font-serif text-[19px] font-semibold text-[#1B1C1C]">
+                <span
+                  className="h-11 w-px shrink-0 bg-[#DCE4DF] sm:h-12"
+                  aria-hidden
+                />
+                <div className="min-w-0">
+                  <h4 className="font-serif text-[20px] font-medium leading-[1.25] text-[#1B1C1C] sm:text-[24px]">
                     The V8 arrived in 2021
                   </h4>
-                  <p className="mt-1 font-sans text-[13px] leading-[1.55] text-[#3B3E3C]">
+                  <p className="mt-1.5 font-sans text-[14px] font-normal leading-[1.6] text-[#3B3E3C]">
                     The 5.0 supercharged V8 was not in the original 2020
                     line-up. The Octa uses a different, BMW-sourced 4.4 V8.
                   </p>
@@ -432,54 +448,66 @@ export default function DefenderEngineCatalog() {
               </div>
             </div>
 
-            {/* Bottom Row: 3 Cards */}
-            <div className="mt-4 grid gap-4 md:grid-cols-3">
-              <div className="flex items-center gap-3.5 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)]">
+            {/* Bottom Row: 3 Cards with Larger Bold Icons */}
+            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+              <div className="flex items-start gap-4 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:items-center sm:p-5">
                 <RefreshCw
-                  size={28}
-                  strokeWidth={1.75}
-                  className="shrink-0 text-[#0A3821]"
+                  size={42}
+                  strokeWidth={2.25}
+                  className="mt-0.5 h-11 w-11 shrink-0 text-[#0A3821] sm:mt-0"
                   aria-hidden
                 />
-                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
-                <div>
-                  <h4 className="font-serif text-[18px] font-semibold text-[#1B1C1C]">
+                <span
+                  className="h-11 w-px shrink-0 bg-[#DCE4DF] sm:h-12"
+                  aria-hidden
+                />
+                <div className="min-w-0">
+                  <h4 className="font-serif text-[20px] font-medium leading-[1.25] text-[#1B1C1C] sm:text-[24px]">
                     D350 replaced D300
                   </h4>
-                  <p className="mt-1 font-sans text-[12.5px] leading-[1.55] text-[#3B3E3C]">
+                  <p className="mt-1.5 font-sans text-[14px] font-normal leading-[1.6] text-[#3B3E3C]">
                     In 2024, and the P300 and P400 petrols were dropped the
                     same year.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)]">
+              <div className="flex items-start gap-4 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:items-center sm:p-5">
                 <Zap
-                  size={28}
-                  strokeWidth={1.75}
-                  className="shrink-0 text-[#0A3821]"
+                  size={42}
+                  strokeWidth={2.25}
+                  className="mt-0.5 h-11 w-11 shrink-0 text-[#0A3821] sm:mt-0"
                   aria-hidden
                 />
-                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
-                <div>
-                  <h4 className="font-serif text-[18px] font-semibold text-[#1B1C1C]">
+                <span
+                  className="h-11 w-px shrink-0 bg-[#DCE4DF] sm:h-12"
+                  aria-hidden
+                />
+                <div className="min-w-0">
+                  <h4 className="font-serif text-[20px] font-medium leading-[1.25] text-[#1B1C1C] sm:text-[24px]">
                     P400e
                   </h4>
-                  <p className="mt-1 font-sans text-[12.5px] leading-[1.55] text-[#3B3E3C]">
+                  <p className="mt-1.5 font-sans text-[14px] font-normal leading-[1.6] text-[#3B3E3C]">
                     A 2.0 petrol engine plus electric motor. We work on the
                     combustion engine; high-voltage faults are separate.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3.5 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)]">
-                <MiniEngineIcon className="h-8 w-8 shrink-0 text-[#0A3821]" />
-                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
-                <div>
-                  <h4 className="font-serif text-[18px] font-semibold text-[#1B1C1C]">
+              <div className="flex items-start gap-4 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:items-center sm:p-5 md:col-span-2 lg:col-span-1">
+                <MiniEngineIcon
+                  className="mt-0.5 h-11 w-11 shrink-0 text-[#0A3821] sm:mt-0 sm:h-12 sm:w-12"
+                  strokeWidth={2.25}
+                />
+                <span
+                  className="h-11 w-px shrink-0 bg-[#DCE4DF] sm:h-12"
+                  aria-hidden
+                />
+                <div className="min-w-0">
+                  <h4 className="font-serif text-[20px] font-medium leading-[1.25] text-[#1B1C1C] sm:text-[24px]">
                     L316 and L663 share nothing mechanically
                   </h4>
-                  <p className="mt-1 font-sans text-[12.5px] leading-[1.55] text-[#3B3E3C]">
+                  <p className="mt-1.5 font-sans text-[14px] font-normal leading-[1.6] text-[#3B3E3C]">
                     Two &lsquo;110s&rsquo; can have completely unrelated
                     engines.
                   </p>
@@ -488,6 +516,8 @@ export default function DefenderEngineCatalog() {
             </div>
           </div>
         </div>
+
+        <SectionDivider position="bottom" />
       </section>
     </div>
   );
