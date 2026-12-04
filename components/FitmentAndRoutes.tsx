@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import SectionDivider from "./SectionDivider";
 import {
@@ -13,19 +15,13 @@ import {
   type LucideIcon,
 } from "lucide-react";
 
-/** Same wrapper as Header.tsx and Hero.tsx (60px margins from 1440px). */
 const WRAP = "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 
-/** Light overlay (Architectural White #F8F4F1) that keeps text readable over the background image. */
 const DEFAULT_OVERLAY =
   "bg-[linear-gradient(180deg,rgba(248,244,241,0.35)_0%,rgba(248,244,241,0.12)_50%,rgba(248,244,241,0.3)_100%)]";
 
 const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
-
-/* -------------------------------------------------------------------------- */
-/*  Content                                                                   */
-/* -------------------------------------------------------------------------- */
 
 const STEPS: { icon: LucideIcon; title: string; text: string }[] = [
   { icon: Car, title: "Enter your registration", text: "We match the generation, year and badge." },
@@ -88,7 +84,7 @@ const ROUTES: {
     values: {
       get: "A replacement engine delivered to you",
       best: "Your own garage is fitting it",
-      price: null, // rendered as the "Request Current Price & Availability" link
+      price: null,
       warranty: "Confirmed on your quotation",
     },
   },
@@ -104,16 +100,6 @@ const REBUILD_REASONS = [
 const REBUILD_CAVEAT =
   "We can’t promise a rebuild is possible until we inspect the engine, and a replacement is the right answer when the original can’t be recovered or you prefer a swap.";
 
-/* -------------------------------------------------------------------------- */
-/*  Small pieces                                                              */
-/* -------------------------------------------------------------------------- */
-
-/**
- * Embossed glass hexagons, top-right of each block (desktop only): flat-top hexagons with a soft
- * white fill, a thick rounded white rim, a faint etched inner line and a gentle shadow.
- * A large one sits upper-right with a smaller one lower-left, overlapping, as in the design.
- * `uid` keeps the gradient/filter ids unique when the decoration is used more than once.
- */
 function HexDecor({ className = "", uid }: { className?: string; uid: string }) {
   const fillId = `hx-fill-${uid}`;
   const shadowId = `hx-shadow-${uid}`;
@@ -133,8 +119,8 @@ function HexDecor({ className = "", uid }: { className?: string; uid: string }) 
   };
 
   const shapes = [
-    { cx: 66, cy: 98, r: 36 }, // smaller, lower-left
-    { cx: 148, cy: 58, r: 54 }, // larger, upper-right
+    { cx: 66, cy: 98, r: 36 },
+    { cx: 148, cy: 58, r: 54 },
   ];
 
   return (
@@ -177,10 +163,6 @@ function HexDecor({ className = "", uid }: { className?: string; uid: string }) 
   );
 }
 
-/**
- * Soft silk-fold divider between the two parts: full-width, neutral greys and whites only
- * (no green), with a white highlight edge and a faint shadow line so it reads as a raised fold.
- */
 function SilkDivider({ className = "" }: { className?: string }) {
   return (
     <div
@@ -214,7 +196,6 @@ function SilkDivider({ className = "" }: { className?: string }) {
   );
 }
 
-/** Eyebrow: Montserrat 12px / 500 / 1.4 */
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
     <p className="eyebrow flex items-center gap-3 font-sans !text-[11px] font-medium uppercase leading-[1.4] !tracking-[0.2em] text-obsidian sm:gap-4 sm:!text-[12px] sm:!tracking-[0.22em]">
@@ -234,13 +215,11 @@ function RecommendedBadge({ className = "" }: { className?: string }) {
   );
 }
 
-/** One cell value (shared by the desktop table and the phone cards). */
 function RouteValue({ route, feature }: { route: (typeof ROUTES)[number]; feature: FeatureKey }) {
   const value = route.values[feature];
 
   if (feature === "price") {
     return value ? (
-      /* Pricing figures: Cormorant Garamond 32px / 500 / 1.15 */
       <span className="font-serif text-[26px] font-medium leading-[1.15] text-racing lg:text-[32px]">
         {value}
       </span>
@@ -261,22 +240,14 @@ function RouteValue({ route, feature }: { route: (typeof ROUTES)[number]; featur
   );
 }
 
-/* -------------------------------------------------------------------------- */
-/*  Section                                                                   */
-/* -------------------------------------------------------------------------- */
-
 type Props = {
-  /** Background image slot (default /images/sectionone.png in /public). Pass "" to disable. */
   backgroundSrc?: string;
-  /** Tailwind classes for the readability overlay. Pass "" to remove it. */
   overlayClassName?: string;
 };
 
-/** H2: Cormorant Garamond 44px / 500 / 1.15 (desktop) */
 const H2 =
-  "mt-4 max-w-[900px] font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.015em] text-obsidian min-[380px]:text-[32px] sm:text-[38px] lg:text-[44px]";
+  "mt-3.5 max-w-[900px] font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.015em] text-obsidian min-[380px]:text-[32px] sm:text-[38px] lg:text-[44px]";
 
-/** Serif table heading, as in the design: Cormorant Garamond 22px / 600 / 1.25 */
 const TH_SERIF = "font-serif text-[20px] font-semibold leading-[1.25] text-obsidian lg:text-[22px]";
 
 export default function FitmentAndRoutes({
@@ -286,9 +257,8 @@ export default function FitmentAndRoutes({
   return (
     <section
       id="fitment-routes"
-      className="relative isolate overflow-x-clip bg-alabaster pb-14 pt-8 sm:pb-16 sm:pt-10 lg:pb-24 lg:pt-12"
+      className="relative isolate overflow-x-clip bg-alabaster pb-16 pt-10 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14"
     >
-      {/* Background image slot + readability overlay (behind all content) */}
       {backgroundSrc && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <Image src={backgroundSrc} alt="" fill sizes="100vw" className="object-cover object-center" />
@@ -297,9 +267,7 @@ export default function FitmentAndRoutes({
       )}
 
       <div className={`${WRAP} relative z-10`}>
-        {/* ============================================================== */}
-        {/* PART 1: EXACT FITMENT VERIFICATION (four connected steps)       */}
-        {/* ============================================================== */}
+        {/* PART 1: EXACT FITMENT VERIFICATION */}
         <div className="relative">
           <HexDecor uid="p1" className="absolute -top-4 right-[3%] h-[150px] w-[220px]" />
 
@@ -309,13 +277,10 @@ export default function FitmentAndRoutes({
             <span className="block italic text-racing">Land Rover Defender Engine</span>
           </h2>
 
-          <ol className="relative mt-7 grid min-w-0 gap-4 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-9 lg:grid-cols-4 lg:gap-6">
-            {/* vertical line (phones) */}
-            <span aria-hidden className="absolute bottom-8 left-[22px] top-8 w-px bg-racing/30 sm:hidden" />
-            {/* horizontal line through the four numbers (desktop) */}
+          <ol className="relative mt-7 grid min-w-0 gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-5">
             <span
               aria-hidden
-              className="absolute left-[12.5%] right-[12.5%] top-[26px] hidden h-px bg-racing/30 lg:block"
+              className="absolute left-[12.5%] right-[12.5%] top-[22px] hidden h-px bg-[#0A3821]/25 lg:block"
             />
 
             {STEPS.map((step, i) => {
@@ -323,34 +288,30 @@ export default function FitmentAndRoutes({
               return (
                 <li
                   key={step.title}
-                  className="relative grid min-w-0 grid-cols-[44px_minmax(0,1fr)] items-start gap-3.5 sm:flex sm:flex-col sm:gap-0"
+                  className="relative flex min-w-0 flex-col items-center"
                 >
                   <span
                     aria-hidden
-                    className="relative z-10 mt-3.5 grid h-11 w-11 place-items-center rounded-full bg-[radial-gradient(circle_at_30%_25%,#2A7A52,#174F31_55%,#0A3821)] font-serif text-[19px] font-medium leading-none text-white-arch shadow-[0_6px_14px_rgba(10,56,33,0.25)] ring-4 ring-white-arch/80 sm:mx-auto sm:mt-0 sm:h-[52px] sm:w-[52px] sm:text-[22px]"
+                    className="relative z-10 grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_30%_25%,#236B46,#12472B_58%,#082E1B)] font-serif text-[19px] font-medium leading-none text-white shadow-[0_6px_14px_rgba(8,46,27,0.28)] ring-4 ring-[#F8F4F1]"
                   >
                     0{i + 1}
                   </span>
 
-                  {/* card padding 24px */}
-                  <div className="glass-frosted relative flex h-full min-w-0 flex-col rounded-[22px] p-4 sm:mt-5 sm:p-6">
-                    {/* green top edge, inset so it follows the card curve */}
+                  <div className="relative mt-3.5 flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[20px] border border-white/80 bg-[#FAF8F5]/95 px-6 py-4 shadow-[0_12px_28px_rgba(10,56,33,0.06)] backdrop-blur-md sm:py-5">
                     <span
                       aria-hidden
-                      className="absolute inset-x-6 top-0 h-[3px] rounded-b-full bg-gradient-to-r from-highlight to-racing"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[4px] bg-[#0A3821]"
                     />
                     <Icon
-                      size={30}
-                      strokeWidth={1.4}
+                      size={34}
+                      strokeWidth={1.85}
                       aria-hidden
-                      className="shrink-0 text-racing sm:h-[38px] sm:w-[38px] xl:h-[42px] xl:w-[42px]"
+                      className="shrink-0 text-[#0A3821] sm:h-[38px] sm:w-[38px]"
                     />
-                    {/* H4 card heading: 24px / 600 / 1.25 */}
-                    <h3 className="mt-3 font-serif text-[22px] font-semibold leading-[1.25] text-obsidian sm:text-[24px]">
+                    <h3 className="mt-3 font-serif text-[23px] font-semibold leading-[1.2] text-[#1B1C1C]">
                       {step.title}
                     </h3>
-                    {/* Card description: 14px / 400 / 1.6 */}
-                    <p className="mt-2 font-sans text-[14px] font-normal leading-[1.6] text-graphite">
+                    <p className="mt-2 font-sans text-[14px] font-normal leading-[1.6] text-[#4A4C4B]">
                       {step.text}
                     </p>
                   </div>
@@ -360,11 +321,9 @@ export default function FitmentAndRoutes({
           </ol>
         </div>
 
-        <SilkDivider className="my-4 sm:my-6 lg:my-8" />
+        <SilkDivider className="mt-0 mb-4 sm:mb-6" />
 
-        {/* ============================================================== */}
-        {/* PART 2: CHOOSE YOUR SERVICE ROUTE (four-column comparison)      */}
-        {/* ============================================================== */}
+        {/* PART 2: CHOOSE YOUR SERVICE ROUTE */}
         <div className="relative">
           <HexDecor uid="p2" className="absolute -top-4 right-[3%] h-[150px] w-[220px]" />
 
@@ -374,8 +333,7 @@ export default function FitmentAndRoutes({
             <span className="block italic text-racing">Which Is Right for Your Defender?</span>
           </h2>
 
-          {/* Desktop / tablet: real four-column table */}
-          <div className="mt-7 hidden rounded-[22px] border border-frost/80 bg-white-arch/90 shadow-[0_14px_34px_rgba(27,28,28,0.07)] backdrop-blur-md md:block">
+          <div className="mt-6 hidden rounded-[22px] border border-frost/80 bg-white-arch/90 shadow-[0_14px_34px_rgba(27,28,28,0.07)] backdrop-blur-md md:block">
             <table className="w-full table-fixed border-collapse text-left">
               <caption className="sr-only">
                 Comparison of Land Rover Defender engine rebuild, supply and fit, and engine only routes
@@ -384,7 +342,7 @@ export default function FitmentAndRoutes({
                 <tr>
                   <th
                     scope="col"
-                    className={`w-[22%] px-4 pb-4 pt-8 align-bottom lg:px-7 ${TH_SERIF}`}
+                    className={`w-[22%] px-5 pb-4 pt-8 align-bottom lg:px-7 ${TH_SERIF}`}
                   >
                     Feature
                   </th>
@@ -392,7 +350,7 @@ export default function FitmentAndRoutes({
                     <th
                       key={r.id}
                       scope="col"
-                      className={`relative px-4 pb-4 pt-8 align-bottom lg:px-6 ${TH_SERIF} ${
+                      className={`relative px-5 pb-4 pt-8 align-bottom lg:px-6 ${TH_SERIF} ${
                         r.recommended
                           ? "rounded-t-[20px] border-t-[3px] border-t-racing bg-gradient-to-b from-racing/[0.12] to-racing/[0.05]"
                           : "border-l border-frost/70"
@@ -411,13 +369,12 @@ export default function FitmentAndRoutes({
                   const Icon = f.icon;
                   const last = rowIdx === FEATURES.length - 1;
                   return (
-                    /* minimum row height 64px */
                     <tr key={f.key} className="border-t border-frost/70 lg:h-16">
-                      <th scope="row" className="px-4 py-3 align-middle lg:px-7">
+                      <th scope="row" className="px-5 py-3.5 align-middle lg:px-7">
                         <span className="flex items-center gap-3 lg:gap-4">
                           <Icon
                             size={28}
-                            strokeWidth={1.4}
+                            strokeWidth={1.5}
                             aria-hidden
                             className="shrink-0 text-racing lg:h-[32px] lg:w-[32px]"
                           />
@@ -429,7 +386,7 @@ export default function FitmentAndRoutes({
                       {ROUTES.map((r) => (
                         <td
                           key={r.id}
-                          className={`px-4 py-3 align-middle lg:px-6 ${
+                          className={`px-5 py-3.5 align-middle lg:px-6 ${
                             r.recommended
                               ? `bg-racing/[0.06] ${last ? "rounded-b-[20px]" : ""}`
                               : "border-l border-frost/70"
@@ -445,23 +402,16 @@ export default function FitmentAndRoutes({
             </table>
           </div>
 
-          {/* Phones: one card per route, rebuild first and highlighted */}
-          <ul className="mt-7 grid gap-6 md:hidden">
+          <ul className="mt-6 grid gap-6 md:hidden">
             {ROUTES.map((r) => (
               <li
                 key={r.id}
-                className={`relative min-w-0 rounded-[20px] border p-4 shadow-[0_8px_22px_rgba(27,28,28,0.06)] min-[375px]:p-5 ${
+                className={`relative min-w-0 rounded-[20px] border p-5 shadow-[0_8px_22px_rgba(27,28,28,0.06)] ${
                   r.recommended ? "border-racing/40 bg-racing/[0.06] pt-7" : "border-frost bg-white-arch/90"
                 }`}
               >
                 {r.recommended && (
-                  <>
-                    <span
-                      aria-hidden
-                      className="absolute inset-x-5 top-0 h-[3px] rounded-b-full bg-gradient-to-r from-highlight to-racing"
-                    />
-                    <RecommendedBadge className="absolute left-4 top-0 -translate-y-1/2" />
-                  </>
+                  <RecommendedBadge className="absolute left-4 top-0 -translate-y-1/2" />
                 )}
                 <h3 className="font-serif text-[24px] font-semibold leading-[1.25] text-obsidian">
                   {r.name}
@@ -471,7 +421,7 @@ export default function FitmentAndRoutes({
                     const Icon = f.icon;
                     return (
                       <div key={f.key} className="flex items-start gap-3 py-3 last:pb-0">
-                        <Icon size={26} strokeWidth={1.4} aria-hidden className="mt-0.5 shrink-0 text-racing" />
+                        <Icon size={26} strokeWidth={1.5} aria-hidden className="mt-0.5 shrink-0 text-racing" />
                         <div className="min-w-0">
                           <dt className="font-serif text-[18px] font-semibold leading-[1.25] text-obsidian">
                             {f.label}
@@ -488,10 +438,8 @@ export default function FitmentAndRoutes({
             ))}
           </ul>
 
-          {/* Split rebuild advisory + caveat */}
           <div className="glass-frosted mt-6 grid min-w-0 overflow-hidden rounded-[22px] border-l-[5px] border-l-racing p-5 sm:p-6 lg:grid-cols-[minmax(0,1.55fr)_1px_minmax(0,1fr)] lg:gap-8">
             <div className="min-w-0">
-              {/* H3 subsection heading: 30px / 500 / 1.2 */}
               <h3 className="font-serif text-[24px] font-medium leading-[1.2] text-obsidian sm:text-[30px]">
                 Why rebuilding is often the better route
               </h3>
@@ -527,8 +475,7 @@ export default function FitmentAndRoutes({
             </div>
           </div>
 
-          {/* Complete price note */}
-          <div className="glass-soft mt-6 flex min-w-0 flex-col gap-3 rounded-[22px] p-4 sm:flex-row sm:items-center sm:gap-6 sm:px-7 sm:py-5">
+          <div className="glass-soft mt-6 flex min-w-0 flex-col gap-3 rounded-[22px] p-5 sm:flex-row sm:items-center sm:gap-6 sm:px-7 sm:py-5">
             <div className="flex shrink-0 items-center gap-3.5">
               <span
                 aria-hidden
@@ -541,7 +488,6 @@ export default function FitmentAndRoutes({
               </span>
             </div>
             <span aria-hidden className="hidden h-12 w-px shrink-0 bg-obsidian/20 sm:block" />
-            {/* Notes and disclaimers: Montserrat 13px / 400 / 1.5 */}
             <p className="min-w-0 font-sans text-[13px] font-normal leading-[1.5] text-graphite">
               {PRICE_NOTE}
             </p>

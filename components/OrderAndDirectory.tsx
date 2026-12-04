@@ -4,9 +4,7 @@ import { useId, useState, type FormEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 
-/** Brand palette (handover brief): Forest #063C29, Emerald #08794D, Near Black #121816 */
-const FOREST = "#063C29";
-const EMERALD = "#08794D";
+/** Brand palette: Forest #063C29, Emerald #08794D, Near Black #121816 */
 const GREEN_GRADIENT = "bg-[linear-gradient(180deg,#0C5B3A_0%,#063C29_100%)]";
 
 /** Shared wrapper (same as the other sections). */
@@ -16,13 +14,12 @@ const WRAP = "mx-auto w-full max-w-[1440px] px-3.5 sm:px-6 lg:px-10 min-[1440px]
 const MODEL_BASE = "/models";
 
 /**
- * Vehicle visual per body size. These point at the existing 110 image until the three
- * L663 renders exist. Then just change the src values, e.g. "/images/defender-90-l663.webp".
+ * Vehicle visual per body size using /images/hero-car.webp.
  */
 const VEHICLE_IMAGES: Record<"90" | "110" | "130", { src: string; width: number; height: number }> = {
-  "90": { src: "/images/def110-45.webp", width: 679, height: 451 },
-  "110": { src: "/images/def110-45.webp", width: 679, height: 451 },
-  "130": { src: "/images/def110-45.webp", width: 679, height: 451 },
+  "90": { src: "/images/hero-car.webp", width: 679, height: 451 },
+  "110": { src: "/images/hero-car.webp", width: 679, height: 451 },
+  "130": { src: "/images/hero-car.webp", width: 679, height: 451 },
 };
 
 const STEPS = [
@@ -96,66 +93,71 @@ const BODY_SIZES: {
 const modelLabel = (size: string, engine: string) => `Defender ${size} ${engine} (L663)`;
 
 /**
- * Approved section divider: shallow, smooth overlapping white silk curves with a restrained
- * British Racing Green edge that tapers to nothing as it runs left.
+ * Embossed glass hexagons (desktop only): flat-top hexagons with a soft fill,
+ * a thick rounded rim, and a gentle shadow.
  */
-function SectionDivider({ className = "" }: { className?: string }) {
-  const id = useId();
+function GlassHexes({
+  className = "",
+  viewBox,
+  shapes,
+}: {
+  className?: string;
+  viewBox: string;
+  shapes: { cx: number; cy: number; r: number }[];
+}) {
+  const uid = useId().replace(/:/g, "");
+  const fillId = `gh-fill-${uid}`;
+  const shadowId = `gh-shadow-${uid}`;
+
+  const hex = (cx: number, cy: number, r: number) => {
+    const h = r * 0.866;
+    return [
+      [cx - r / 2, cy - h],
+      [cx + r / 2, cy - h],
+      [cx + r, cy],
+      [cx + r / 2, cy + h],
+      [cx - r / 2, cy + h],
+      [cx - r, cy],
+    ]
+      .map((pt) => pt.join(","))
+      .join(" ");
+  };
+
   return (
     <svg
       aria-hidden
-      viewBox="0 0 1440 100"
-      preserveAspectRatio="none"
-      className={`pointer-events-none block h-[44px] w-full overflow-visible sm:h-[58px] lg:h-[76px] ${className}`}
+      viewBox={viewBox}
       fill="none"
+      className={`pointer-events-none absolute hidden select-none lg:block ${className}`}
     >
       <defs>
-        <filter id={`${id}-soft`} x="-5%" y="-40%" width="110%" height="200%">
-          <feDropShadow dx="0" dy="3" stdDeviation="4" floodColor={FOREST} floodOpacity="0.08" />
+        <linearGradient id={fillId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#FAF6F0" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#EFE8DE" stopOpacity="0.75" />
+        </linearGradient>
+        <filter id={shadowId} x="-30%" y="-30%" width="160%" height="170%">
+          <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#121816" floodOpacity="0.1" />
         </filter>
-        <linearGradient id={`${id}-edge`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor={FOREST} stopOpacity="0" />
-          <stop offset="68%" stopColor={FOREST} stopOpacity="0.45" />
-          <stop offset="100%" stopColor={FOREST} stopOpacity="0.95" />
-        </linearGradient>
       </defs>
-      <path
-        d="M0 50C300 18 700 78 1000 54S1340 20 1440 28C1340 44 1060 84 760 90C420 98 160 72 0 50Z"
-        fill="#FFFFFF"
-        fillOpacity="0.88"
-        filter={`url(#${id}-soft)`}
-      />
-      <path
-        d="M0 64C380 94 760 82 1100 58S1360 38 1440 40C1300 60 1000 96 700 98C380 98 120 86 0 64Z"
-        fill="#FFFFFF"
-        fillOpacity="0.65"
-        filter={`url(#${id}-soft)`}
-      />
-      <path d="M680 82C980 68 1240 42 1440 28V32C1240 48 980 75 680 82Z" fill={`url(#${id}-edge)`} />
-    </svg>
-  );
-}
-
-/** Soft embossed rounded hexagon (white, gentle shadow, faint emerald rim). */
-const HEX_PATH =
-  "M132 14 L308 14 Q329 14 340 32 L416 182 Q426 205 416 228 L340 378 Q329 396 308 396 L132 396 Q111 396 100 378 L24 228 Q14 205 24 182 L100 32 Q111 14 132 14 Z";
-
-function SoftHex({ className = "" }: { className?: string }) {
-  const id = useId();
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 440 410"
-      className={`pointer-events-none absolute hidden drop-shadow-[0_10px_14px_rgba(6,60,41,0.1)] lg:block ${className}`}
-    >
-      <defs>
-        <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stopColor="#FFFFFF" />
-          <stop offset="100%" stopColor="#E9EFEA" />
-        </linearGradient>
-      </defs>
-      <path d={HEX_PATH} fill={`url(#${id}-fill)`} stroke="#FFFFFF" strokeWidth="8" />
-      <path d={HEX_PATH} fill="none" stroke={EMERALD} strokeOpacity="0.12" strokeWidth="2" />
+      {shapes.map(({ cx, cy, r }) => (
+        <g key={`${cx}-${cy}`}>
+          <polygon
+            points={hex(cx, cy, r)}
+            fill={`url(#${fillId})`}
+            stroke="#F6F1EA"
+            strokeWidth="6"
+            strokeLinejoin="round"
+            filter={`url(#${shadowId})`}
+          />
+          <polygon
+            points={hex(cx, cy, r - 4.5)}
+            stroke="#121816"
+            strokeOpacity="0.07"
+            strokeWidth="1"
+            strokeLinejoin="round"
+          />
+        </g>
+      ))}
     </svg>
   );
 }
@@ -181,7 +183,7 @@ export default function OrderAndDirectory({
 }: {
   /** Full-section background (default /images/sectionone.png). Pass "" for none. */
   backgroundSrc?: string;
-  /** Faded mountains behind the directory heading (right side). Pass "" for none. */
+  /** Merged mountains behind the directory heading (right side). Pass "" for none. */
   mountainSrc?: string;
 }) {
   const uid = useId();
@@ -217,7 +219,7 @@ export default function OrderAndDirectory({
   return (
     <section
       id="how-to-order"
-      className="relative isolate overflow-x-clip bg-[#F7FAF8] pt-14 text-[#121816] lg:pt-20"
+      className="relative isolate overflow-x-clip bg-[#F7FAF8] pt-10 text-[#121816] sm:pt-12 lg:pt-14"
     >
       {/* Optional generated silk background */}
       {backgroundSrc && (
@@ -229,25 +231,37 @@ export default function OrderAndDirectory({
             sizes="100vw"
             className="pointer-events-none -z-10 object-cover object-center"
           />
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-white/35" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[#F7FAF8]/35" />
         </>
       )}
 
-      {/* Green corner wedge and soft hexagons (desktop only) */}
+      {/* Top-left green corner wedge (desktop only) */}
       <span
         aria-hidden
         className={`pointer-events-none absolute left-0 top-0 -z-[5] hidden h-[68px] w-[68px] lg:block ${GREEN_GRADIENT}`}
         style={{ clipPath: "polygon(0 0,100% 0,0 100%)" }}
       />
-      <SoftHex className="right-6 top-6 -z-[5] h-[96px] w-[104px]" />
-      <SoftHex className="right-[76px] top-[68px] -z-[5] h-[72px] w-[78px]" />
-      <SoftHex className="bottom-[120px] left-[3%] -z-[5] h-[92px] w-[100px]" />
+
+      {/* Embossed glass hexagons: pair top-right, single bottom-left (desktop only) */}
+      <GlassHexes
+        viewBox="0 0 170 130"
+        shapes={[
+          { cx: 62, cy: 52, r: 38 },
+          { cx: 130, cy: 88, r: 26 },
+        ]}
+        className="right-[4%] top-4 -z-[5] h-[120px] w-[156px]"
+      />
+      <GlassHexes
+        viewBox="0 0 110 100"
+        shapes={[{ cx: 55, cy: 50, r: 38 }]}
+        className="bottom-8 left-[2.5%] -z-[5] h-[88px] w-[96px]"
+      />
 
       {/* ===== TOP BAND: heading, 4-step guide | quote form ===== */}
       <div className={WRAP}>
         <div className="flex items-center gap-3">
           <span aria-hidden className="h-[2px] w-7 bg-[#063C29]" />
-          <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.22em]">
+          <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.22em] text-[#121816]">
             Simple quotation process
           </span>
           <span
@@ -256,41 +270,45 @@ export default function OrderAndDirectory({
           />
         </div>
 
-        <h2 className="mt-4 max-w-[900px] font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.01em] min-[380px]:text-[32px] sm:text-[38px] lg:text-[44px]">
+        <h2 className="mt-3 max-w-[900px] font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.01em] text-[#121816] min-[380px]:text-[32px] sm:text-[38px] lg:text-[44px]">
           How to Order a Land Rover Defender Engine
           <span className="block italic text-[#08794D]">or Book a Rebuild</span>
         </h2>
 
-        <div className="mt-7 grid min-w-0 items-start gap-10 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-12 xl:gap-16">
+        <div className="mt-7 grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-12 xl:gap-16">
           {/* Vertical four-step guide */}
-          <ol className="relative min-w-0 before:absolute before:bottom-[26px] before:left-[26px] before:top-[26px] before:w-px before:bg-[#08794D]/35 lg:pt-2">
+          <ol className="relative min-w-0 before:absolute before:bottom-[26px] before:left-[26px] before:top-[26px] before:w-px before:bg-[#08794D]/35">
             {STEPS.map((s) => (
-              <li key={s.n} className="relative flex min-w-0 gap-5 pb-7 last:pb-0 sm:gap-6">
+              <li key={s.n} className="relative flex min-w-0 gap-5 pb-6 last:pb-0 sm:gap-6">
                 <span
                   aria-hidden
-                  className="relative z-10 grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full border border-white bg-[radial-gradient(circle_at_35%_30%,#FFFFFF_0%,#E3EFE7_100%)] font-serif text-[22px] font-medium text-[#08794D] shadow-[0_6px_14px_rgba(6,60,41,0.14)]"
+                  className="relative z-10 grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full border border-[#DCEAE2] bg-[radial-gradient(circle_at_35%_30%,#F8FBF9_0%,#E3EFE7_100%)] font-serif text-[22px] font-medium text-[#08794D] shadow-[0_6px_14px_rgba(6,60,41,0.14)]"
                 >
                   {s.n}
                 </span>
                 <div className="min-w-0 pt-0.5">
-                  <h3 className="font-serif text-[24px] font-medium leading-[1.25]">{s.title}</h3>
-                  <p className="mt-1.5 max-w-[420px] font-sans text-[14px] leading-[1.6] text-[#121816]/85">{s.text}</p>
+                  <h3 className="font-serif text-[24px] font-semibold leading-[1.25] text-[#121816]">
+                    {s.title}
+                  </h3>
+                  <p className="mt-1.5 max-w-[420px] font-sans text-[14px] font-normal leading-[1.6] text-[#121816]/90">
+                    {s.text}
+                  </p>
                 </div>
               </li>
             ))}
           </ol>
 
           {/* Quote form */}
-          <div className="relative min-w-0 overflow-hidden rounded-[22px] border border-[#E6ECE8] bg-white/92 p-6 shadow-[0_18px_40px_rgba(6,60,41,0.09)] backdrop-blur-md sm:p-7">
+          <div className="relative min-w-0 overflow-hidden rounded-[22px] border border-[#E6ECE8] bg-[#FAFDFB]/95 p-6 shadow-[0_18px_40px_rgba(6,60,41,0.09)] backdrop-blur-md sm:p-7">
             <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#08794D]" />
 
             <h3 className="font-serif text-[26px] font-medium leading-[1.2] text-[#121816] sm:text-[30px]">
               Request Your Free Engine Quote
             </h3>
 
-            <form onSubmit={onSubmit} noValidate className="mt-6">
+            <form onSubmit={onSubmit} noValidate className="mt-5">
               {mode === "reg" ? (
-                <div className="flex overflow-hidden rounded-[10px] border border-[#DCE3DF] bg-white focus-within:border-[#08794D] focus-within:ring-2 focus-within:ring-[#08794D]/15">
+                <div className="flex overflow-hidden rounded-[10px] border border-[#DCE3DF] bg-[#FBFDFC] focus-within:border-[#08794D] focus-within:ring-2 focus-within:ring-[#08794D]/15">
                   <PlateBadge />
                   <label htmlFor={`${uid}-reg`} className="sr-only">
                     Vehicle registration
@@ -312,7 +330,7 @@ export default function OrderAndDirectory({
                   />
                 </div>
               ) : (
-                <div className="overflow-hidden rounded-[10px] border border-[#DCE3DF] bg-white focus-within:border-[#08794D] focus-within:ring-2 focus-within:ring-[#08794D]/15">
+                <div className="overflow-hidden rounded-[10px] border border-[#DCE3DF] bg-[#FBFDFC] focus-within:border-[#08794D] focus-within:ring-2 focus-within:ring-[#08794D]/15">
                   <label htmlFor={`${uid}-model`} className="sr-only">
                     Defender model and variant
                   </label>
@@ -350,7 +368,7 @@ export default function OrderAndDirectory({
                 {mode === "reg" ? "Or choose your model & variant" : "Or enter your registration"}
               </button>
 
-              <fieldset className="mt-6">
+              <fieldset className="mt-5">
                 <legend className="sr-only">Service</legend>
                 <div className="grid grid-cols-1 gap-2.5 min-[480px]:grid-cols-3">
                   {SERVICES.map((s) => {
@@ -361,10 +379,10 @@ export default function OrderAndDirectory({
                         type="button"
                         aria-pressed={active}
                         onClick={() => setService(s)}
-                        className={`min-h-[44px] rounded-full border px-3.5 font-sans text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08794D] ${
+                        className={`min-h-[48px] rounded-full border px-3.5 font-sans text-[14px] font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08794D] ${
                           active
-                            ? "border-[#8CC5A8]/60 bg-[#E3EFE7] text-[#063C29] shadow-[inset_0_1px_0_rgba(255,255,255,0.8)]"
-                            : "border-[#E3E9E5] bg-white text-[#121816] hover:border-[#08794D]/40"
+                            ? "border-[#8CC5A8]/60 bg-[#E3EFE7] text-[#063C29] shadow-[inset_0_1px_0_rgba(220,234,226,0.8)]"
+                            : "border-[#DCE3DF] bg-[#F7FAF8] text-[#121816] hover:border-[#08794D]/40"
                         }`}
                       >
                         {s}
@@ -381,7 +399,9 @@ export default function OrderAndDirectory({
                 Get Free Quote
               </button>
 
-              <p className="mt-4 text-center font-sans text-[12.5px] leading-[1.5] text-[#121816]/75">{REASSURANCE}</p>
+              <p className="mt-4 text-center font-sans text-[13px] font-normal leading-[1.5] text-[#121816]/80">
+                {REASSURANCE}
+              </p>
 
               <p
                 role="status"
@@ -403,21 +423,18 @@ export default function OrderAndDirectory({
         </div>
       </div>
 
-      {/* Approved layered divider between the two bands */}
-      <SectionDivider className="mb-1 mt-6 lg:mb-2 lg:mt-8" />
-
       {/* ===== BOTTOM BAND: body-size directory ===== */}
-      <div className="relative">
+      <div className="relative mt-10 pb-8 sm:mt-12 lg:mt-14 lg:pb-10">
         {mountainSrc && mountainOk && (
           <div
             aria-hidden
-            className="pointer-events-none absolute right-0 top-0 h-[170px] w-[88%] opacity-80 sm:h-[230px] sm:w-[70%] lg:h-[300px] lg:w-[58%] lg:opacity-95"
+            className="pointer-events-none absolute -top-12 right-0 z-0 h-[260px] w-full sm:-top-14 sm:h-[310px] sm:w-[86%] lg:-top-16 lg:h-[370px] lg:w-[70%] xl:w-[68%]"
             style={{
               WebkitMaskImage:
-                "linear-gradient(to left, #000 40%, transparent 100%), linear-gradient(to bottom, #000 55%, transparent 100%)",
+                "linear-gradient(to left, #000 58%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 76%, transparent 100%)",
               WebkitMaskComposite: "source-in",
               maskImage:
-                "linear-gradient(to left, #000 40%, transparent 100%), linear-gradient(to bottom, #000 55%, transparent 100%)",
+                "linear-gradient(to left, #000 58%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 18%, #000 76%, transparent 100%)",
               maskComposite: "intersect",
             }}
           >
@@ -425,18 +442,22 @@ export default function OrderAndDirectory({
               src={mountainSrc}
               alt=""
               fill
-              sizes="(min-width: 1024px) 58vw, 90vw"
+              sizes="(min-width: 1280px) 68vw, (min-width: 1024px) 70vw, 100vw"
               onError={() => setMountainOk(false)}
-              className="object-cover object-right-top"
+              className="object-cover object-[74%_24%] opacity-100"
+            />
+            <span
+              aria-hidden
+              className="absolute inset-0 bg-gradient-to-l from-transparent via-[#F7FAF8]/10 to-[#F7FAF8]/55"
             />
           </div>
         )}
 
-        <div className={`${WRAP} relative`}>
+        <div className={`${WRAP} relative z-10`}>
           <div className="relative">
             <div className="flex items-center gap-3">
               <span aria-hidden className="h-[2px] w-7 bg-[#063C29]" />
-              <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.22em]">
+              <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.22em] text-[#121816]">
                 Body-size directory
               </span>
               <span
@@ -445,11 +466,11 @@ export default function OrderAndDirectory({
               />
             </div>
 
-            <h2 className="mt-4 font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.01em] min-[380px]:text-[32px] sm:text-[38px] lg:text-[44px]">
+            <h2 className="mt-3 font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.01em] text-[#121816] min-[380px]:text-[32px] sm:text-[38px] lg:text-[44px]">
               Defender 90, 110 and 130
               <span className="block italic text-[#08794D]">by Engine</span>
             </h2>
-            <p className="mt-4 font-sans text-[17px] leading-[1.6] text-[#121816]/85">
+            <p className="mt-4 font-sans text-[17px] font-normal leading-[1.6] text-[#121816]">
               Body-size pages for the Defender L663:
             </p>
           </div>
@@ -458,7 +479,7 @@ export default function OrderAndDirectory({
             {BODY_SIZES.map((b) => (
               <li
                 key={b.size}
-                className="relative min-w-0 overflow-hidden rounded-[20px] border border-[#E6ECE8] bg-white/95 p-6 shadow-[0_14px_32px_rgba(6,60,41,0.08)] backdrop-blur-md"
+                className="relative min-w-0 overflow-hidden rounded-[20px] border border-[#E6ECE8] bg-[#FAFDFB]/95 p-6 shadow-[0_14px_32px_rgba(6,60,41,0.08)] backdrop-blur-md"
               >
                 <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#08794D]" />
 
@@ -472,7 +493,7 @@ export default function OrderAndDirectory({
                 </div>
 
                 {/* Full-bleed studio stage: silk planes + glossy floor behind a large vehicle */}
-                <div className="relative -mx-6 mt-3 aspect-[4/3] overflow-hidden">
+                <div className="relative -mx-6 mt-2 aspect-[4/3] overflow-hidden">
                   <div
                     aria-hidden
                     className="absolute inset-0 bg-[linear-gradient(180deg,#FFFFFF_0%,#F5F8F6_58%,#ECF1EE_100%)]"
@@ -492,11 +513,11 @@ export default function OrderAndDirectory({
                     width={VEHICLE_IMAGES[b.size].width}
                     height={VEHICLE_IMAGES[b.size].height}
                     sizes="(min-width: 1280px) 440px, (min-width: 768px) 34vw, 94vw"
-                    className="relative h-full w-full object-contain"
+                    className="relative h-full w-full object-contain px-6 pb-2"
                   />
                 </div>
 
-                <nav aria-label={`Defender ${b.size} engine pages`} className="mt-4">
+                <nav aria-label={`Defender ${b.size} engine pages`} className="mt-3">
                   <ul
                     className={`grid gap-2.5 ${
                       b.twoCol ? "grid-cols-1 min-[520px]:grid-cols-2 md:grid-cols-1 xl:grid-cols-2" : "grid-cols-1"
@@ -508,7 +529,7 @@ export default function OrderAndDirectory({
                         <li key={m.slug} className={odd ? "min-[520px]:col-span-2 md:col-span-1 xl:col-span-2" : ""}>
                           <Link
                             href={`${MODEL_BASE}/${m.slug}`}
-                            className="flex min-h-[44px] items-center justify-center rounded-full border border-[#DCE3DF] bg-white px-3 py-2 text-balance text-center font-sans text-[13px] font-medium leading-[1.35] text-[#121816] shadow-[0_3px_10px_rgba(6,60,41,0.06)] transition-colors hover:border-[#08794D]/50 hover:text-[#08794D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08794D]"
+                            className="flex min-h-[48px] items-center justify-center rounded-full border border-[#DCE3DF] bg-[#FAFDFB] px-2 py-2 text-balance text-center font-sans text-[12.5px] font-medium leading-[1.35] text-[#063C29] shadow-[0_3px_10px_rgba(6,60,41,0.06)] transition-colors hover:border-[#08794D]/50 hover:text-[#08794D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08794D] sm:text-[13px]"
                           >
                             {modelLabel(b.size, m.engine)}
                           </Link>
@@ -522,9 +543,6 @@ export default function OrderAndDirectory({
           </ul>
         </div>
       </div>
-
-      {/* Approved layered divider closing the section */}
-      <SectionDivider className="mt-8 lg:mt-10" />
     </section>
   );
 }

@@ -1,627 +1,494 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
-import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SectionDivider, { CurvedInlineDivider } from "./SectionDivider";
-import {
-  ArrowRight,
-  Box,
-  Car,
-  Check,
-  Coins,
-  FileText,
-  Layers,
-  RefreshCw,
-  Settings,
-  ShieldCheck,
-  Wrench,
-  type LucideIcon,
-} from "lucide-react";
+import { useState } from "react";
+import { Info, RefreshCw, Zap } from "lucide-react";
 
-/** Brand palette: British Racing Green #0A3821, Green Highlight #174F31, Obsidian #1B1C1C */
 const WRAP =
-  "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
+  "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 const SLANT_BADGE = "polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)";
-const GREEN_GRADIENT = "bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)]";
 
-/**
-- Hero image: a Defender in a bright showroom, about 1900x1000 (landscape), car on the left/centre.
-- Use "object-contain object-center" instead if the file is a cut-out of the vehicle on white.
- */
-const HERO_LAST_IMAGE = "/images/hero-car.png";
-const HERO_FIT = "object-contain object-center";
+/** Top part image: public/images/image.png */
+const TOP_BG_IMAGE = "/images/image.png";
+/** Second part background: public/images/sectionone.png */
+const BOTTOM_BG_IMAGE = "/images/sectionone.png";
 
-const ENGINE_ONLY_POINTS: {
-  icon: "tools" | "coins" | LucideIcon;
-  label: string;
-  text: string;
-}[] = [
+type FuelFilter = "All" | "Diesel" | "Petrol" | "V8 & Octa";
+
+type EngineVariant = {
+  id: string;
+  badge: string;
+  spec: string;
+  code: string;
+  pricing: string;
+  fuel: Exclude<FuelFilter, "All">;
+};
+
+const L316_VARIANTS: EngineVariant[] = [
   {
-    icon: "tools",
-    label: "Your garage fits it:",
-    text: "we source the engine and deliver it in the UK.",
-  },
-  {
-    icon: "coins",
-    label: "Price:",
-    text: "Request Current Price & Availability. We don't publish engine-only prices because market availability changes them.",
-  },
-  {
-    icon: FileText,
-    label: "Send us:",
-    text: "your registration, VIN or engine number if you have it, and whether you want used or reconditioned.",
-  },
-  {
-    icon: Box,
-    label: "Availability:",
-    text: "engines are sourced to order and confirmed on your quote. We never show a fixed price or an in-stock claim.",
-  },
-  {
-    icon: ShieldCheck,
-    label: "Warranty:",
-    text: "confirmed on the quotation.",
+    id: "l316-22-tdci",
+    badge: "2.2 TDCi Puma",
+    spec: "Diesel · 122 PS · 2012–2016",
+    code: "22DT",
+    pricing: "Rebuild from £4,794 · Supply & fit from £5,340",
+    fuel: "Diesel",
   },
 ];
 
-const ENGINE_TYPES: {
-  icon: "used" | "reconditioned" | "rebuilt";
-  title: string;
-  text: string;
-}[] = [
+const L663_VARIANTS: EngineVariant[] = [
   {
-    icon: "used",
-    title: "Used:",
-    text: "an engine from a donor vehicle. Mileage, condition and history vary by source.",
+    id: "d200-20",
+    badge: "D200 (2.0 diesel)",
+    spec: "Diesel · 200 PS · 2020–2022",
+    code: "204DTA",
+    pricing: "Rebuild from £5,994 · Supply & fit from £6,660",
+    fuel: "Diesel",
   },
   {
-    icon: "reconditioned",
-    title: "Reconditioned:",
-    text: "an engine stripped, inspected and refreshed with replacement wear parts.",
+    id: "d240-20",
+    badge: "D240 (2.0 diesel)",
+    spec: "Diesel · 240 PS · 2020–2022",
+    code: "204DTA",
+    pricing: "Rebuild from £5,994 · Supply & fit from £6,660",
+    fuel: "Diesel",
   },
   {
-    icon: "rebuilt",
-    title: "Rebuilt (your own engine):",
-    text: "your original engine, stripped and rebuilt with damaged parts replaced.",
+    id: "d200-30",
+    badge: "D200 (3.0 I6 diesel)",
+    spec: "Diesel mild hybrid · 200 PS · 2021–2024",
+    code: "DT306",
+    pricing: "Rebuild from £5,994 · Supply & fit from £6,660",
+    fuel: "Diesel",
+  },
+  {
+    id: "d250",
+    badge: "D250",
+    spec: "Diesel mild hybrid · 249 PS · 2021–2026",
+    code: "DT306",
+    pricing: "Rebuild from £5,994 · Supply & fit from £6,660",
+    fuel: "Diesel",
+  },
+  {
+    id: "d300",
+    badge: "D300",
+    spec: "Diesel mild hybrid · 300 PS · 2021–2024",
+    code: "DT306",
+    pricing: "Rebuild from £5,994 · Supply & fit from £6,660",
+    fuel: "Diesel",
+  },
+  {
+    id: "d350",
+    badge: "D350",
+    spec: "Diesel mild hybrid · 350 PS · 2024–2026",
+    code: "DT306",
+    pricing: "Rebuild from £5,994 · Supply & fit from £6,660",
+    fuel: "Diesel",
+  },
+  {
+    id: "p300",
+    badge: "P300",
+    spec: "Petrol · 300 PS · 2020–2024",
+    code: "PT204",
+    pricing: "Rebuild from £5,994 · Supply & fit from £6,660",
+    fuel: "Petrol",
+  },
+  {
+    id: "p400",
+    badge: "P400",
+    spec: "Petrol mild hybrid · 400 PS · 2020–2024",
+    code: "PT306",
+    pricing: "Rebuild from £5,994 · Supply & fit from £6,660",
+    fuel: "Petrol",
+  },
+  {
+    id: "p400e",
+    badge: "P400e",
+    spec: "Petrol plug-in hybrid · 404 PS (combined system output) · 2021–2025",
+    code: "PT204",
+    pricing: "Rebuild from £5,994 · Supply & fit from £6,660",
+    fuel: "Petrol",
+  },
+  {
+    id: "p525",
+    badge: "P525 (5.0 V8)",
+    spec: "Petrol · 525 PS · 2021–2024",
+    code: "508PS",
+    pricing: "Rebuild from £8,394 · Supply & fit from £9,300",
+    fuel: "V8 & Octa",
+  },
+  {
+    id: "p425",
+    badge: "P425 (5.0 V8)",
+    spec: "Petrol · 425 PS · 2024–2026",
+    code: "508PS",
+    pricing: "Rebuild from £8,394 · Supply & fit from £9,300",
+    fuel: "V8 & Octa",
+  },
+  {
+    id: "octa-p635",
+    badge: "Octa P635",
+    spec: "Petrol mild hybrid · 635 PS · 2024–2026",
+    code: "BMW V8",
+    pricing: "Rebuild from £9,600 · Supply & fit from £10,300",
+    fuel: "V8 & Octa",
   },
 ];
 
-const BOTTOM_CONFIRMATION =
-  "We confirm the exact type, history, what is included and the warranty on your quote before you agree.";
+const PRICE_NOTE =
+  "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
 
-/** Plain outline icons for the left rows (no hexagon, as in the design). */
-function LeftRowIcon({ icon }: { icon: "tools" | "coins" | LucideIcon }) {
-  const cls = "text-[#0A3821]";
-  if (icon === "tools") {
-    return (
-      <span className="relative grid h-8 w-8 place-items-center text-[#0A3821]">
-        <Wrench size={23} strokeWidth={1.8} className="-rotate-45" aria-hidden />
-        <Wrench
-          size={23}
-          strokeWidth={1.8}
-          className="absolute rotate-45"
-          aria-hidden
-        />
-      </span>
-    );
-  }
-  if (icon === "coins") {
-    return <Coins size={26} strokeWidth={1.7} className={cls} aria-hidden />;
-  }
-  const Icon = icon;
-  return <Icon size={26} strokeWidth={1.7} className={cls} aria-hidden />;
-}
-
-/** Outline engine glyph (same drawing as the Engines section). */
-function EngineSvg({ className = "" }: { className?: string }) {
+function MiniEngineIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 48 48"
+      viewBox="0 0 28 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.8"
+      strokeWidth="1.7"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
       className={className}
     >
-      <path d="M6 20v10M10 22h4v-6h6v-4h10v4h4v4h4v-3h4v14h-4v-3h-4v6H18l-4-4v-4h-4" />
-      <path d="M18 12V9h8v3M24 24v8M20 28h8" />
+      <path d="M3 10v5M5.5 11H8V8h3V6h6v2h2.5v2H22V8.5h3v7h-3V14h-2.5v3H11l-2.5-2.5V12H5.5" />
+      <path d="M10.5 6V4.5H14V6M14 12v4" />
     </svg>
   );
 }
 
-function EngineTypeGlyph({ kind }: { kind: "used" | "reconditioned" | "rebuilt" }) {
-  if (kind === "reconditioned") {
-    return (
-      <span
-        aria-hidden
-        className="relative grid h-12 w-12 shrink-0 place-items-center text-[#0A3821] sm:h-14 sm:w-14"
-      >
-        <RefreshCw
-          size={44}
-          strokeWidth={1.6}
-          className="sm:h-[50px] sm:w-[50px]"
-        />
-        <Settings
-          size={19}
-          strokeWidth={1.8}
-          className="absolute sm:h-[21px] sm:w-[21px]"
-        />
-      </span>
-    );
-  }
+function VariantRow({
+  item,
+  highlightPricing = false,
+}: {
+  item: EngineVariant;
+  highlightPricing?: boolean;
+}) {
   return (
-    <span
-      aria-hidden
-      className="relative grid h-12 w-12 shrink-0 place-items-center text-[#0A3821] sm:h-14 sm:w-14"
-    >
-      <EngineSvg className="h-11 w-11 sm:h-[50px] sm:w-[50px]" />
-      {kind === "rebuilt" && (
-        <Settings
-          size={18}
-          strokeWidth={2}
-          className="absolute -bottom-0.5 right-0 rounded-full bg-white sm:h-5 sm:w-5"
-        />
-      )}
-    </span>
-  );
-}
-
-/** Tiny UK flag for the registration field. */
-function UkFlag() {
-  return (
-    <svg viewBox="0 0 30 20" className="h-3.5 w-5 rounded-[2px]" aria-hidden>
-      <rect width="30" height="20" fill="#1C3F94" />
-      <path d="M0 0L30 20M30 0L0 20" stroke="#fff" strokeWidth="4" />
-      <path d="M0 0L30 20M30 0L0 20" stroke="#D0263B" strokeWidth="1.6" />
-      <path d="M15 0V20M0 10H30" stroke="#fff" strokeWidth="6" />
-      <path d="M15 0V20M0 10H30" stroke="#D0263B" strokeWidth="3.4" />
-    </svg>
-  );
-}
-
-export default function DefenderEngineSale() {
-  const rootRef = useRef<HTMLElement>(null);
-
-  const [lookupTab, setLookupTab] = useState<"reg" | "model">("reg");
-  const [regPlate, setRegPlate] = useState("");
-  const [selectedCondition, setSelectedCondition] = useState<
-    "Engine only" | "Used" | "Reconditioned"
-  >("Engine only");
-  const [submittedNotice, setSubmittedNotice] = useState<string | null>(null);
-
-  useEffect(() => {
-    const el = rootRef.current;
-    if (!el) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const qa = (selector: string) =>
-        Array.from(el.querySelectorAll<HTMLElement>(selector));
-
-      qa("[data-fade-up]").forEach((item) => {
-        gsap.fromTo(
-          item,
-          { y: 20, opacity: 0.3 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 95%",
-              end: "top 78%",
-              scrub: 0.5,
-            },
-          }
-        );
-      });
-
-      qa("[data-sale-row]").forEach((row) => {
-        gsap.fromTo(
-          row,
-          { x: -16, opacity: 0.3 },
-          {
-            x: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: row,
-              start: "top 92%",
-              end: "top 74%",
-              scrub: 0.45,
-            },
-          }
-        );
-      });
-
-      qa("[data-type-col]").forEach((col, index) => {
-        gsap.fromTo(
-          col,
-          { y: 16 + index * 3, opacity: 0.3 },
-          {
-            y: 0,
-            opacity: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: col,
-              start: "top 92%",
-              end: "top 72%",
-              scrub: 0.5,
-            },
-          }
-        );
-      });
-    });
-
-    return () => mm.revert();
-  }, []);
-
-  function handleQuoteSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const identifier =
-      lookupTab === "reg"
-        ? regPlate.trim() || "your UK registration"
-        : "your selected Defender model & variant";
-    setSubmittedNotice(
-      `Quote inquiry noted for ${identifier} (${selectedCondition}).`
-    );
-  }
-
-  const tabBase =
-    "flex min-h-[42px] items-center justify-center gap-2 rounded-[12px] px-3 py-2 font-sans text-[12px] font-medium leading-[1.4] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A3821]";
-  const tabOn =
-    "bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] text-white shadow-[0_8px_18px_rgba(10,56,33,0.22)]";
-  const tabOff =
-    "border border-[#E5E5E0] bg-white/80 text-[#1B1C1C] hover:bg-white";
-
-  return (
-    <section
-      id="defender-engines-catalogue"
-      ref={rootRef}
-      className="relative isolate overflow-hidden bg-[#F8F4F1] pb-14 pt-8 text-[#202122] sm:pb-16 sm:pt-10 lg:pb-24 lg:pt-12"
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(248,244,241,0.52), rgba(248,244,241,0.52)), url('/images/sectionone.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
-    >
-      {/* Green wedge, bottom-right (desktop only) */}
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute bottom-0 right-0 -z-[5] hidden h-[110px] w-[230px] lg:block ${GREEN_GRADIENT}`}
-        style={{ clipPath: "polygon(100% 0,100% 100%,0 100%,38% 42%)" }}
-      />
-      {/* Faint hexagon outline, top-left (desktop only) */}
-      <svg
-        aria-hidden
-        viewBox="0 0 100 100"
-        className="pointer-events-none absolute -left-12 top-24 -z-[5] hidden h-[130px] w-[130px] text-[#0A3821]/15 lg:block"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.4"
-      >
-        <path d="M25 6h50l25 44-25 44H25L0 50z" />
-      </svg>
-
-      <div className={`${WRAP} relative z-10`}>
-        {/* ===== TOP BAND: engine-only details | hero image + quote card ===== */}
-        <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.96fr)_minmax(0,1.18fr)] lg:gap-5 xl:gap-7">
-          {/* Left: kicker, heading, 5 plain rows */}
-          <div className="min-w-0">
-            <div data-fade-up>
-              <div className="flex items-center gap-3">
-                <span className="h-[2px] w-7 bg-[#0A3821]" aria-hidden />
-                <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.2em] text-[#1B1C1C]">
-                  Land Rover Defender
-                </span>
-              </div>
-
-              {/* H2: 44px at 1440px, weight 500, line-height 1.15; Green italic matches heading */}
-              <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#1B1C1C] sm:text-[38px] min-[1440px]:text-[44px]">
-                Defender Engines for Sale:
-                <span className="mt-1 block font-serif text-[32px] font-medium italic leading-[1.15] text-[#0A3821] sm:text-[38px] min-[1440px]:text-[44px]">
-                  Engine Only with UK Delivery
-                </span>
-              </h2>
-
-              <span
-                aria-hidden
-                className="mt-4 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
-              />
-            </div>
-
-            <ul className="mt-7 flex min-w-0 flex-col divide-y divide-[#E5E5E0] sm:mt-8">
-              {ENGINE_ONLY_POINTS.map((item) => (
-                <li
-                  key={item.label}
-                  data-sale-row
-                  className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-3.5 sm:grid-cols-[40px_136px_1px_minmax(0,1fr)] sm:items-center sm:gap-3 sm:py-3.5"
-                >
-                  <span
-                    aria-hidden
-                    className="grid h-9 w-9 shrink-0 place-items-center sm:h-8 sm:w-8"
-                  >
-                    <LeftRowIcon icon={item.icon} />
-                  </span>
-
-                  <div className="min-w-0 sm:contents">
-                    <span className="block font-serif text-[18px] font-medium italic leading-[1.2] text-[#0A3821] sm:text-[19px]">
-                      {item.label}
-                    </span>
-                    <span
-                      aria-hidden
-                      className="hidden h-8 w-px bg-[#0A3821]/25 sm:block"
-                    />
-                    <p className="mt-0.5 font-sans text-[14px] font-normal leading-[1.6] text-[#202122] sm:mt-0">
-                      {item.text}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Right: slanted hero panel (bleeds to the right edge) + overlapping quote card */}
-          <div
-            data-fade-up
-            className="relative min-w-0 lg:-mr-10 min-[1440px]:-mr-[60px]"
-          >
-            <div className="relative mx-auto h-[250px] w-full max-w-[680px] min-[400px]:h-[280px] sm:h-[340px] lg:h-[410px] xl:h-[450px]">
-              <div className="absolute inset-0 overflow-hidden rounded-[22px] bg-[radial-gradient(circle_at_45%_58%,rgba(255,255,255,0.96)_0%,rgba(248,244,241,0.9)_58%,rgba(233,228,225,0.88)_100%)] lg:rounded-none lg:[clip-path:polygon(24%_0,100%_0,100%_100%,0_100%)]">
-                <Image
-                  src={HERO_LAST_IMAGE}
-                  alt="Land Rover Defender in a bright showroom"
-                  fill
-                  priority
-                  sizes="(min-width: 1280px) 680px, (min-width: 1024px) 600px, 92vw"
-                  className={`pointer-events-none ${HERO_FIT}`}
-                />
-              </div>
-
-              {/* Green + white slanted strips along the diagonal edge (desktop only) */}
-              <span
-                aria-hidden
-                className={`pointer-events-none absolute inset-0 hidden lg:block ${GREEN_GRADIENT}`}
-                style={{ clipPath: "polygon(24% 0,27% 0,3% 100%,0 100%)" }}
-              />
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 hidden bg-white/80 lg:block"
-                style={{ clipPath: "polygon(28% 0,30% 0,6% 100%,4% 100%)" }}
-              />
-            </div>
-
-            {/* Frosted quote card */}
-            <div className="relative z-20 mx-auto -mt-7 w-[calc(100%-16px)] max-w-[440px] rounded-[24px] border border-white/95 bg-white/85 p-4 shadow-[0_22px_46px_rgba(10,56,33,0.12),inset_0_1px_0_rgba(255,255,255,0.98)] backdrop-blur-xl sm:p-5 lg:-mt-16 lg:max-w-[440px] xl:absolute xl:right-3 xl:top-1/2 xl:mx-0 xl:mt-0 xl:w-[min(430px,54%)] xl:-translate-y-1/2 min-[1440px]:right-4">
-              {/* Green corner accent, top-right */}
-              <span
-                aria-hidden
-                className="pointer-events-none absolute right-0 top-0 h-14 w-14 rounded-tr-[24px] border-r-2 border-t-2 border-[#0A3821]"
-              />
-
-              <div className="flex items-center gap-2">
-                <span aria-hidden className="h-[2px] w-5 bg-[#0A3821]" />
-                <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.2em] text-[#0A3821]">
-                  Instant Quote
-                </span>
-              </div>
-
-              {/* H3: 30px at 1440px, weight 500, line-height 1.20 */}
-              <h3 className="mt-2 font-serif text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-[#1B1C1C] sm:text-[26px] min-[1440px]:text-[30px]">
-                Request Your Free{" "}
-                <span className="font-serif text-[24px] font-medium italic leading-[1.2] text-[#0A3821] sm:text-[26px] min-[1440px]:text-[30px]">
-                  Engine Quote
-                </span>
-              </h3>
-
-              <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-[0.82fr_1.18fr]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLookupTab("reg");
-                    setSubmittedNotice(null);
-                  }}
-                  aria-pressed={lookupTab === "reg"}
-                  className={`${tabBase} ${lookupTab === "reg" ? tabOn : tabOff}`}
-                >
-                  <Car
-                    size={15}
-                    strokeWidth={1.9}
-                    className="shrink-0"
-                    aria-hidden
-                  />
-                  <span>Registration</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setLookupTab("model");
-                    setSubmittedNotice(null);
-                  }}
-                  aria-pressed={lookupTab === "model"}
-                  className={`${tabBase} ${lookupTab === "model" ? tabOn : tabOff}`}
-                >
-                  <Layers
-                    size={15}
-                    strokeWidth={1.9}
-                    className="shrink-0"
-                    aria-hidden
-                  />
-                  <span className="text-left">
-                    Choose your model &amp; variant
-                  </span>
-                </button>
-              </div>
-
-              <form onSubmit={handleQuoteSubmit} className="mt-3.5 space-y-3">
-                <div className="flex items-stretch overflow-hidden rounded-[12px] border border-[#E5E5E0] bg-white/85 focus-within:border-[#0A3821] focus-within:ring-2 focus-within:ring-[#0A3821]/15">
-                  <span className="flex shrink-0 flex-col items-center justify-center gap-0.5 bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-3 font-sans text-[12px] font-medium leading-[1.4] tracking-[0.08em] text-white">
-                    <UkFlag />
-                    UK
-                  </span>
-                  <input
-                    type="text"
-                    value={regPlate}
-                    onChange={(e) => {
-                      setRegPlate(e.target.value);
-                      setSubmittedNotice(null);
-                    }}
-                    placeholder={
-                      lookupTab === "reg"
-                        ? "e.g. AB12 CDE"
-                        : "Model / VIN / Engine code"
-                    }
-                    aria-label="Vehicle registration or model details"
-                    className="w-full min-w-0 bg-transparent px-3.5 py-3 font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] placeholder:text-[#202122]/45 focus:outline-none"
-                  />
-                </div>
-
-                <div className="grid grid-cols-1 gap-2 min-[380px]:grid-cols-[1fr_0.75fr_1.25fr] sm:gap-2.5">
-                  {(["Engine only", "Used", "Reconditioned"] as const).map(
-                    (option) => {
-                      const active = selectedCondition === option;
-                      return (
-                        <button
-                          key={option}
-                          type="button"
-                          onClick={() => setSelectedCondition(option)}
-                          aria-pressed={active}
-                          className={`flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border px-2 py-1.5 font-sans text-[12px] font-medium leading-[1.4] transition-all ${
-                            active
-                              ? "border-[#0A3821] bg-white text-[#0A3821] shadow-[0_4px_10px_rgba(10,56,33,0.1)]"
-                              : "border-[#E5E5E0] bg-white/80 text-[#202122] hover:bg-white"
-                          }`}
-                        >
-                          {active ? (
-                            <span className="grid h-4 w-4 shrink-0 place-items-center rounded-full bg-[#0A3821] text-white">
-                              <Check size={10} strokeWidth={2.5} aria-hidden />
-                            </span>
-                          ) : (
-                            <span
-                              className="h-3.5 w-3.5 shrink-0 rounded-full border border-[#202122]/35"
-                              aria-hidden
-                            />
-                          )}
-                          <span className="whitespace-nowrap">{option}</span>
-                        </button>
-                      );
-                    }
-                  )}
-                </div>
-
-                {/* CTA button: 15px, weight 500, line-height 1.40 */}
-                <button
-                  type="submit"
-                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[linear-gradient(135deg,#174F31_0%,#0F4328_100%)] px-4 py-3 font-sans text-[15px] font-medium leading-[1.4] text-white shadow-[0_10px_22px_rgba(10,56,33,0.22)] transition-all hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A3821] active:scale-[0.99]"
-                >
-                  <span className="text-center">
-                    Request Current Price &amp; Availability
-                  </span>
-                  <ArrowRight
-                    size={17}
-                    strokeWidth={2}
-                    className="shrink-0"
-                    aria-hidden
-                  />
-                </button>
-
-                {/* Note / status: 13px, weight 400, line-height 1.50 */}
-                {submittedNotice && (
-                  <p
-                    role="status"
-                    className="rounded-[11px] border border-[#0A3821]/25 bg-[#F9F5F2] px-3.5 py-2 font-sans text-[13px] font-normal leading-[1.5] text-[#0A3821]"
-                  >
-                    {submittedNotice}
-                  </p>
-                )}
-              </form>
-            </div>
-          </div>
-        </div>
-
-        <CurvedInlineDivider className="my-8 sm:my-10 lg:my-12" />
-
-        {/* ===== LOWER BAND: Used / Reconditioned / Rebuilt ===== */}
-        {/* H3: 30px at 1440px, weight 500, line-height 1.20; Green italic matches heading */}
-        <div data-fade-up className="text-left">
-          <h3 className="font-serif text-[26px] font-medium leading-[1.2] tracking-[-0.015em] text-[#1B1C1C] sm:text-[28px] min-[1440px]:text-[30px]">
-            Used, Reconditioned and Rebuilt Land Rover Defender{" "}
-            <span className="font-serif text-[26px] font-medium italic leading-[1.2] text-[#0A3821] sm:text-[28px] min-[1440px]:text-[30px]">
-              Engines
-            </span>
-          </h3>
-          <span
-            aria-hidden
-            className="mt-4 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
-          />
-        </div>
-
-        <ul className="mt-7 grid min-w-0 grid-cols-1 gap-4 sm:mt-8 lg:grid-cols-3 lg:gap-5 xl:gap-6">
-          {ENGINE_TYPES.map((item) => (
-            <li
-              key={item.title}
-              data-type-col
-              className="min-w-0 lg:[filter:drop-shadow(0_12px_18px_rgba(10,56,33,0.1))]"
-            >
-              <div className="relative flex h-full min-w-0 items-center gap-3.5 overflow-hidden rounded-[18px] border border-[#E5E5E0] bg-white p-4 sm:gap-4 sm:px-6 sm:py-5 lg:rounded-none lg:border-0 lg:pl-7 lg:pr-8 xl:pl-8 xl:pr-9 lg:[clip-path:polygon(24px_0,100%_0,calc(100%-24px)_100%,0_100%)]">
-                {/* Green slanted right-edge accent (lg+) */}
-                <span
-                  aria-hidden
-                  className={`pointer-events-none absolute inset-0 hidden lg:block ${GREEN_GRADIENT}`}
-                  style={{
-                    clipPath:
-                      "polygon(calc(100% - 4px) 0,100% 0,calc(100% - 24px) 100%,calc(100% - 28px) 100%)",
-                  }}
-                />
-                <EngineTypeGlyph kind={item.icon} />
-                <span
-                  aria-hidden
-                  className="h-14 w-px shrink-0 self-center bg-[#0A3821]/20"
-                />
-                <div className="min-w-0 flex-1">
-                  {/* H4: 24px at 1440px, weight 500, line-height 1.25 */}
-                  <h4 className="font-serif text-[20px] font-medium leading-[1.25] text-[#1B1C1C] sm:text-[22px] min-[1440px]:text-[24px]">
-                    {item.title}
-                  </h4>
-                  {/* Card description: 14px, weight 400, line-height 1.60 */}
-                  <p className="mt-1 font-sans text-[14px] font-normal leading-[1.6] text-[#202122]">
-                    {item.text}
-                  </p>
-                </div>
-              </div>
-            </li>
-          ))}
-        </ul>
-
-        {/* Bottom confirmation pill with slanted badge hanging off the left */}
-        <div className="mt-7 flex min-w-0 flex-col gap-2.5 rounded-[18px] border border-white/95 bg-white/90 p-2 shadow-[0_10px_24px_rgba(10,56,33,0.08)] backdrop-blur-md sm:mt-9 sm:flex-row sm:items-center sm:gap-5 sm:rounded-[28px] sm:p-2 sm:pr-8 lg:ml-[3%] lg:rounded-full">
-          <span
-            className={`inline-flex w-full shrink-0 items-center justify-center gap-2 px-8 py-3.5 text-white sm:w-auto sm:px-12 ${GREEN_GRADIENT}`}
-            style={{ clipPath: SLANT_BADGE }}
-          >
-            <ShieldCheck size={24} strokeWidth={1.8} aria-hidden />
-            <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.14em] sm:sr-only">
-              Quote Guarantee
-            </span>
-          </span>
-          <span
-            aria-hidden
-            className="hidden h-8 w-px bg-[#0A3821]/25 sm:block"
-          />
-          <p className="px-2 pb-1 text-center font-serif text-[16px] font-normal italic leading-[1.4] text-[#202122] sm:px-0 sm:pb-0 sm:text-left sm:text-[18px]">
-            {BOTTOM_CONFIRMATION}
-          </p>
-        </div>
+    <div className="flex flex-col justify-between gap-2 rounded-[10px] border border-[#E2EAE5] bg-white/95 px-3.5 py-2 shadow-[0_2px_8px_rgba(10,56,33,0.04)] transition-colors hover:border-[#0A3821]/45 lg:flex-row lg:items-center lg:gap-4 lg:px-4">
+      <div className="flex min-w-0 flex-wrap items-center gap-2.5 sm:gap-3">
+        <MiniEngineIcon className="h-5 w-5 shrink-0 text-[#0A3821]" />
+        <span className="inline-flex items-center rounded-[5px] border border-[#C6D4CC] bg-[#F4F8F6] px-2.5 py-1 font-sans text-[12px] font-semibold text-[#1B1C1C]">
+          {item.badge}
+        </span>
+        <span className="font-sans text-[13px] text-[#3B3E3C]">{item.spec}</span>
       </div>
-      <SectionDivider position="bottom" />
-    </section>
+
+      <div className="flex flex-wrap items-center gap-3 lg:justify-end">
+        <span className="rounded-[5px] border border-[#CBD6D0] bg-[#FAFBF9] px-2.5 py-0.5 font-mono text-[11px] font-medium text-[#1B1C1C]">
+          {item.code}
+        </span>
+        <span className="hidden h-4 w-px bg-[#D5DDD8] lg:block" aria-hidden />
+        <span
+          className={
+            highlightPricing
+              ? "font-serif text-[14.5px] font-medium italic text-[#0A3821]"
+              : "font-sans text-[13px] font-medium text-[#1B1C1C]"
+          }
+        >
+          {item.pricing}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export default function DefenderEngineCatalog() {
+  const [fuelFilter, setFuelFilter] = useState<FuelFilter>("All");
+
+  const filteredL316 =
+    fuelFilter === "All"
+      ? L316_VARIANTS
+      : L316_VARIANTS.filter((v) => v.fuel === fuelFilter);
+
+  const filteredL663 =
+    fuelFilter === "All"
+      ? L663_VARIANTS
+      : L663_VARIANTS.filter((v) => v.fuel === fuelFilter);
+
+  return (
+    <div id="defender-engine-catalog" className="w-full text-[#1B1C1C]">
+      {/* ================= PART 1: FULL CAR VISIBLE + MERGED TOP/BOTTOM/LEFT (bg: /images/image.png) ================= */}
+      <section
+        id="catalog-top-part"
+        className="relative isolate overflow-hidden bg-[#F8F4F1] pb-2 pt-6 sm:pb-3 sm:pt-8"
+      >
+        {/* Background image shifted down slightly so the car shows in full while top mountains merge */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            backgroundImage: `url('${TOP_BG_IMAGE}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "86% 78%",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
+        {/* Left & top merged fade into #F8F4F1 */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-10"
+          style={{
+            background:
+              "linear-gradient(90deg, #F8F4F1 0%, rgba(248,244,241,0.88) 34%, rgba(248,244,241,0.22) 60%, rgba(248,244,241,0) 78%)",
+          }}
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-16"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(248,244,241,0.88) 0%, rgba(248,244,241,0) 100%)",
+          }}
+        />
+        {/* Bottom merged fade into Part 2 */}
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-20"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(248,244,241,0) 0%, rgba(248,244,241,0.96) 100%)",
+          }}
+        />
+
+        <div className={`${WRAP} relative z-10`}>
+          <div className="max-w-[560px]">
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden className="h-[2px] w-6 bg-[#0A3821]" />
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#1B1C1C]">
+                Model &amp; Engine Catalogue
+              </span>
+            </div>
+
+            <h2 className="mt-2 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] sm:text-[42px]">
+              Land Rover Defender Engines{" "}
+              <span className="block italic text-[#0A3821]">
+                by Badge and Variant
+              </span>
+            </h2>
+
+            <p className="mt-2.5 font-sans text-[13.5px] leading-[1.55] text-[#2F3330] sm:text-[14px]">
+              Pick your badge for its engine code, output, years and price. Use
+              the model page to explore each badge; exact compatibility is
+              confirmed by registration and engine number.
+            </p>
+          </div>
+
+          {/* Highlighted L316 Old Defender block inside Part 1 */}
+          {filteredL316.length > 0 && (
+            <div className="mt-5 rounded-[16px] border border-[#DCE4DF] bg-white/95 p-3 shadow-[0_10px_26px_rgba(10,56,33,0.06)] backdrop-blur-md sm:mt-6 sm:p-4">
+              <div className="flex flex-wrap items-center gap-3 rounded-[10px] border border-[#D4DFD8] bg-[#F4F8F6] px-3 py-1.5">
+                <div
+                  className="inline-flex items-center bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-4 py-1 text-white"
+                  style={{ clipPath: SLANT_BADGE }}
+                >
+                  <h3 className="font-serif text-[16px] font-medium italic sm:text-[17px]">
+                    L316 Old Defender (2012–2016):
+                  </h3>
+                </div>
+                <span className="font-sans text-[12.5px] font-medium text-[#2F3330]">
+                  90, 110, 130, Station Wagon, Pick-up, Hard Top, Chassis Cab
+                </span>
+              </div>
+
+              <div className="mt-2 space-y-2">
+                {filteredL316.map((item) => (
+                  <VariantRow key={item.id} item={item} highlightPricing />
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* ================= PART 2: L663 CATALOGUE + NOTES (bg: /images/sectionone.png) ================= */}
+      <section
+        id="catalog-bottom-part"
+        className="relative isolate overflow-x-clip bg-[#F8F4F1] pb-14 pt-2 text-[#1B1C1C] sm:pb-16 sm:pt-3"
+        style={{
+          backgroundImage: `linear-gradient(180deg, rgba(248,244,241,0.94) 0%, rgba(248,244,241,0.88) 50%, rgba(248,244,241,0.95) 100%), url('${BOTTOM_BG_IMAGE}')`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+        }}
+      >
+        <div className={`${WRAP} relative z-10 space-y-6`}>
+          {/* L663 TABLE BLOCK */}
+          <div className="rounded-[16px] border border-[#DCE4DF] bg-white/95 p-3.5 shadow-[0_12px_30px_rgba(10,56,33,0.06)] backdrop-blur-md sm:p-5">
+            <div className="flex flex-col justify-between gap-3 rounded-[10px] border border-[#D4DFD8] bg-[#F4F8F6] px-3 py-2 sm:flex-row sm:items-center">
+              <div className="flex flex-wrap items-center gap-3">
+                <div
+                  className="inline-flex items-center bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-4 py-1.5 text-white"
+                  style={{ clipPath: SLANT_BADGE }}
+                >
+                  <h3 className="font-serif text-[16px] font-medium italic sm:text-[18px]">
+                    L663 (2020–2026):
+                  </h3>
+                </div>
+                <span className="font-sans text-[12.5px] font-medium text-[#2F3330]">
+                  90, 110, 130, Hard Top
+                </span>
+              </div>
+
+              <div
+                className="flex flex-wrap items-center gap-1.5"
+                role="group"
+                aria-label="Filter engines by fuel type"
+              >
+                {(["All", "Diesel", "Petrol", "V8 & Octa"] as const).map(
+                  (tab) => {
+                    const active = fuelFilter === tab;
+                    return (
+                      <button
+                        key={tab}
+                        type="button"
+                        onClick={() => setFuelFilter(tab)}
+                        aria-pressed={active}
+                        className={`rounded-full px-3 py-1 font-sans text-[11.5px] font-medium transition-colors ${
+                          active
+                            ? "bg-[#0A3821] text-white shadow-xs"
+                            : "border border-[#C9D6CE] bg-white text-[#1B1C1C] hover:border-[#0A3821]"
+                        }`}
+                      >
+                        {tab}
+                      </button>
+                    );
+                  }
+                )}
+              </div>
+            </div>
+
+            <div className="mt-2.5 space-y-2">
+              {filteredL663.length > 0 ? (
+                filteredL663.map((item) => (
+                  <VariantRow key={item.id} item={item} />
+                ))
+              ) : (
+                <p className="rounded-[10px] border border-[#E6ECE8] bg-white/90 px-4 py-4 text-center font-sans text-[13px] text-[#3B3E3C]">
+                  No L663 variants match the selected filter.
+                </p>
+              )}
+            </div>
+
+            {/* Price Note Bar */}
+            <div className="mt-4 flex items-start gap-3 rounded-[10px] border border-[#DCE4DF] bg-[#FAFBF9] px-4 py-3 sm:items-center">
+              <Info
+                size={18}
+                className="mt-0.5 shrink-0 text-[#0A3821] sm:mt-0"
+                aria-hidden
+              />
+              <p className="font-sans text-[12px] leading-[1.5] text-[#3B3E3C]">
+                <strong className="font-semibold italic text-[#0A3821]">
+                  Price note:{" "}
+                </strong>
+                {PRICE_NOTE}
+              </p>
+            </div>
+          </div>
+
+          {/* Technical Buying Advisory Section */}
+          <div className="pt-4 sm:pt-6">
+            <div className="flex items-center gap-2.5">
+              <span aria-hidden className="h-[2px] w-6 bg-[#0A3821]" />
+              <span className="font-sans text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0A3821]">
+                Technical Buying Advisory
+              </span>
+            </div>
+
+            <h3 className="mt-2 font-serif text-[30px] font-medium leading-[1.15] text-[#1B1C1C] sm:text-[38px]">
+              Defender Engine Notes:{" "}
+              <span className="block italic text-[#0A3821]">
+                What to Know Before You Order
+              </span>
+            </h3>
+
+            {/* Top Row: 2 Cards */}
+            <div className="mt-5 grid gap-4 md:grid-cols-2">
+              <div className="flex items-center gap-4 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:p-5">
+                <MiniEngineIcon className="h-9 w-9 shrink-0 text-[#0A3821]" />
+                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
+                <div>
+                  <h4 className="font-serif text-[19px] font-semibold text-[#1B1C1C]">
+                    Same badge, different engine
+                  </h4>
+                  <p className="mt-1 font-sans text-[13px] leading-[1.55] text-[#3B3E3C]">
+                    A D200 can be a 2.0 four-cylinder (2020–2022) or a 3.0
+                    six-cylinder (2021 onward).
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-4 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:p-5">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[7px] border-[1.75px] border-[#0A3821] font-sans text-[13px] font-bold text-[#0A3821]">
+                  V8
+                </span>
+                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
+                <div>
+                  <h4 className="font-serif text-[19px] font-semibold text-[#1B1C1C]">
+                    The V8 arrived in 2021
+                  </h4>
+                  <p className="mt-1 font-sans text-[13px] leading-[1.55] text-[#3B3E3C]">
+                    The 5.0 supercharged V8 was not in the original 2020
+                    line-up. The Octa uses a different, BMW-sourced 4.4 V8.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Row: 3 Cards */}
+            <div className="mt-4 grid gap-4 md:grid-cols-3">
+              <div className="flex items-center gap-3.5 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)]">
+                <RefreshCw
+                  size={28}
+                  strokeWidth={1.75}
+                  className="shrink-0 text-[#0A3821]"
+                  aria-hidden
+                />
+                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
+                <div>
+                  <h4 className="font-serif text-[18px] font-semibold text-[#1B1C1C]">
+                    D350 replaced D300
+                  </h4>
+                  <p className="mt-1 font-sans text-[12.5px] leading-[1.55] text-[#3B3E3C]">
+                    In 2024, and the P300 and P400 petrols were dropped the
+                    same year.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)]">
+                <Zap
+                  size={28}
+                  strokeWidth={1.75}
+                  className="shrink-0 text-[#0A3821]"
+                  aria-hidden
+                />
+                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
+                <div>
+                  <h4 className="font-serif text-[18px] font-semibold text-[#1B1C1C]">
+                    P400e
+                  </h4>
+                  <p className="mt-1 font-sans text-[12.5px] leading-[1.55] text-[#3B3E3C]">
+                    A 2.0 petrol engine plus electric motor. We work on the
+                    combustion engine; high-voltage faults are separate.
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3.5 rounded-[14px] border border-[#DCE4DF] border-l-[4px] border-l-[#0A3821] bg-white/95 p-4 shadow-[0_6px_18px_rgba(10,56,33,0.05)]">
+                <MiniEngineIcon className="h-8 w-8 shrink-0 text-[#0A3821]" />
+                <span className="h-11 w-px shrink-0 bg-[#DCE4DF]" aria-hidden />
+                <div>
+                  <h4 className="font-serif text-[18px] font-semibold text-[#1B1C1C]">
+                    L316 and L663 share nothing mechanically
+                  </h4>
+                  <p className="mt-1 font-sans text-[12.5px] leading-[1.55] text-[#3B3E3C]">
+                    Two &lsquo;110s&rsquo; can have completely unrelated
+                    engines.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }

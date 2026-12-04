@@ -1,37 +1,139 @@
+"use client";
+
+import { useId } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowRight,
   CalendarDays,
-  Info,
   MapPin,
   ShieldCheck,
   Truck,
   Wrench,
 } from "lucide-react";
+import { SectionDivider } from "./SectionDivider";
 
 /** Same wrapper as the other sections (1440px reference, 60px margins, 1320px content). */
 const WRAP = "container-page";
 
-/** Light overlay (Architectural White #F8F4F1) that keeps text readable over the background image. */
+/** Light overlay over sectionone.png so the background texture stays clear. */
 const DEFAULT_OVERLAY =
-  "bg-[linear-gradient(180deg,rgba(248,244,241,0.35)_0%,rgba(248,244,241,0.12)_50%,rgba(248,244,241,0.3)_100%)]";
+  "bg-[linear-gradient(180deg,rgba(248,244,241,0.34)_0%,rgba(248,244,241,0.18)_50%,rgba(248,244,241,0.32)_100%)]";
 
-/** Slanted left edge of the vehicle image panel. */
-const SLANT_IMAGE = "polygon(9% 0,100% 0,100% 100%,0 100%)";
-const SLANT_IMAGE_INNER = "polygon(calc(9% + 3px) 0,100% 0,100% 100%,3px 100%)";
+/** Soft left-side wash over logistics-bg.png so the heading stays readable and the right image is clearer. */
+const TOP_BANNER_FADE =
+  "bg-[linear-gradient(90deg,rgba(248,244,241,0.78)_0%,rgba(248,244,241,0.44)_38%,rgba(248,244,241,0.02)_72%,rgba(248,244,241,0)_100%)]";
+
+/** Slanted left edge for the right-side recovery highlight panel. */
+const SLANT_CALLOUT = "polygon(10% 0, 100% 0, 100% 100%, 0 100%)";
+
+const RECOVERY_COPY =
+  "UK-wide recovery can be arranged through independent recovery providers from £70, the actual amount determined by distance and vehicle location. You receive the provider's charge before booking; we add no markup. Recovery and return transport are quoted separately where required.";
 
 const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
 
-/** Outline engine icon (lucide has no engine glyph). */
+/**
+ * Embossed glass hexagons (desktop only): flat-top hexagons with a soft white fill,
+ * a thick rounded white rim, a faint etched inner line and a gentle shadow.
+ */
+function GlassHexes({
+  className = "",
+  viewBox,
+  shapes,
+}: {
+  className?: string;
+  viewBox: string;
+  shapes: { cx: number; cy: number; r: number }[];
+}) {
+  const uid = useId().replace(/:/g, "");
+  const fillId = `lc-gh-fill-${uid}`;
+  const shadowId = `lc-gh-shadow-${uid}`;
+
+  const hex = (cx: number, cy: number, r: number) => {
+    const h = r * 0.866;
+    return [
+      [cx - r / 2, cy - h],
+      [cx + r / 2, cy - h],
+      [cx + r, cy],
+      [cx + r / 2, cy + h],
+      [cx - r / 2, cy + h],
+      [cx - r, cy],
+    ]
+      .map((pt) => pt.join(","))
+      .join(" ");
+  };
+
+  return (
+    <svg
+      aria-hidden
+      viewBox={viewBox}
+      fill="none"
+      className={`pointer-events-none absolute hidden select-none lg:block ${className}`}
+    >
+      <defs>
+        <linearGradient id={fillId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.95" />
+          <stop offset="1" stopColor="#F4F0EB" stopOpacity="0.72" />
+        </linearGradient>
+        <filter id={shadowId} x="-30%" y="-30%" width="160%" height="170%">
+          <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#121816" floodOpacity="0.1" />
+        </filter>
+      </defs>
+      {shapes.map(({ cx, cy, r }) => (
+        <g key={`${cx}-${cy}`}>
+          <polygon
+            points={hex(cx, cy, r)}
+            fill={`url(#${fillId})`}
+            stroke="#FFFFFF"
+            strokeWidth="6"
+            strokeLinejoin="round"
+            filter={`url(#${shadowId})`}
+          />
+          <polygon
+            points={hex(cx, cy, r - 4.5)}
+            stroke="#121816"
+            strokeOpacity="0.07"
+            strokeWidth="1"
+            strokeLinejoin="round"
+          />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
+/** Bold outline flatbed recovery truck icon for the Vehicle Recovery banner. */
+function FlatbedTruckIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 88 44"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.3"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+      className={className}
+    >
+      <path d="M4 28h46V18l-4 10" />
+      <path d="M4 28v4h10m14 0h22" />
+      <path d="M50 32h8m14 0h10v-9l-7-11H50v20" />
+      <path d="M56 15h14l4 8H56v-8Z" />
+      <circle cx="21" cy="33" r="5.5" />
+      <circle cx="65" cy="33" r="5.5" />
+    </svg>
+  );
+}
+
+/** Bold outline engine icon (lucide has no engine glyph). */
 function EngineIcon({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 48 48"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.6"
+      strokeWidth="2.1"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -57,7 +159,7 @@ const CARDS = [
   {
     title: "Engine only",
     text: "Warranty confirmed on the quotation.",
-    icon: null, // engine glyph
+    icon: null,
   },
   {
     title: "Collection",
@@ -76,48 +178,30 @@ const CARDS = [
   },
 ] as const;
 
-/** Faint hexagon outlines beside the heading (desktop only). */
-function HexDecor({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 120 130"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.2"
-      className={`pointer-events-none hidden text-racing/[0.2] lg:block ${className}`}
-    >
-      <polygon points="40,6 80,6 100,40 80,74 40,74 20,40" />
-      <polygon points="78,68 106,68 120,92 106,116 78,116 64,92" />
-    </svg>
-  );
-}
-
 type Props = {
-  /** Background image slot (default /images/sectiononebg.png in /public). Pass "" to disable. */
+  /** Full-section background image (defaults to /images/sectionone.png in /public). */
   backgroundSrc?: string;
-  /** Tailwind classes for the readability overlay. Pass "" to remove it. */
+  /** Tailwind classes for the section readability overlay. Pass "" to remove it. */
   overlayClassName?: string;
-  /** Vehicle image shown top-right (the reference uses a road photo of a green Defender). */
-  imageSrc?: string;
-  imageAlt?: string;
+  /** Image inside the highlighted top heading band (defaults to /images/logistics-bg.png). */
+  topBannerSrc?: string;
+  topBannerAlt?: string;
   /** Target of the "Read the warranty terms" button. */
   warrantyHref?: string;
 };
 
 export default function LogisticsCoverage({
-  backgroundSrc = "/images/sectiononebg.png",
+  backgroundSrc = "/images/sectionone.png",
   overlayClassName = DEFAULT_OVERLAY,
-  imageSrc = "/images/four.png",
-  imageAlt = "Green Land Rover Defender used for UK-wide collection and delivery",
+  topBannerSrc = "/images/logistics-bg.png",
+  topBannerAlt = "Green Land Rover Defender on a UK rural road",
   warrantyHref = "/warranty",
 }: Props) {
   return (
     <section
       id="logistics"
-      className="relative isolate overflow-x-clip bg-alabaster py-10 sm:py-14 lg:py-20"
+      className="relative isolate -mt-4 overflow-x-clip bg-alabaster pt-0 pb-16 sm:-mt-6 sm:pb-20 lg:-mt-8 lg:pb-24"
     >
-      {/* Background image slot + readability overlay (behind all content) */}
       {backgroundSrc && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <Image
@@ -131,83 +215,76 @@ export default function LogisticsCoverage({
         </div>
       )}
 
-      <div className={WRAP}>
-        {/* HEADING + VEHICLE IMAGE */}
-        <div className="grid min-w-0 items-center gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-8 xl:gap-12">
-          <div className="relative min-w-0 lg:pl-24">
-            <HexDecor className="absolute -left-2 top-1/2 h-[120px] w-[110px] -translate-y-1/2" />
+      <GlassHexes
+        viewBox="0 0 170 130"
+        shapes={[
+          { cx: 62, cy: 52, r: 38 },
+          { cx: 130, cy: 88, r: 26 },
+        ]}
+        className="right-[3.5%] top-6 -z-[5] h-[116px] w-[152px]"
+      />
 
+      <div className={`${WRAP} relative z-10`}>
+        <div className="relative min-w-0 overflow-hidden rounded-[20px] border border-racing/25 bg-white-arch/40 shadow-[0_8px_24px_-12px_rgba(20,23,21,0.14)]">
+          {topBannerSrc && (
+            <div aria-hidden className="pointer-events-none absolute inset-0">
+              <Image
+                src={topBannerSrc}
+                alt={topBannerAlt}
+                fill
+                sizes="(min-width: 1024px) 1320px, 94vw"
+                className="object-cover object-right contrast-[1.04] saturate-[1.05]"
+              />
+              <div className={`absolute inset-0 ${TOP_BANNER_FADE}`} />
+            </div>
+          )}
+
+          <div className="relative flex min-h-[220px] max-w-[680px] flex-col justify-center px-6 py-8 sm:min-h-[260px] sm:px-9 sm:py-10 lg:min-h-[300px] lg:py-12 lg:pl-28">
             <p className="eyebrow flex items-center gap-3 font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.18em] text-obsidian">
               Logistics &amp; Coverage
-              <span aria-hidden className="hidden h-px w-24 bg-obsidian/30 sm:block" />
+              <span aria-hidden className="hidden h-[1.5px] w-24 bg-racing/50 sm:block" />
             </p>
-            <h2 className="mt-3 font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-obsidian min-[380px]:text-[30px] sm:text-[36px] xl:text-[44px]">
+
+            <h2 className="mt-2 font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.015em] text-obsidian sm:text-[36px] xl:text-[44px]">
               Warranty, Delivery
               <span className="block italic text-racing">and Collection</span>
             </h2>
           </div>
-
-          {/* Vehicle image with a slanted green-edged frame */}
-          <div className="relative mx-auto aspect-[16/9] w-full min-w-0 max-w-[620px] lg:ml-auto lg:aspect-[16/8]">
-            <div
-              aria-hidden
-              className="absolute inset-0 rounded-[22px] bg-racing"
-              style={{ clipPath: SLANT_IMAGE }}
-            />
-            <div
-              className="absolute inset-0 overflow-hidden rounded-[22px] bg-[linear-gradient(145deg,#F8F4F1_0%,#E9E4E1_100%)]"
-              style={{ clipPath: SLANT_IMAGE_INNER }}
-            >
-              <Image
-                src={imageSrc}
-                alt={imageAlt}
-                fill
-                sizes="(min-width: 1024px) 560px, 94vw"
-                className="object-cover object-center"
-              />
-            </div>
-          </div>
         </div>
 
-        {/* VEHICLE RECOVERY BANNER */}
-        <div className="glass-frosted mt-7 grid min-w-0 gap-5 overflow-hidden border-l-4 border-l-racing p-6 lg:grid-cols-[auto_minmax(0,1fr)_minmax(0,260px)] lg:items-center lg:gap-8">
-          <Truck
-            size={56}
-            strokeWidth={1.3}
-            aria-hidden
-            className="hidden text-racing lg:block"
-          />
+        <div className="glass-frosted mt-4 grid min-w-0 overflow-hidden rounded-[16px] border border-racing/20 border-l-[6px] border-l-racing shadow-[0_8px_22px_-10px_rgba(20,23,21,0.14)] lg:grid-cols-[auto_minmax(0,1fr)_290px] lg:items-stretch">
+          <div className="hidden items-center pl-7 pr-3 lg:flex">
+            <FlatbedTruckIcon className="h-[52px] w-[98px] text-racing" />
+          </div>
 
-          <div className="min-w-0">
-            <h3 className="flex items-center gap-3 font-serif text-[22px] font-medium leading-[1.25] text-obsidian xl:text-[24px]">
-              <Truck size={28} strokeWidth={1.5} aria-hidden className="shrink-0 text-racing lg:hidden" />
+          <div className="min-w-0 px-6 py-4 lg:px-5 lg:py-5">
+            <h3 className="flex items-center gap-3 font-serif text-[22px] font-medium leading-[1.2] text-obsidian xl:text-[24px]">
+              <FlatbedTruckIcon className="h-[34px] w-[66px] shrink-0 text-racing lg:hidden" />
               Vehicle recovery:
             </h3>
-            <p className="mt-2 font-sans text-[14px] font-normal leading-[1.6] text-graphite">
-              UK-wide recovery can be arranged through independent recovery providers{" "}
-              <strong className="font-medium text-racing">from £70</strong>, the actual amount
-              determined by distance and vehicle location. You receive the provider&rsquo;s charge
-              before booking; we add no markup. Where required, recovery is quoted separately.
+            <p className="mt-1.5 font-sans text-[14px] font-normal leading-[1.6] text-graphite">
+              {RECOVERY_COPY}
             </p>
           </div>
 
-          <div className="rounded-[14px] bg-[linear-gradient(135deg,rgba(23,79,49,0.05)_0%,rgba(23,79,49,0.12)_100%)] px-5 py-4 text-center">
+          <div
+            className="relative flex flex-col items-center justify-center border-r-[5px] border-r-racing bg-[linear-gradient(135deg,rgba(23,79,49,0.09)_0%,rgba(23,79,49,0.18)_100%)] px-6 py-4 text-center lg:pl-10"
+            style={{ clipPath: SLANT_CALLOUT }}
+          >
             <p className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.18em] text-obsidian">
               UK recovery
             </p>
-            <p className="mt-1 font-serif text-[32px] font-medium italic leading-[1.15] text-racing">
+            <p className="mt-0.5 font-serif text-[32px] font-medium italic leading-[1.15] text-racing">
               From £70
             </p>
-            <p className="font-serif text-[17px] font-medium italic leading-[1.3] text-obsidian">
+            <p className="mt-0.5 font-serif text-[17px] font-medium italic leading-[1.25] text-obsidian">
               Zero markup
             </p>
           </div>
         </div>
 
-        {/* PRICE NOTE */}
-        <div className="glass-soft mt-6 flex min-w-0 flex-col gap-3 p-6 sm:flex-row sm:items-center sm:gap-5">
-          <span className="inline-flex shrink-0 items-center gap-2.5 self-start rounded-full border border-racing/30 bg-white-arch px-4 py-2 font-serif text-[18px] font-medium italic leading-[1.3] text-racing sm:self-auto">
-            <Info size={18} strokeWidth={2} aria-hidden />
+        <div className="glass-soft mt-3.5 flex min-w-0 flex-col gap-3 rounded-[14px] border border-racing/20 px-6 py-3.5 shadow-[0_4px_14px_-10px_rgba(20,23,21,0.12)] sm:flex-row sm:items-center sm:gap-5">
+          <span className="inline-flex shrink-0 items-center self-start rounded-full border-2 border-racing/45 bg-racing/[0.08] px-4 py-1.5 font-serif text-[17px] font-medium italic leading-[1.25] text-racing sm:self-auto">
             Price note:
           </span>
           <p className="min-w-0 font-sans text-[13px] font-normal leading-[1.5] text-graphite">
@@ -215,29 +292,24 @@ export default function LogisticsCoverage({
           </p>
         </div>
 
-        {/* SIX INFORMATION CARDS (3 x 2 on desktop) */}
-        <ul className="mt-6 grid min-w-0 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-4 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {CARDS.map((c) => (
             <li
               key={c.title}
-              className="glass-frosted relative flex min-w-0 items-start gap-4 overflow-hidden p-6"
+              className="glass-frosted relative flex min-w-0 items-start gap-4 overflow-hidden rounded-[16px] border border-racing/15 border-t-[3px] border-t-racing px-6 py-5 shadow-[0_8px_20px_-10px_rgba(20,23,21,0.14)]"
             >
-              <span
-                aria-hidden
-                className="absolute inset-x-0 top-0 h-[3px] bg-gradient-to-r from-highlight to-racing"
-              />
               <span aria-hidden className="mt-0.5 shrink-0 text-racing">
                 {c.icon ? (
-                  <c.icon size={34} strokeWidth={1.5} />
+                  <c.icon size={42} strokeWidth={2.1} />
                 ) : (
-                  <EngineIcon className="h-[36px] w-[36px]" />
+                  <EngineIcon className="h-[44px] w-[44px]" />
                 )}
               </span>
               <div className="min-w-0">
                 <h3 className="font-serif text-[22px] font-medium leading-[1.25] text-obsidian xl:text-[24px]">
                   {c.title}
                 </h3>
-                <p className="mt-1.5 font-sans text-[14px] font-normal leading-[1.6] text-graphite">
+                <p className="mt-1 font-sans text-[14px] font-normal leading-[1.6] text-graphite">
                   {c.text}
                 </p>
               </div>
@@ -245,17 +317,18 @@ export default function LogisticsCoverage({
           ))}
         </ul>
 
-        {/* WARRANTY TERMS BUTTON */}
-        <div className="mt-6 flex sm:justify-end">
+        <div className="mt-4 flex sm:justify-end">
           <Link
             href={warrantyHref}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border-2 border-racing bg-white-arch/80 px-7 font-sans text-[15px] font-medium leading-[1.4] text-racing transition-colors duration-200 hover:bg-racing hover:text-white-arch sm:w-auto"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border-2 border-racing bg-white-arch/95 px-7 font-sans text-[15px] font-medium leading-[1.4] text-racing shadow-[0_4px_14px_-8px_rgba(23,79,49,0.25)] transition-colors duration-200 hover:bg-racing hover:text-white-arch sm:w-auto"
           >
             Read the warranty terms
-            <ArrowRight size={18} strokeWidth={1.8} aria-hidden />
+            <ArrowRight size={20} strokeWidth={2.1} aria-hidden />
           </Link>
         </div>
       </div>
+
+      <SectionDivider position="bottom" />
     </section>
   );
 }
