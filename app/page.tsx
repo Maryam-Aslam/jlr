@@ -7,6 +7,9 @@ import DefenderEngineSale from "@/components/DefenderEngineSale";
 import DefenderEngineCatalogue from "@/components/DefenderEngineCatalogue";
 import DefenderDiagnosticsAndCosts from "@/components/DefenderDiagnosticsAndCosts";
 import FitmentAndRoutes from "@/components/FitmentAndRoutes";
+import LogisticsCoverage from "@/components/LogisticsCoverage";
+import OrderAndDirectory from "@/components/OrderAndDirectory";
+import RelatedRepairsAndFaqs from "@/components/RelatedRepairsAndFaqs";
 
 export default function Page() {
   return (
@@ -26,6 +29,12 @@ export default function Page() {
         <FitmentAndRoutes />
 
           <DefenderDiagnosticsAndCosts />
+
+          <LogisticsCoverage />
+
+          <OrderAndDirectory/>
+
+          <RelatedRepairsAndFaqs />
       </main>
     </>
   );

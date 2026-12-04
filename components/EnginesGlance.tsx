@@ -26,28 +26,22 @@ const PRICE_NOTE =
 
 const SHOWCASE_VIEWS = [
   {
-    src: "/images/def110-front.webp",
+    src: "/images/5.png",
     angle: "0° Front View",
     alt: "Land Rover Defender 110 Hard Top in Keswick Green, front view",
     width: 495,
     height: 487,
   },
+  
   {
-    src: "/images/def110-45.webp",
-    angle: "45° Front Three-Quarter",
-    alt: "Land Rover Defender 110 Hard Top in Keswick Green, 45-degree front view",
-    width: 679,
-    height: 451,
-  },
-  {
-    src: "/images/def110-side.webp",
+    src: "/images/3.png",
     angle: "90° Side Profile",
     alt: "Land Rover Defender 110 Hard Top in Keswick Green, side view",
     width: 949,
     height: 484,
   },
   {
-    src: "/images/def110-rear.webp",
+    src: "/images/4.png",
     angle: "135° Rear Three-Quarter",
     alt: "Land Rover Defender 110 Hard Top in Keswick Green, rear three-quarter view",
     width: 746,
