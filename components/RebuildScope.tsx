@@ -31,11 +31,11 @@ const GLASS =
 
 /** Left overlap of each scope row (desktop) so rows tuck over the hexagon's slanted edge. */
 const ROW_OVERLAP = [
-  "lg:-ml-[68px] xl:-ml-[96px]",
-  "lg:-ml-[36px] xl:-ml-[52px]",
-  "lg:-ml-[20px] xl:-ml-[28px]",
-  "lg:-ml-[28px] xl:-ml-[40px]",
-  "lg:-ml-[56px] xl:-ml-[80px]",
+  "lg:-ml-[52px] xl:-ml-[88px]",
+  "lg:-ml-[28px] xl:-ml-[48px]",
+  "lg:-ml-[16px] xl:-ml-[26px]",
+  "lg:-ml-[24px] xl:-ml-[38px]",
+  "lg:-ml-[46px] xl:-ml-[74px]",
 ] as const;
 
 const REBUILD_SCOPE: { icon: LucideIcon; label: string; text: string }[] = [
@@ -97,12 +97,12 @@ function ScopeRowIcon({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span
       aria-hidden
-      className="grid h-10 w-10 shrink-0 place-items-center text-[#0A3821] sm:h-11 sm:w-11"
+      className="grid h-9 w-9 shrink-0 place-items-center text-[#0A3821] sm:h-10 sm:w-10"
     >
       <Icon
-        size={26}
-        strokeWidth={1.9}
-        className="sm:h-[28px] sm:w-[28px]"
+        size={24}
+        strokeWidth={1.85}
+        className="sm:h-[26px] sm:w-[26px]"
         aria-hidden
       />
     </span>
@@ -111,7 +111,7 @@ function ScopeRowIcon({ icon: Icon }: { icon: LucideIcon }) {
 
 function RoundedEngineHexShowcase() {
   return (
-    <div className="relative mx-auto flex aspect-[1.06/1] w-full max-w-[255px] items-center justify-center min-[400px]:max-w-[300px] sm:max-w-[375px] lg:max-w-none xl:max-w-[420px]">
+    <div className="relative mx-auto flex aspect-[1.06/1] w-full max-w-[230px] items-center justify-center min-[400px]:max-w-[265px] sm:max-w-[320px] lg:max-w-[330px] xl:max-w-[400px]">
       <svg
         viewBox="0 0 440 410"
         className="h-full w-full overflow-visible drop-shadow-[0_18px_30px_rgba(6,60,41,0.22)]"
@@ -176,35 +176,41 @@ function RoundedEngineHexShowcase() {
   );
 }
 
-/** Left-edge panel with taller rockey.png bg, maintwo.png car, and green line accent. */
+/** Left-edge panel with rockey.png bg, maintwo.png car, and green line accent. */
 function CodeLeftBackdrop() {
   return (
     <div className="relative h-full w-full select-none">
       <div
-        className="relative h-[270px] w-full overflow-hidden sm:h-[340px] lg:h-[420px] xl:h-[465px] lg:[clip-path:polygon(0_0,94%_0,78%_100%,0_100%)]"
+        className="relative h-[240px] w-full overflow-hidden rounded-[18px] sm:h-[310px] md:h-[350px] lg:h-[430px] lg:rounded-none lg:[clip-path:polygon(0_0,94%_0,78%_100%,0_100%)] xl:h-[470px]"
         style={{
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 20px), transparent 100%)",
+            "linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 20px), transparent 100%)",
+            "linear-gradient(to bottom, transparent 0, #000 18px, #000 calc(100% - 18px), transparent 100%)",
         }}
       >
-        <img
+        <Image
           src="/images/rockey.png"
           alt=""
           aria-hidden
-          className="absolute inset-0 h-full w-full object-cover object-center"
+          fill
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          className="object-cover object-center"
         />
         <span
           aria-hidden
           className="pointer-events-none absolute inset-y-0 right-[6%] z-20 hidden w-[3px] -skew-x-[22deg] bg-[#0A3821]/80 lg:block"
         />
-        <div className="relative z-10 flex h-full w-full items-end justify-start px-3 pb-4 pt-4 sm:px-5 lg:pl-8 lg:pr-14">
-          <img
-            src="/images/maintwo.png"
-            alt="Land Rover Defender replacement engine vehicle"
-            className="max-h-[72%] w-auto max-w-[82%] object-contain object-left-bottom drop-shadow-[0_12px_20px_rgba(10,56,33,0.22)]"
-          />
+        <div className="relative z-10 flex h-full w-full items-end justify-start px-3 pb-3 pt-4 sm:px-5 sm:pb-4 lg:pl-8 lg:pr-14">
+          <div className="relative h-[74%] w-[84%] max-w-[440px]">
+            <Image
+              src="/images/maintwo.png"
+              alt="Land Rover Defender replacement engine vehicle"
+              fill
+              sizes="(min-width: 1024px) 440px, 84vw"
+              className="object-contain object-left-bottom drop-shadow-[0_12px_20px_rgba(10,56,33,0.22)]"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -216,7 +222,7 @@ function BlendedBottomBorderDivider() {
   return (
     <div
       aria-hidden
-      className="pointer-events-none relative -mb-1 mt-4 h-[34px] w-full overflow-hidden sm:h-[42px]"
+      className="pointer-events-none relative -mb-1 mt-4 h-[28px] w-full overflow-hidden sm:h-[36px] lg:h-[42px]"
       style={{
         WebkitMaskImage:
           "linear-gradient(to right, transparent 0%, #000 10%, #000 90%, transparent 100%)",
@@ -330,8 +336,7 @@ export default function RebuildScope() {
       {/* =================================================
           TOP PART: ENGINE REBUILD COST & SCOPE (/images/sectionone.png)
       ================================================= */}
-      <section className="relative isolate overflow-x-clip pb-3 pt-3 sm:pb-4 sm:pt-4 lg:pb-4 lg:pt-4">
-        {/* Feathered background: fades in/out at both edges and overlaps its neighbours, so no straight seams */}
+      <section className="relative isolate overflow-x-clip py-6 sm:py-8 lg:py-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -bottom-[20px] -top-[20px] -z-10 bg-[#F8F4F1]"
@@ -353,12 +358,12 @@ export default function RebuildScope() {
         </div>
 
         <div className={`${WRAP} relative z-10`}>
-          <div className="grid min-w-0 items-center gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,0.78fr)_minmax(0,1.52fr)] lg:gap-1.5 xl:gap-2">
+          <div className="grid min-w-0 items-center gap-6 sm:gap-7 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,0.8fr)_minmax(0,1.5fr)] lg:gap-2 xl:gap-3">
             <div data-fade-up className="min-w-0 lg:pr-3">
-              <h2 className="font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[32px] sm:text-[38px] lg:text-[34px] xl:text-[44px]">
+              <h2 className="break-words font-serif text-[28px] font-medium leading-[1.14] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[32px] sm:text-[38px] lg:text-[34px] xl:text-[44px]">
                 Land Rover Defender
                 <span className="block">Engine Rebuild Cost</span>
-                <span className="mt-1 block font-serif text-[28px] font-medium italic leading-[1.15] tracking-[-0.02em] text-[#0A3821] min-[375px]:text-[32px] sm:text-[38px] lg:text-[34px] xl:text-[44px]">
+                <span className="mt-1 block font-serif text-[28px] font-medium italic leading-[1.14] tracking-[-0.02em] text-[#0A3821] min-[375px]:text-[32px] sm:text-[38px] lg:text-[34px] xl:text-[44px]">
                   What the Starting Price Covers
                 </span>
               </h2>
@@ -371,28 +376,28 @@ export default function RebuildScope() {
 
             <div
               data-fade-up
-              className="relative z-0 flex w-full items-center justify-center"
+              className="relative z-0 flex w-full min-w-0 items-center justify-center"
             >
               <RoundedEngineHexShowcase />
             </div>
 
-            <ul className="relative z-10 flex min-w-0 flex-col gap-1.5 lg:gap-1">
+            <ul className="relative z-10 flex min-w-0 flex-col gap-2 sm:gap-2.5 lg:gap-1.5">
               {REBUILD_SCOPE.map((item, i) => (
                 <li
                   key={item.label}
                   data-scope-row
-                  className={`grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-2 rounded-[12px] px-2.5 py-1.5 sm:grid-cols-[auto_minmax(0,135px)_1px_minmax(0,1fr)] sm:items-center sm:gap-3 sm:py-1.5 sm:pl-2.5 sm:pr-4 lg:grid-cols-[auto_minmax(0,125px)_1px_minmax(0,1fr)] lg:py-1 xl:grid-cols-[auto_minmax(0,140px)_1px_minmax(0,1fr)] ${GLASS} ${ROW_OVERLAP[i]}`}
+                  className={`grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-2.5 rounded-[14px] px-3 py-2 sm:grid-cols-[auto_minmax(0,145px)_1px_minmax(0,1fr)] sm:items-center sm:gap-3 sm:py-2 sm:px-4 lg:grid-cols-[auto_minmax(0,128px)_1px_minmax(0,1fr)] lg:py-1.5 xl:grid-cols-[auto_minmax(0,145px)_1px_minmax(0,1fr)] ${GLASS} ${ROW_OVERLAP[i]}`}
                 >
                   <ScopeRowIcon icon={item.icon} />
                   <div className="min-w-0 sm:contents">
-                    <span className="block font-sans text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#0A3821] sm:text-[13.5px]">
+                    <span className="block break-words font-sans text-[13px] font-medium leading-[1.35] tracking-[-0.01em] text-[#0A3821] sm:text-[13.5px]">
                       {item.label}
                     </span>
                     <span
                       aria-hidden
                       className="hidden h-6 w-px bg-[#0A3821]/25 sm:block"
                     />
-                    <p className="mt-0.5 font-sans text-[13px] font-normal leading-[1.5] text-[#202122] sm:mt-0 sm:text-[13.5px]">
+                    <p className="mt-0.5 break-words font-sans text-[13px] font-normal leading-[1.5] text-[#202122] sm:mt-0 sm:text-[13.5px]">
                       {item.text}
                     </p>
                   </div>
@@ -406,7 +411,7 @@ export default function RebuildScope() {
       {/* =================================================
           SECOND PART: REPLACEMENT ENGINE SUPPLY & FIT
       ================================================= */}
-      <section className="relative isolate overflow-x-clip pb-0 pt-3 sm:pt-4 lg:pt-4">
+      <section className="relative isolate overflow-x-clip pb-0 pt-6 sm:pt-8 lg:pt-10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -bottom-[20px] -top-[20px] -z-10 bg-[#F8F4F1]"
@@ -427,29 +432,29 @@ export default function RebuildScope() {
           <div className="absolute inset-0 bg-[#F8F4F1]/38" />
         </div>
 
-        {/* Full-bleed left car image starting at x=0 */}
+        {/* Full-bleed left car image starting at x=0 on desktop */}
         <div
           data-fade-up
-          className="relative mb-3 w-full lg:absolute lg:inset-y-0 lg:left-0 lg:z-10 lg:mb-0 lg:flex lg:w-[48vw] lg:items-center xl:w-[46vw]"
+          className="relative mb-5 w-full px-4 sm:px-6 lg:pointer-events-none lg:absolute lg:inset-y-0 lg:left-0 lg:z-10 lg:mb-0 lg:flex lg:w-[48vw] lg:items-center lg:px-0 xl:w-[46vw]"
         >
           <CodeLeftBackdrop />
         </div>
 
         <div className={`${WRAP} relative z-20`}>
-          <div className="grid min-w-0 items-center gap-4 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.45fr)] lg:gap-5">
+          <div className="grid min-w-0 items-center gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1.45fr)] lg:gap-5">
             <div className="hidden lg:block" aria-hidden />
 
             <div className="min-w-0">
-              <div className="grid min-w-0 items-center gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-4">
-                <div data-fade-up>
-                  <h3 className="font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[32px] sm:text-[38px] lg:text-[34px] xl:text-[44px]">
+              <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-start sm:gap-5">
+                <div data-fade-up className="min-w-0">
+                  <h3 className="break-words font-serif text-[28px] font-medium leading-[1.14] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[32px] sm:text-[36px] lg:text-[34px] xl:text-[42px]">
                     Land Rover Defender
                     <span className="block">Replacement Engine</span>
-                    <span className="mt-1 flex flex-wrap items-center gap-2.5 font-serif text-[30px] font-medium italic leading-[1.15] tracking-[-0.02em] text-[#0A3821] min-[375px]:text-[32px] sm:text-[38px] lg:text-[34px] xl:text-[44px]">
+                    <span className="mt-1 flex flex-wrap items-center gap-2.5 font-serif text-[28px] font-medium italic leading-[1.14] tracking-[-0.02em] text-[#0A3821] min-[375px]:text-[32px] sm:text-[36px] lg:text-[34px] xl:text-[42px]">
                       <span>Supply &amp; Fit Cost</span>
                       <span
                         aria-hidden
-                        className="h-[2px] w-12 bg-[#0A3821] sm:w-20"
+                        className="h-[2px] w-12 bg-[#0A3821] sm:w-16 xl:w-20"
                       />
                     </span>
                   </h3>
@@ -457,56 +462,54 @@ export default function RebuildScope() {
 
                 <div
                   data-fade-up
-                  className="flex flex-col items-start sm:items-center"
+                  className="flex shrink-0 flex-col items-start sm:items-center"
                 >
-                  {/* Slanted look kept, with softly rounded corners */}
                   <span
-                    className={`inline-flex -skew-x-[14deg] items-center justify-center self-start rounded-[10px] px-6 py-1 shadow-sm sm:-ml-5 sm:px-7 ${GREEN_GRADIENT}`}
+                    className={`inline-flex -skew-x-[14deg] items-center justify-center rounded-[10px] px-5 py-1 shadow-sm sm:-ml-4 sm:px-6 ${GREEN_GRADIENT}`}
                   >
-                    <span className="skew-x-[14deg] font-serif text-[18px] font-medium italic leading-[1.25] text-white">
+                    <span className="skew-x-[14deg] font-serif text-[16px] font-medium italic leading-[1.25] text-white sm:text-[18px]">
                       Price:
                     </span>
                   </span>
                   <div
-                    className={`-mt-0.5 inline-flex -skew-x-[14deg] items-center justify-center whitespace-nowrap rounded-[12px] px-6 py-2 shadow-[0_12px_24px_rgba(10,56,33,0.24)] sm:px-8 sm:py-2.5 lg:px-6 xl:px-8 ${GREEN_GRADIENT}`}
+                    className={`-mt-0.5 inline-flex -skew-x-[14deg] items-center justify-center whitespace-nowrap rounded-[12px] px-5 py-2 shadow-[0_12px_24px_rgba(10,56,33,0.24)] sm:px-7 sm:py-2.5 lg:px-6 xl:px-8 ${GREEN_GRADIENT}`}
                   >
-                    <span className="skew-x-[14deg] font-serif text-[24px] font-medium leading-[1.15] tabular-nums text-white sm:text-[26px] lg:text-[25px] xl:text-[32px]">
+                    <span className="skew-x-[14deg] font-serif text-[22px] font-medium leading-[1.15] tabular-nums text-white min-[375px]:text-[24px] sm:text-[26px] lg:text-[25px] xl:text-[30px]">
                       £5,340 – £9,300
                     </span>
                   </div>
-                  <p className="mt-1 font-sans text-[13px] font-normal leading-[1.5] text-[#202122]/80">
+                  <p className="mt-1 font-sans text-[12.5px] font-normal leading-[1.5] text-[#202122]/80 sm:text-[13px]">
                     (depending on the engine)
                   </p>
                 </div>
               </div>
 
-              <ul className="mt-3 grid min-w-0 grid-cols-1 gap-x-3 gap-y-3 min-[480px]:grid-cols-2 lg:mt-4 lg:pb-6 xl:grid-cols-4 xl:gap-y-0 xl:divide-x xl:divide-[#0A3821]/15">
+              <ul className="mt-5 grid min-w-0 grid-cols-1 gap-4 min-[520px]:grid-cols-2 sm:mt-6 sm:gap-5 lg:pb-6 xl:grid-cols-4 xl:gap-y-0 xl:divide-x xl:divide-[#0A3821]/15">
                 {SUPPLY_FIT.map((item, idx) => {
                   const Icon = item.icon;
                   return (
                     <li
                       key={item.title}
                       data-supply-col
-                      className={`flex min-w-0 flex-col items-center text-center xl:px-3 ${
+                      className={`flex min-w-0 flex-col items-center rounded-[16px] bg-white/35 p-3.5 text-center backdrop-blur-sm min-[520px]:bg-transparent min-[520px]:p-0 min-[520px]:backdrop-blur-none xl:rounded-none xl:px-3 ${
                         idx === 0 ? "xl:pl-0" : ""
                       } ${idx === SUPPLY_FIT.length - 1 ? "xl:pr-0" : ""}`}
                     >
-                      {/* Plain, larger icon (no hexagon) */}
                       <span
                         aria-hidden
-                        className="grid h-16 w-16 place-items-center text-[#0A3821] sm:h-20 sm:w-20"
+                        className="grid h-12 w-12 place-items-center text-[#0A3821] sm:h-14 sm:w-14 xl:h-16 xl:w-16"
                       >
                         <Icon
-                          size={48}
-                          strokeWidth={1.5}
-                          className="sm:h-[56px] sm:w-[56px]"
+                          size={38}
+                          strokeWidth={1.55}
+                          className="sm:h-[44px] sm:w-[44px] xl:h-[50px] xl:w-[50px]"
                           aria-hidden
                         />
                       </span>
-                      <h4 className="mt-2 font-serif text-[21px] font-medium leading-[1.25] tracking-[-0.01em] text-[#0A3821] sm:text-[22px] xl:text-[24px]">
+                      <h4 className="mt-2 font-serif text-[19px] font-medium leading-[1.25] tracking-[-0.01em] text-[#0A3821] sm:text-[21px] xl:text-[22px]">
                         {item.title}
                       </h4>
-                      <p className="mt-1 font-sans text-[13.5px] font-normal leading-[1.6] text-[#202122] sm:text-[14px]">
+                      <p className="mt-1 font-sans text-[13px] font-normal leading-[1.55] text-[#202122] sm:text-[13.5px]">
                         {item.text}
                       </p>
                     </li>
@@ -516,19 +519,19 @@ export default function RebuildScope() {
             </div>
           </div>
 
-          {/* Price note overlapping onto the lower edge of the image on desktop */}
+          {/* Price note bar */}
           <div
             data-fade-up
-            className={`relative z-30 mt-3 flex min-w-0 flex-col gap-2.5 rounded-[14px] p-2 sm:mt-4 sm:flex-row sm:items-center sm:gap-5 sm:p-2 sm:pr-6 lg:-ml-[4%] lg:-mt-2 lg:mr-[2%] lg:py-1.5 lg:pl-2 xl:-ml-[8%] ${GLASS}`}
+            className={`relative z-30 mt-5 flex min-w-0 flex-col gap-2.5 rounded-[14px] p-2.5 sm:mt-6 sm:flex-row sm:items-center sm:gap-5 sm:p-2 sm:pr-6 lg:-ml-[3%] lg:mt-1 lg:mr-[1%] lg:py-1.5 lg:pl-2 xl:-ml-[6%] ${GLASS}`}
           >
             <span
-              className={`inline-flex w-full shrink-0 -skew-x-[14deg] items-center justify-center rounded-[10px] px-7 py-2 sm:w-auto sm:px-8 ${GREEN_GRADIENT}`}
+              className={`inline-flex w-full shrink-0 -skew-x-[14deg] items-center justify-center rounded-[10px] px-6 py-2 sm:w-auto sm:px-7 ${GREEN_GRADIENT}`}
             >
-              <span className="skew-x-[14deg] font-serif text-[19px] font-medium italic leading-[1.25] text-white">
+              <span className="skew-x-[14deg] font-serif text-[17px] font-medium italic leading-[1.25] text-white sm:text-[19px]">
                 Price note:
               </span>
             </span>
-            <p className="px-2 pb-1 font-sans text-[13px] font-normal leading-[1.5] text-[#202122] sm:px-0 sm:pb-0">
+            <p className="px-1.5 pb-1 font-sans text-[12.5px] font-normal leading-[1.55] text-[#202122] sm:px-0 sm:pb-0 sm:text-[13px]">
               {PRICE_NOTE}
             </p>
           </div>

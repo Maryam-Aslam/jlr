@@ -5,7 +5,10 @@ import { Info, RefreshCw, Zap } from "lucide-react";
 
 const WRAP =
   "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
-const SLANT_BADGE = "polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)";
+
+/** Rounded-edge green badge styling */
+const ROUNDED_GREEN_BADGE =
+  "rounded-[12px] bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] shadow-[0_8px_18px_rgba(10,56,33,0.2)]";
 
 /** Neutral cool-stone / sage-tinted transparent glass */
 const GLASS_CARD =
@@ -184,7 +187,7 @@ function VariantRow({ item }: { item: EngineVariant }) {
           strokeWidth={2}
         />
         <span
-          className={`${GLASS_PILL} inline-flex shrink-0 items-center rounded-[6px] px-2.5 py-1 font-sans text-[15px] font-medium leading-[1.35] text-[#1B1C1C]`}
+          className={`${GLASS_PILL} inline-flex shrink-0 items-center rounded-[8px] px-2.5 py-1 font-sans text-[15px] font-medium leading-[1.35] text-[#1B1C1C]`}
         >
           {item.badge}
         </span>
@@ -195,7 +198,7 @@ function VariantRow({ item }: { item: EngineVariant }) {
 
       <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#0A3821]/15 pt-2 sm:justify-start sm:gap-3 lg:justify-end lg:border-t-0 lg:pt-0">
         <span
-          className={`${GLASS_PILL} shrink-0 rounded-[6px] px-2.5 py-1 font-mono text-[13px] font-medium leading-[1.35] text-[#1B1C1C]`}
+          className={`${GLASS_PILL} shrink-0 rounded-[8px] px-2.5 py-1 font-mono text-[13px] font-medium leading-[1.35] text-[#1B1C1C]`}
         >
           {item.code}
         </span>
@@ -252,18 +255,18 @@ export default function DefenderEngineCatalogue() {
           />
         </div>
 
-        {/* Rocky frame: kept same size, blended smoothly from top */}
+        {/* Rocky frame: rounded green edge */}
         <div
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[270px] overflow-hidden lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[46%]"
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[280px] overflow-hidden lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[46%]"
           style={{
             WebkitMaskImage:
-              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, #000 28%, #000 84%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, #000 28%, #000 86%, transparent 100%)",
             maskImage:
-              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, #000 28%, #000 84%, transparent 100%)",
+              "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.45) 14%, #000 28%, #000 86%, transparent 100%)",
           }}
         >
-          <div className="absolute inset-0 lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]">
+          <div className="absolute inset-0 overflow-hidden rounded-bl-[36px] lg:rounded-bl-[56px] lg:[clip-path:polygon(18%_0,100%_0,100%_100%,0_100%)]">
             <img
               src={ROCKY_BG_IMAGE}
               alt=""
@@ -271,41 +274,44 @@ export default function DefenderEngineCatalogue() {
             />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(244,246,244,0.55)_0%,rgba(244,246,244,0.18)_24%,rgba(244,246,244,0)_45%,rgba(244,246,244,0.10)_100%)]" />
           </div>
-          {/* thin green slanted edge line */}
+          {/* Rounded-edge green slanted accent */}
           <span
-            className="absolute inset-0 hidden bg-[#0A3821] lg:block"
+            className="absolute inset-0 hidden rounded-full bg-[#0A3821]/85 lg:block"
             style={{
-              clipPath: "polygon(18% 0,calc(18% + 4px) 0,4px 100%,0 100%)",
+              clipPath: "polygon(18% 0,calc(18% + 5px) 0,5px 100%,0 100%)",
             }}
           />
         </div>
 
         <div className={`${WRAP} relative z-10`}>
-          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center lg:gap-6">
-            {/* Vehicle: larger, lower, and blended from top without expanding bg frame */}
+          <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end lg:gap-6">
+            {/* Vehicle positioned lower down toward the bottom edge */}
             <div
-              className="relative order-first flex h-[240px] w-full shrink-0 items-end justify-center pb-4 lg:order-last lg:-mb-8 lg:h-auto lg:w-[30%] lg:max-w-[405px] lg:justify-end lg:self-end lg:pb-0 lg:pt-14"
+              className="relative order-first flex h-[250px] w-full shrink-0 items-end justify-center pb-1 lg:order-last lg:-mb-10 lg:h-auto lg:w-[30%] lg:max-w-[405px] lg:justify-end lg:self-end lg:pb-0 lg:pt-24"
               style={{
                 WebkitMaskImage:
-                  "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 16%, #000 32%, #000 100%)",
+                  "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 16%, #000 32%, #000 100%)",
                 maskImage:
-                  "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.5) 16%, #000 32%, #000 100%)",
+                  "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.55) 16%, #000 32%, #000 100%)",
               }}
             >
               <span
                 aria-hidden
-                className="absolute bottom-3 left-1/2 h-[18px] w-[78%] -translate-x-1/2 rounded-[50%] bg-black/40 blur-lg lg:bottom-[-2px] lg:left-auto lg:right-[4%] lg:w-[80%] lg:translate-x-0"
+                className="absolute bottom-0 left-1/2 h-[18px] w-[78%] -translate-x-1/2 rounded-full bg-black/40 blur-lg lg:-bottom-1 lg:left-auto lg:right-[4%] lg:w-[80%] lg:translate-x-0"
               />
               <img
                 src={HERO_CAR_IMAGE}
                 alt="Land Rover SUV on rocky terrain"
-                className="relative block h-auto max-h-[225px] w-auto max-w-[270px] translate-y-4 object-contain sm:max-w-[300px] lg:max-h-none lg:w-full lg:max-w-[395px] lg:translate-y-7"
+                className="relative block h-auto max-h-[230px] w-auto max-w-[270px] translate-y-8 object-contain sm:max-w-[300px] sm:translate-y-10 lg:max-h-none lg:w-full lg:max-w-[395px] lg:translate-y-12"
               />
             </div>
 
             <div className="max-w-[700px]">
               <div className="flex items-center gap-2.5">
-                <span aria-hidden className="h-[2px] w-7 bg-[#0A3821]" />
+                <span
+                  aria-hidden
+                  className="h-[3px] w-7 rounded-full bg-[#0A3821]"
+                />
                 <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.2em] text-[#1B1C1C] sm:text-[13px]">
                   Model &amp; Engine Catalogue
                 </span>
@@ -320,7 +326,7 @@ export default function DefenderEngineCatalogue() {
 
               <span
                 aria-hidden
-                className="mt-3 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
+                className="mt-3 block h-[3px] w-14 rounded-full bg-[#0A3821] sm:w-16"
               />
 
               <p className="mt-3 font-sans text-[15.5px] font-normal leading-[1.6] text-[#262927] sm:text-[16.5px]">
@@ -335,13 +341,12 @@ export default function DefenderEngineCatalogue() {
           {filteredL316.length > 0 && (
             <div className={`${GLASS_CARD} mt-5 p-3 sm:mt-6 sm:p-4`}>
               <div
-                className={`${GLASS_PILL} flex flex-col gap-2 rounded-[12px] px-3.5 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3`}
+                className={`${GLASS_PILL} flex flex-col gap-2 rounded-[14px] px-3.5 py-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3`}
               >
                 <div
-                  className="inline-flex w-fit items-center bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-4 py-1 text-[#F4F6F5]"
-                  style={{ clipPath: SLANT_BADGE }}
+                  className={`${ROUNDED_GREEN_BADGE} inline-flex w-fit -skew-x-[10deg] items-center px-4 py-1 text-[#F4F6F5]`}
                 >
-                  <h3 className="font-serif text-[19px] font-medium italic leading-[1.2] sm:text-[21px]">
+                  <h3 className="skew-x-[10deg] font-serif text-[19px] font-medium italic leading-[1.2] sm:text-[21px]">
                     L316 Old Defender (2012–2016):
                   </h3>
                 </div>
@@ -386,14 +391,13 @@ export default function DefenderEngineCatalogue() {
           {/* L663 TABLE BLOCK */}
           <div className={`${GLASS_CARD} p-3.5 sm:p-4 lg:p-5`}>
             <div
-              className={`${GLASS_PILL} flex flex-col justify-between gap-2.5 rounded-[12px] px-3.5 py-2 sm:gap-3 md:flex-row md:items-center`}
+              className={`${GLASS_PILL} flex flex-col justify-between gap-2.5 rounded-[14px] px-3.5 py-2 sm:gap-3 md:flex-row md:items-center`}
             >
               <div className="flex flex-col gap-1.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
                 <div
-                  className="inline-flex w-fit items-center bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-4 py-1 text-[#F4F6F5] sm:py-1.5"
-                  style={{ clipPath: SLANT_BADGE }}
+                  className={`${ROUNDED_GREEN_BADGE} inline-flex w-fit -skew-x-[10deg] items-center px-4 py-1 text-[#F4F6F5] sm:py-1.5`}
                 >
-                  <h3 className="font-serif text-[19px] font-medium italic leading-[1.2] sm:text-[21px]">
+                  <h3 className="skew-x-[10deg] font-serif text-[19px] font-medium italic leading-[1.2] sm:text-[21px]">
                     L663 (2020–2026):
                   </h3>
                 </div>
@@ -466,7 +470,10 @@ export default function DefenderEngineCatalogue() {
           {/* Technical Buying Advisory Section */}
           <div className="pt-1 sm:pt-2">
             <div className="flex items-center gap-2.5">
-              <span aria-hidden className="h-[2px] w-7 bg-[#0A3821]" />
+              <span
+                aria-hidden
+                className="h-[3px] w-7 rounded-full bg-[#0A3821]"
+              />
               <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.2em] text-[#0A3821] sm:text-[13px]">
                 Technical Buying Advisory
               </span>
@@ -481,7 +488,7 @@ export default function DefenderEngineCatalogue() {
 
             <span
               aria-hidden
-              className="mt-3 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
+              className="mt-3 block h-[3px] w-14 rounded-full bg-[#0A3821] sm:w-16"
             />
 
             {/* Top Row: 2 Cards with Larger Bold Icons */}
@@ -512,7 +519,7 @@ export default function DefenderEngineCatalogue() {
                 className={`${GLASS_ADVISORY} flex items-start gap-3.5 p-4 sm:items-center sm:gap-4 sm:p-5`}
               >
                 <span
-                  className={`${GLASS_PILL} mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-[10px] border-[2px] border-[#0A3821]/70 font-sans text-[16px] font-medium text-[#0A3821] sm:mt-0 sm:h-12 sm:w-12 sm:text-[17px]`}
+                  className={`${GLASS_PILL} mt-0.5 grid h-11 w-11 shrink-0 place-items-center rounded-[12px] border-[2px] border-[#0A3821]/70 font-sans text-[16px] font-medium text-[#0A3821] sm:mt-0 sm:h-12 sm:w-12 sm:text-[17px]`}
                 >
                   V8
                 </span>

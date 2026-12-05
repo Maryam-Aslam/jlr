@@ -47,10 +47,10 @@ const CAR_H = 509;
 const WRAP = "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 
 /**
- * Soft layered section divider for the bottom of the hero: shallow overlapping silk layers in the
- * architectural neutrals (#E9E4E1, #F4F0EB, #F8F4F1) with a white highlight edge, plus one fine
- * British Racing Green edge that tapers to nothing as it runs left. The front layer is
- * Architectural White (#F8F4F1) so it joins the next section seamlessly.
+- Soft layered section divider for the bottom of the hero: shallow overlapping silk layers in the
+- architectural neutrals (#E9E4E1, #F4F0EB, #F8F4F1) with a white highlight edge, plus one fine
+- British Racing Green edge that tapers to nothing as it runs left. The front layer is
+- Architectural White (#F8F4F1) so it joins the next section seamlessly.
  */
 function HeroSoftDivider() {
   return (
