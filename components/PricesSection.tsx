@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import SectionDivider from "./SectionDivider";
 import {
   CalendarDays,
   Car,
@@ -23,9 +22,6 @@ const ENGINE_IMAGE = "/images/engine-new.png";
 
 const HEX_CLIP =
   "polygon(18% 0%, 82% 0%, 100% 50%, 82% 100%, 18% 100%, 0% 50%)";
-
-const SLANT_BADGE =
-  "polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)";
 
 /* =========================================================
    DATA
@@ -85,7 +81,7 @@ const ROWS = [
 ] as const;
 
 /* =========================================================
-   ICONS
+   ICONS & SECTION DIVIDERS
 ========================================================= */
 
 function EngineIcon({ className = "" }: { className?: string }) {
@@ -104,6 +100,142 @@ function EngineIcon({ className = "" }: { className?: string }) {
       <path d="M5 9h3.5V7.5H15V9h2.5l1.5 1.5h2V17h-2l-1.5 1.5H9L5 14.5V9z" />
       <path d="M9.5 7.5V5.5h4v2" />
     </svg>
+  );
+}
+
+/**
+ * Top blended silk divider: feathered on all vertical edges so it melts
+ * into the previous section above and into the pricing backdrop below with no gap.
+ */
+function TopSilkDivider() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none relative z-10 w-full leading-none"
+      style={{
+        WebkitMaskImage:
+          "linear-gradient(to bottom, transparent 0%, #000 38%, #000 76%, transparent 100%)",
+        maskImage:
+          "linear-gradient(to bottom, transparent 0%, #000 38%, #000 76%, transparent 100%)",
+      }}
+    >
+      <svg
+        viewBox="0 0 1440 100"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        className="block h-[42px] w-full overflow-visible sm:h-[58px] lg:h-[74px]"
+      >
+        <defs>
+          <linearGradient id="pricesTopSilkBlend" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#0A3821" stopOpacity="0.24" />
+            <stop offset="38%" stopColor="#174F31" stopOpacity="0.14" />
+            <stop offset="85%" stopColor="#174F31" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {/* Soft silk veil blending into the section background */}
+        <path
+          d="M0 36C260 12 560 60 860 40S1290 16 1440 24V100H0V36Z"
+          fill="#F8F4F1"
+          fillOpacity="0.72"
+        />
+
+        {/* Large soft silk crescent */}
+        <path
+          d="M0 46C260 16 560 66 860 44S1290 18 1440 26C1290 42 1100 80 800 84C480 88 200 74 0 46Z"
+          fill="#FFFFFF"
+          fillOpacity="0.46"
+        />
+
+        {/* Smaller overlapping crescent */}
+        <path
+          d="M0 62C320 90 640 74 960 54S1300 36 1440 40C1280 60 1040 92 700 94C380 96 140 84 0 62Z"
+          fill="#FFFFFF"
+          fillOpacity="0.32"
+        />
+
+        {/* Soft blended green ribbon */}
+        <path
+          d="M0 48C260 22 560 68 860 46S1100 32 1240 26V30S1050 38 860 54C560 76 260 28 0 54Z"
+          fill="url(#pricesTopSilkBlend)"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Curved silk wave divider starting rich in British Racing Green on the right side
+ * and tapering smoothly toward the left.
+ */
+function BottomSilkDivider() {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none relative z-10 mt-8 w-full overflow-hidden leading-none sm:mt-10 lg:mt-12"
+    >
+      <svg
+        viewBox="0 0 1440 110"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        className="block h-[48px] w-full sm:h-[68px] lg:h-[86px]"
+      >
+        <defs>
+          <linearGradient
+            id="silkRightGreenMain"
+            x1="100%"
+            y1="0%"
+            x2="0%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#072817" stopOpacity="1" />
+            <stop offset="22%" stopColor="#0A3821" stopOpacity="0.96" />
+            <stop offset="52%" stopColor="#174F31" stopOpacity="0.55" />
+            <stop offset="82%" stopColor="#0A3821" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#0A3821" stopOpacity="0" />
+          </linearGradient>
+
+          <linearGradient
+            id="silkRightGreenSub"
+            x1="100%"
+            y1="0%"
+            x2="0%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#0A3821" stopOpacity="0.42" />
+            <stop offset="45%" stopColor="#174F31" stopOpacity="0.18" />
+            <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {/* Soft translucent silk wave */}
+        <path
+          d="M1440 28C1160 64 840 16 500 48C260 70 110 48 0 38V110H1440V28Z"
+          fill="#FFFFFF"
+          fillOpacity="0.58"
+        />
+
+        {/* Secondary subtle silk layer */}
+        <path
+          d="M1440 42C1150 24 850 76 520 56C280 42 120 62 0 70V110H1440V42Z"
+          fill="url(#silkRightGreenSub)"
+        />
+
+        {/* Main British Racing Green curved ribbon starting on the right */}
+        <path
+          d="M1440 18C1150 24 860 64 520 44C290 30 120 26 0 22V29C170 42 350 62 610 55C920 47 1185 31 1440 35V18Z"
+          fill="url(#silkRightGreenMain)"
+        />
+
+        {/* Clean base surface */}
+        <path
+          d="M1440 66C1120 46 810 84 470 64C250 51 105 58 0 66V110H1440V66Z"
+          fill="#F8F4F1"
+        />
+      </svg>
+    </div>
   );
 }
 
@@ -193,14 +325,20 @@ export default function PricesSection({
   return (
     <section
       id="prices"
-      className="relative isolate overflow-hidden bg-[#F8F4F1] pb-14 pt-8 font-sans sm:pb-16 sm:pt-12 lg:pb-24 lg:pt-12"
+      className="relative isolate -mt-[68px] overflow-hidden pb-0 pt-0 font-sans sm:-mt-[86px] lg:-mt-[106px]"
     >
+      <TopSilkDivider />
+
       {/* =================================================
           BACKGROUND (/images/sectionone.png)
       ================================================= */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#F8F4F1]"
+        style={{
+          WebkitMaskImage: "linear-gradient(to bottom, transparent 0, #000 90px)",
+          maskImage: "linear-gradient(to bottom, transparent 0, #000 90px)",
+        }}
       >
         <Image
           src={backgroundSrc}
@@ -210,12 +348,16 @@ export default function PricesSection({
           sizes="100vw"
           className="object-cover object-center"
         />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-[#F8F4F1]/75 via-[#F8F4F1]/20 to-transparent"
+        />
       </div>
 
       {/* =================================================
           MAIN CONTENT
       ================================================= */}
-      <div className={`${WRAP} relative z-10`}>
+      <div className={`${WRAP} relative z-10 -mt-3 pt-1 sm:-mt-5 sm:pt-2 lg:-mt-7 lg:pt-2`}>
         {/* ================================================
             HEADING + ENGINE + SUMMARY
         ================================================ */}
@@ -225,20 +367,12 @@ export default function PricesSection({
 
           {/* LEFT CONTENT */}
           <div className="relative z-[2] min-w-0 lg:w-[76%] xl:w-[79%]">
-            <h2 className="mt-4 max-w-[950px] font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.025em] text-[#1B1C1C] min-[375px]:text-[32px] sm:text-[38px] lg:mt-5 xl:text-[44px]">
+            <h2 className="max-w-[950px] font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
               Land Rover Defender Engine
-              <span className="mt-0.5 block font-serif text-[30px] font-medium italic leading-[1.15] tracking-[-0.025em] text-[#0A3821] min-[375px]:text-[32px] sm:text-[38px] xl:text-[44px]">
+              <span className="mt-1 block font-serif text-[32px] font-medium italic leading-[1.12] tracking-[-0.02em] text-[#0A3821] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
                 Rebuild and Supply &amp; Fit Prices
               </span>
             </h2>
-
-            <div className="mt-3.5 flex items-center gap-4">
-              <span className="h-[3px] w-12 shrink-0 bg-[#0A3821] sm:w-16" />
-
-              <p className="font-sans text-[15px] font-normal leading-[1.6] tracking-[-0.01em] text-[#202122] sm:text-[17px]">
-                Prices depend on the engine and the service you choose.
-              </p>
-            </div>
 
             {/* ==========================================
                 SERVICE SUMMARY CARDS
@@ -249,7 +383,7 @@ export default function PricesSection({
                   key={s.title}
                   className="flex min-w-0 flex-col items-center justify-center px-4 py-4 text-center md:px-2.5 md:py-5 lg:px-3 lg:py-5 xl:px-4"
                 >
-                  <h4 className="flex items-center justify-center gap-2 font-serif text-[20px] font-medium leading-[1.25] tracking-[-0.015em] text-[#1B1C1C] md:text-[20px] lg:text-[22px] xl:gap-2.5 xl:text-[24px]">
+                  <h4 className="flex items-center justify-center gap-2 font-serif text-[20px] font-semibold leading-[1.25] tracking-[-0.015em] text-[#1B1C1C] md:text-[20px] lg:text-[22px] xl:gap-2.5 xl:text-[24px]">
                     <span className="grid h-8 w-8 shrink-0 place-items-center text-[#0A3821] xl:h-9 xl:w-9">
                       {s.icon ? (
                         <s.icon
@@ -438,13 +572,8 @@ export default function PricesSection({
           </div>
 
           <div className="min-w-0 lg:border-l lg:border-[#0A3821]/20 lg:pl-6">
-            <div className="flex flex-col gap-2.5 rounded-[20px] border border-white/90 bg-white/75 p-2.5 font-sans text-[13px] font-normal leading-[1.5] text-[#202122] shadow-[0_8px_22px_rgba(10,56,33,0.08)] backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:rounded-[28px] sm:p-2 sm:pr-6 lg:rounded-full lg:p-1.5">
-              <span
-                className="inline-flex shrink-0 items-center justify-center self-start bg-gradient-to-b from-[#174F31] to-[#0A3821] px-7 py-2.5 font-serif text-[19px] font-medium italic leading-[1.25] text-white shadow-[0_6px_14px_rgba(10,56,33,0.2)] sm:self-auto"
-                style={{
-                  clipPath: SLANT_BADGE,
-                }}
-              >
+            <div className="flex flex-col gap-2.5 rounded-[18px] border border-white/90 bg-white/75 p-2.5 font-sans text-[13px] font-normal leading-[1.5] text-[#202122] shadow-[0_8px_22px_rgba(10,56,33,0.08)] backdrop-blur-md sm:flex-row sm:items-center sm:gap-4 sm:p-2 sm:pr-6 lg:p-1.5">
+              <span className="inline-flex shrink-0 items-center justify-center self-start rounded-[14px] bg-gradient-to-b from-[#174F31] to-[#0A3821] px-6 py-2.5 font-serif text-[19px] font-medium italic leading-[1.25] text-white shadow-[0_8px_18px_rgba(10,56,33,0.22)] sm:self-auto">
                 Price note:
               </span>
 
@@ -454,7 +583,7 @@ export default function PricesSection({
         </div>
       </div>
 
-      <SectionDivider position="bottom" />
+      <BottomSilkDivider />
     </section>
   );
 }

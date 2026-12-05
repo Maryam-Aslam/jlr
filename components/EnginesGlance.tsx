@@ -1,20 +1,16 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowRight, Fuel, Zap } from "lucide-react";
 import { ENGINES, gbp, type EngineEntry } from "@/lib/engines";
 import { useScrollReveal } from "@/lib/useScrollReveal";
-import SectionDivider, { CurvedInlineDivider } from "./SectionDivider";
+import SectionDivider from "./SectionDivider";
 
 /** Same wrapper as Header.tsx and Hero.tsx. */
 const WRAP =
   "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
-
-const SLANT = "polygon(32% 0,100% 0,100% 100%,0 100%)";
 
 const DEFAULT_OVERLAY =
   "bg-[linear-gradient(180deg,rgba(248,244,241,0.72)_0%,rgba(248,244,241,0.42)_55%,rgba(248,244,241,0.22)_100%)] lg:bg-[linear-gradient(90deg,rgba(248,244,241,0.58)_0%,rgba(248,244,241,0.24)_55%,rgba(248,244,241,0.06)_100%)]";
@@ -24,6 +20,16 @@ const DIRECTORY_OVERLAY =
 
 const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
+
+/** Slanted shape used for the green portion of the border divider. */
+const SLANT_MARK = "polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)";
+
+/** Liquid-glass boxes: cards (summary-box style) and notes (bottom-pill style). */
+const GLASS_SURFACE =
+  "rounded-[22px] border border-white/70 bg-gradient-to-br from-white/65 via-white/45 to-white/35 shadow-[0_14px_38px_rgba(10,56,33,0.10),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(255,255,255,0.35)] ring-1 ring-white/40 backdrop-blur-2xl backdrop-saturate-150";
+
+const GLASS_NOTE =
+  "rounded-[20px] border border-white/70 bg-gradient-to-br from-white/60 via-white/45 to-white/35 shadow-[0_8px_22px_rgba(10,56,33,0.09),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-white/40 backdrop-blur-xl backdrop-saturate-150";
 
 /** Outline engine icon matching the first two cards. */
 function EngineIcon({ className = "" }: { className?: string }) {
@@ -108,75 +114,47 @@ const INFO = [
   },
 ] as const;
 
-function Stage() {
-  const stageRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-    const mm = gsap.matchMedia();
-
-    mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const ctx = gsap.context(() => {
-        const strip = stage.querySelector<HTMLElement>("[data-dark-band]");
-        if (strip) {
-          gsap.to(strip, {
-            xPercent: -2.5,
-            duration: 4.8,
-            ease: "sine.inOut",
-            yoyo: true,
-            repeat: -1,
-          });
-        }
-      }, stage);
-
-      return () => ctx.revert();
-    });
-
-    return () => mm.revert();
-  }, []);
-
+/**
+- Border divider between the overview and the engine directory: a fine hairline that fades out
+- at both ends, with a short slanted British Racing Green portion in the middle. A straight
+- rule (no curves), so it reads differently from the hero's layered silk divider.
+ */
+function BorderDivider({ className = "" }: { className?: string }) {
   return (
-    <div
-      ref={stageRef}
-      data-stage
-      className="relative mx-auto w-full max-w-[560px] min-w-0 sm:max-w-[640px] lg:ml-auto lg:mr-0 lg:max-w-[700px] xl:max-w-[760px]"
-    >
+    <div aria-hidden className={`flex items-center gap-4 sm:gap-5 ${className}`}>
+      <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#E0DCD6] to-[#E0DCD6]" />
+      <span className="flex shrink-0 items-center gap-1.5">
+        <span
+          className="h-[6px] w-14 bg-gradient-to-r from-[#174F31] to-[#0A3821] sm:w-16"
+          style={{ clipPath: SLANT_MARK }}
+        />
+        <span
+          className="h-[6px] w-6 bg-[#0A3821]/45"
+          style={{ clipPath: SLANT_MARK }}
+        />
+        <span
+          className="h-[6px] w-3 bg-[#0A3821]/20"
+          style={{ clipPath: SLANT_MARK }}
+        />
+      </span>
+      <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#E0DCD6] to-[#E0DCD6]" />
+    </div>
+  );
+}
+
+/** Vehicle showcase: just the car on the section background with a soft floor shadow. */
+function Stage() {
+  return (
+    <div className="relative mx-auto w-full max-w-[560px] min-w-0 sm:max-w-[640px] lg:ml-auto lg:mr-0 lg:max-w-[700px] xl:max-w-[760px]">
       <div className="relative aspect-[16/10] w-full sm:aspect-[16/9.5] lg:aspect-[16/9]">
         <div
           aria-hidden
           className="pointer-events-none absolute inset-x-[10%] bottom-[3%] z-0 h-6 rounded-[100%] bg-[#0A3821]/15 blur-lg sm:inset-x-[13%] sm:h-7"
         />
 
-        <div
-          aria-hidden
-          data-dark-band
-          className="pointer-events-none absolute -top-5 right-[-16px] z-0 h-[96%] w-[46%] sm:-top-7 sm:right-[-24px] sm:w-[42%] lg:-top-9 lg:right-[-32px] xl:right-[-48px] xl:w-[40%]"
-        >
-          <div
-            className="h-full w-full bg-[linear-gradient(155deg,#174F31_0%,#0A3821_58%,#062616_100%)] shadow-[0_18px_36px_rgba(10,56,33,0.18)]"
-            style={{ clipPath: SLANT }}
-          >
-            <svg
-              viewBox="0 0 120 120"
-              className="ml-auto mr-[10%] mt-[24%] h-14 w-14 text-white/30 sm:h-16 sm:w-16 lg:h-20 lg:w-20"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" />
-            </svg>
-          </div>
-        </div>
-
-        <div
-          data-showcase-viewport
-          className="absolute inset-0 z-10 flex items-end justify-center px-1 pb-[2%] pt-[2%] sm:px-2"
-        >
+        <div className="absolute inset-0 z-10 flex items-end justify-center px-1 pb-[2%] pt-0 sm:px-2">
           <Image
-            src="/images/twooo.png"
+            src="/images/Land-Rover-Defender-PNG-HD.png"
             alt="Land Rover Defender showcase view"
             width={900}
             height={600}
@@ -194,7 +172,9 @@ function EngineCard({ e }: { e: EngineEntry }) {
   const FuelIcon = e.fuel === "Hybrid" ? Zap : Fuel;
   return (
     <li className="relative min-w-0">
-      <div className="glass-frosted group relative flex h-full flex-col justify-between overflow-hidden p-4 pt-11 shadow-[0_6px_20px_rgba(10,56,33,0.05)] transition-all duration-200 hover:border-racing/35 active:scale-[0.995] sm:p-5 sm:pt-11 xl:p-6 xl:pt-11">
+      <div
+        className={`${GLASS_SURFACE} group relative flex h-full flex-col justify-between overflow-hidden p-4 pt-11 transition-all duration-200 hover:border-racing/35 active:scale-[0.995] sm:p-5 sm:pt-11 xl:p-6 xl:pt-11`}
+      >
         <span
           className="green-fill absolute right-3 top-0 flex h-7 max-w-[calc(100%-1.5rem)] items-center truncate pl-5 pr-5 font-sans text-[11px] font-medium leading-none tracking-[0.01em] text-white shadow-[0_4px_10px_rgba(10,56,33,0.16)] sm:right-5 sm:h-8 sm:pl-8 sm:pr-9 sm:text-[12px]"
           style={{
@@ -222,7 +202,7 @@ function EngineCard({ e }: { e: EngineEntry }) {
             />
           </div>
           <div className="min-w-0 flex-1">
-            <h3 className="break-words font-serif text-[19px] font-medium leading-[1.18] text-obsidian min-[375px]:text-[20px] sm:text-[21px] lg:text-[19px] xl:text-[24px]">
+            <h3 className="break-words font-serif text-[20px] font-medium leading-[1.18] text-obsidian min-[375px]:text-[21px] sm:text-[22px] lg:text-[20px] xl:text-[26px]">
               {e.name}
             </h3>
             <p className="mt-1 break-words font-sans text-[13px] font-normal leading-[1.45] text-graphite sm:text-[14px] sm:leading-[1.55]">
@@ -249,16 +229,17 @@ function EngineCard({ e }: { e: EngineEntry }) {
           </div>
         </div>
 
-        <div className="mt-3.5 flex items-center justify-between gap-2.5 rounded-xl bg-alabaster px-3.5 py-2.5 sm:mt-4 sm:gap-3 xl:px-4">
+        {/* Price strip */}
+        <div className="-mx-4 -mb-4 mt-4 flex items-center justify-between gap-2.5 border-t border-white/75 bg-white/45 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] sm:-mx-5 sm:-mb-5 sm:gap-3 sm:px-5 xl:-mx-6 xl:-mb-6 xl:px-6">
           <div className="min-w-0 flex-1">
             <span className="block font-sans text-[10px] font-medium uppercase tracking-wider text-graphite/80 sm:hidden lg:block xl:hidden">
               Rebuild / Supply &amp; Fit From
             </span>
             <p className="mt-0.5 flex flex-wrap items-baseline gap-x-1.5 font-sans text-[12px] font-normal leading-tight text-graphite sm:mt-0 sm:gap-x-2 sm:text-[13px]">
-              <span className="hidden sm:inline lg:hidden xl:inline">From:</span>
-              <span className="price-fig !whitespace-normal inline-flex flex-wrap items-baseline gap-x-1.5 tabular-nums text-[18px] font-medium leading-[1.15] min-[375px]:text-[20px] sm:text-[21px] lg:text-[19px] xl:text-[26px] 2xl:text-[28px]">
+              <span className="hidden text-graphite sm:inline lg:hidden xl:inline">From:</span>
+              <span className="price-fig !whitespace-normal inline-flex flex-wrap items-baseline gap-x-1.5 tabular-nums text-[18px] font-medium leading-[1.15] text-[#0A3821] min-[375px]:text-[20px] sm:text-[21px] lg:text-[19px] xl:text-[26px] 2xl:text-[28px]">
                 <span className="whitespace-nowrap">{gbp(e.rebuild)}</span>
-                <span className="font-normal text-obsidian/35">/</span>
+                <span className="font-normal text-[#0A3821]/30">/</span>
                 <span className="whitespace-nowrap">{gbp(e.supplyFit)}</span>
               </span>
             </p>
@@ -273,7 +254,7 @@ function EngineCard({ e }: { e: EngineEntry }) {
 
         <Link
           href={`/engines/${e.slug}`}
-          className="group absolute inset-0 rounded-[18px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-racing"
+          className="group absolute inset-0 rounded-[22px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-racing"
           aria-label={`${e.name} ${e.detail}, ${e.generation} ${e.years}, code ${e.code}. Rebuild from ${gbp(e.rebuild)}, supply and fit from ${gbp(e.supplyFit)}`}
         />
       </div>
@@ -303,7 +284,7 @@ export default function EnginesGlance({
     <section
       id="engines"
       ref={root}
-      className="arch-section relative isolate overflow-x-clip pb-14 pt-8 sm:pb-16 sm:pt-12 lg:!pb-24 lg:!pt-16"
+      className="arch-section relative isolate overflow-x-clip pb-14 pt-0 sm:pb-16 lg:!pb-24"
     >
       {backgroundSrc && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-20">
@@ -322,19 +303,22 @@ export default function EnginesGlance({
 
       <div className={WRAP}>
         {/* OVERVIEW */}
-        <div className="grid min-w-0 items-center gap-5 sm:gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-6 xl:gap-10">
-          <div className="min-w-0">
-            <h2 className="break-words font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-obsidian min-[375px]:text-[34px] sm:text-[42px] min-[1440px]:text-[48px]">
-              Land Rover Defender Engines
-              <span className="mt-1 block font-medium italic text-racing">
-                at a Glance
-              </span>
-            </h2>
-            <span
-              aria-hidden
-              className="mt-3.5 block h-[2.5px] w-14 bg-racing sm:mt-4 sm:w-20"
-            />
-            <p className="mt-3.5 max-w-[540px] break-words font-sans text-[14.5px] font-normal leading-[1.6] text-graphite sm:mt-4 sm:text-[16px] xl:text-[16.5px]">
+        <div className="grid min-w-0 items-start gap-5 sm:gap-6 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.08fr)] lg:gap-6 xl:gap-10">
+          <div className="flex min-w-0 flex-col gap-4 pt-4 sm:gap-5 sm:pt-6 lg:pt-8 xl:pt-10">
+            <div>
+              <h2 className="break-words font-serif text-[30px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian min-[375px]:text-[36px] sm:text-[42px] lg:text-[46px] xl:text-[52px] xl:leading-[1.1]">
+                Land Rover Defender Engines
+                <span className="mt-1 block font-medium italic text-racing">
+                  at a Glance
+                </span>
+              </h2>
+              <span
+                aria-hidden
+                className="mt-3 block h-[2.5px] w-14 bg-racing sm:mt-4 sm:w-20"
+              />
+            </div>
+
+            <p className="max-w-[540px] break-words font-sans text-[14.5px] font-normal leading-[1.6] text-graphite sm:text-[16px] xl:text-[16.5px]">
               The Defender name covers two mechanically unrelated vehicles: the
               earlier L316 and the modern L663. Body length alone
               can&rsquo;t identify a replacement engine, so we match yours by
@@ -350,7 +334,7 @@ export default function EnginesGlance({
           {INFO.map((c) => (
             <li
               key={c.title}
-              className="glass-frosted flex min-w-0 items-center gap-3 rounded-[16px] border border-white/90 bg-white/88 px-3.5 py-2.5 shadow-[0_8px_24px_rgba(10,56,33,0.06)] backdrop-blur-md sm:gap-3.5 sm:px-4 sm:py-3"
+              className={`${GLASS_SURFACE} flex min-w-0 items-center gap-3 px-4 py-3.5 sm:gap-3.5 sm:px-5 sm:py-4`}
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center text-racing sm:h-12 sm:w-12">
                 <c.icon
@@ -365,7 +349,7 @@ export default function EnginesGlance({
               />
 
               <div className="min-w-0 flex-1">
-                <h3 className="break-words font-sans text-[14px] font-semibold leading-[1.25] text-obsidian sm:text-[14.5px]">
+                <h3 className="break-words font-sans text-[15px] font-medium leading-[1.25] text-obsidian sm:text-[16px]">
                   {c.title}
                 </h3>
                 <p className="mt-0.5 break-words font-sans text-[12.5px] font-normal leading-[1.42] text-graphite sm:text-[13px]">
@@ -376,7 +360,7 @@ export default function EnginesGlance({
           ))}
         </ul>
 
-        <CurvedInlineDivider className="my-7 sm:my-10 lg:my-12" />
+        <BorderDivider className="my-7 sm:my-9 lg:my-10" />
 
         {/* ENGINE DIRECTORY AREA */}
         <div className="relative">
@@ -401,7 +385,7 @@ export default function EnginesGlance({
           )}
 
           <div id="engine-directory" className="scroll-mt-20 sm:scroll-mt-24">
-            <h2 className="max-w-[1000px] break-words font-serif text-[26px] font-medium leading-[1.15] tracking-[-0.02em] text-obsidian min-[375px]:text-[29px] sm:text-[38px] min-[1440px]:text-[44px]">
+            <h2 className="break-words font-serif text-[30px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian min-[375px]:text-[36px] sm:text-[42px] lg:text-[46px] xl:text-[52px] xl:leading-[1.1]">
               Land Rover Defender Engines by Year, Generation and{" "}
               <em className="font-medium italic text-racing">Engine Code</em>
             </h2>
@@ -423,11 +407,11 @@ export default function EnginesGlance({
 
           <div className="mt-5 space-y-2.5 sm:mt-6">
             {fitmentNote && (
-              <p className="glass-soft break-words px-3.5 py-3.5 font-sans text-[13px] font-normal leading-[1.55] text-graphite sm:px-6 sm:py-5">
+              <p className={`${GLASS_NOTE} break-words px-3.5 py-3.5 font-sans text-[13px] font-normal leading-[1.55] text-graphite sm:px-6 sm:py-5`}>
                 {fitmentNote}
               </p>
             )}
-            <p className="glass-soft break-words border-l-4 border-l-racing px-3.5 py-3.5 font-sans text-[13px] font-normal leading-[1.55] text-graphite sm:px-6 sm:py-5">
+            <p className={`${GLASS_NOTE} break-words border-l-4 border-l-racing px-3.5 py-3.5 font-sans text-[13px] font-normal leading-[1.55] text-graphite sm:px-6 sm:py-5`}>
               <strong className="font-medium text-racing">Price note:</strong>{" "}
               {PRICE_NOTE}
             </p>

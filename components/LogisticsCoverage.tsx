@@ -13,6 +13,10 @@ import {
 } from "lucide-react";
 import { SectionDivider } from "./SectionDivider";
 
+/** Matched to the green in image_6ea22e.png (#0A3821 / #0E3F26) */
+const MATCHED_GREEN = "#0A3821";
+const MATCHED_GREEN_LIGHT = "#0E3F26";
+
 /** Same wrapper as the other sections (1440px reference, 60px margins, 1320px content). */
 const WRAP = "container-page";
 
@@ -34,8 +38,8 @@ const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
 
 /**
- * Embossed glass hexagons (desktop only): flat-top hexagons with a soft white fill,
- * a thick rounded white rim, a faint etched inner line and a gentle shadow.
+- Embossed glass hexagons (desktop only): flat-top hexagons with a soft white fill,
+- a thick rounded white rim, a faint etched inner line and a gentle shadow.
  */
 function GlassHexes({
   className = "",
@@ -225,7 +229,10 @@ export default function LogisticsCoverage({
       />
 
       <div className={`${WRAP} relative z-10`}>
-        <div className="relative min-w-0 overflow-hidden rounded-[20px] border border-racing/25 bg-white-arch/40 shadow-[0_8px_24px_-12px_rgba(20,23,21,0.14)]">
+        <div
+          className="relative min-w-0 overflow-hidden rounded-[20px] border bg-white-arch/40 shadow-[0_8px_24px_-12px_rgba(20,23,21,0.14)]"
+          style={{ borderColor: `${MATCHED_GREEN}40` }}
+        >
           {topBannerSrc && (
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <Image
@@ -242,24 +249,42 @@ export default function LogisticsCoverage({
           <div className="relative flex min-h-[220px] max-w-[680px] flex-col justify-center px-6 py-8 sm:min-h-[260px] sm:px-9 sm:py-10 lg:min-h-[300px] lg:py-12 lg:pl-28">
             <p className="eyebrow flex items-center gap-3 font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.18em] text-obsidian">
               Logistics &amp; Coverage
-              <span aria-hidden className="hidden h-[1.5px] w-24 bg-racing/50 sm:block" />
+              <span
+                aria-hidden
+                className="hidden h-[1.5px] w-24 sm:block"
+                style={{ backgroundColor: `${MATCHED_GREEN}80` }}
+              />
             </p>
 
             <h2 className="mt-2 font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.015em] text-obsidian sm:text-[36px] xl:text-[44px]">
               Warranty, Delivery
-              <span className="block italic text-racing">and Collection</span>
+              <span className="block italic" style={{ color: MATCHED_GREEN_LIGHT }}>
+                and Collection
+              </span>
             </h2>
           </div>
         </div>
 
-        <div className="glass-frosted mt-4 grid min-w-0 overflow-hidden rounded-[16px] border border-racing/20 border-l-[6px] border-l-racing shadow-[0_8px_22px_-10px_rgba(20,23,21,0.14)] lg:grid-cols-[auto_minmax(0,1fr)_290px] lg:items-stretch">
+        <div
+          className="glass-frosted mt-4 grid min-w-0 overflow-hidden rounded-[16px] border border-l-[6px] shadow-[0_8px_22px_-10px_rgba(20,23,21,0.14)] lg:grid-cols-[auto_minmax(0,1fr)_290px] lg:items-stretch"
+          style={{
+            borderColor: `${MATCHED_GREEN}33`,
+            borderLeftColor: MATCHED_GREEN,
+          }}
+        >
           <div className="hidden items-center pl-7 pr-3 lg:flex">
-            <FlatbedTruckIcon className="h-[52px] w-[98px] text-racing" />
+            <FlatbedTruckIcon
+              className="h-[52px] w-[98px]"
+              style={{ color: MATCHED_GREEN_LIGHT }}
+            />
           </div>
 
           <div className="min-w-0 px-6 py-4 lg:px-5 lg:py-5">
-            <h3 className="flex items-center gap-3 font-serif text-[22px] font-medium leading-[1.2] text-obsidian xl:text-[24px]">
-              <FlatbedTruckIcon className="h-[34px] w-[66px] shrink-0 text-racing lg:hidden" />
+            <h3 className="flex items-center gap-3 font-serif text-[23px] font-semibold leading-[1.2] text-obsidian xl:text-[25px]">
+              <FlatbedTruckIcon
+                className="h-[34px] w-[66px] shrink-0 lg:hidden"
+                style={{ color: MATCHED_GREEN_LIGHT }}
+              />
               Vehicle recovery:
             </h3>
             <p className="mt-1.5 font-sans text-[14px] font-normal leading-[1.6] text-graphite">
@@ -268,13 +293,20 @@ export default function LogisticsCoverage({
           </div>
 
           <div
-            className="relative flex flex-col items-center justify-center border-r-[5px] border-r-racing bg-[linear-gradient(135deg,rgba(23,79,49,0.09)_0%,rgba(23,79,49,0.18)_100%)] px-6 py-4 text-center lg:pl-10"
-            style={{ clipPath: SLANT_CALLOUT }}
+            className="relative flex flex-col items-center justify-center border-r-[5px] px-6 py-4 text-center lg:pl-10"
+            style={{
+              clipPath: SLANT_CALLOUT,
+              borderRightColor: MATCHED_GREEN,
+              background: `linear-gradient(135deg, ${MATCHED_GREEN}14 0%, ${MATCHED_GREEN_LIGHT}29 100%)`,
+            }}
           >
             <p className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.18em] text-obsidian">
               UK recovery
             </p>
-            <p className="mt-0.5 font-serif text-[32px] font-medium italic leading-[1.15] text-racing">
+            <p
+              className="mt-0.5 font-serif text-[32px] font-medium italic leading-[1.15]"
+              style={{ color: MATCHED_GREEN_LIGHT }}
+            >
               From £70
             </p>
             <p className="mt-0.5 font-serif text-[17px] font-medium italic leading-[1.25] text-obsidian">
@@ -283,8 +315,18 @@ export default function LogisticsCoverage({
           </div>
         </div>
 
-        <div className="glass-soft mt-3.5 flex min-w-0 flex-col gap-3 rounded-[14px] border border-racing/20 px-6 py-3.5 shadow-[0_4px_14px_-10px_rgba(20,23,21,0.12)] sm:flex-row sm:items-center sm:gap-5">
-          <span className="inline-flex shrink-0 items-center self-start rounded-full border-2 border-racing/45 bg-racing/[0.08] px-4 py-1.5 font-serif text-[17px] font-medium italic leading-[1.25] text-racing sm:self-auto">
+        <div
+          className="glass-soft mt-3.5 flex min-w-0 flex-col gap-3 rounded-[14px] border px-6 py-3.5 shadow-[0_4px_14px_-10px_rgba(20,23,21,0.12)] sm:flex-row sm:items-center sm:gap-5"
+          style={{ borderColor: `${MATCHED_GREEN}33` }}
+        >
+          <span
+            className="inline-flex shrink-0 items-center self-start rounded-full border-2 px-4 py-1.5 font-serif text-[17px] font-medium italic leading-[1.25] sm:self-auto"
+            style={{
+              borderColor: `${MATCHED_GREEN}73`,
+              backgroundColor: `${MATCHED_GREEN}14`,
+              color: MATCHED_GREEN,
+            }}
+          >
             Price note:
           </span>
           <p className="min-w-0 font-sans text-[13px] font-normal leading-[1.5] text-graphite">
@@ -296,9 +338,17 @@ export default function LogisticsCoverage({
           {CARDS.map((c) => (
             <li
               key={c.title}
-              className="glass-frosted relative flex min-w-0 items-start gap-4 overflow-hidden rounded-[16px] border border-racing/15 border-t-[3px] border-t-racing px-6 py-5 shadow-[0_8px_20px_-10px_rgba(20,23,21,0.14)]"
+              className="glass-frosted relative flex min-w-0 items-start gap-4 overflow-hidden rounded-[16px] border border-t-[3px] px-6 py-5 shadow-[0_8px_20px_-10px_rgba(20,23,21,0.14)]"
+              style={{
+                borderColor: `${MATCHED_GREEN}2E`,
+                borderTopColor: MATCHED_GREEN,
+              }}
             >
-              <span aria-hidden className="mt-0.5 shrink-0 text-racing">
+              <span
+                aria-hidden
+                className="mt-0.5 shrink-0"
+                style={{ color: MATCHED_GREEN_LIGHT }}
+              >
                 {c.icon ? (
                   <c.icon size={42} strokeWidth={2.1} />
                 ) : (
@@ -306,7 +356,7 @@ export default function LogisticsCoverage({
                 )}
               </span>
               <div className="min-w-0">
-                <h3 className="font-serif text-[22px] font-medium leading-[1.25] text-obsidian xl:text-[24px]">
+                <h3 className="font-serif text-[23px] font-semibold leading-[1.25] text-obsidian xl:text-[25px]">
                   {c.title}
                 </h3>
                 <p className="mt-1 font-sans text-[14px] font-normal leading-[1.6] text-graphite">
@@ -320,7 +370,11 @@ export default function LogisticsCoverage({
         <div className="mt-4 flex sm:justify-end">
           <Link
             href={warrantyHref}
-            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border-2 border-racing bg-white-arch/95 px-7 font-sans text-[15px] font-medium leading-[1.4] text-racing shadow-[0_4px_14px_-8px_rgba(23,79,49,0.25)] transition-colors duration-200 hover:bg-racing hover:text-white-arch sm:w-auto"
+            className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border-2 bg-white-arch/95 px-7 font-sans text-[15px] font-medium leading-[1.4] shadow-[0_4px_14px_-8px_rgba(10,56,33,0.25)] transition-colors duration-200 hover:text-white-arch sm:w-auto"
+            style={{
+              borderColor: MATCHED_GREEN,
+              color: MATCHED_GREEN,
+            }}
           >
             Read the warranty terms
             <ArrowRight size={20} strokeWidth={2.1} aria-hidden />

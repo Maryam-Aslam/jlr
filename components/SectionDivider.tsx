@@ -38,7 +38,11 @@ export function SectionDivider({ position }: { position: "top" | "bottom" }) {
   );
 }
 
-export function CurvedInlineDivider({ className = "my-8 sm:my-10 lg:my-12" }: { className?: string }) {
+export function CurvedInlineDivider({
+  className = "my-8 sm:my-10 lg:my-12",
+}: {
+  className?: string;
+}) {
   const uid = useId().replace(/:/g, "");
   const gradId = `cid-warm-${uid}`;
 
@@ -47,7 +51,12 @@ export function CurvedInlineDivider({ className = "my-8 sm:my-10 lg:my-12" }: { 
       aria-hidden
       className={`pointer-events-none relative left-1/2 h-[48px] w-screen -translate-x-1/2 overflow-hidden sm:h-[64px] lg:h-[84px] ${className}`}
     >
-      <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="h-full w-full" fill="none">
+      <svg
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        className="h-full w-full"
+        fill="none"
+      >
         <defs>
           <linearGradient id={gradId} x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" stopColor="#F4EFE9" stopOpacity="0.85" />

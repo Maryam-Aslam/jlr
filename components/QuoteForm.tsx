@@ -1,6 +1,6 @@
 "use client";
 import { useId, useState } from "react";
-import { ArrowRight, Car, Check, Info, LayoutGrid } from "lucide-react";
+import { ArrowRight, Car, Check, ChevronDown, Info, LayoutGrid } from "lucide-react";
 import { GENERATIONS, SERVICES, type Generation, type Service } from "@/lib/catalogue";
 
 type Mode = "registration" | "model";
@@ -28,9 +28,41 @@ function UkFlag() {
   );
 }
 
+/** Select with a visible dropdown chevron (native arrow removed for a consistent look). */
+function SelectField({
+  label,
+  value,
+  onChange,
+  children,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: React.ReactNode;
+}) {
+  return (
+    <label className="relative block">
+      <span className="sr-only">{label}</span>
+      <select
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="h-[54px] w-full appearance-none rounded-lg border border-hairline bg-white/80 pl-3 pr-10 font-sans text-[14px] text-obsidian focus:outline-none focus:ring-2 focus:ring-racing"
+      >
+        {children}
+      </select>
+      <ChevronDown
+        size={18}
+        strokeWidth={2}
+        aria-hidden
+        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-racing"
+      />
+    </label>
+  );
+}
+
 /**
- * Hero quote module (handover: Level 01 premium liquid glass).
- * Glass CSS lives in globals.css as .glass-premium (rgba 255/.48, blur 28px, radius 26px, padding 32px).
+ * Hero quote module. Uses the same frosted-glass surface as the prices section summary panel
+ * (white/80, white border, inset highlight, backdrop blur) with slim side padding.
  * Heights follow the spec: input 54px, button 48px.
  */
 export default function QuoteForm({ service, onServiceChange }: Props) {
@@ -65,7 +97,7 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       onSubmit={submit}
       noValidate
       aria-labelledby="quote-title"
-      className="glass-premium scroll-mt-28 !px-4 !pb-2.5 !pt-2.5 sm:!px-5 sm:!pb-3 sm:!pt-3 xl:!px-7 xl:!pb-3 xl:!pt-3"
+      className="scroll-mt-28 rounded-[22px] border border-white/90 bg-white/80 px-3 pb-3 pt-3 shadow-[0_14px_38px_rgba(10,56,33,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:px-4 xl:px-4"
     >
       <h2
         id="quote-title"
@@ -74,11 +106,11 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
         Request Your Free Engine Quote
       </h2>
 
-      {/* Tabs */}
+      {/* Tabs (labels stay on one line) */}
       <div
         role="tablist"
         aria-label="How to identify your Defender"
-        className="mt-2 grid grid-cols-[0.82fr_1.18fr] gap-1 rounded-xl bg-white/50 p-1 sm:grid-cols-2"
+        className="mt-2 grid grid-cols-[0.72fr_1.28fr] gap-1 rounded-xl bg-white/50 p-1 sm:grid-cols-2"
       >
         {([
           ["registration", "Registration", Car],
@@ -93,12 +125,15 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
               setMode(id);
               setError("");
             }}
-            className={`flex min-h-[42px] items-center justify-center gap-1.5 rounded-lg px-2 py-1 text-center font-sans text-[11.5px] font-medium leading-[1.2] transition-colors min-[375px]:text-[12.5px] sm:gap-2 sm:text-[13.5px] ${
+            className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-1 text-center font-sans text-[11px] font-medium leading-[1.2] transition-colors min-[375px]:text-[12px] sm:gap-2 sm:px-2 sm:text-[13.5px] ${
               mode === id ? "bg-cta text-white shadow-sm" : "text-obsidian hover:bg-white/70"
             }`}
           >
-            <Icon size={16} aria-hidden className="hidden shrink-0 min-[375px]:block sm:h-[18px] sm:w-[18px]" />
+            <Icon size={16} aria-hidden className="hidden shrink-0 min-[400px]:block sm:h-[18px] sm:w-[18px]" />
             <span>{label}</span>
+            {id === "model" && (
+              <ChevronDown size={14} strokeWidth={2.2} aria-hidden className="shrink-0 sm:h-4 sm:w-4" />
+            )}
           </button>
         ))}
       </div>
@@ -126,35 +161,25 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
             />
           </label>
         ) : (
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className="block">
-              <span className="sr-only">Generation</span>
-              <select
-                value={gen}
-                onChange={(e) => {
-                  setGen(e.target.value as Generation);
-                  setVariant("");
-                }}
-                className="h-[54px] w-full rounded-lg border border-hairline bg-white/80 px-3 font-sans text-[14px] text-obsidian"
-              >
-                {Object.entries(GENERATIONS).map(([k, g]) => (
-                  <option key={k} value={k}>{g.label}</option>
-                ))}
-              </select>
-            </label>
-            <label className="block">
-              <span className="sr-only">Variant</span>
-              <select
-                value={variant}
-                onChange={(e) => setVariant(e.target.value)}
-                className="h-[54px] w-full rounded-lg border border-hairline bg-white/80 px-3 font-sans text-[14px] text-obsidian"
-              >
-                <option value="">Choose variant</option>
-                {GENERATIONS[gen].variants.map((v) => (
-                  <option key={v} value={v}>{v}</option>
-                ))}
-              </select>
-            </label>
+          <div className="grid gap-2.5 sm:grid-cols-2">
+            <SelectField
+              label="Generation"
+              value={gen}
+              onChange={(v) => {
+                setGen(v as Generation);
+                setVariant("");
+              }}
+            >
+              {Object.entries(GENERATIONS).map(([k, g]) => (
+                <option key={k} value={k}>{g.label}</option>
+              ))}
+            </SelectField>
+            <SelectField label="Variant" value={variant} onChange={setVariant}>
+              <option value="">Choose variant</option>
+              {GENERATIONS[gen].variants.map((v) => (
+                <option key={v} value={v}>{v}</option>
+              ))}
+            </SelectField>
           </div>
         )}
       </div>
@@ -168,7 +193,7 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
             return (
               <label
                 key={s.id}
-                className={`flex min-h-[42px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-1.5 py-1 text-center font-sans text-[11.5px] font-medium leading-[1.2] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-racing min-[375px]:text-[12.5px] sm:text-[13.5px] ${
+                className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-1.5 py-1 text-center font-sans text-[11.5px] font-medium leading-[1.2] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-racing min-[375px]:text-[12.5px] sm:text-[13.5px] ${
                   on
                     ? "border-cta bg-white text-obsidian"
                     : "border-transparent bg-white/60 text-obsidian/80 hover:bg-white/80"

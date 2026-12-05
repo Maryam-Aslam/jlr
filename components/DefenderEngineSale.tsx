@@ -4,7 +4,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SectionDivider from "./SectionDivider";
 import {
   ArrowRight,
   Box,
@@ -25,8 +24,17 @@ const WRAP =
   "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 const GREEN_GRADIENT = "bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)]";
 
-/** Defender hero visual asset at public/images/hero-bg.png */
-const HERO_LAST_IMAGE = "/images/mywhitecar.png";
+/** Liquid-glass surfaces matching the price cards & notes */
+const GLASS_CARD =
+  "border border-white/80 bg-gradient-to-br from-white/72 via-white/52 to-white/40 shadow-[0_18px_44px_rgba(10,56,33,0.12),inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-1px_0_rgba(255,255,255,0.4)] ring-1 ring-white/45 backdrop-blur-2xl backdrop-saturate-150";
+
+const GLASS_SURFACE =
+  "border border-white/80 bg-gradient-to-br from-white/68 via-white/48 to-white/38 shadow-[0_12px_30px_rgba(10,56,33,0.09),inset_0_1px_0_rgba(255,255,255,0.92),inset_0_-1px_0_rgba(255,255,255,0.35)] ring-1 ring-white/40 backdrop-blur-xl backdrop-saturate-150";
+
+const BACKGROUND_SRC = "/images/sectionone.png";
+
+/** Defender hero visual asset at images/front.png */
+const HERO_LAST_IMAGE = "images/front.png";
 
 const ENGINE_ONLY_POINTS: {
   icon: "tools" | "coins" | LucideIcon;
@@ -94,7 +102,7 @@ function LeftRowIcon({ icon }: { icon: "tools" | "coins" | LucideIcon }) {
     >
       <svg
         viewBox="0 0 100 100"
-        className="absolute inset-0 h-full w-full text-white drop-shadow-[0_3px_8px_rgba(10,56,33,0.12)]"
+        className="absolute inset-0 h-full w-full text-white/85 drop-shadow-[0_3px_8px_rgba(10,56,33,0.12)]"
         fill="currentColor"
         stroke="#E5E5E0"
         strokeWidth="3"
@@ -167,7 +175,7 @@ function EngineTypeGlyph({ kind }: { kind: "used" | "reconditioned" | "rebuilt" 
         <Settings
           size={20}
           strokeWidth={2.2}
-          className="absolute -bottom-0.5 right-0 rounded-full bg-white sm:h-[22px] sm:w-[22px]"
+          className="absolute -bottom-0.5 right-0 rounded-full bg-white/90 sm:h-[22px] sm:w-[22px]"
         />
       )}
     </span>
@@ -210,14 +218,14 @@ export default function DefenderEngineSale() {
       qa("[data-fade-up]").forEach((item) => {
         gsap.fromTo(
           item,
-          { y: 20, opacity: 0.3 },
+          { y: 18, opacity: 0.75 },
           {
             y: 0,
             opacity: 1,
             ease: "none",
             scrollTrigger: {
               trigger: item,
-              start: "top 95%",
+              start: "top 96%",
               end: "top 78%",
               scrub: 0.5,
             },
@@ -228,7 +236,7 @@ export default function DefenderEngineSale() {
       qa("[data-sale-row]").forEach((row) => {
         gsap.fromTo(
           row,
-          { x: -16, opacity: 0.3 },
+          { x: -16, opacity: 0.65 },
           {
             x: 0,
             opacity: 1,
@@ -246,7 +254,7 @@ export default function DefenderEngineSale() {
       qa("[data-type-col]").forEach((col, index) => {
         gsap.fromTo(
           col,
-          { y: 16 + index * 3, opacity: 0.3 },
+          { y: 16 + index * 3, opacity: 0.7 },
           {
             y: 0,
             opacity: 1,
@@ -277,28 +285,43 @@ export default function DefenderEngineSale() {
   }
 
   const tabBase =
-    "flex min-h-[42px] items-center justify-center gap-2 rounded-[12px] px-3 py-2 font-sans text-[12px] font-medium leading-[1.4] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A3821]";
+    "flex min-h-[42px] items-center justify-center gap-2 rounded-[14px] px-3 py-2 font-sans text-[12px] font-medium leading-[1.4] transition-all focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A3821]";
   const tabOn =
     "bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] text-white shadow-[0_8px_18px_rgba(10,56,33,0.22)]";
   const tabOff =
-    "border border-[#E5E5E0] bg-white/85 text-[#1B1C1C] hover:bg-white";
+    "border border-white/85 bg-white/65 text-[#1B1C1C] backdrop-blur-md hover:bg-white/85";
 
   return (
     <section
       id="defender-engines-for-sale"
       ref={rootRef}
-      className="relative isolate overflow-x-clip bg-[#F8F4F1] pb-14 pt-8 text-[#202122] sm:pb-16 sm:pt-10 lg:pb-24 lg:pt-12"
-      style={{
-        backgroundImage:
-          "linear-gradient(rgba(248,244,241,0.58), rgba(248,244,241,0.58)), url('/images/sectionone.png')",
-        backgroundSize: "cover",
-        backgroundPosition: "center",
-        backgroundRepeat: "no-repeat",
-      }}
+      className="relative isolate overflow-x-clip bg-[#F8F4F1] py-6 text-[#202122] sm:py-8 lg:py-9"
     >
+      {/* Clearer sectionone.png background with soft vertical edge blending */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[#F8F4F1]"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%)",
+        }}
+      >
+        <Image
+          src={BACKGROUND_SRC}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[#F8F4F1]/25" />
+      </div>
+
       <div className={`${WRAP} relative z-10`}>
         {/* ===== TOP BAND: engine-only details | hero image + quote card ===== */}
-        <div className="grid min-w-0 items-center gap-8 lg:grid-cols-[minmax(0,0.98fr)_minmax(0,1.22fr)] lg:gap-5 xl:gap-7">
+        <div className="grid min-w-0 items-center gap-6 lg:grid-cols-[minmax(0,0.98fr)_minmax(0,1.22fr)] lg:gap-5 xl:gap-7">
           {/* Left: kicker, heading, 5 plain rows */}
           <div className="min-w-0">
             <div data-fade-up>
@@ -309,25 +332,25 @@ export default function DefenderEngineSale() {
                 </span>
               </div>
 
-              <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.15] tracking-[-0.02em] text-[#1B1C1C] sm:text-[38px] min-[1440px]:text-[44px]">
+              <h2 className="mt-2 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
                 Defender Engines for Sale:
-                <span className="mt-1 block font-serif text-[32px] font-medium italic leading-[1.15] text-[#0A3821] sm:text-[38px] min-[1440px]:text-[44px]">
+                <span className="mt-1 block font-serif text-[32px] font-medium italic leading-[1.12] tracking-[-0.02em] text-[#0A3821] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
                   Engine Only with UK Delivery
                 </span>
               </h2>
 
               <span
                 aria-hidden
-                className="mt-4 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
+                className="mt-3 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
               />
             </div>
 
-            <ul className="mt-7 flex min-w-0 flex-col divide-y divide-[#E5E5E0] sm:mt-8">
+            <ul className="mt-4 flex min-w-0 flex-col divide-y divide-[#E5E5E0]/80 sm:mt-5">
               {ENGINE_ONLY_POINTS.map((item) => (
                 <li
                   key={item.label}
                   data-sale-row
-                  className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-3 sm:grid-cols-[44px_136px_1px_minmax(0,1fr)] sm:items-center sm:gap-3.5 sm:py-3"
+                  className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-2 sm:grid-cols-[44px_136px_1px_minmax(0,1fr)] sm:items-center sm:gap-3.5"
                 >
                   <LeftRowIcon icon={item.icon} />
 
@@ -339,7 +362,7 @@ export default function DefenderEngineSale() {
                       aria-hidden
                       className="hidden h-8 w-px bg-[#0A3821]/25 sm:block"
                     />
-                    <p className="mt-0.5 font-sans text-[14px] font-normal leading-[1.6] text-[#202122] sm:mt-0">
+                    <p className="mt-0.5 font-sans text-[14px] font-normal leading-[1.55] text-[#202122] sm:mt-0">
                       {item.text}
                     </p>
                   </div>
@@ -348,39 +371,27 @@ export default function DefenderEngineSale() {
             </ul>
           </div>
 
-          {/* Right: slanted cropped car panel + overlapping frosted quote card */}
+          {/* Right: clean car image + overlapping liquid-glass quote card */}
           <div
             data-fade-up
             className="relative min-w-0 lg:-mr-10 min-[1440px]:-mr-[60px]"
           >
-            <div className="relative mx-auto h-[250px] w-full max-w-[740px] min-[400px]:h-[285px] sm:h-[360px] lg:h-[430px] xl:h-[470px]">
-              <div className="absolute inset-0 overflow-hidden rounded-[22px] bg-[radial-gradient(circle_at_45%_58%,rgba(255,255,255,0.96)_0%,rgba(248,244,241,0.9)_58%,rgba(233,228,225,0.88)_100%)] lg:rounded-none lg:[clip-path:polygon(22%_0,100%_0,100%_100%,0_100%)]">
-                <Image
+            <div className="relative mx-auto h-[290px] w-full max-w-[860px] min-[400px]:h-[335px] sm:h-[420px] lg:h-[495px] xl:h-[540px]">
+              <div className="relative h-full w-full overflow-hidden rounded-[22px]">
+                <img
                   src={HERO_LAST_IMAGE}
-                  alt="Land Rover Defender in a bright showroom"
-                  fill
-                  priority
-                  sizes="(min-width: 1280px) 740px, (min-width: 1024px) 640px, 94vw"
-                  className="pointer-events-none scale-[1.12] object-cover object-[74%_58%]"
+                  alt="Land Rover Defender"
+                  className="pointer-events-none h-full w-full scale-105 object-contain object-center"
                 />
               </div>
-
-              <span
-                aria-hidden
-                className={`pointer-events-none absolute inset-0 hidden lg:block ${GREEN_GRADIENT}`}
-                style={{ clipPath: "polygon(22% 0,25% 0,3% 100%,0 100%)" }}
-              />
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-0 hidden bg-white/80 lg:block"
-                style={{ clipPath: "polygon(26% 0,28% 0,6% 100%,4% 100%)" }}
-              />
             </div>
 
-            <div className="relative z-20 mx-auto -mt-7 w-[calc(100%-16px)] max-w-[440px] rounded-[24px] border border-white/95 bg-white/88 p-4 shadow-[0_22px_46px_rgba(10,56,33,0.14),inset_0_1px_0_rgba(255,255,255,0.98)] backdrop-blur-xl sm:p-5 lg:-mt-16 lg:max-w-[440px] xl:absolute xl:right-3 xl:top-1/2 xl:mx-0 xl:mt-0 xl:w-[min(430px,54%)] xl:-translate-y-1/2 min-[1440px]:right-4">
+            <div
+              className={`${GLASS_CARD} relative z-20 mx-auto -mt-6 w-[calc(100%-16px)] max-w-[440px] rounded-[28px] p-4 sm:p-5 lg:-mt-12 lg:max-w-[440px] xl:absolute xl:right-3 xl:top-1/2 xl:mx-0 xl:mt-0 xl:w-[min(430px,54%)] xl:-translate-y-1/2 min-[1440px]:right-4`}
+            >
               <span
                 aria-hidden
-                className="pointer-events-none absolute right-0 top-0 h-14 w-14 rounded-tr-[24px] border-r-2 border-t-2 border-[#0A3821]"
+                className="pointer-events-none absolute right-0 top-0 h-14 w-14 rounded-tr-[28px] border-r-2 border-t-2 border-[#0A3821]"
               />
 
               <div className="flex items-center gap-2">
@@ -390,14 +401,14 @@ export default function DefenderEngineSale() {
                 </span>
               </div>
 
-              <h3 className="mt-2 font-serif text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-[#1B1C1C] sm:text-[26px] min-[1440px]:text-[30px]">
+              <h3 className="mt-1.5 font-serif text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-[#1B1C1C] sm:text-[26px] min-[1440px]:text-[30px]">
                 Request Your Free{" "}
                 <span className="font-serif text-[24px] font-medium italic leading-[1.2] text-[#0A3821] sm:text-[26px] min-[1440px]:text-[30px]">
                   Engine Quote
                 </span>
               </h3>
 
-              <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-[0.82fr_1.18fr]">
+              <div className="mt-3 grid grid-cols-1 gap-2 min-[360px]:grid-cols-[0.82fr_1.18fr]">
                 <button
                   type="button"
                   onClick={() => {
@@ -437,8 +448,8 @@ export default function DefenderEngineSale() {
                 </button>
               </div>
 
-              <form onSubmit={handleQuoteSubmit} className="mt-3.5 space-y-3">
-                <div className="flex items-stretch overflow-hidden rounded-[12px] border border-[#E5E5E0] bg-white/90 focus-within:border-[#0A3821] focus-within:ring-2 focus-within:ring-[#0A3821]/15">
+              <form onSubmit={handleQuoteSubmit} className="mt-3 space-y-2.5">
+                <div className="flex items-stretch overflow-hidden rounded-[14px] border border-white/85 bg-white/70 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] backdrop-blur-md focus-within:border-[#0A3821] focus-within:bg-white/85 focus-within:ring-2 focus-within:ring-[#0A3821]/15">
                   <span className="flex shrink-0 flex-col items-center justify-center gap-0.5 bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-3 font-sans text-[12px] font-medium leading-[1.4] tracking-[0.08em] text-white">
                     <UkFlag />
                     UK
@@ -456,7 +467,7 @@ export default function DefenderEngineSale() {
                         : "Model / VIN / Engine code"
                     }
                     aria-label="Vehicle registration or model details"
-                    className="w-full min-w-0 bg-transparent px-3.5 py-3 font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] placeholder:text-[#202122]/45 focus:outline-none"
+                    className="w-full min-w-0 bg-transparent px-3.5 py-2.5 font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] placeholder:text-[#202122]/45 focus:outline-none"
                   />
                 </div>
 
@@ -470,10 +481,10 @@ export default function DefenderEngineSale() {
                           type="button"
                           onClick={() => setSelectedCondition(option)}
                           aria-pressed={active}
-                          className={`flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border px-2 py-1.5 font-sans text-[12px] font-medium leading-[1.4] transition-all ${
+                          className={`flex min-h-[38px] items-center justify-center gap-1.5 rounded-full border px-2 py-1.5 font-sans text-[12px] font-medium leading-[1.4] backdrop-blur-md transition-all ${
                             active
-                              ? "border-[#0A3821] bg-white text-[#0A3821] shadow-[0_4px_10px_rgba(10,56,33,0.1)]"
-                              : "border-[#E5E5E0] bg-white/85 text-[#202122] hover:bg-white"
+                              ? "border-[#0A3821]/40 bg-white/90 text-[#0A3821] shadow-[0_4px_12px_rgba(10,56,33,0.12)]"
+                              : "border-white/80 bg-white/60 text-[#202122] hover:bg-white/80"
                           }`}
                         >
                           {active ? (
@@ -495,7 +506,7 @@ export default function DefenderEngineSale() {
 
                 <button
                   type="submit"
-                  className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[12px] bg-[linear-gradient(135deg,#174F31_0%,#0F4328_100%)] px-4 py-3 font-sans text-[15px] font-medium leading-[1.4] text-white shadow-[0_10px_22px_rgba(10,56,33,0.22)] transition-all hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A3821] active:scale-[0.99]"
+                  className="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-[14px] bg-[linear-gradient(135deg,#174F31_0%,#0F4328_100%)] px-4 py-2.5 font-sans text-[15px] font-medium leading-[1.4] text-white shadow-[0_10px_22px_rgba(10,56,33,0.24)] transition-all hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0A3821] active:scale-[0.99]"
                 >
                   <span className="text-center">
                     Request Current Price &amp; Availability
@@ -511,7 +522,7 @@ export default function DefenderEngineSale() {
                 {submittedNotice && (
                   <p
                     role="status"
-                    className="rounded-[11px] border border-[#0A3821]/25 bg-[#F9F5F2] px-3.5 py-2 font-sans text-[13px] font-normal leading-[1.5] text-[#0A3821]"
+                    className="rounded-[14px] border border-[#0A3821]/25 bg-white/75 px-3.5 py-2 font-sans text-[13px] font-normal leading-[1.5] text-[#0A3821] backdrop-blur-md"
                   >
                     {submittedNotice}
                   </p>
@@ -522,35 +533,33 @@ export default function DefenderEngineSale() {
         </div>
 
         {/* ===== LOWER BAND: Used / Reconditioned / Rebuilt ===== */}
-        <div className="mt-12 sm:mt-14 lg:mt-16">
+        <div className="mt-7 sm:mt-8 lg:mt-9">
           <div data-fade-up className="text-left">
-            <h3 className="font-serif text-[26px] font-medium leading-[1.2] tracking-[-0.015em] text-[#1B1C1C] sm:text-[28px] min-[1440px]:text-[30px]">
+            <h3 className="font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] opacity-100 min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
               Used, Reconditioned and Rebuilt Land Rover Defender{" "}
-              <span className="font-serif text-[26px] font-medium italic leading-[1.2] text-[#0A3821] sm:text-[28px] min-[1440px]:text-[30px]">
+              <span className="font-serif font-medium italic text-[#0A3821]">
                 Engines
               </span>
             </h3>
             <span
               aria-hidden
-              className="mt-3 block h-[2.5px] w-14 bg-[#0A3821] sm:w-16"
+              className="mt-2 block h-[2.5px] w-14 bg-[#0A3821] sm:w-16"
             />
           </div>
 
-          <ul className="mt-6 grid min-w-0 grid-cols-1 gap-4 sm:mt-7 lg:grid-cols-3 lg:gap-4 xl:gap-5">
+          <ul className="mt-4 grid min-w-0 grid-cols-1 gap-4 sm:mt-5 lg:grid-cols-3 lg:gap-4 xl:gap-5">
             {ENGINE_TYPES.map((item) => (
               <li
                 key={item.title}
                 data-type-col
-                className="min-w-0 lg:[filter:drop-shadow(0_10px_18px_rgba(10,56,33,0.08))]"
+                className="min-w-0 lg:[filter:drop-shadow(0_12px_22px_rgba(10,56,33,0.09))]"
               >
-                <div className="relative flex h-full min-w-0 items-center gap-3.5 overflow-hidden rounded-[18px] border border-white/95 bg-[linear-gradient(180deg,#FFFFFF_0%,#FAF7F4_100%)] p-4 sm:gap-4 sm:px-5 sm:py-5 lg:rounded-none lg:border-0 lg:pl-7 lg:pr-7 xl:pl-8 xl:pr-8 lg:[clip-path:polygon(24px_0,100%_0,calc(100%-24px)_100%,0_100%)]">
+                <div
+                  className={`${GLASS_SURFACE} relative flex h-full min-w-0 items-center gap-3.5 overflow-hidden rounded-[22px] p-4 sm:gap-4 sm:px-5 sm:py-4 lg:pl-6 lg:pr-6 xl:pl-7 xl:pr-7`}
+                >
                   <span
                     aria-hidden
-                    className={`pointer-events-none absolute inset-0 hidden lg:block ${GREEN_GRADIENT}`}
-                    style={{
-                      clipPath:
-                        "polygon(calc(100% - 2.5px) 0,100% 0,calc(100% - 24px) 100%,calc(100% - 26.5px) 100%)",
-                    }}
+                    className={`pointer-events-none absolute inset-y-0 right-0 hidden w-1.5 lg:block ${GREEN_GRADIENT}`}
                   />
                   <EngineTypeGlyph kind={item.icon} />
                   <span
@@ -570,12 +579,14 @@ export default function DefenderEngineSale() {
             ))}
           </ul>
 
-          {/* Bottom confirmation bar */}
-          <div className="mt-6 flex min-w-0 flex-col overflow-hidden rounded-[16px] border border-white/95 bg-[linear-gradient(90deg,#FFFFFF_0%,#FAF7F4_100%)] shadow-[0_10px_24px_rgba(10,56,33,0.07)] sm:mt-7 sm:flex-row sm:items-center lg:ml-[24px] lg:rounded-none lg:[clip-path:polygon(22px_0,100%_0,calc(100%-22px)_100%,0_100%)]">
+          {/* Bottom liquid-glass confirmation bar */}
+          <div
+            className={`${GLASS_SURFACE} mt-4 flex min-w-0 flex-col overflow-hidden rounded-[20px] sm:flex-row sm:items-center`}
+          >
             <span
-              className={`inline-flex w-full shrink-0 items-center justify-center gap-2 px-7 py-3.5 text-white sm:w-auto sm:px-11 lg:[clip-path:polygon(0_0,100%_0,calc(100%-22px)_100%,0_100%)] ${GREEN_GRADIENT}`}
+              className={`inline-flex w-full shrink-0 items-center justify-center gap-2 px-7 py-3 text-white sm:w-auto sm:px-10 ${GREEN_GRADIENT}`}
             >
-              <ShieldCheck size={28} strokeWidth={2} aria-hidden />
+              <ShieldCheck size={26} strokeWidth={2} aria-hidden />
               <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.14em] sm:sr-only">
                 Quote Guarantee
               </span>
@@ -584,13 +595,12 @@ export default function DefenderEngineSale() {
               aria-hidden
               className="hidden h-7 w-[1.5px] shrink-0 bg-[#1B1C1C]/20 sm:ml-4 sm:block"
             />
-            <p className="px-4 py-3 text-center font-serif text-[16px] font-normal italic leading-[1.4] text-[#202122] sm:px-5 sm:py-3.5 sm:text-left sm:text-[18px]">
+            <p className="px-4 py-2.5 text-center font-serif text-[16px] font-normal italic leading-[1.4] text-[#202122] sm:px-5 sm:py-3 sm:text-left sm:text-[18px]">
               {BOTTOM_CONFIRMATION}
             </p>
           </div>
         </div>
       </div>
-      <SectionDivider position="bottom" />
     </section>
   );
 }

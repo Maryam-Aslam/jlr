@@ -17,8 +17,16 @@ const RACING_GREEN = "#0A3821";
 const OBSIDIAN = "#1B1C1C";
 const GREEN_GRADIENT = "bg-[linear-gradient(180deg,#174F31_0%,#0A3821_100%)]";
 
+/** Transparent frosted glass surfaces */
+const GLASS =
+  "border border-[#0A3821]/18 bg-white/45 shadow-[0_12px_30px_rgba(10,56,33,0.07),inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-xl backdrop-saturate-150";
+
+const GLASS_SOFT =
+  "border border-[#0A3821]/16 bg-white/35 shadow-[0_8px_20px_rgba(10,56,33,0.05),inset_0_1px_0_rgba(255,255,255,0.8)] backdrop-blur-lg backdrop-saturate-150";
+
 /** 1440px reference, 1320px max content width, 60px horizontal margins on desktop. */
-const WRAP = "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-[60px]";
+const WRAP =
+  "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-[60px]";
 
 type RepairCard = {
   title: string;
@@ -145,7 +153,7 @@ function TimingChainIcon({ className = "" }: { className?: string }) {
       viewBox="0 0 28 28"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.3"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -166,7 +174,7 @@ function CylinderHeadIcon({ className = "" }: { className?: string }) {
       viewBox="0 0 28 28"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.3"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -185,7 +193,7 @@ function HeadGasketIcon({ className = "" }: { className?: string }) {
       viewBox="0 0 28 28"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.3"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -205,7 +213,7 @@ function EngineBlockIcon({ className = "" }: { className?: string }) {
       viewBox="0 0 28 28"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.3"
+      strokeWidth="2.2"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -217,7 +225,13 @@ function EngineBlockIcon({ className = "" }: { className?: string }) {
   );
 }
 
-function Eyebrow({ label, className = "" }: { label: string; className?: string }) {
+function Eyebrow({
+  label,
+  className = "",
+}: {
+  label: string;
+  className?: string;
+}) {
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       <span aria-hidden className="h-[2px] w-7 bg-[#0A3821]" />
@@ -260,11 +274,17 @@ function HexPair({ className = "" }: { className?: string }) {
     >
       <defs>
         <linearGradient id={fillId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.96" />
-          <stop offset="1" stopColor="#EFF3F0" stopOpacity="0.82" />
+          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.92" />
+          <stop offset="1" stopColor="#EFF3F0" stopOpacity="0.72" />
         </linearGradient>
         <filter id={shadowId} x="-30%" y="-30%" width="160%" height="170%">
-          <feDropShadow dx="0" dy="5" stdDeviation="5" floodColor={OBSIDIAN} floodOpacity="0.08" />
+          <feDropShadow
+            dx="0"
+            dy="5"
+            stdDeviation="5"
+            floodColor={OBSIDIAN}
+            floodOpacity="0.08"
+          />
         </filter>
       </defs>
       {[
@@ -276,7 +296,8 @@ function HexPair({ className = "" }: { className?: string }) {
           points={hex(cx, cy, r)}
           fill={`url(#${fillId})`}
           stroke="#FFFFFF"
-          strokeWidth="6.5"
+          strokeOpacity="0.9"
+          strokeWidth="6"
           strokeLinejoin="round"
           filter={`url(#${shadowId})`}
         />
@@ -287,12 +308,12 @@ function HexPair({ className = "" }: { className?: string }) {
 
 function RepairIcon({ type }: { type: RepairCard["icon"] }) {
   return (
-    <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full border-2 border-[#B8D6C6] bg-[#E5F2EA] text-[#0E3F26] shadow-[inset_0_1px_2px_rgba(255,255,255,0.9),0_3px_8px_rgba(10,56,33,0.09)]">
+    <span className="grid h-16 w-16 shrink-0 place-items-center rounded-full border border-[#0A3821]/20 bg-white/45 text-[#0E3F26] shadow-[inset_0_1px_1px_rgba(255,255,255,0.85)] backdrop-blur-md">
       {type === "chain" && <TimingChainIcon className="h-8 w-8" />}
       {type === "head" && <CylinderHeadIcon className="h-8 w-8" />}
       {type === "gasket" && <HeadGasketIcon className="h-8 w-8" />}
       {type === "engine" && <EngineBlockIcon className="h-8 w-8" />}
-      {type === "fleet" && <Building2 className="h-8 w-8" strokeWidth={2.3} />}
+      {type === "fleet" && <Building2 className="h-8 w-8" strokeWidth={2.2} />}
     </span>
   );
 }
@@ -304,18 +325,15 @@ function RepairCardItem({ item }: { item: RepairCard }) {
   return (
     <Link
       href={item.href}
-      className={`group relative flex h-full min-w-0 overflow-hidden rounded-[18px] border border-[#CFE0D6]/85 bg-white/88 shadow-[0_8px_22px_rgba(10,56,33,0.06)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E3F26]/45 hover:bg-white/95 hover:shadow-[0_12px_28px_rgba(10,56,33,0.1)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3F26] ${
+      className={`group relative flex h-full min-w-0 overflow-hidden rounded-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E3F26]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3F26] ${GLASS} ${
         compact
           ? "min-h-[124px] flex-row items-center gap-4 p-5 sm:p-6"
           : "min-h-[188px] flex-col justify-between p-5 sm:p-6"
       }`}
     >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-y-2 left-0 w-[4.5px] rounded-r-full bg-gradient-to-b from-[#0E3F26] via-[#0A3821] to-[#0E3F26]"
-      />
-
-      <div className={`flex min-w-0 items-start gap-4 pl-1 ${compact ? "w-full items-center" : ""}`}>
+      <div
+        className={`flex min-w-0 items-start gap-4 ${compact ? "w-full items-center" : ""}`}
+      >
         <RepairIcon type={item.icon} />
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex min-w-0 items-start justify-between gap-2">
@@ -324,7 +342,7 @@ function RepairCardItem({ item }: { item: RepairCard }) {
             </h3>
             <ArrowRight
               className="mt-1 h-5 w-5 shrink-0 text-[#0E3F26] transition-transform group-hover:translate-x-0.5"
-              strokeWidth={2.3}
+              strokeWidth={2.2}
               aria-hidden
             />
           </div>
@@ -340,7 +358,7 @@ function RepairCardItem({ item }: { item: RepairCard }) {
                 {item.codes.map((code) => (
                   <span
                     key={code}
-                    className="rounded-full border border-[#A9CDBA] bg-[#E5F1EA] px-3 py-0.5 font-sans text-[12px] font-medium leading-[1.2] text-[#0A3821]"
+                    className="rounded-full border border-[#0A3821]/20 bg-white/45 px-3 py-0.5 font-sans text-[12px] font-medium leading-[1.2] text-[#0A3821] backdrop-blur-sm"
                   >
                     {code}
                   </span>
@@ -352,11 +370,11 @@ function RepairCardItem({ item }: { item: RepairCard }) {
       </div>
 
       {!inlineCodes && item.codes && item.codes.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-2 pl-1">
+        <div className="mt-4 flex flex-wrap gap-2">
           {item.codes.map((code) => (
             <span
               key={code}
-              className="rounded-full border border-[#A9CDBA] bg-[#E5F1EA] px-3 py-0.5 font-sans text-[12px] font-medium leading-[1.2] text-[#0A3821]"
+              className="rounded-full border border-[#0A3821]/20 bg-white/45 px-3 py-0.5 font-sans text-[12px] font-medium leading-[1.2] text-[#0A3821] backdrop-blur-sm"
             >
               {code}
             </span>
@@ -369,29 +387,48 @@ function RepairCardItem({ item }: { item: RepairCard }) {
 
 export default function RelatedRepairsAndFaqs({
   backgroundSrc = "/images/sectionone.png",
-  timingChainImageSrc = "/images/new-engine.png",
-  faqImageSrc = "/images/faq.png",
+  timingChainImageSrc = "/images/engine-new.png",
+  /** Rocky mountain & gravel scene behind the Defender cut-out. */
+  faqImageSrc = "/images/rockey.png",
+  /** Defender cut-out already added. */
+  heroCarSrc = "/images/defender-car.png",
   workshopImageSrc = "/images/billericay-workshop.jpg",
 }: {
   backgroundSrc?: string;
   timingChainImageSrc?: string;
   faqImageSrc?: string;
+  heroCarSrc?: string;
   workshopImageSrc?: string;
 }) {
   const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0].id);
 
   function toggleFaq(id: string) {
-    setOpenFaqId((prev) => (prev === id ? "" : id));
+    setOpenFaqId((prev) => (prev === id ? FAQS[0].id : id));
   }
 
   return (
     <section
       aria-labelledby="related-repairs-heading"
-      className="relative isolate overflow-x-clip bg-[#F8F4F1] text-[#1B1C1C]"
+      className="relative isolate -mt-5 overflow-x-clip bg-[#F8F4F1] text-[#1B1C1C] sm:-mt-7 lg:-mt-8"
+      style={{
+        WebkitMaskImage:
+          "linear-gradient(to bottom, transparent 0%, #000 56px, #000 100%)",
+        maskImage:
+          "linear-gradient(to bottom, transparent 0%, #000 56px, #000 100%)",
+      }}
     >
+      {/* Blended top transition into the previous section */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-14 bg-gradient-to-b from-[#F8F4F1] via-[#F8F4F1]/65 to-transparent"
+      />
+
       {/* Silky sectionone.png background layer */}
       {backgroundSrc && (
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-20 overflow-hidden">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 -z-20 overflow-hidden"
+        >
           <Image
             src={backgroundSrc}
             alt=""
@@ -399,42 +436,30 @@ export default function RelatedRepairsAndFaqs({
             sizes="100vw"
             className="object-cover object-center opacity-80"
           />
-          <div className="absolute inset-0 bg-white/45" />
+          <div className="absolute inset-0 bg-white/25" />
         </div>
       )}
 
-      {/* Top-left British Racing Green corner wedge */}
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute left-0 top-0 z-10 hidden h-[68px] w-[68px] lg:block ${GREEN_GRADIENT}`}
-        style={{ clipPath: "polygon(0 0,100% 0,0 100%)" }}
-      />
-
       {/* ================= BLOCK 1: RELATED REPAIRS & SERVICES ================= */}
-      <div className="relative pt-10 pb-6 sm:pt-12 lg:pt-[80px] lg:pb-7">
-        {/* Top-right timing chain visual styled to fade smoothly into the page wash */}
+      <div className="relative pb-6 pt-12 sm:pt-14 lg:pb-7 lg:pt-[88px]">
+        {/* Top-to-bottom angled timing chain photo sloping down-right */}
         <div
           aria-hidden
-          className="pointer-events-none absolute right-0 top-0 -z-10 h-[200px] w-[74%] overflow-hidden sm:h-[240px] lg:h-[285px] lg:w-[60%]"
+          className="pointer-events-none right-0 top-0 -z-10 h-[240px] w-full overflow-hidden sm:h-[280px] lg:absolute lg:h-[325px] lg:w-[68%]"
           style={{
+            clipPath: "polygon(34% 0, 100% 0, 100% 100%, 54% 100%)",
             WebkitMaskImage:
-              "linear-gradient(to left,#000 0%,#000 62%,transparent 100%),linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%)",
-            WebkitMaskComposite: "source-in",
+              "linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%)",
             maskImage:
-              "linear-gradient(to left,#000 0%,#000 62%,transparent 100%),linear-gradient(to bottom,#000 0%,#000 68%,transparent 100%)",
-            maskComposite: "intersect",
+              "linear-gradient(to bottom, #000 0%, #000 72%, transparent 100%)",
           }}
         >
           <Image
             src={timingChainImageSrc}
             alt=""
             fill
-            sizes="(min-width: 1024px) 60vw, 74vw"
-            className="object-cover object-[65%_45%]"
-          />
-          <span
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-tr from-[#F8F4F1]/45 via-transparent to-transparent"
+            sizes="(min-width: 1024px) 68vw, 100vw"
+            className="object-cover object-[76%_42%]"
           />
         </div>
 
@@ -469,7 +494,7 @@ export default function RelatedRepairsAndFaqs({
           {/* Quick directory link bar */}
           <nav
             aria-label="Engine and model directory links"
-            className="mt-5 rounded-[14px] border border-[#E5E5E0] bg-white/95 px-3 py-3 shadow-[0_4px_14px_rgba(10,56,33,0.045)] sm:px-4"
+            className={`mt-5 rounded-[14px] px-3 py-3 sm:px-4 ${GLASS_SOFT}`}
           >
             <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-sans text-[13px] font-medium leading-[1.4] text-[#0E3F26] sm:gap-x-4">
               {QUICK_LINKS.map((link, idx) => (
@@ -492,48 +517,40 @@ export default function RelatedRepairsAndFaqs({
         </div>
       </div>
 
-      {/* Wave separator with green crest */}
-      <div aria-hidden className="relative h-[38px] w-full overflow-hidden sm:h-[52px]">
-        <svg viewBox="0 0 1440 90" preserveAspectRatio="none" fill="none" className="h-full w-full">
-          <path d="M0 32C420 74 960 65 1440 14V90H0Z" fill="#E9E4E1" fillOpacity="0.65" />
-          <path d="M640 44C980 42 1240 28 1440 10V18C1240 34 980 47 640 44Z" fill={RACING_GREEN} />
-          <path d="M0 44C440 82 980 74 1440 24V90H0Z" fill="#F8F4F1" />
+      {/* Wave separator */}
+      <div
+        aria-hidden
+        className="relative h-[38px] w-full overflow-hidden sm:h-[52px]"
+      >
+        <svg
+          viewBox="0 0 1440 90"
+          preserveAspectRatio="none"
+          fill="none"
+          className="h-full w-full"
+        >
+          <path
+            d="M0 32C420 74 960 65 1440 14V90H0Z"
+            fill="#E9E4E1"
+            fillOpacity="0.45"
+          />
+          <path
+            d="M640 44C980 42 1240 28 1440 10V18C1240 34 980 47 640 44Z"
+            fill={RACING_GREEN}
+            fillOpacity="0.55"
+          />
+          <path
+            d="M0 44C440 82 980 74 1440 24V90H0Z"
+            fill="#F8F4F1"
+            fillOpacity="0.55"
+          />
         </svg>
       </div>
 
       {/* ================= BLOCK 2: LAND ROVER DEFENDER ENGINE FAQS ================= */}
-      <div className="relative pt-4 pb-8 sm:pt-5 lg:pt-6">
-        {/* Bigger height & width merged faq.png band starting from left edge of screen */}
-        {faqImageSrc && (
-          <div
-            aria-hidden
-            className="pointer-events-none absolute left-0 top-[205px] -z-10 h-[430px] w-full overflow-hidden sm:top-[220px] sm:h-[470px] lg:top-[245px] lg:h-[500px] lg:w-[68%] xl:w-[65%]"
-            style={{
-              WebkitMaskImage:
-                "linear-gradient(to right,#000 0%,#000 76%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 10%,#000 84%,transparent 100%)",
-              WebkitMaskComposite: "source-in",
-              maskImage:
-                "linear-gradient(to right,#000 0%,#000 76%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 10%,#000 84%,transparent 100%)",
-              maskComposite: "intersect",
-            }}
-          >
-            <Image
-              src={faqImageSrc}
-              alt=""
-              fill
-              sizes="(min-width: 1280px) 65vw, (min-width: 1024px) 68vw, 100vw"
-              className="object-cover object-[22%_50%] opacity-100"
-            />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute inset-y-3 right-[24%] hidden w-[5px] -skew-x-[12deg] bg-[#0E3F26]/80 lg:block"
-            />
-          </div>
-        )}
-
+      <div className="relative pb-8 pt-4 sm:pt-5 lg:pt-6">
         <div className={`${WRAP} relative z-10`}>
-          <div className="grid items-start gap-7 md:grid-cols-[minmax(0,0.84fr)_minmax(0,1.45fr)] lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.62fr)] lg:gap-8">
-            {/* Left column: Heading + Spacer for bigger faq.png + Transparent CTA card */}
+          <div className="grid items-start gap-7 md:grid-cols-[minmax(0,0.86fr)_minmax(0,1.44fr)] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.6fr)] lg:gap-8">
+            {/* Left column: Heading + Rocky bg & Defender cut-out + CTA card */}
             <div className="relative min-w-0">
               <Eyebrow label="Frequently asked questions" />
 
@@ -544,17 +561,60 @@ export default function RelatedRepairsAndFaqs({
               </h2>
 
               <p className="mt-3.5 max-w-[340px] font-sans text-[14px] font-normal leading-[1.6] text-[#202122]/85">
-                Clear answers on rebuild costs, L316 vs. L663 identification, V8 pricing and European imports.
+                Clear answers on rebuild costs, L316 vs. L663 identification, V8
+                pricing and European imports.
               </p>
 
-              {/* Height spacer aligned with the bigger left-edge faq.png band */}
-              <div aria-hidden className="h-[375px] sm:h-[410px] lg:h-[435px]" />
+              {/* Rocky background with Defender cut-out */}
+              <div className="relative mt-6 h-[360px] w-full sm:h-[405px] lg:h-[450px] xl:h-[480px]">
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute -top-2 h-full w-[calc(100vw+64px)] overflow-hidden sm:w-[calc(100vw+96px)] lg:w-[calc(88vw+112px)] xl:w-[calc(88vw+144px)]"
+                  style={{
+                    left: "calc(50% - 50vw)",
+                    WebkitMaskImage:
+                      "linear-gradient(to bottom, transparent 0%, #000 10%, #000 84%, transparent 100%)",
+                    maskImage:
+                      "linear-gradient(to bottom, transparent 0%, #000 10%, #000 84%, transparent 100%)",
+                  }}
+                >
+                  {faqImageSrc && (
+                    <Image
+                      src={faqImageSrc}
+                      alt=""
+                      fill
+                      sizes="(min-width: 1280px) 92vw, (min-width: 768px) 92vw, 200vw"
+                      className="object-cover object-center"
+                    />
+                  )}
+                </div>
 
-              {/* Transparent glass "Need exact engine confirmation?" CTA card */}
-              <div className="relative z-10 mx-auto -mt-12 w-[min(94%,320px)] rounded-[16px] border border-[#96C7AE]/75 bg-white/55 p-4 text-center shadow-[0_12px_26px_rgba(10,56,33,0.08)] backdrop-blur-md">
+                {/* Car cut-out already added */}
+                {heroCarSrc && (
+                  <div className="pointer-events-none relative z-10 flex h-[300px] w-full items-end sm:h-[340px] lg:h-[385px] xl:h-[410px]">
+                    <div className="relative h-[265px] w-full sm:h-[305px] lg:h-[345px] xl:h-[370px]">
+                      <Image
+                        src={heroCarSrc}
+                        alt="Land Rover Defender"
+                        fill
+                        sizes="(min-width: 1280px) 40vw, (min-width: 768px) 42vw, 100vw"
+                        className="object-contain object-left-bottom pb-4 pr-4 drop-shadow-[0_14px_20px_rgba(10,56,33,0.28)]"
+                      />
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Left-aligned glass "Need exact engine confirmation?" CTA card */}
+              <div
+                className={`relative z-20 -mt-8 w-full max-w-[330px] rounded-[18px] border-[#0E3F26]/25 p-4 text-center sm:p-5 ${GLASS}`}
+              >
                 <div className="flex items-center justify-center gap-2.5">
-                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border-2 border-[#B8D6C6] bg-[#E5F2EA]/75 text-[#0E3F26]">
-                    <ShieldCheck className="h-[22px] w-[22px]" strokeWidth={2.3} />
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#0E3F26]/25 bg-white/65 text-[#0E3F26]">
+                    <ShieldCheck
+                      className="h-[22px] w-[22px]"
+                      strokeWidth={2.2}
+                    />
                   </span>
                   <p className="font-serif text-[17px] font-medium leading-[1.25] text-[#1B1C1C]">
                     Need exact engine confirmation?
@@ -563,50 +623,50 @@ export default function RelatedRepairsAndFaqs({
 
                 <Link
                   href="#how-to-order"
-                  className="mt-3.5 inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#0E3F26]/50 bg-[#E6F1EB]/75 px-4 font-sans text-[14px] font-medium leading-[1.4] text-[#0A3821] transition-colors hover:bg-[#D8EAE0]/90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3F26]"
+                  className="mt-3.5 inline-flex h-[48px] w-full items-center justify-center gap-2 rounded-full border border-[#0E3F26]/45 bg-white/65 px-4 font-sans text-[14px] font-medium leading-[1.4] text-[#0A3821] backdrop-blur-md transition-colors hover:bg-white/85 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3F26]"
                 >
                   <span>Enter Registration</span>
-                  <ArrowRight className="h-[18px] w-[18px]" strokeWidth={2.3} aria-hidden />
+                  <ArrowRight
+                    className="h-[18px] w-[18px]"
+                    strokeWidth={2.2}
+                    aria-hidden
+                  />
                 </Link>
               </div>
             </div>
 
-            {/* Right column: Accordion FAQ list */}
+            {/* Right column: Transparent Accordion FAQ list (always keeps one open) */}
             <div className="relative min-w-0">
-              <div className="divide-y divide-[#E4E4DF] overflow-hidden rounded-[18px] border border-[#E8E7E2] bg-white/95 shadow-[0_10px_28px_rgba(10,56,33,0.055)] backdrop-blur-[2px]">
+              <div
+                className={`divide-y divide-[#0A3821]/12 overflow-hidden rounded-[18px] ${GLASS}`}
+              >
                 {FAQS.map((item) => {
                   const isOpen = openFaqId === item.id;
                   const panelId = `faq-panel-${item.id}`;
                   return (
                     <div
                       key={item.id}
-                      className={`transition-colors ${isOpen ? "bg-[#F9F5F2]/95" : "bg-white/95"}`}
+                      className="bg-transparent transition-colors"
                     >
                       <button
                         type="button"
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => toggleFaq(item.id)}
-                        className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0E3F26] sm:px-6 sm:py-4"
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0E3F26] sm:px-6 sm:py-5"
                       >
-                        <span className="flex min-w-0 items-center gap-3.5">
-                          <span
-                            aria-hidden
-                            className="h-5 w-[4px] shrink-0 rounded-full bg-[#0E3F26]"
-                          />
-                          <span className="font-serif text-[17px] font-medium leading-[1.3] text-[#1B1C1C] sm:text-[18px]">
-                            {item.question}
-                          </span>
+                        <span className="font-serif text-[19px] font-medium leading-[1.3] text-[#1B1C1C] sm:text-[21px]">
+                          {item.question}
                         </span>
 
                         <span
                           aria-hidden
-                          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border-2 border-[#B8D6C6] bg-[#E5F2EA] text-[#0E3F26]"
+                          className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-[#0E3F26]/25 bg-white/60 text-[#0E3F26]"
                         >
                           {isOpen ? (
-                            <Minus className="h-4 w-4" strokeWidth={2.4} />
+                            <Minus className="h-4 w-4" strokeWidth={2.3} />
                           ) : (
-                            <Plus className="h-4 w-4" strokeWidth={2.4} />
+                            <Plus className="h-4 w-4" strokeWidth={2.3} />
                           )}
                         </span>
                       </button>
@@ -614,9 +674,9 @@ export default function RelatedRepairsAndFaqs({
                       <div
                         id={panelId}
                         hidden={!isOpen}
-                        className="px-5 pb-4 pl-11 sm:px-6 sm:pb-5 sm:pl-12"
+                        className="px-5 pb-5 sm:px-6 sm:pb-6"
                       >
-                        <p className="font-sans text-[14px] font-normal leading-[1.6] text-[#202122]/85 sm:text-[15px]">
+                        <p className="font-sans text-[15px] font-normal leading-[1.65] text-[#202122]/85 sm:text-[16px]">
                           {item.answer}
                         </p>
                       </div>
@@ -630,14 +690,22 @@ export default function RelatedRepairsAndFaqs({
             </div>
           </div>
 
-          {/* Price note strip */}
-          <div className="relative z-10 mt-7 flex flex-col items-start gap-3 rounded-[16px] border border-[#E5E5E0] bg-white/95 px-4 py-3.5 shadow-[0_6px_18px_rgba(10,56,33,0.05)] sm:flex-row sm:items-center sm:gap-4 sm:px-5">
-            <span className="shrink-0 rounded-full border border-[#96C7AE] bg-[#EAF4EE] px-3.5 py-1 font-serif text-[15px] italic font-medium leading-[1.25] text-[#0A3821]">
+          {/* Transparent Price note strip */}
+          <div
+            className={`relative z-10 mt-7 flex flex-col items-start gap-3 rounded-[16px] px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4 sm:px-5 ${GLASS_SOFT}`}
+          >
+            <span className="shrink-0 rounded-full border border-[#0E3F26]/25 bg-transparent px-3.5 py-1 font-serif text-[15px] italic font-medium leading-[1.25] text-[#0A3821]">
               Price note:
             </span>
-            <span aria-hidden className="hidden h-7 w-px bg-[#E5E5E0] sm:block" />
+            <span
+              aria-hidden
+              className="hidden h-7 w-px bg-[#0A3821]/15 sm:block"
+            />
             <p className="font-sans text-[13px] font-normal leading-[1.5] text-[#202122]/85">
-              All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.
+              All advertised starting prices include VAT. The final written
+              quotation confirms the agreed scope, with any additional repairs
+              authorised separately before work begins. Recovery and return
+              transport are quoted separately where required.
             </p>
           </div>
         </div>
@@ -645,32 +713,38 @@ export default function RelatedRepairsAndFaqs({
 
       {/* ================= BLOCK 3: BILLERICAY ENGINE WORKSHOP BANNER ================= */}
       <div className={`${WRAP} relative z-10 pb-10 pt-3 sm:pb-12 lg:pb-[80px]`}>
-        <div className="relative overflow-hidden rounded-[20px] border border-[#E6E6E0] bg-white/95 shadow-[0_12px_30px_rgba(10,56,33,0.065)]">
+        <div
+          className={`relative overflow-hidden rounded-[20px] border-r-[3px] border-r-[#0E3F26]/80 ${GLASS}`}
+        >
           <div className="grid items-center lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.72fr)_minmax(0,0.82fr)]">
             {/* Left: Workshop details */}
             <div className="p-5 sm:p-6 lg:p-[24px]">
               <Eyebrow label="Billericay engine workshop" />
 
               <h3 className="mt-3 font-serif text-[26px] font-medium leading-[1.2] text-[#1B1C1C] sm:text-[30px]">
-                <span className="italic text-[#0E3F26]">Contact our</span> Billericay engine workshop
+                <span className="italic text-[#0E3F26]">Contact our</span>{" "}
+                Billericay engine workshop
               </h3>
 
               <p className="mt-4 font-sans text-[14px] font-normal leading-[1.6] text-[#202122]/85">
-                JLR Engine Specialists Ltd (Company No. 16500838) · Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex, CM11 1QE.
+                JLR Engine Specialists Ltd (Company No. 16500838) · Unit A5,
+                Windsor Road Commercial Estate, Ramsden Heath, Billericay,
+                Essex, CM11 1QE.
               </p>
 
               <p className="mt-3 font-sans text-[13px] font-normal leading-[1.5] text-[#202122]/65">
-                We are an independent specialist, not affiliated with Jaguar Land Rover.
+                We are an independent specialist, not affiliated with Jaguar Land
+                Rover.
               </p>
             </div>
 
             {/* Middle: Phone pill & green Contact Us button */}
-            <div className="flex flex-col items-start justify-center gap-3.5 border-t border-[#E5E5E0] px-6 py-5 lg:border-l lg:border-t-0 lg:px-6">
+            <div className="flex flex-col items-start justify-center gap-3.5 border-t border-[#0A3821]/12 px-6 py-5 lg:border-l lg:border-t-0 lg:px-6">
               <a
                 href="tel:02034884649"
-                className="inline-flex h-[48px] items-center gap-2.5 rounded-full border border-[#96C7AE]/80 bg-[#EAF4EE] px-4 font-sans text-[15px] font-medium leading-[1.4] text-[#0A3821] transition-colors hover:bg-[#DDF0E5] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3F26]"
+                className="inline-flex h-[48px] items-center gap-2.5 rounded-full border border-[#0E3F26]/25 bg-transparent px-4 font-sans text-[15px] font-medium leading-[1.4] text-[#0A3821] backdrop-blur-md transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3F26]"
               >
-                <Phone className="h-5 w-5 text-[#0E3F26]" strokeWidth={2.3} />
+                <Phone className="h-5 w-5 text-[#0E3F26]" strokeWidth={2.2} />
                 <span>0203 488 4649</span>
               </a>
 
@@ -679,13 +753,17 @@ export default function RelatedRepairsAndFaqs({
                 className={`inline-flex h-[48px] min-w-[164px] items-center justify-center gap-2 rounded-full px-5 font-sans text-[15px] font-medium leading-[1.4] text-white shadow-[0_8px_18px_rgba(10,56,33,0.22)] transition-[filter] hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3F26] ${GREEN_GRADIENT}`}
               >
                 <span>Contact Us</span>
-                <ArrowRight className="h-5 w-5" strokeWidth={2.3} aria-hidden />
+                <ArrowRight
+                  className="h-5 w-5"
+                  strokeWidth={2.2}
+                  aria-hidden
+                />
               </Link>
             </div>
 
-            {/* Right: Workshop storefront photo with slanted left edge */}
+            {/* Right: Workshop storefront photo with slanted left edge & green accent */}
             <div
-              className="relative h-full min-h-[210px] w-full overflow-hidden sm:min-h-[240px] lg:min-h-[250px]"
+              className="relative h-full min-h-[210px] w-full overflow-hidden border-r-[4px] border-r-[#0E3F26] sm:min-h-[240px] lg:min-h-[250px]"
               style={{ clipPath: "polygon(18% 0,100% 0,100% 100%,0 100%)" }}
             >
               <Image
@@ -697,19 +775,12 @@ export default function RelatedRepairsAndFaqs({
               />
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-y-0 left-0 hidden w-[4px] bg-[#0E3F26]/70 lg:block"
+                className="pointer-events-none absolute inset-y-0 left-0 hidden w-[4px] bg-[#0E3F26]/75 lg:block"
               />
             </div>
           </div>
         </div>
       </div>
-
-      {/* Bottom-right British Racing Green corner wedge */}
-      <span
-        aria-hidden
-        className={`pointer-events-none absolute bottom-0 right-0 z-10 hidden h-[68px] w-[68px] lg:block ${GREEN_GRADIENT}`}
-        style={{ clipPath: "polygon(100% 0,100% 100%,0 100%)" }}
-      />
     </section>
   );
 }

@@ -1,17 +1,31 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { useEffect, useId, useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Check, Layers, Search } from "lucide-react";
-import SectionDivider from "./SectionDivider";
 
 const WRAP =
   "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 
 const BACKGROUND_IMAGE = "/images/sectionone.png";
+
+/** Smooth top vertical feather so the background never shows a hard horizontal seam */
+const TOP_FADE_MASK: CSSProperties = {
+  WebkitMaskImage:
+    "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,1) 16%, rgba(0,0,0,1) 100%)",
+  maskImage:
+    "linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 7%, rgba(0,0,0,1) 16%, rgba(0,0,0,1) 100%)",
+};
+
+/** Balanced frosted glass with cool-sage tint so the background texture stays visible */
+const GLASS =
+  "border border-[#0A3821]/20 bg-[linear-gradient(135deg,rgba(244,246,245,0.48)_0%,rgba(244,246,245,0.24)_100%)] shadow-[0_14px_38px_rgba(10,56,33,0.08),inset_0_1px_0_rgba(248,250,249,0.74),inset_0_-1px_0_rgba(248,250,249,0.28)] backdrop-blur-xl backdrop-saturate-150";
+
+const GLASS_SUBTLE =
+  "border border-[#0A3821]/18 bg-[linear-gradient(135deg,rgba(244,246,245,0.42)_0%,rgba(244,246,245,0.2)_100%)] shadow-[0_8px_22px_rgba(10,56,33,0.06),inset_0_1px_0_rgba(248,250,249,0.68)] backdrop-blur-lg backdrop-saturate-150";
 
 interface DiagnosticRow {
   engine: string;
@@ -172,39 +186,27 @@ const PRICING_LEDGER_ROWS: PricingRow[] = [
   },
 ];
 
-/** Shared link style for in-table links. */
 const LINK_CLASS =
   "font-semibold text-[#0A3821] underline decoration-[#0A3821]/60 underline-offset-[3px] transition-colors hover:text-[#174F31] hover:decoration-[#174F31]";
 
-/** Engine pill: soft green-tinted capsule (same tint as the price pills elsewhere). */
 const ENGINE_PILL =
-  "inline-block rounded-[14px] bg-[#DCEADF] px-4 py-1.5 font-sans text-[15px] font-medium leading-[1.4] text-[#0A3821] shadow-[0_3px_8px_rgba(10,56,33,0.07)]";
+  "inline-block rounded-[14px] border border-[#0A3821]/22 bg-[#DCEADF]/72 px-4 py-1.5 font-sans text-[14.5px] font-medium leading-[1.4] text-[#0A3821] shadow-[0_3px_8px_rgba(10,56,33,0.07)] backdrop-blur-sm";
 
-function SectionEyebrow({
-  label,
-  ruleWidth = "flex-1 max-w-[96px] sm:max-w-[240px]",
-}: {
-  label: string;
-  ruleWidth?: string;
-}) {
+function SectionEyebrow({ label }: { label: string }) {
   return (
     <div className="flex min-w-0 items-center gap-3 sm:gap-4">
-      <p className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.18em] text-[#1B1C1C] sm:tracking-[0.2em]">
+      <span aria-hidden className="h-[2px] w-7 shrink-0 bg-[#0A3821]" />
+      <p className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.2em] text-[#1B1C1C]">
         {label}
       </p>
       <span
         aria-hidden
-        className={`h-px shrink bg-[#1B1C1C]/35 ${ruleWidth}`}
+        className="h-px max-w-[200px] flex-1 shrink bg-[#0A3821]/22"
       />
     </div>
   );
 }
 
-/**
- * Embossed glass hexagons beside the headings (desktop only): flat-top hexagons with a soft
- * white fill, a thick rounded white rim, a faint etched inner line and a gentle shadow.
- * `pair` draws a large and a small hexagon, otherwise just the large one.
- */
 function HexDecor({
   className = "",
   pair = false,
@@ -244,30 +246,34 @@ function HexDecor({
     >
       <defs>
         <linearGradient id={fillId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.95" />
-          <stop offset="1" stopColor="#F4F0EB" stopOpacity="0.7" />
+          <stop offset="0" stopColor="#F4F6F5" stopOpacity="0.86" />
+          <stop offset="1" stopColor="#DCE6E0" stopOpacity="0.52" />
         </linearGradient>
         <filter id={shadowId} x="-30%" y="-30%" width="160%" height="170%">
-          <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#1B1C1C" floodOpacity="0.1" />
+          <feDropShadow
+            dx="0"
+            dy="4"
+            stdDeviation="4"
+            floodColor="#0A3821"
+            floodOpacity="0.1"
+          />
         </filter>
       </defs>
 
       {shapes.map(({ cx, cy, r }) => (
         <g key={`${cx}-${cy}`}>
-          {/* white body + soft shadow */}
           <polygon
             points={hex(cx, cy, r)}
             fill={`url(#${fillId})`}
-            stroke="#FFFFFF"
-            strokeWidth="7"
+            stroke="#F4F6F5"
+            strokeWidth="6"
             strokeLinejoin="round"
             filter={`url(#${shadowId})`}
           />
-          {/* faint etched edge just inside the rim */}
           <polygon
             points={hex(cx, cy, r - 5)}
-            stroke="#1B1C1C"
-            strokeOpacity="0.07"
+            stroke="#0A3821"
+            strokeOpacity="0.12"
             strokeWidth="1"
             strokeLinejoin="round"
           />
@@ -278,65 +284,78 @@ function HexDecor({
 }
 
 /**
- * Soft silk-fold divider between the two parts: full-width, neutral greys and whites only
- * (no green), with a white highlight edge and a faint shadow line so it reads as a raised fold.
+ * Full-bleed layered British Racing Green & sage wave border (zero pure white).
  */
-function SilkDivider({ className = "" }: { className?: string }) {
+function BottomSectionDivider({ className = "" }: { className?: string }) {
   return (
     <div
-      aria-hidden
-      className={`pointer-events-none relative left-1/2 h-[34px] w-screen -translate-x-1/2 sm:h-[42px] lg:h-[52px] ${className}`}
+      aria-hidden="true"
+      className={`pointer-events-none relative left-1/2 z-20 w-screen -translate-x-1/2 select-none leading-none ${className}`}
     >
       <svg
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
+        viewBox="0 0 1440 88"
         fill="none"
-        className="h-full w-full [mask-image:linear-gradient(to_bottom,#000_55%,transparent_100%)]"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        className="block h-[44px] w-full sm:h-[56px] lg:h-[68px]"
       >
-        {/* back fold (soft warm grey) */}
+        <defs>
+          <linearGradient id="diagGreenBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#051E12" stopOpacity="0.96" />
+            <stop offset="34%" stopColor="#0A3821" stopOpacity="0.9" />
+            <stop offset="72%" stopColor="#174F31" stopOpacity="0.58" />
+            <stop offset="100%" stopColor="#2F5943" stopOpacity="0.24" />
+          </linearGradient>
+
+          <linearGradient
+            id="diagEmeraldBottom"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#174F31" stopOpacity="0.82" />
+            <stop offset="50%" stopColor="#2F5E46" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#567C68" stopOpacity="0.18" />
+          </linearGradient>
+
+          <linearGradient id="diagSageBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#4A6B5A" stopOpacity="0.62" />
+            <stop offset="52%" stopColor="#7A9486" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#9DB2A6" stopOpacity="0.12" />
+          </linearGradient>
+        </defs>
+
         <path
-          d="M0 62C240 24 520 96 860 58S1280 16 1440 40V120H0Z"
-          fill="#E9E4E1"
-          fillOpacity="0.55"
+          d="M0 58C360 18 760 74 1440 34V16C760 56 360 2 0 42Z"
+          fill="url(#diagSageBottom)"
         />
-        {/* middle fold */}
         <path
-          d="M0 80C300 50 600 104 940 74S1300 40 1440 58V120H0Z"
-          fill="#F4F0EB"
-          fillOpacity="0.9"
-        />
-        {/* front fold (white) with highlight + shadow edge */}
-        <path
-          d="M0 96C360 72 700 110 1020 88S1320 68 1440 78V120H0Z"
-          fill="#FFFFFF"
-          fillOpacity="0.75"
+          d="M0 52C380 16 780 68 1440 32V22C780 58 380 8 0 44Z"
+          fill="url(#diagEmeraldBottom)"
         />
         <path
-          d="M0 96C360 72 700 110 1020 88S1320 68 1440 78"
-          stroke="#FFFFFF"
-          strokeWidth="2.5"
-          strokeLinecap="round"
+          d="M0 64C370 28 770 76 1440 40V32C770 68 370 20 0 56Z"
+          fill="url(#diagGreenBottom)"
         />
         <path
-          d="M0 99C360 75 700 113 1020 91S1320 71 1440 81"
-          stroke="#1B1C1C"
-          strokeOpacity="0.07"
-          strokeWidth="1.25"
-          strokeLinecap="round"
+          d="M0 54C375 20 775 68 1440 34"
+          stroke="#174F31"
+          strokeWidth="1.5"
+          strokeOpacity="0.72"
         />
       </svg>
     </div>
   );
 }
 
-/** Outline engine glyph (lucide has none). */
 function EngineGlyph({ className = "" }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 48 48"
       fill="none"
       stroke="currentColor"
-      strokeWidth="1.7"
+      strokeWidth="1.75"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -356,20 +375,19 @@ function CostDriverIcon({
   return (
     <span
       aria-hidden
-      className="grid h-12 w-12 shrink-0 place-items-center text-[#0A3821]"
+      className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] border border-[#0A3821]/15 bg-[#DCEADF]/60 text-[#0A3821]"
     >
       {kind === "engine-type" ? (
-        <EngineGlyph className="h-11 w-11" />
+        <EngineGlyph className="h-9 w-9" />
       ) : kind === "condition" ? (
-        <Search size={38} strokeWidth={1.6} />
+        <Search size={30} strokeWidth={1.75} />
       ) : (
-        <Layers size={38} strokeWidth={1.6} />
+        <Layers size={30} strokeWidth={1.75} />
       )}
     </span>
   );
 }
 
-/** One "what we check" cell, with the optional green linked term. */
 function CheckText({ segments }: { segments: DiagnosticRow["checks"] }) {
   return (
     <>
@@ -428,49 +446,56 @@ export default function DefenderDiagnosticsAndCosts() {
     <section
       id="defender-problems-and-costs"
       ref={rootRef}
-      className="relative isolate overflow-x-clip bg-[#F8F4F1] pb-14 pt-8 text-[#202122] sm:pb-16 sm:pt-10 lg:pb-24 lg:pt-12"
+      className="relative isolate overflow-x-clip bg-[#F3F5F4] pb-6 pt-0 text-[#202122] sm:pb-8 sm:pt-1 lg:pb-10"
     >
-      {/* Full section background image + light overlay (Architectural White) */}
-      <Image
-        src={BACKGROUND_IMAGE}
-        alt=""
-        fill
-        priority
-        sizes="100vw"
-        className="pointer-events-none -z-10 object-cover object-center"
-      />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgba(248,244,241,0.5)_0%,rgba(249,245,242,0.32)_50%,rgba(248,244,241,0.5)_100%)]"
-      />
+        style={TOP_FADE_MASK}
+        className="pointer-events-none absolute inset-0 -z-10"
+      >
+        <Image
+          src={BACKGROUND_IMAGE}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(243,245,244,0.85)_0%,rgba(243,245,244,0.35)_16%,rgba(235,240,237,0.22)_50%,rgba(243,245,244,0.34)_100%)]" />
+      </div>
 
-      <div className={`${WRAP} relative z-10`}>
+      <div className={`${WRAP} relative z-10 pt-0`}>
         {/* =====================================================================
             PART 1: DIAGNOSTIC & INSPECTION GUIDE
            ===================================================================== */}
-        <div data-diag-fade className="relative">
-          <HexDecor className="absolute -top-4 right-2 h-[110px] w-[162px] xl:right-16" />
+        <div data-diag-fade className="relative scroll-mt-24 pt-0">
+          <HexDecor className="absolute -top-2 right-2 h-[110px] w-[162px] xl:right-16" />
 
           <SectionEyebrow label="Diagnostic & Inspection Guide" />
 
-          <h2 className="mt-3 font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] min-[375px]:text-[32px] sm:text-[38px] min-[1440px]:text-[44px]">
+          <h2 className="mt-1.5 font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
             Common Defender Engine Problems
-            <span className="block font-serif font-medium italic text-[#0A3821]">
+            <span className="mt-1 block font-serif font-medium italic text-[#0A3821]">
               and What We Check
             </span>
           </h2>
+
+          <span
+            aria-hidden
+            className="mt-3 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
+          />
         </div>
 
         {/* Phones / small tablets: stacked diagnostic cards */}
-        <ul className="mt-7 grid gap-4 md:hidden">
+        <ul className="mt-5 grid gap-4 md:hidden">
           {DIAGNOSTIC_ROWS.map((row) => (
             <li
               key={row.engine}
               data-diag-fade
-              className="rounded-[18px] border border-white/70 bg-white/85 p-5 shadow-[0_10px_24px_rgba(10,56,33,0.06)] backdrop-blur-md"
+              className={`rounded-[18px] p-5 ${GLASS}`}
             >
               <span className={ENGINE_PILL}>{row.engine}</span>
-              <dl className="mt-3 divide-y divide-[#E5E5E0]">
+              <dl className="mt-3 divide-y divide-[#0A3821]/15">
                 <div className="pb-3">
                   <dt className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.12em] text-[#0A3821]">
                     What you may notice
@@ -495,47 +520,47 @@ export default function DefenderDiagnosticsAndCosts() {
         {/* Tablet / desktop: seven-row diagnostic table */}
         <div
           data-diag-fade
-          className="mt-7 hidden overflow-hidden rounded-[18px] border border-white/70 bg-white/85 shadow-[0_14px_34px_rgba(10,56,33,0.08)] backdrop-blur-md md:block"
+          className={`mt-5 hidden overflow-hidden rounded-[18px] md:block ${GLASS}`}
         >
           <table className="w-full table-fixed border-collapse text-left">
             <caption className="sr-only">
               Common Land Rover Defender engine problems and what we check
             </caption>
             <thead>
-              <tr className="border-b border-[#E5E5E0] bg-white/60">
+              <tr className="border-b border-[#0A3821]/18 bg-[#0A3821]/[0.05]">
                 <th
                   scope="col"
-                  className="w-[27%] px-5 py-3.5 font-serif text-[22px] font-semibold leading-[1.25] text-[#1B1C1C] lg:w-[25%] lg:px-6"
+                  className="w-[27%] px-5 py-3.5 font-serif text-[21px] font-semibold leading-[1.25] text-[#0A3821] lg:w-[25%] lg:px-6"
                 >
                   Engine
                 </th>
                 <th
                   scope="col"
-                  className="w-[34%] border-l border-[#E5E5E0] px-5 py-3.5 font-serif text-[22px] font-semibold leading-[1.25] text-[#1B1C1C] lg:w-[36%] lg:px-6"
+                  className="w-[34%] border-l border-[#0A3821]/15 px-5 py-3.5 font-serif text-[21px] font-semibold leading-[1.25] text-[#1B1C1C] lg:w-[36%] lg:px-6"
                 >
                   What you may notice
                 </th>
                 <th
                   scope="col"
-                  className="w-[39%] border-l border-[#E5E5E0] px-5 py-3.5 font-serif text-[22px] font-semibold leading-[1.25] text-[#1B1C1C] lg:px-6"
+                  className="w-[39%] border-l border-[#0A3821]/15 px-5 py-3.5 font-serif text-[21px] font-semibold leading-[1.25] text-[#1B1C1C] lg:px-6"
                 >
                   What we check
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#E5E5E0]">
+            <tbody className="divide-y divide-[#0A3821]/12">
               {DIAGNOSTIC_ROWS.map((row) => (
                 <tr
                   key={row.engine}
-                  className="transition-colors hover:bg-white/70"
+                  className="transition-colors hover:bg-[#F4F6F5]/25"
                 >
-                  <td className="px-5 py-2.5 align-middle lg:px-6">
+                  <td className="px-5 py-3 align-middle lg:px-6">
                     <span className={ENGINE_PILL}>{row.engine}</span>
                   </td>
-                  <td className="border-l border-[#E5E5E0] px-5 py-2.5 align-middle font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] lg:px-6">
+                  <td className="border-l border-[#0A3821]/12 px-5 py-3 align-middle font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] lg:px-6">
                     {row.symptoms}
                   </td>
-                  <td className="border-l border-[#E5E5E0] px-5 py-2.5 align-middle font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] lg:px-6">
+                  <td className="border-l border-[#0A3821]/12 px-5 py-3 align-middle font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] lg:px-6">
                     <CheckText segments={row.checks} />
                   </td>
                 </tr>
@@ -547,11 +572,11 @@ export default function DefenderDiagnosticsAndCosts() {
         {/* Reassurance strip */}
         <div
           data-diag-fade
-          className="mt-4 flex items-start gap-3.5 rounded-[14px] border border-white/70 bg-white/80 px-5 py-3.5 shadow-[0_6px_18px_rgba(10,56,33,0.05)] backdrop-blur-sm sm:items-center"
+          className={`mt-4 flex items-start gap-3.5 rounded-[14px] px-5 py-3.5 sm:items-center ${GLASS_SUBTLE}`}
         >
           <span
             aria-hidden
-            className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[#0A3821] text-white"
+            className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] text-[#F4F6F5] shadow-sm"
           >
             <Check size={18} strokeWidth={2.4} />
           </span>
@@ -560,37 +585,40 @@ export default function DefenderDiagnosticsAndCosts() {
           </p>
         </div>
 
-        <SilkDivider className="my-3 sm:my-4 lg:my-5" />
-
         {/* =====================================================================
             PART 2: TRANSPARENT COST FACTORS & PRICING LEDGER
            ===================================================================== */}
-        <div data-diag-fade className="relative">
+        <div data-diag-fade className="relative mt-11 sm:mt-14 lg:mt-16">
           <HexDecor
             pair
-            className="absolute -top-8 right-0 h-[140px] w-[206px] xl:right-12"
+            className="absolute -top-6 right-0 h-[140px] w-[206px] xl:right-12"
           />
 
           <SectionEyebrow label="Transparent Cost Factors" />
 
-          <h2 className="mt-3 font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] min-[375px]:text-[32px] sm:text-[38px] min-[1440px]:text-[44px]">
+          <h2 className="mt-3 font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
             Land Rover Defender Engine Cost Breakdown:
-            <span className="block font-serif font-medium italic text-[#0A3821]">
+            <span className="mt-1 block font-serif font-medium italic text-[#0A3821]">
               What Changes the Price
             </span>
           </h2>
+
+          <span
+            aria-hidden
+            className="mt-3.5 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
+          />
         </div>
 
         <div
           data-diag-fade
-          className="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.28fr)] lg:items-stretch"
+          className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,0.92fr)_minmax(0,1.28fr)] lg:items-stretch"
         >
           {/* Left: three cost-driver cards */}
-          <div className="flex flex-col gap-2.5 lg:gap-3">
+          <div className="flex flex-col gap-3">
             {COST_DRIVER_CARDS.map((card) => (
               <div
                 key={card.id}
-                className="relative flex items-center gap-4 overflow-hidden rounded-[16px] border border-white/70 bg-white/85 p-5 pl-7 shadow-[0_10px_24px_rgba(10,56,33,0.07)] backdrop-blur-md lg:flex-1"
+                className={`relative flex items-center gap-4 overflow-hidden rounded-[16px] p-5 pl-7 transition-all hover:border-[#0A3821]/35 lg:flex-1 ${GLASS}`}
               >
                 <span
                   aria-hidden
@@ -598,7 +626,7 @@ export default function DefenderDiagnosticsAndCosts() {
                 />
                 <CostDriverIcon kind={card.id} />
                 <div className="min-w-0 flex-1">
-                  <h3 className="font-serif text-[22px] font-semibold leading-[1.25] text-[#1B1C1C] min-[1440px]:text-[24px]">
+                  <h3 className="font-serif text-[21px] font-semibold leading-[1.25] text-[#1B1C1C] min-[1440px]:text-[23px]">
                     {card.title}
                   </h3>
                   <p className="mt-1 font-sans text-[14px] font-normal leading-[1.6] text-[#202122]">
@@ -610,37 +638,37 @@ export default function DefenderDiagnosticsAndCosts() {
           </div>
 
           {/* Right: seven-row pricing ledger */}
-          <div className="overflow-hidden rounded-[18px] border border-white/70 bg-white/85 shadow-[0_14px_34px_rgba(10,56,33,0.08)] backdrop-blur-md">
+          <div className={`overflow-hidden rounded-[18px] ${GLASS}`}>
             <table className="w-full border-collapse text-left max-sm:block">
               <caption className="sr-only">
                 How each Land Rover Defender engine item is priced
               </caption>
               <thead className="max-sm:sr-only">
-                <tr className="border-b border-[#E5E5E0] bg-white/60">
+                <tr className="border-b border-[#0A3821]/18 bg-[#0A3821]/[0.05]">
                   <th
                     scope="col"
-                    className="w-[48%] px-5 py-3.5 font-serif text-[22px] font-semibold leading-[1.25] text-[#1B1C1C] lg:px-6"
+                    className="w-[48%] px-5 py-3.5 font-serif text-[21px] font-semibold leading-[1.25] text-[#0A3821] lg:px-6"
                   >
                     Item
                   </th>
                   <th
                     scope="col"
-                    className="w-[52%] border-l border-[#E5E5E0] px-5 py-3.5 font-serif text-[22px] font-semibold leading-[1.25] text-[#1B1C1C] lg:px-6"
+                    className="w-[52%] border-l border-[#0A3821]/15 px-5 py-3.5 font-serif text-[21px] font-semibold leading-[1.25] text-[#1B1C1C] lg:px-6"
                   >
                     How it is priced
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#E5E5E0] max-sm:block">
+              <tbody className="divide-y divide-[#0A3821]/12 max-sm:block">
                 {PRICING_LEDGER_ROWS.map((row) => (
                   <tr
                     key={row.item}
-                    className="transition-colors hover:bg-white/70 max-sm:flex max-sm:flex-col max-sm:gap-1 max-sm:px-5 max-sm:py-4"
+                    className="transition-colors hover:bg-[#F4F6F5]/25 max-sm:flex max-sm:flex-col max-sm:gap-1 max-sm:px-5 max-sm:py-4"
                   >
-                    <td className="px-5 py-2.5 font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] max-sm:p-0 max-sm:font-medium lg:px-6">
+                    <td className="px-5 py-3 font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] max-sm:p-0 max-sm:font-medium lg:px-6">
                       {row.item}
                     </td>
-                    <td className="border-l border-[#E5E5E0] px-5 py-2.5 font-sans text-[14px] font-normal leading-[1.6] text-[#202122] max-sm:border-l-0 max-sm:p-0 lg:px-6">
+                    <td className="border-l border-[#0A3821]/12 px-5 py-3 font-sans text-[14px] font-normal leading-[1.6] text-[#202122] max-sm:border-l-0 max-sm:p-0 lg:px-6">
                       {row.isEngineOnlyLink ? (
                         <Link
                           href="#defender-engines-for-sale"
@@ -660,7 +688,7 @@ export default function DefenderDiagnosticsAndCosts() {
         </div>
       </div>
 
-      <SectionDivider position="bottom" />
+      <BottomSectionDivider className="mt-8 sm:mt-10" />
     </section>
   );
 }

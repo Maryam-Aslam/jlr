@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import SectionDivider from "./SectionDivider";
 import {
   CheckCircle2,
   Coins,
@@ -18,8 +17,15 @@ import {
 const WRAP =
   "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 
+/** Balanced frosted glass with cool-sage tint so the background texture stays clear */
+const GLASS =
+  "border border-[#0A3821]/20 bg-[linear-gradient(135deg,rgba(244,246,245,0.52)_0%,rgba(244,246,245,0.28)_100%)] shadow-[0_14px_38px_rgba(10,56,33,0.08),inset_0_1px_0_rgba(248,250,249,0.78),inset_0_-1px_0_rgba(248,250,249,0.3)] backdrop-blur-xl backdrop-saturate-150";
+
+const GLASS_SUBTLE =
+  "border border-[#0A3821]/18 bg-[linear-gradient(135deg,rgba(244,246,245,0.44)_0%,rgba(244,246,245,0.22)_100%)] shadow-[0_8px_22px_rgba(10,56,33,0.06),inset_0_1px_0_rgba(248,250,249,0.68)] backdrop-blur-lg backdrop-saturate-150";
+
 const DEFAULT_OVERLAY =
-  "bg-[linear-gradient(180deg,rgba(248,244,241,0.42)_0%,rgba(248,244,241,0.18)_50%,rgba(248,244,241,0.36)_100%)]";
+  "bg-[linear-gradient(180deg,rgba(243,245,244,0.34)_0%,rgba(235,240,237,0.2)_55%,rgba(243,245,244,0.34)_100%)]";
 
 const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
@@ -95,6 +101,11 @@ const ROUTES: {
   },
 ];
 
+/** Column widths of the desktop table (first column + three equal route columns). */
+const FIRST_COL = 22;
+const ROUTE_COL = (100 - FIRST_COL) / 3;
+const RECOMMENDED_INDEX = ROUTES.findIndex((r) => r.recommended);
+
 const REBUILD_REASONS = [
   "You keep your original engine and its engine number.",
   "There is no unknown donor history: mileage, repairs and how it was treated.",
@@ -104,6 +115,132 @@ const REBUILD_REASONS = [
 
 const REBUILD_CAVEAT =
   "We can’t promise a rebuild is possible until we inspect the engine, and a replacement is the right answer when the original can’t be recovered or you prefer a swap.";
+
+/**
+ * Full-bleed layered British Racing Green & sage top border wave.
+ */
+function TopSectionDivider({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none relative left-1/2 z-20 w-screen -translate-x-1/2 select-none leading-none ${className}`}
+    >
+      <svg
+        viewBox="0 0 1440 88"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        className="block h-[40px] w-full sm:h-[52px] lg:h-[62px]"
+      >
+        <defs>
+          <linearGradient id="fitGreenTop" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#051E12" stopOpacity="0.96" />
+            <stop offset="34%" stopColor="#0A3821" stopOpacity="0.9" />
+            <stop offset="72%" stopColor="#174F31" stopOpacity="0.58" />
+            <stop offset="100%" stopColor="#2F5943" stopOpacity="0.24" />
+          </linearGradient>
+
+          <linearGradient id="fitEmeraldTop" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#174F31" stopOpacity="0.82" />
+            <stop offset="50%" stopColor="#2F5E46" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#567C68" stopOpacity="0.18" />
+          </linearGradient>
+
+          <linearGradient id="fitSageTop" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#4A6B5A" stopOpacity="0.62" />
+            <stop offset="52%" stopColor="#7A9486" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#9DB2A6" stopOpacity="0.12" />
+          </linearGradient>
+        </defs>
+
+        <path
+          d="M0 22C320 64 740 12 1440 48V68C740 32 320 82 0 42Z"
+          fill="url(#fitSageTop)"
+        />
+        <path
+          d="M0 28C350 66 780 18 1440 50V60C780 28 350 74 0 38Z"
+          fill="url(#fitEmeraldTop)"
+        />
+        <path
+          d="M0 16C340 54 770 10 1440 42V50C770 18 340 62 0 26Z"
+          fill="url(#fitGreenTop)"
+        />
+        <path
+          d="M0 26C345 62 775 18 1440 48"
+          stroke="#174F31"
+          strokeWidth="1.5"
+          strokeOpacity="0.72"
+        />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Full-bleed layered British Racing Green & sage bottom wave border without flat overlay edges.
+ */
+function BottomSectionDivider({ className = "" }: { className?: string }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`pointer-events-none relative left-1/2 z-20 -mb-[10px] w-screen -translate-x-1/2 select-none leading-none sm:-mb-[12px] lg:-mb-[14px] ${className}`}
+    >
+      <svg
+        viewBox="0 0 1440 88"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="none"
+        className="block h-[44px] w-full sm:h-[56px] lg:h-[68px]"
+      >
+        <defs>
+          <linearGradient id="fitGreenBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#051E12" stopOpacity="0.96" />
+            <stop offset="34%" stopColor="#0A3821" stopOpacity="0.9" />
+            <stop offset="72%" stopColor="#174F31" stopOpacity="0.58" />
+            <stop offset="100%" stopColor="#2F5943" stopOpacity="0.24" />
+          </linearGradient>
+
+          <linearGradient
+            id="fitEmeraldBottom"
+            x1="0%"
+            y1="0%"
+            x2="100%"
+            y2="0%"
+          >
+            <stop offset="0%" stopColor="#174F31" stopOpacity="0.82" />
+            <stop offset="50%" stopColor="#2F5E46" stopOpacity="0.48" />
+            <stop offset="100%" stopColor="#567C68" stopOpacity="0.18" />
+          </linearGradient>
+
+          <linearGradient id="fitSageBottom" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stopColor="#4A6B5A" stopOpacity="0.62" />
+            <stop offset="52%" stopColor="#7A9486" stopOpacity="0.35" />
+            <stop offset="100%" stopColor="#9DB2A6" stopOpacity="0.12" />
+          </linearGradient>
+        </defs>
+
+        <path
+          d="M0 66C320 24 740 76 1440 40V20C740 56 320 6 0 46Z"
+          fill="url(#fitSageBottom)"
+        />
+        <path
+          d="M0 60C350 22 780 70 1440 38V28C780 60 350 14 0 50Z"
+          fill="url(#fitEmeraldBottom)"
+        />
+        <path
+          d="M0 72C340 34 770 78 1440 46V38C770 70 340 26 0 62Z"
+          fill="url(#fitGreenBottom)"
+        />
+        <path
+          d="M0 62C345 26 775 70 1440 40"
+          stroke="#174F31"
+          strokeWidth="1.5"
+          strokeOpacity="0.72"
+        />
+      </svg>
+    </div>
+  );
+}
 
 function HexDecor({ className = "", uid }: { className?: string; uid: string }) {
   const fillId = `hx-fill-${uid}`;
@@ -137,15 +274,15 @@ function HexDecor({ className = "", uid }: { className?: string; uid: string }) 
     >
       <defs>
         <linearGradient id={fillId} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#FFFFFF" stopOpacity="0.95" />
-          <stop offset="1" stopColor="#F4F0EB" stopOpacity="0.7" />
+          <stop offset="0" stopColor="#F4F6F5" stopOpacity="0.88" />
+          <stop offset="1" stopColor="#DCE6E0" stopOpacity="0.55" />
         </linearGradient>
         <filter id={shadowId} x="-30%" y="-30%" width="160%" height="170%">
           <feDropShadow
             dx="0"
             dy="4"
             stdDeviation="4"
-            floodColor="#1B1C1C"
+            floodColor="#0A3821"
             floodOpacity="0.1"
           />
         </filter>
@@ -156,15 +293,15 @@ function HexDecor({ className = "", uid }: { className?: string; uid: string }) 
           <polygon
             points={hex(cx, cy, r)}
             fill={`url(#${fillId})`}
-            stroke="#FFFFFF"
-            strokeWidth="7"
+            stroke="#F4F6F5"
+            strokeWidth="6"
             strokeLinejoin="round"
             filter={`url(#${shadowId})`}
           />
           <polygon
-            points={hex(cx, cy, r - 5)}
-            stroke="#1B1C1C"
-            strokeOpacity="0.07"
+            points={hex(cx, cy, r - 4.5)}
+            stroke="#0A3821"
+            strokeOpacity="0.12"
             strokeWidth="1"
             strokeLinejoin="round"
           />
@@ -174,55 +311,10 @@ function HexDecor({ className = "", uid }: { className?: string; uid: string }) 
   );
 }
 
-function SilkDivider({ className = "" }: { className?: string }) {
-  return (
-    <div
-      aria-hidden
-      className={`pointer-events-none h-[28px] w-full sm:h-[40px] lg:h-[52px] ${className}`}
-    >
-      <svg
-        viewBox="0 0 1440 120"
-        preserveAspectRatio="none"
-        fill="none"
-        className="h-full w-full [mask-image:linear-gradient(to_bottom,#000_55%,transparent_100%)]"
-      >
-        <path
-          d="M0 62C240 24 520 96 860 58S1280 16 1440 40V120H0Z"
-          fill="#E9E4E1"
-          fillOpacity="0.55"
-        />
-        <path
-          d="M0 80C300 50 600 104 940 74S1300 40 1440 58V120H0Z"
-          fill="#F4F0EB"
-          fillOpacity="0.9"
-        />
-        <path
-          d="M0 96C360 72 700 110 1020 88S1320 68 1440 78V120H0Z"
-          fill="#FFFFFF"
-          fillOpacity="0.75"
-        />
-        <path
-          d="M0 96C360 72 700 110 1020 88S1320 68 1440 78"
-          stroke="#FFFFFF"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M0 99C360 75 700 113 1020 91S1320 71 1440 81"
-          stroke="#1B1C1C"
-          strokeOpacity="0.07"
-          strokeWidth="1.25"
-          strokeLinecap="round"
-        />
-      </svg>
-    </div>
-  );
-}
-
 function Eyebrow({ children }: { children: React.ReactNode }) {
   return (
-    <p className="eyebrow flex items-center gap-2.5 font-sans !text-[11px] font-medium uppercase leading-[1.4] !tracking-[0.18em] text-obsidian sm:gap-4 sm:!text-[12px] sm:!tracking-[0.22em]">
-      <span aria-hidden className="h-[2px] w-6 shrink-0 bg-racing sm:w-12" />
+    <p className="eyebrow flex items-center gap-2.5 font-sans !text-[11px] font-medium uppercase leading-[1.4] !tracking-[0.18em] text-[#1B1C1C] sm:gap-4 sm:!text-[12px] sm:!tracking-[0.22em]">
+      <span aria-hidden className="h-[2px] w-6 shrink-0 bg-[#0A3821] sm:w-12" />
       <span>{children}</span>
     </p>
   );
@@ -231,7 +323,7 @@ function Eyebrow({ children }: { children: React.ReactNode }) {
 function RecommendedBadge({ className = "" }: { className?: string }) {
   return (
     <span
-      className={`inline-flex items-center rounded-full bg-gradient-to-b from-highlight to-racing px-3 py-1 font-sans text-[10.5px] font-medium uppercase leading-[1.3] tracking-[0.1em] text-white-arch shadow-[0_3px_8px_rgba(10,56,33,0.2)] lg:px-4 lg:py-1.5 lg:text-[12px] ${className}`}
+      className={`inline-flex items-center rounded-full bg-[linear-gradient(135deg,#174F31_0%,#0A3821_100%)] px-3.5 py-1 font-sans text-[10.5px] font-medium uppercase leading-[1.3] tracking-[0.1em] text-[#F4F6F5] shadow-[0_4px_10px_rgba(10,56,33,0.22)] lg:px-4 lg:py-1.5 lg:text-[12px] ${className}`}
     >
       Recommended route
     </span>
@@ -249,13 +341,13 @@ function RouteValue({
 
   if (feature === "price") {
     return value ? (
-      <span className="font-serif text-[23px] font-medium leading-[1.15] text-racing sm:text-[26px] lg:text-[32px]">
+      <span className="font-serif text-[23px] font-medium leading-[1.15] text-[#0A3821] sm:text-[26px] lg:text-[32px]">
         {value}
       </span>
     ) : (
       <a
         href="#quote"
-        className="inline-flex min-h-[40px] items-center font-serif text-[15px] font-semibold italic leading-[1.4] text-racing underline decoration-racing/60 underline-offset-4 transition-colors hover:decoration-racing lg:text-[18px]"
+        className="inline-flex min-h-[40px] items-center font-serif text-[15px] font-semibold italic leading-[1.4] text-[#0A3821] underline decoration-[#0A3821]/60 underline-offset-4 transition-colors hover:text-[#174F31] hover:decoration-[#174F31] lg:text-[18px]"
       >
         Request Current Price &amp; Availability
       </a>
@@ -263,7 +355,7 @@ function RouteValue({
   }
 
   return (
-    <span className="font-sans text-[13.5px] font-normal leading-[1.6] text-obsidian sm:text-[14px] lg:text-[15px]">
+    <span className="font-sans text-[13.5px] font-normal leading-[1.6] text-[#1B1C1C] sm:text-[14px] lg:text-[15px]">
       {value}
     </span>
   );
@@ -274,11 +366,13 @@ type Props = {
   overlayClassName?: string;
 };
 
+/** H2: original size and medium weight */
 const H2 =
-  "mt-3 max-w-[900px] font-serif text-[26px] font-medium leading-[1.15] tracking-[-0.015em] text-obsidian min-[380px]:text-[30px] sm:mt-3.5 sm:text-[38px] lg:text-[44px]";
+  "mt-3.5 max-w-[900px] font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] min-[380px]:text-[32px] sm:mt-4 sm:text-[42px] lg:text-[48px]";
 
+/** Serif table heading: original size and medium weight */
 const TH_SERIF =
-  "font-serif text-[20px] font-semibold leading-[1.25] text-obsidian lg:text-[22px]";
+  "font-serif text-[21px] font-medium leading-[1.25] text-[#1B1C1C] lg:text-[24px]";
 
 export default function FitmentAndRoutes({
   backgroundSrc = "/images/sectionone.png",
@@ -287,8 +381,10 @@ export default function FitmentAndRoutes({
   return (
     <section
       id="fitment-routes"
-      className="relative isolate overflow-x-clip bg-alabaster pb-12 pt-8 sm:pb-20 sm:pt-12 lg:pb-24 lg:pt-14"
+      className="relative isolate overflow-x-clip pb-0 pt-0 text-[#202122]"
     >
+      <TopSectionDivider />
+
       {backgroundSrc && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
           <Image
@@ -304,7 +400,7 @@ export default function FitmentAndRoutes({
         </div>
       )}
 
-      <div className={`${WRAP} relative z-10`}>
+      <div className={`${WRAP} relative z-10 pb-6 pt-5 sm:pb-8 sm:pt-7 lg:pb-10 lg:pt-8`}>
         {/* PART 1: EXACT FITMENT VERIFICATION */}
         <div className="relative">
           <HexDecor
@@ -315,15 +411,16 @@ export default function FitmentAndRoutes({
           <Eyebrow>Exact fitment verification</Eyebrow>
           <h2 className={H2}>
             How to Identify the Right
-            <span className="block italic text-racing">
+            <span className="mt-1 block font-serif font-medium italic text-[#0A3821]">
               Land Rover Defender Engine
             </span>
           </h2>
 
-          <ol className="relative mt-5 grid min-w-0 gap-3.5 sm:mt-7 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-5">
+          <ol className="relative mt-6 grid min-w-0 gap-4 sm:mt-7 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-5">
+            {/* Straight horizontal hairline across the step badges */}
             <span
               aria-hidden
-              className="absolute left-[12.5%] right-[12.5%] top-[22px] hidden h-px bg-[#0A3821]/25 lg:block"
+              className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[22px] z-0 hidden h-px bg-[#0A3821]/25 lg:block"
             />
 
             {STEPS.map((step, i) => {
@@ -336,15 +433,18 @@ export default function FitmentAndRoutes({
                   {/* Desktop centered step circle */}
                   <span
                     aria-hidden
-                    className="relative z-10 hidden h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_30%_25%,#236B46,#12472B_58%,#082E1B)] font-serif text-[19px] font-medium leading-none text-white shadow-[0_6px_14px_rgba(8,46,27,0.28)] ring-4 ring-[#F8F4F1] sm:grid"
+                    className="relative z-10 hidden h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_35%_25%,#1E633F,#0A3821_68%,#051E12)] font-serif text-[19px] font-medium leading-none text-[#F4F6F5] shadow-[0_6px_14px_rgba(10,56,33,0.28)] ring-4 ring-[#F4F6F5]/90 sm:grid"
                   >
                     0{i + 1}
                   </span>
 
-                  <div className="relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[18px] border border-[#DCE4DF] bg-[#FAF8F5]/95 p-4 shadow-[0_8px_22px_rgba(10,56,33,0.05)] backdrop-blur-md sm:mt-3.5 sm:rounded-[20px] sm:border-white/80 sm:px-6 sm:py-5 sm:shadow-[0_12px_28px_rgba(10,56,33,0.06)]">
+                  {/* Card with flush curved top accent bar matching rounded-[20px] */}
+                  <div
+                    className={`relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[20px] p-5 pt-6 transition-all hover:border-[#0A3821]/35 sm:mt-3.5 sm:px-6 sm:pb-6 sm:pt-7 ${GLASS}`}
+                  >
                     <span
                       aria-hidden
-                      className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#0A3821]"
+                      className="pointer-events-none absolute inset-x-0 top-0 h-[5px] bg-[linear-gradient(90deg,#0A3821_0%,#174F31_55%,#0A3821_100%)]"
                     />
 
                     {/* Mobile top row: step badge + icon */}
@@ -353,20 +453,20 @@ export default function FitmentAndRoutes({
                         size={30}
                         strokeWidth={1.85}
                         aria-hidden
-                        className="shrink-0 text-[#0A3821] sm:h-[38px] sm:w-[38px]"
+                        className="shrink-0 text-[#0A3821] sm:h-[36px] sm:w-[36px]"
                       />
                       <span
                         aria-hidden
-                        className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_30%_25%,#236B46,#12472B_58%,#082E1B)] font-serif text-[14px] font-medium leading-none text-white shadow-xs sm:hidden"
+                        className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_35%_25%,#1E633F,#0A3821_68%,#051E12)] font-serif text-[14px] font-medium leading-none text-[#F4F6F5] shadow-xs sm:hidden"
                       >
                         0{i + 1}
                       </span>
                     </div>
 
-                    <h3 className="mt-2.5 font-serif text-[19px] font-semibold leading-[1.22] text-[#1B1C1C] sm:mt-3 sm:text-[23px]">
+                    <h3 className="mt-3 font-serif text-[21px] font-medium leading-[1.22] text-[#1B1C1C] sm:mt-3.5 sm:text-[24px]">
                       {step.title}
                     </h3>
-                    <p className="mt-1.5 font-sans text-[13.5px] font-normal leading-[1.55] text-[#4A4C4B] sm:mt-2 sm:text-[14px] sm:leading-[1.6]">
+                    <p className="mt-2 font-sans text-[13.5px] font-normal leading-[1.58] text-[#262927] sm:text-[14px] sm:leading-[1.6]">
                       {step.text}
                     </p>
                   </div>
@@ -376,10 +476,8 @@ export default function FitmentAndRoutes({
           </ol>
         </div>
 
-        <SilkDivider className="mt-3 mb-2 sm:mt-2 sm:mb-5" />
-
         {/* PART 2: CHOOSE YOUR SERVICE ROUTE */}
-        <div className="relative">
+        <div className="relative mt-9 sm:mt-11 lg:mt-12">
           <HexDecor
             uid="p2"
             className="absolute -top-4 right-[3%] h-[150px] w-[220px]"
@@ -388,13 +486,30 @@ export default function FitmentAndRoutes({
           <Eyebrow>Choose your service route</Eyebrow>
           <h2 className={H2}>
             Rebuild, Supply &amp; Fit or Engine Only:
-            <span className="block italic text-racing">
+            <span className="mt-1 block font-serif font-medium italic text-[#0A3821]">
               Which Is Right for Your Defender?
             </span>
           </h2>
 
-          <div className="mt-6 hidden rounded-[22px] border border-frost/80 bg-white-arch/90 shadow-[0_14px_34px_rgba(27,28,28,0.07)] backdrop-blur-md md:block">
-            <table className="w-full table-fixed border-collapse text-left">
+          {/* Desktop / tablet table */}
+          <div
+            className={`relative mt-8 hidden rounded-[22px] md:block ${GLASS}`}
+          >
+            {RECOMMENDED_INDEX >= 0 && (
+              <div
+                aria-hidden
+                className="pointer-events-none absolute -top-3 bottom-0 z-0"
+                style={{
+                  left: `${FIRST_COL + RECOMMENDED_INDEX * ROUTE_COL}%`,
+                  width: `${ROUTE_COL}%`,
+                }}
+              >
+                <div className="absolute inset-0 overflow-hidden rounded-[18px] border border-[#0A3821]/25 bg-gradient-to-b from-[#DCEADF]/70 to-[#E9F1EC]/35 shadow-[0_10px_26px_rgba(10,56,33,0.08)]" />
+                <RecommendedBadge className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap" />
+              </div>
+            )}
+
+            <table className="relative z-10 w-full table-fixed border-collapse text-left">
               <caption className="sr-only">
                 Comparison of Land Rover Defender engine rebuild, supply and fit,
                 and engine only routes
@@ -403,7 +518,8 @@ export default function FitmentAndRoutes({
                 <tr>
                   <th
                     scope="col"
-                    className={`w-[22%] px-5 pb-4 pt-8 align-bottom lg:px-7 ${TH_SERIF}`}
+                    className={`px-5 pb-4 pt-8 align-bottom lg:px-7 ${TH_SERIF}`}
+                    style={{ width: `${FIRST_COL}%` }}
                   >
                     Feature
                   </th>
@@ -411,28 +527,22 @@ export default function FitmentAndRoutes({
                     <th
                       key={r.id}
                       scope="col"
-                      className={`relative px-5 pb-4 pt-8 align-bottom lg:px-6 ${TH_SERIF} ${
-                        r.recommended
-                          ? "rounded-t-[20px] border-t-[3px] border-t-racing bg-gradient-to-b from-racing/[0.12] to-racing/[0.05]"
-                          : "border-l border-frost/70"
+                      className={`px-5 pb-4 pt-8 align-bottom lg:px-6 ${TH_SERIF} ${
+                        r.recommended ? "" : "border-l border-[#0A3821]/15"
                       }`}
                     >
-                      {r.recommended && (
-                        <RecommendedBadge className="absolute left-1/2 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap" />
-                      )}
                       {r.name}
                     </th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {FEATURES.map((f, rowIdx) => {
+                {FEATURES.map((f) => {
                   const Icon = f.icon;
-                  const last = rowIdx === FEATURES.length - 1;
                   return (
                     <tr
                       key={f.key}
-                      className="border-t border-frost/70 lg:h-16"
+                      className="border-t border-[#0A3821]/12 lg:h-16"
                     >
                       <th
                         scope="row"
@@ -441,11 +551,11 @@ export default function FitmentAndRoutes({
                         <span className="flex items-center gap-3 lg:gap-4">
                           <Icon
                             size={28}
-                            strokeWidth={1.5}
+                            strokeWidth={1.6}
                             aria-hidden
-                            className="shrink-0 text-racing lg:h-[32px] lg:w-[32px]"
+                            className="shrink-0 text-[#0A3821] lg:h-[32px] lg:w-[32px]"
                           />
-                          <span className="font-serif text-[18px] font-semibold leading-[1.25] text-obsidian lg:text-[20px]">
+                          <span className="font-serif text-[19px] font-medium leading-[1.25] text-[#1B1C1C] lg:text-[21px]">
                             {f.label}
                           </span>
                         </span>
@@ -454,11 +564,7 @@ export default function FitmentAndRoutes({
                         <td
                           key={r.id}
                           className={`px-5 py-3.5 align-middle lg:px-6 ${
-                            r.recommended
-                              ? `bg-racing/[0.06] ${
-                                  last ? "rounded-b-[20px]" : ""
-                                }`
-                              : "border-l border-frost/70"
+                            r.recommended ? "" : "border-l border-[#0A3821]/15"
                           }`}
                         >
                           <RouteValue route={r} feature={f.key} />
@@ -471,23 +577,22 @@ export default function FitmentAndRoutes({
             </table>
           </div>
 
-          <ul className="mt-5 grid gap-5 md:hidden">
+          {/* Phones: one card per route */}
+          <ul className="mt-6 grid gap-5 md:hidden">
             {ROUTES.map((r) => (
               <li
                 key={r.id}
-                className={`relative min-w-0 rounded-[18px] border p-4 shadow-[0_8px_22px_rgba(27,28,28,0.06)] ${
-                  r.recommended
-                    ? "border-racing/45 bg-racing/[0.06] pt-6"
-                    : "border-frost bg-white-arch/95"
+                className={`relative min-w-0 rounded-[18px] p-5 ${GLASS} ${
+                  r.recommended ? "border-[#0A3821]/45 pt-6" : ""
                 }`}
               >
                 {r.recommended && (
                   <RecommendedBadge className="absolute left-4 top-0 -translate-y-1/2" />
                 )}
-                <h3 className="font-serif text-[21px] font-semibold leading-[1.25] text-obsidian">
+                <h3 className="font-serif text-[22px] font-medium leading-[1.25] text-[#1B1C1C]">
                   {r.name}
                 </h3>
-                <dl className="mt-3 divide-y divide-frost/80">
+                <dl className="mt-3 divide-y divide-[#0A3821]/15">
                   {FEATURES.map((f) => {
                     const Icon = f.icon;
                     return (
@@ -497,12 +602,12 @@ export default function FitmentAndRoutes({
                       >
                         <Icon
                           size={22}
-                          strokeWidth={1.5}
+                          strokeWidth={1.6}
                           aria-hidden
-                          className="mt-0.5 shrink-0 text-racing"
+                          className="mt-0.5 shrink-0 text-[#0A3821]"
                         />
                         <div className="min-w-0">
-                          <dt className="font-serif text-[16px] font-semibold leading-[1.25] text-obsidian">
+                          <dt className="font-serif text-[17px] font-medium leading-[1.25] text-[#1B1C1C]">
                             {f.label}
                           </dt>
                           <dd className="mt-0.5">
@@ -517,30 +622,32 @@ export default function FitmentAndRoutes({
             ))}
           </ul>
 
-          <div className="glass-frosted mt-5 grid min-w-0 overflow-hidden rounded-[18px] border-l-[4px] border-l-racing p-4 sm:mt-6 sm:rounded-[22px] sm:border-l-[5px] sm:p-6 lg:grid-cols-[minmax(0,1.55fr)_1px_minmax(0,1fr)] lg:gap-8">
+          <div
+            className={`mt-6 grid min-w-0 overflow-hidden rounded-[22px] border-l-[4px] border-l-[#0A3821] p-4 sm:mt-7 sm:border-l-[5px] sm:p-6 lg:grid-cols-[minmax(0,1.55fr)_1px_minmax(0,1fr)] lg:gap-8 ${GLASS}`}
+          >
             <div className="min-w-0">
-              <h3 className="font-serif text-[21px] font-medium leading-[1.22] text-obsidian sm:text-[28px] lg:text-[30px]">
+              <h3 className="font-serif text-[22px] font-medium leading-[1.22] text-[#1B1C1C] sm:text-[30px] lg:text-[32px]">
                 Why rebuilding is often the better route
               </h3>
-              <ul className="mt-3 grid divide-y divide-frost/80 sm:mt-5 sm:grid-cols-2 sm:divide-y-0">
+              <ul className="mt-3 grid divide-y divide-[#0A3821]/12 sm:mt-5 sm:grid-cols-2 sm:divide-y-0">
                 {REBUILD_REASONS.map((reason, i) => (
                   <li
                     key={reason}
                     className={`flex min-w-0 items-start gap-3 py-2.5 sm:gap-3.5 sm:py-3.5 ${
-                      i < 2 ? "sm:border-b sm:border-frost/80" : ""
+                      i < 2 ? "sm:border-b sm:border-[#0A3821]/12" : ""
                     } ${
                       i % 2 === 0
-                        ? "sm:border-r sm:border-frost/80 sm:pr-6"
+                        ? "sm:border-r sm:border-[#0A3821]/12 sm:pr-6"
                         : "sm:pl-6"
                     }`}
                   >
                     <CheckCircle2
                       size={22}
-                      strokeWidth={1.5}
+                      strokeWidth={1.6}
                       aria-hidden
-                      className="mt-0.5 shrink-0 text-racing sm:h-[28px] sm:w-[28px]"
+                      className="mt-0.5 shrink-0 text-[#0A3821] sm:h-[28px] sm:w-[28px]"
                     />
-                    <p className="font-sans text-[13.5px] font-normal leading-[1.55] text-obsidian sm:text-[14px] lg:text-[15px] lg:leading-[1.6]">
+                    <p className="font-sans text-[13.5px] font-normal leading-[1.55] text-[#1B1C1C] sm:text-[14px] lg:text-[15px] lg:leading-[1.6]">
                       {reason}
                     </p>
                   </li>
@@ -550,45 +657,52 @@ export default function FitmentAndRoutes({
 
             <span
               aria-hidden
-              className="my-4 block h-px bg-racing/20 sm:my-5 lg:my-0 lg:h-auto lg:w-px"
+              className="my-4 block h-px bg-[#0A3821]/20 sm:my-5 lg:my-0 lg:h-auto lg:w-px"
             />
 
             <div className="min-w-0 self-center">
               <Info
                 size={28}
-                strokeWidth={1.5}
+                strokeWidth={1.6}
                 aria-hidden
-                className="text-racing sm:h-[34px] sm:w-[34px]"
+                className="text-[#0A3821] sm:h-[34px] sm:w-[34px]"
               />
-              <p className="mt-2.5 font-sans text-[14px] font-normal leading-[1.6] text-obsidian sm:mt-3 sm:text-[16px] lg:text-[17px]">
+              <p className="mt-2.5 font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] sm:mt-3 sm:text-[16px] lg:text-[17px]">
                 {REBUILD_CAVEAT}
               </p>
             </div>
           </div>
 
-          <div className="glass-soft mt-5 flex min-w-0 flex-col gap-2.5 rounded-[18px] p-4 sm:mt-6 sm:flex-row sm:items-center sm:gap-6 sm:rounded-[22px] sm:px-7 sm:py-5">
+          <div
+            className={`mt-6 flex min-w-0 flex-col gap-2.5 rounded-[22px] p-4 sm:mt-7 sm:flex-row sm:items-center sm:gap-6 sm:px-7 sm:py-5 ${GLASS_SUBTLE}`}
+          >
             <div className="flex shrink-0 items-center gap-3">
               <span
                 aria-hidden
-                className="grid h-9 w-9 place-items-center rounded-full border-2 border-racing text-racing sm:h-11 sm:w-11"
+                className="grid h-9 w-9 place-items-center rounded-full border-2 border-[#0A3821] text-[#0A3821] sm:h-11 sm:w-11"
               >
-                <Info size={18} strokeWidth={2} className="sm:h-[22px] sm:w-[22px]" />
+                <Info
+                  size={18}
+                  strokeWidth={2}
+                  className="sm:h-[22px] sm:w-[22px]"
+                />
               </span>
-              <span className="font-serif text-[18px] font-medium italic leading-[1.25] text-racing sm:text-[20px]">
+              <span className="font-serif text-[18px] font-medium italic leading-[1.25] text-[#0A3821] sm:text-[20px]">
                 Price note:
               </span>
             </div>
             <span
               aria-hidden
-              className="hidden h-12 w-px shrink-0 bg-obsidian/20 sm:block"
+              className="hidden h-12 w-px shrink-0 bg-[#0A3821]/20 sm:block"
             />
-            <p className="min-w-0 font-sans text-[12.5px] font-normal leading-[1.55] text-graphite sm:text-[13px]">
+            <p className="min-w-0 font-sans text-[12.5px] font-normal leading-[1.55] text-[#262927] sm:text-[13px]">
               {PRICE_NOTE}
             </p>
           </div>
         </div>
       </div>
-      <SectionDivider position="bottom" />
+
+      <BottomSectionDivider className="mt-4 sm:mt-6" />
     </section>
   );
 }

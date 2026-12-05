@@ -47,41 +47,54 @@ const CAR_H = 509;
 const WRAP = "mx-auto w-full max-w-[1500px] px-4 sm:px-6 lg:px-10 min-[1440px]:px-[60px]";
 
 /**
- * Curved section divider (handover section 05): shallow overlapping layers with one thin
- * British Racing Green edge. The front layer's colours match the top of the next section's artwork
- * (top-border.png) so the join is seamless.
+ * Soft layered section divider for the bottom of the hero: shallow overlapping silk layers in the
+ * architectural neutrals (#E9E4E1, #F4F0EB, #F8F4F1) with a white highlight edge, plus one fine
+ * British Racing Green edge that tapers to nothing as it runs left. The front layer is
+ * Architectural White (#F8F4F1) so it joins the next section seamlessly.
  */
-function HeroDivider() {
+function HeroSoftDivider() {
   return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-px z-0 h-[32px] sm:h-[40px] lg:h-[40px]">
-      <svg viewBox="0 0 1440 110" preserveAspectRatio="none" className="h-full w-full" fill="none">
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-x-0 -bottom-px z-0 h-[40px] sm:h-[52px] lg:h-[64px]"
+    >
+      <svg viewBox="0 0 1440 100" preserveAspectRatio="none" className="h-full w-full overflow-visible" fill="none">
         <defs>
-          <linearGradient id="hd-warm-base" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0" stopColor="#F4F0EB" />
-            <stop offset="0.5" stopColor="#F8F4F1" />
-            <stop offset="1" stopColor="#F9F5F2" />
+          <filter id="hero-soft-shadow" x="-5%" y="-40%" width="110%" height="200%">
+            <feDropShadow dx="0" dy="-2" stdDeviation="4" floodColor="#1B1C1C" floodOpacity="0.06" />
+          </filter>
+          <linearGradient id="hero-soft-edge" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#0A3821" stopOpacity="0" />
+            <stop offset="0.62" stopColor="#174F31" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#0A3821" stopOpacity="0.95" />
           </linearGradient>
         </defs>
 
+        {/* back layer: Architectural Layer */}
         <path
-          d="M0 54C280 18 540 84 880 48S1260 14 1440 28V110H0Z"
+          d="M0 56C240 20 560 84 900 50S1280 16 1440 28V100H0Z"
           fill="#E9E4E1"
-          fillOpacity="0.9"
+          fillOpacity="0.75"
+          filter="url(#hero-soft-shadow)"
         />
+        {/* middle layer: Header White */}
         <path
-          d="M0 72C320 42 640 94 960 64S1310 34 1440 44V110H0Z"
+          d="M0 70C300 40 640 92 980 64S1320 36 1440 46V100H0Z"
           fill="#F4F0EB"
+          filter="url(#hero-soft-shadow)"
         />
+        {/* front layer: Architectural White, joins the next section */}
+        <path d="M0 84C360 62 740 100 1060 76S1330 56 1440 62V100H0Z" fill="#F8F4F1" />
+        {/* white highlight along the front edge */}
         <path
-          d="M0 86C360 62 720 102 1040 76S1320 52 1440 58V110H0Z"
-          fill="url(#hd-warm-base)"
-        />
-        <path
-          d="M0 86C360 62 720 102 1040 76S1320 52 1440 58"
-          stroke="#0A3821"
-          strokeWidth="1.75"
+          d="M0 84C360 62 740 100 1060 76S1330 56 1440 62"
+          stroke="#FFFFFF"
+          strokeOpacity="0.9"
+          strokeWidth="2"
           strokeLinecap="round"
         />
+        {/* tapered British Racing Green edge, strongest on the right */}
+        <path d="M620 93C900 90 1200 68 1440 55V61C1200 74 900 94 620 93Z" fill="url(#hero-soft-edge)" />
       </svg>
     </div>
   );
@@ -182,7 +195,7 @@ export default function Hero() {
         {/* keeps the text side clean and readable on large screens */}
         <div className="absolute inset-0 hidden bg-[linear-gradient(90deg,rgba(248,244,241,0.72),rgba(248,244,241,0.08)_58%)] lg:block" />
       </div>
-      <HeroDivider />
+      <HeroSoftDivider />
 
       {/* the car is a transparent PNG (hero-car.png) so it sits naturally on the studio floor */}
       <div className={`${WRAP} relative`}>
@@ -195,7 +208,7 @@ export default function Hero() {
 
             <div ref={carRef} className="relative mx-auto -mb-4 mt-0 w-full max-w-[560px] will-change-transform sm:-mb-6 lg:-mb-14 lg:ml-auto lg:mr-0 lg:-mt-1 lg:max-w-[600px]">
               <Image
-                src="/images/mainhero.png"
+                src="/images/front.png"
                 alt="Green Land Rover Defender 90 in an architectural studio"
                 width={CAR_W}
                 height={CAR_H}
