@@ -1,6 +1,6 @@
 "use client";
 
-import { useId } from "react";
+import { useId, type CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -108,7 +108,13 @@ function GlassHexes({
 }
 
 /** Bold outline flatbed recovery truck icon for the Vehicle Recovery banner. */
-function FlatbedTruckIcon({ className = "" }: { className?: string }) {
+function FlatbedTruckIcon({
+  className = "",
+  style,
+}: {
+  className?: string;
+  style?: CSSProperties;
+}) {
   return (
     <svg
       viewBox="0 0 88 44"
@@ -119,6 +125,7 @@ function FlatbedTruckIcon({ className = "" }: { className?: string }) {
       strokeLinejoin="round"
       aria-hidden
       className={className}
+      style={style}
     >
       <path d="M4 28h46V18l-4 10" />
       <path d="M4 28v4h10m14 0h22" />
