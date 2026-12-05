@@ -28,9 +28,10 @@ const VEHICLE_IMAGES: Record<
   "90" | "110" | "130",
   { src: string; width: number; height: number }
 > = {
-  "90": { src: "/newhero.png", width: 679, height: 451 },
-  "110": { src: "/newhero.png", width: 679, height: 451 },
-  "130": { src: "/newhero.png", width: 679, height: 451 },
+  "90": { src: "/images/first.png", width: 679, height: 451 },
+ 
+  "130": { src: "/images/third.png", width: 679, height: 451 },
+   "110": { src: "/images/second.png", width: 679, height: 451 },
 };
 
 const STEPS = [
