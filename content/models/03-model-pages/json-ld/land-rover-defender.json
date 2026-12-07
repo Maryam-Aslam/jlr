@@ -1,0 +1,331 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoRepair",
+      "@id": "https://jaguarlandroverspecialist.uk/#organization",
+      "name": "Jaguar Land Rover Specialist",
+      "legalName": "JLR Engine Specialists Ltd",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "logo": "https://jaguarlandroverspecialist.uk/images/logo.png",
+      "image": "https://jaguarlandroverspecialist.uk/images/workshop-billericay.jpg",
+      "description": "Dedicated JLR engine specialists supplying and fitting replacement engines, and rebuilding engines, for Jaguar, Land Rover and Range Rover vehicles across the UK.",
+      "telephone": "+442034884649",
+      "email": "info@jaguarlandroverspecialist.uk",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Companies House number",
+        "value": "16500838"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit A5, Windsor Road Commercial Estate",
+        "addressLocality": "Ramsden Heath, Billericay",
+        "addressRegion": "Essex",
+        "postalCode": "CM11 1QE",
+        "addressCountry": "GB"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.637092,
+        "longitude": 0.48083
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "11:00",
+          "closes": "14:00"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+442034884649",
+          "email": "info@jaguarlandroverspecialist.uk",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "telephone": "+447975827396",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/JLREngineSpecialists",
+        "https://www.instagram.com/jlr_engine_specialists_ltd",
+        "https://www.tiktok.com/@land.rover.engine",
+        "https://jlrengines.co.uk/"
+      ],
+      "knowsAbout": [
+        "Jaguar engines",
+        "Land Rover engines",
+        "Range Rover engines",
+        "Engine supply and fitting",
+        "Engine rebuilding"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jaguarlandroverspecialist.uk/#website",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "name": "Jaguar Land Rover Specialist",
+      "publisher": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/#webpage",
+      "url": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/",
+      "name": "Land Rover Defender Engines for Sale | From £4,794",
+      "description": "Land Rover Defender engine rebuild £4,794 – £8,394, supply & fit £5,340 – £9,300, or engine only. Enter your reg for your exact price.",
+      "isPartOf": {
+        "@id": "https://jaguarlandroverspecialist.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/#breadcrumb"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jaguarlandroverspecialist.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Models",
+          "item": "https://jaguarlandroverspecialist.uk/models/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Land Rover Defender",
+          "item": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/"
+        }
+      ],
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/#breadcrumb"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/#engines",
+      "name": "Land Rover Defender engines",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "22DT",
+          "url": "https://jaguarlandroverspecialist.uk/engines/22dt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "204DTA",
+          "url": "https://jaguarlandroverspecialist.uk/engines/204dta/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "DT306",
+          "url": "https://jaguarlandroverspecialist.uk/engines/dt306/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "PT204",
+          "url": "https://jaguarlandroverspecialist.uk/engines/pt204/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "PT306",
+          "url": "https://jaguarlandroverspecialist.uk/engines/pt306/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "508PS",
+          "url": "https://jaguarlandroverspecialist.uk/engines/508ps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "BMW V8",
+          "url": "https://jaguarlandroverspecialist.uk/engines/bmw-4-4-v8/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/#rebuild",
+      "name": "Land Rover Defender engine rebuild",
+      "serviceType": "Engine rebuilding",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 3995,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        },
+        "description": "Starting price for rebuilding the customer's original engine. Additional damaged components are priced separately after inspection."
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/#supply-and-fit",
+      "name": "Land Rover Defender replacement engine supply and fit",
+      "serviceType": "Engine supply and fitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 4450,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        },
+        "description": "Starting price for a replacement engine supplied and fitted. Additional faults found are quoted and agreed before work starts."
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/#engine-only",
+      "name": "Land Rover Defender engine supply and UK delivery",
+      "serviceType": "Engine supply",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "description": "Engine-only supply and delivery, quoted on request because market availability changes prices considerably.",
+      "potentialAction": {
+        "@type": "QuoteAction",
+        "name": "Request Current Price & Availability",
+        "target": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/#engine-only"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-defender/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a Defender engine rebuild cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rebuilds start from £4,794 and run up to £8,394, depending on the engine. The older 2.2 Puma is at the lower end and the 5.0 supercharged V8 at the top. Extra damaged parts found at inspection, such as a crankshaft, are priced separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I tell which Defender engine I have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "First, whether it is an L316 (2012–2016) or an L663 (2020 onward). Then the badge, output, build date and engine number. Enter your registration and we confirm it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does supply and fit cost for a Defender?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From £5,340 to £9,300 depending on the engine. a replacement supplied and fitted by our workshop carries a 12-month unlimited-mileage warranty, subject to written terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I buy a Defender engine without fitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose Engine only and Request Current Price & Availability. We don’t publish engine-only prices because availability changes them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I rebuild or replace my Defender engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In many cases rebuilding your own engine is the better route: it keeps your engine number and avoids an unknown donor history. We can’t promise a rebuild until we inspect the engine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work on Defenders brought from Europe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We regularly work on vehicles brought over or recovered from Europe. European-market vehicles can carry engine specifications not sold in the UK, so we confirm from the VIN and engine number. Recovery is quoted individually."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Defender V8 rebuild more expensive?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The 5.0 supercharged V8 is at the top of the range: £8,394 for a rebuild and £9,300 supplied and fitted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you rebuild the Defender 2.2 Puma?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The L316 2.2 Puma rebuild starts from £4,794 and supply & fit from £5,340."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does 90, 110 or 130 change the price?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The engine decides the price, not the body length. We confirm the engine from your registration, build date and engine number."
+          }
+        }
+      ]
+    }
+  ]
+}

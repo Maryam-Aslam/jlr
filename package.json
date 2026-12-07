@@ -5,7 +5,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "convert:models": "tsx scripts/convert-models.ts"
   },
   "dependencies": {
     "@fontsource/albert-sans": "^5.3.0",
@@ -16,11 +17,15 @@
     "@fontsource/newsreader": "^5.3.0",
     "@fontsource/playfair-display": "^5.3.0",
     "@fontsource/source-serif-4": "^5.3.1",
+    "gray-matter": "^4.0.3",
     "gsap": "3.12.5",
     "lucide-react": "^0.468.0",
     "next": "^15.5.29",
     "react": "19.0.0",
-    "react-dom": "19.0.0"
+    "react-dom": "19.0.0",
+    "remark": "^15.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-html": "^16.0.1"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "4.1.4",
@@ -28,6 +33,7 @@
     "@types/react": "19.0.7",
     "@types/react-dom": "19.0.3",
     "tailwindcss": "4.1.4",
+    "tsx": "^4.23.15",
     "typescript": "5.7.3"
   }
 }

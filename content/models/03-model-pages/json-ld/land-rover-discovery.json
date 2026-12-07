@@ -1,0 +1,343 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoRepair",
+      "@id": "https://jaguarlandroverspecialist.uk/#organization",
+      "name": "Jaguar Land Rover Specialist",
+      "legalName": "JLR Engine Specialists Ltd",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "logo": "https://jaguarlandroverspecialist.uk/images/logo.png",
+      "image": "https://jaguarlandroverspecialist.uk/images/workshop-billericay.jpg",
+      "description": "Dedicated JLR engine specialists supplying and fitting replacement engines, and rebuilding engines, for Jaguar, Land Rover and Range Rover vehicles across the UK.",
+      "telephone": "+442034884649",
+      "email": "info@jaguarlandroverspecialist.uk",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Companies House number",
+        "value": "16500838"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit A5, Windsor Road Commercial Estate",
+        "addressLocality": "Ramsden Heath, Billericay",
+        "addressRegion": "Essex",
+        "postalCode": "CM11 1QE",
+        "addressCountry": "GB"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.637092,
+        "longitude": 0.48083
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "11:00",
+          "closes": "14:00"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+442034884649",
+          "email": "info@jaguarlandroverspecialist.uk",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "telephone": "+447975827396",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/JLREngineSpecialists",
+        "https://www.instagram.com/jlr_engine_specialists_ltd",
+        "https://www.tiktok.com/@land.rover.engine",
+        "https://jlrengines.co.uk/"
+      ],
+      "knowsAbout": [
+        "Jaguar engines",
+        "Land Rover engines",
+        "Range Rover engines",
+        "Engine supply and fitting",
+        "Engine rebuilding"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jaguarlandroverspecialist.uk/#website",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "name": "Jaguar Land Rover Specialist",
+      "publisher": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/#webpage",
+      "url": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/",
+      "name": "Land Rover Discovery Engines for Sale | From £5,394",
+      "description": "Land Rover Discovery engine rebuild £5,394 – £8,394, supply & fit £5,994 – £9,300, or engine only. Enter your reg for your exact price.",
+      "isPartOf": {
+        "@id": "https://jaguarlandroverspecialist.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/#breadcrumb"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jaguarlandroverspecialist.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Models",
+          "item": "https://jaguarlandroverspecialist.uk/models/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Land Rover Discovery",
+          "item": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/"
+        }
+      ],
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/#breadcrumb"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/#engines",
+      "name": "Land Rover Discovery engines",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "306DT",
+          "url": "https://jaguarlandroverspecialist.uk/engines/306dt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "508PN",
+          "url": "https://jaguarlandroverspecialist.uk/engines/508pn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "508PS",
+          "url": "https://jaguarlandroverspecialist.uk/engines/508ps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "204DTD",
+          "url": "https://jaguarlandroverspecialist.uk/engines/204dtd/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "204DTA",
+          "url": "https://jaguarlandroverspecialist.uk/engines/204dta/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "name": "306PS",
+          "url": "https://jaguarlandroverspecialist.uk/engines/306ps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "name": "DT306",
+          "url": "https://jaguarlandroverspecialist.uk/engines/dt306/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "name": "PT204",
+          "url": "https://jaguarlandroverspecialist.uk/engines/pt204/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "name": "PT306",
+          "url": "https://jaguarlandroverspecialist.uk/engines/pt306/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/#rebuild",
+      "name": "Land Rover Discovery engine rebuild",
+      "serviceType": "Engine rebuilding",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 4495,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        },
+        "description": "Starting price for rebuilding the customer's original engine. Additional damaged components are priced separately after inspection."
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/#supply-and-fit",
+      "name": "Land Rover Discovery replacement engine supply and fit",
+      "serviceType": "Engine supply and fitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 4995,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        },
+        "description": "Starting price for a replacement engine supplied and fitted. Additional faults found are quoted and agreed before work starts."
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/#engine-only",
+      "name": "Land Rover Discovery engine supply and UK delivery",
+      "serviceType": "Engine supply",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "description": "Engine-only supply and delivery, quoted on request because market availability changes prices considerably.",
+      "potentialAction": {
+        "@type": "QuoteAction",
+        "name": "Request Current Price & Availability",
+        "target": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/#engine-only"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-discovery/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a Discovery engine rebuild cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rebuilds start from £5,394 and run up to £8,394, depending on the engine. The 2.0 diesels start at £5,394 and the 5.0 V8 is at the top. Other engines are priced from your registration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does supply and fit cost for a Discovery?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "From £5,994 to £9,300 for the engines listed. a replacement supplied and fitted by our workshop carries a 12-month unlimited-mileage warranty, subject to written terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a Discovery 4 engine the same as a Discovery 5 engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly not. The Discovery 4 used the 3.0 V6 diesel and a 5.0 V8. The Discovery 5 added 2.0 diesels and, from 2021, six-cylinder engines."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I buy a Discovery engine without fitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose Engine only and Request Current Price & Availability. We don’t publish engine-only prices because availability changes them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I rebuild or replace my Discovery engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In many cases rebuilding your own engine is the better route: it keeps your engine number and avoids an unknown donor history. We can’t promise a rebuild until we inspect the engine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work on Discoveries brought from Europe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We regularly work on vehicles brought over or recovered from Europe. European-market vehicles can carry engines not sold in the UK, including the 5.0 V8, so we confirm the application from the VIN and engine number. Recovery is quoted individually."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Discovery 3.0 V6 diesel have a timing belt or chain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both. It uses a front camshaft belt, a rear fuel-pump belt and short internal chains. The belts are due at 7 years or 112,000 miles, subject to your vehicle’s schedule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Discovery engine is cheapest to rebuild?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 2.0 diesels, from £5,394. The 3.0 V6 diesel and the 5.0 V8 cost more."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Discovery 5 engine the same as the Discovery 4?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Mostly not. The Discovery 5 added 2.0 diesels and, from 2021, six-cylinder engines. We confirm yours from the registration."
+          }
+        }
+      ]
+    }
+  ]
+}

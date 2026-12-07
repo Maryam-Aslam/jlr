@@ -1,0 +1,241 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoRepair",
+      "@id": "https://jaguarlandroverspecialist.uk/#organization",
+      "name": "Jaguar Land Rover Specialist",
+      "legalName": "JLR Engine Specialists Ltd",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "logo": "https://jaguarlandroverspecialist.uk/images/logo.png",
+      "image": "https://jaguarlandroverspecialist.uk/images/workshop-billericay.jpg",
+      "description": "Dedicated JLR engine specialists supplying and fitting replacement engines, and rebuilding engines, for Jaguar, Land Rover and Range Rover vehicles across the UK.",
+      "telephone": "+442034884649",
+      "email": "info@jaguarlandroverspecialist.uk",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Companies House number",
+        "value": "16500838"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit A5, Windsor Road Commercial Estate",
+        "addressLocality": "Ramsden Heath, Billericay",
+        "addressRegion": "Essex",
+        "postalCode": "CM11 1QE",
+        "addressCountry": "GB"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.637092,
+        "longitude": 0.48083
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "11:00",
+          "closes": "14:00"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+442034884649",
+          "email": "info@jaguarlandroverspecialist.uk",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "telephone": "+447975827396",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/JLREngineSpecialists",
+        "https://www.instagram.com/jlr_engine_specialists_ltd",
+        "https://www.tiktok.com/@land.rover.engine",
+        "https://jlrengines.co.uk/"
+      ],
+      "knowsAbout": [
+        "Jaguar engines",
+        "Land Rover engines",
+        "Range Rover engines",
+        "Engine supply and fitting",
+        "Engine rebuilding"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jaguarlandroverspecialist.uk/#website",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "name": "Jaguar Land Rover Specialist",
+      "publisher": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/#webpage",
+      "url": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/",
+      "name": "Jaguar X-Type Engines | Rebuild & Replacement Enquiries",
+      "description": "Jaguar X-Type engine enquiries: we assess your engine and confirm whether a rebuild or replacement is viable. Enter your registration.",
+      "isPartOf": {
+        "@id": "https://jaguarlandroverspecialist.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/#breadcrumb"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jaguarlandroverspecialist.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Models",
+          "item": "https://jaguarlandroverspecialist.uk/models/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Jaguar X-Type",
+          "item": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/"
+        }
+      ],
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/#breadcrumb"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/#engines",
+      "name": "Jaguar X-Type engines",
+      "itemListElement": []
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/#service",
+      "name": "Jaguar X-Type engine rebuild",
+      "serviceType": "Engine rebuilding",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/#service",
+      "name": "Jaguar X-Type replacement engine supply and fit",
+      "serviceType": "Engine supply and fitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/#service",
+      "name": "Jaguar X-Type engine supply and UK delivery",
+      "serviceType": "Engine supply",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "potentialAction": {
+        "@type": "QuoteAction",
+        "name": "Request Current Price & Availability",
+        "target": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/#get-quote"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-x-type/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is a Jaguar X-Type engine rebuild?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This is a specialist or legacy enquiry. We confirm whether the work is viable and quote after identifying the engine and its condition."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I buy a Jaguar X-Type replacement engine without fitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, engine-only enquiries are accepted, but current price, availability, condition and warranty are confirmed on the quotation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Jaguar X-Type rebuild warranty cover unlimited mileage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The rebuild service is offered with a 12-month unlimited-mileage warranty, subject to the written terms. Supplied-and-fitted replacements share the 12-month unlimited-mileage workshop warranty; engine-only donor warranties are individually quoted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a X-Type engine from another model fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Engine codes, ancillaries, emissions controls, wiring, mounting and software can differ. Compatibility requires registration and specification checks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I rebuild my existing Jaguar X-Type engine or replace it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That depends on confirmed damage, recoverable components and replacement availability. A diagnosis allows the two routes to be compared fairly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you arrange collection of a non-running Jaguar X-Type?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "UK collection may be arranged and quoted individually. Enquiries involving vehicles in Europe are also considered, with recovery costs quoted separately."
+          }
+        }
+      ]
+    }
+  ]
+}

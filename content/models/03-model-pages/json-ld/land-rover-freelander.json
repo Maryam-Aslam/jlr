@@ -1,0 +1,309 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoRepair",
+      "@id": "https://jaguarlandroverspecialist.uk/#organization",
+      "name": "Jaguar Land Rover Specialist",
+      "legalName": "JLR Engine Specialists Ltd",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "logo": "https://jaguarlandroverspecialist.uk/images/logo.png",
+      "image": "https://jaguarlandroverspecialist.uk/images/workshop-billericay.jpg",
+      "description": "Dedicated JLR engine specialists supplying and fitting replacement engines, and rebuilding engines, for Jaguar, Land Rover and Range Rover vehicles across the UK.",
+      "telephone": "+442034884649",
+      "email": "info@jaguarlandroverspecialist.uk",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Companies House number",
+        "value": "16500838"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit A5, Windsor Road Commercial Estate",
+        "addressLocality": "Ramsden Heath, Billericay",
+        "addressRegion": "Essex",
+        "postalCode": "CM11 1QE",
+        "addressCountry": "GB"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.637092,
+        "longitude": 0.48083
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "11:00",
+          "closes": "14:00"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+442034884649",
+          "email": "info@jaguarlandroverspecialist.uk",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "telephone": "+447975827396",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/JLREngineSpecialists",
+        "https://www.instagram.com/jlr_engine_specialists_ltd",
+        "https://www.tiktok.com/@land.rover.engine",
+        "https://jlrengines.co.uk/"
+      ],
+      "knowsAbout": [
+        "Jaguar engines",
+        "Land Rover engines",
+        "Range Rover engines",
+        "Engine supply and fitting",
+        "Engine rebuilding"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jaguarlandroverspecialist.uk/#website",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "name": "Jaguar Land Rover Specialist",
+      "publisher": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/#webpage",
+      "url": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/",
+      "name": "Land Rover Freelander Engines for Sale | From £4,794",
+      "description": "Land Rover Freelander engine rebuild £4,794, supply & fit £5,340, or engine only. Enter your reg for your exact price.",
+      "isPartOf": {
+        "@id": "https://jaguarlandroverspecialist.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/#breadcrumb"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jaguarlandroverspecialist.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Models",
+          "item": "https://jaguarlandroverspecialist.uk/models/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Land Rover Freelander",
+          "item": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/"
+        }
+      ],
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/#breadcrumb"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/#engines",
+      "name": "Land Rover Freelander engines",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "224DT",
+          "url": "https://jaguarlandroverspecialist.uk/engines/224dt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "204PT",
+          "url": "https://jaguarlandroverspecialist.uk/engines/204pt/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/#rebuild",
+      "name": "Land Rover Freelander engine rebuild",
+      "serviceType": "Engine rebuilding",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 3995,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        },
+        "description": "Starting price for rebuilding the customer's original engine. Additional damaged components are priced separately after inspection."
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/#supply-and-fit",
+      "name": "Land Rover Freelander replacement engine supply and fit",
+      "serviceType": "Engine supply and fitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 4450,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        },
+        "description": "Starting price for a replacement engine supplied and fitted. Additional faults found are quoted and agreed before work starts."
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/#engine-only",
+      "name": "Land Rover Freelander engine supply and UK delivery",
+      "serviceType": "Engine supply",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "description": "Engine-only supply and delivery, quoted on request because market availability changes prices considerably.",
+      "potentialAction": {
+        "@type": "QuoteAction",
+        "name": "Request Current Price & Availability",
+        "target": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/#engine-only"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/land-rover-freelander/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does a Freelander engine rebuild cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 2.2 diesel starts from £4,794. Petrol engines are priced from your registration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does supply and fit cost for a Freelander?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 2.2 diesel starts from £5,340. a replacement supplied and fitted by our workshop carries a 12-month unlimited-mileage warranty, subject to written terms."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I buy a Freelander engine without fitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose Engine only and Request Current Price & Availability. We don’t publish engine-only prices because availability changes them."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I rebuild or replace my Freelander engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In many cases rebuilding your own engine is the better route: it keeps your engine number and avoids an unknown donor history. We can’t promise a rebuild until we inspect the engine."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you work on Freelanders brought from Europe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We regularly work on vehicles brought over or recovered from Europe. We confirm the engine from the VIN and engine number, and quote recovery individually."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you cover the first-generation Freelander?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "This page covers the Freelander 2. For an earlier Freelander, send your registration and we’ll tell you whether we can help."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Freelander Si4 an Ingenium engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The Si4 uses the Ford-built 204PT petrol, not the Ingenium PT204."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Freelander 2 engine is cheapest to rebuild?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 2.2 diesel, from £4,794. The petrol engines are priced from your registration."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a replacement Freelander engine need the V5C updated?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A replacement engine means the V5C must be updated with the new engine number (a receipt is needed). The VIN does not change. A rebuild keeps your engine number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the Freelander 3.2 petrol a Land Rover engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The 3.2 Si6 is Volvo-sourced (code B6324S). We confirm the exact engine from the VIN and engine number."
+          }
+        }
+      ]
+    }
+  ]
+}

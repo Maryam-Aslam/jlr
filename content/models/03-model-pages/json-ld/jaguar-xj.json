@@ -1,0 +1,327 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoRepair",
+      "@id": "https://jaguarlandroverspecialist.uk/#organization",
+      "name": "Jaguar Land Rover Specialist",
+      "legalName": "JLR Engine Specialists Ltd",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "logo": "https://jaguarlandroverspecialist.uk/images/logo.png",
+      "image": "https://jaguarlandroverspecialist.uk/images/workshop-billericay.jpg",
+      "description": "Dedicated JLR engine specialists supplying and fitting replacement engines, and rebuilding engines, for Jaguar, Land Rover and Range Rover vehicles across the UK.",
+      "telephone": "+442034884649",
+      "email": "info@jaguarlandroverspecialist.uk",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Companies House number",
+        "value": "16500838"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit A5, Windsor Road Commercial Estate",
+        "addressLocality": "Ramsden Heath, Billericay",
+        "addressRegion": "Essex",
+        "postalCode": "CM11 1QE",
+        "addressCountry": "GB"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.637092,
+        "longitude": 0.48083
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "11:00",
+          "closes": "14:00"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+442034884649",
+          "email": "info@jaguarlandroverspecialist.uk",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "telephone": "+447975827396",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/JLREngineSpecialists",
+        "https://www.instagram.com/jlr_engine_specialists_ltd",
+        "https://www.tiktok.com/@land.rover.engine",
+        "https://jlrengines.co.uk/"
+      ],
+      "knowsAbout": [
+        "Jaguar engines",
+        "Land Rover engines",
+        "Range Rover engines",
+        "Engine supply and fitting",
+        "Engine rebuilding"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jaguarlandroverspecialist.uk/#website",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "name": "Jaguar Land Rover Specialist",
+      "publisher": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/#webpage",
+      "url": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/",
+      "name": "Jaguar XJ Engines for Sale | From £5,994",
+      "description": "Jaguar XJ engine rebuild £5,994 – £8,394, supply & fit £6,660 – £9,300, or engine only. Enter your reg for your exact price.",
+      "isPartOf": {
+        "@id": "https://jaguarlandroverspecialist.uk/#website"
+      },
+      "breadcrumb": {
+        "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/#breadcrumb"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jaguarlandroverspecialist.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Models",
+          "item": "https://jaguarlandroverspecialist.uk/models/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Jaguar XJ",
+          "item": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/"
+        }
+      ],
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/#breadcrumb"
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/#engines",
+      "name": "Jaguar XJ engines",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "204PT",
+          "url": "https://jaguarlandroverspecialist.uk/engines/204pt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "306DT",
+          "url": "https://jaguarlandroverspecialist.uk/engines/306dt/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "306PS",
+          "url": "https://jaguarlandroverspecialist.uk/engines/306ps/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "508PN",
+          "url": "https://jaguarlandroverspecialist.uk/engines/508pn/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "508PS",
+          "url": "https://jaguarlandroverspecialist.uk/engines/508ps/"
+        }
+      ]
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/#rebuild",
+      "name": "Jaguar XJ engine rebuild",
+      "serviceType": "Engine rebuilding",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 4995,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        },
+        "description": "Starting price for rebuilding the customer's original engine. Additional damaged components are priced separately after inspection."
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/#supply-and-fit",
+      "name": "Jaguar XJ replacement engine supply and fit",
+      "serviceType": "Engine supply and fitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPrice": 5550,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        },
+        "description": "Starting price for a replacement engine supplied and fitted. Additional faults found are quoted and agreed before work starts."
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/#engine-only",
+      "name": "Jaguar XJ engine supply and UK delivery",
+      "serviceType": "Engine supply",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "description": "Engine-only supply and delivery, quoted on request because market availability changes prices considerably.",
+      "potentialAction": {
+        "@type": "QuoteAction",
+        "name": "Request Current Price & Availability",
+        "target": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/#engine-only"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jaguarlandroverspecialist.uk/models/jaguar-xj/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much is a Jaguar XJ engine rebuild?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Published starting prices range from £5,994 – £8,394 for approved engine applications; the final scope is confirmed after assessment."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I buy a Jaguar XJ replacement engine without fitting?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, engine-only enquiries are accepted, but current price, availability, condition and warranty are confirmed on the quotation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the Jaguar XJ rebuild warranty cover unlimited mileage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The rebuild service is offered with a 12-month unlimited-mileage warranty, subject to the written terms. Supplied-and-fitted replacements share the 12-month unlimited-mileage workshop warranty; engine-only donor warranties are individually quoted."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Will a XJ engine from another model fit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not necessarily. Engine codes, ancillaries, emissions controls, wiring, mounting and software can differ. Compatibility requires registration and specification checks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I rebuild my existing Jaguar XJ engine or replace it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "That depends on confirmed damage, recoverable components and replacement availability. A diagnosis allows the two routes to be compared fairly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you arrange collection of a non-running Jaguar XJ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "UK collection may be arranged and quoted individually. Enquiries involving vehicles in Europe are also considered, with recovery costs quoted separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What warranty comes with a Jaguar XJ rebuild or replacement engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our engine rebuilding service includes a 12-month unlimited-mileage warranty, subject to the terms. A replacement engine supplied and fitted by our workshop carries a 12-month unlimited-mileage warranty, subject to the written terms. Engine-only supplies are covered by the warranty confirmed on the quotation."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get an exact price for my Jaguar XJ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter your registration. We give you a starting price, then confirm a fixed price in writing after we have assessed the vehicle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which Jaguar XJ engine do I have?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on the generation, year and badge. Enter your registration and we confirm the engine code from your VIN and engine number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the 3.0 V6 diesel have a timing belt or a chain?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Both. It uses a front camshaft belt, a rear fuel-pump belt and short internal chains. The belts are due at 7 years or 112,000 miles, subject to your vehicle’s schedule."
+          }
+        }
+      ]
+    }
+  ]
+}

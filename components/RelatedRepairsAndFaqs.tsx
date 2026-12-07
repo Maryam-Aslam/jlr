@@ -565,17 +565,21 @@ export default function RelatedRepairsAndFaqs({
                 pricing and European imports.
               </p>
 
-              {/* Rocky background with Defender cut-out */}
-              <div className="relative mt-6 h-[360px] w-full sm:h-[405px] lg:h-[450px] xl:h-[480px]">
+              {/*
+                Rocky scene + Defender cut-out (same idea as the rebuild section's left panel):
+                the scenery bleeds to the left edge of the screen and ends in a slanted right edge
+                with a thin green line, so it never runs under the FAQ glass. --bl is the distance
+                from the screen edge to the column.
+              */}
+              <div className="relative mt-6 h-[320px] w-full [--bl:16px] sm:h-[360px] sm:[--bl:24px] md:h-[400px] lg:h-[440px] lg:[--bl:calc(max(0px,(100vw_-_1440px)/2)_+_40px)] xl:h-[480px] xl:[--bl:calc(max(0px,(100vw_-_1440px)/2)_+_60px)]">
                 <div
                   aria-hidden
-                  className="pointer-events-none absolute -top-2 h-full w-[calc(100vw+64px)] overflow-hidden sm:w-[calc(100vw+96px)] lg:w-[calc(88vw+112px)] xl:w-[calc(88vw+144px)]"
+                  className="pointer-events-none absolute inset-y-0 -left-[var(--bl)] -right-4 overflow-hidden sm:-right-6 md:-right-[46%] md:[clip-path:polygon(0_0,64%_0,100%_100%,0_100%)]"
                   style={{
-                    left: "calc(50% - 50vw)",
                     WebkitMaskImage:
-                      "linear-gradient(to bottom, transparent 0%, #000 10%, #000 84%, transparent 100%)",
+                      "linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%)",
                     maskImage:
-                      "linear-gradient(to bottom, transparent 0%, #000 10%, #000 84%, transparent 100%)",
+                      "linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%)",
                   }}
                 >
                   {faqImageSrc && (
@@ -583,22 +587,51 @@ export default function RelatedRepairsAndFaqs({
                       src={faqImageSrc}
                       alt=""
                       fill
-                      sizes="(min-width: 1280px) 92vw, (min-width: 768px) 92vw, 200vw"
+                      sizes="(min-width: 1024px) 48vw, 100vw"
                       className="object-cover object-center"
                     />
                   )}
+
+                  {/* British Racing Green lines that follow the slanted edge: one bold, one fine */}
+                  <svg
+                    aria-hidden
+                    viewBox="0 0 100 100"
+                    preserveAspectRatio="none"
+                    className="absolute inset-0 hidden h-full w-full md:block"
+                  >
+                    <line
+                      x1="63.4"
+                      y1="0"
+                      x2="99.4"
+                      y2="100"
+                      stroke="#0A3821"
+                      strokeOpacity="0.9"
+                      strokeWidth="4"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                    <line
+                      x1="60.6"
+                      y1="0"
+                      x2="96.6"
+                      y2="100"
+                      stroke="#174F31"
+                      strokeOpacity="0.55"
+                      strokeWidth="1.5"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
                 </div>
 
-                {/* Car cut-out already added */}
+                {/* Defender cut-out sitting on the road, bottom-left */}
                 {heroCarSrc && (
-                  <div className="pointer-events-none relative z-10 flex h-[300px] w-full items-end sm:h-[340px] lg:h-[385px] xl:h-[410px]">
-                    <div className="relative h-[265px] w-full sm:h-[305px] lg:h-[345px] xl:h-[370px]">
+                  <div className="pointer-events-none absolute inset-0 z-10 flex items-end justify-start pb-3 sm:pb-4">
+                    <div className="relative h-[80%] w-full max-w-[480px]">
                       <Image
                         src={heroCarSrc}
                         alt="Land Rover Defender"
                         fill
                         sizes="(min-width: 1280px) 40vw, (min-width: 768px) 42vw, 100vw"
-                        className="object-contain object-left-bottom pb-4 pr-4 drop-shadow-[0_14px_20px_rgba(10,56,33,0.28)]"
+                        className="object-contain object-left-bottom drop-shadow-[0_14px_20px_rgba(10,56,33,0.28)]"
                       />
                     </div>
                   </div>
@@ -638,7 +671,7 @@ export default function RelatedRepairsAndFaqs({
             {/* Right column: Transparent Accordion FAQ list (always keeps one open) */}
             <div className="relative min-w-0">
               <div
-                className={`divide-y divide-[#0A3821]/12 overflow-hidden rounded-[18px] ${GLASS}`}
+                className={`divide-y divide-[#0A3821]/12 overflow-hidden rounded-[18px] ${GLASS} !bg-white/65`}
               >
                 {FAQS.map((item) => {
                   const isOpen = openFaqId === item.id;

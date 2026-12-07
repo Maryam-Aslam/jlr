@@ -204,7 +204,7 @@ type Props = {
 export default function LogisticsCoverage({
   backgroundSrc = "/images/sectionone.png",
   overlayClassName = DEFAULT_OVERLAY,
-  topBannerSrc = "/images/logistics-bg.png",
+  topBannerSrc = "/images/diagnose-defender.webp",
   topBannerAlt = "Green Land Rover Defender on a UK rural road",
   warrantyHref = "/warranty",
 }: Props) {
