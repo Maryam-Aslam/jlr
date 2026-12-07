@@ -128,12 +128,12 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Desktop 3-Column Models Mega-Menu */}
+      {/* Desktop 3-Column Models Mega-Menu (floating overlay) */}
       {modelsOpen && (
         <div
           onMouseEnter={() => setModelsOpen(true)}
           onMouseLeave={() => setModelsOpen(false)}
-          className="hidden border-t border-hairline bg-header-white shadow-[0_24px_48px_rgba(10,56,33,0.14)] lg:block"
+          className="fixed inset-x-0 top-[64px] z-40 hidden border-t border-hairline bg-header-white shadow-[0_24px_48px_rgba(10,56,33,0.14)] sm:top-[76px] lg:block"
         >
           <div className={`${WRAP} py-5`}>
             <div className="grid grid-cols-[220px_250px_1fr] overflow-hidden rounded-2xl border border-[#D8E0DA] bg-white">
