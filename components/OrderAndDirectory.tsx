@@ -29,12 +29,38 @@ const VEHICLE_IMAGES: Record<
   { src: string; width: number; height: number }
 > = {
   "90": { src: "/images/first.png", width: 679, height: 451 },
- 
+  "110": { src: "/images/second.png", width: 679, height: 451 },
   "130": { src: "/images/third.png", width: 679, height: 451 },
-   "110": { src: "/images/second.png", width: 679, height: 451 },
 };
 
-const STEPS = [
+export type OrderStepItem = {
+  n: string;
+  title: string;
+  text: string;
+};
+
+export type DirectoryModelLink = {
+  engine: string;
+  slug: string;
+};
+
+export type DirectoryBodyGroup = {
+  size: "90" | "110" | "130";
+  twoCol: boolean;
+  models: readonly DirectoryModelLink[];
+};
+
+export type OrderAndDirectoryDynamicData = {
+  modelName?: string;
+  steps?: readonly OrderStepItem[];
+  reassurance?: string;
+  directoryHeadingLead?: string;
+  directoryHeadingItalic?: string;
+  directoryIntro?: string;
+  bodySizes?: readonly DirectoryBodyGroup[];
+};
+
+const DEFAULT_STEPS: readonly OrderStepItem[] = [
   {
     n: "01",
     title: "Identify the vehicle",
@@ -55,20 +81,16 @@ const STEPS = [
     title: "Agree the route",
     text: "Collection or drop-off for fitted work, or delivery for engine only.",
   },
-] as const;
+];
 
 const SERVICES = ["Rebuild", "Supply & Fit", "Engine Only"] as const;
 type Service = (typeof SERVICES)[number];
 
-const REASSURANCE =
-  "Free, no obligation • Engine code & warranty confirmed in writing.";
+const DEFAULT_REASSURANCE =
+  "Free, no obligation \u2022 Engine code & warranty confirmed in writing.";
 
 /** Defender L663 body sizes: 5 + 6 + 3 = 14 model pages. */
-const BODY_SIZES: {
-  size: "90" | "110" | "130";
-  twoCol: boolean;
-  models: { engine: string; slug: string }[];
-}[] = [
+const DEFAULT_BODY_SIZES: readonly DirectoryBodyGroup[] = [
   {
     size: "90",
     twoCol: true,
@@ -103,13 +125,6 @@ const BODY_SIZES: {
   },
 ];
 
-const modelLabel = (size: string, engine: string) =>
-  `Defender ${size} ${engine} (L663)`;
-
-/**
- * Embossed glass hexagons (desktop only): flat-top hexagons with a soft fill,
- * a thick rounded rim, and a gentle shadow.
- */
 function GlassHexes({
   className = "",
   viewBox,
@@ -207,15 +222,19 @@ function PlateBadge() {
   );
 }
 
-export default function OrderAndDirectory({
-  backgroundSrc = "/images/sectionone.png",
-  mountainSrc = "/images/directory-mountains.webp",
-}: {
+type OrderAndDirectoryProps = {
+  data?: OrderAndDirectoryDynamicData;
   /** Full-section background (default /images/sectionone.png). Pass "" for none. */
   backgroundSrc?: string;
   /** Merged mountains behind the directory heading (right side). Pass "" for none. */
   mountainSrc?: string;
-}) {
+};
+
+export default function OrderAndDirectory({
+  data,
+  backgroundSrc = "/images/sectionone.png",
+  mountainSrc = "/images/directory-mountains.webp",
+}: OrderAndDirectoryProps) {
   const uid = useId();
   const [mountainOk, setMountainOk] = useState(true);
   const [mode, setMode] = useState<"reg" | "model">("reg");
@@ -225,6 +244,21 @@ export default function OrderAndDirectory({
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(
     null
   );
+
+  const modelName = data?.modelName ?? "Land Rover Defender";
+  const shortModel = modelName.replace(/^Land Rover\s+/i, "");
+  const steps = data?.steps?.length ? data.steps : DEFAULT_STEPS;
+  const reassurance = data?.reassurance ?? DEFAULT_REASSURANCE;
+  const bodySizes = data?.bodySizes?.length ? data.bodySizes : DEFAULT_BODY_SIZES;
+
+  const formatVariantLabel = (size: string, engine: string) =>
+    `${shortModel} ${size} ${engine} (L663)`;
+
+  const directoryHeadingLead =
+    data?.directoryHeadingLead ?? `${shortModel} 90, 110 and 130`;
+  const directoryHeadingItalic = data?.directoryHeadingItalic ?? "by Engine";
+  const directoryIntro =
+    data?.directoryIntro ?? `Body-size pages for the ${shortModel} L663:`;
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -245,12 +279,14 @@ export default function OrderAndDirectory({
     const what =
       mode === "reg"
         ? reg.trim().toUpperCase()
-        : BODY_SIZES.flatMap((b) =>
-            b.models.map((m) => ({
-              s: m.slug,
-              l: modelLabel(b.size, m.engine),
-            }))
-          ).find((m) => m.s === model)?.l;
+        : bodySizes
+            .flatMap((b) =>
+              b.models.map((m) => ({
+                s: m.slug,
+                l: formatVariantLabel(b.size, m.engine),
+              }))
+            )
+            .find((m) => m.s === model)?.l;
     setNotice({
       ok: true,
       text: `Quote request noted for ${what} (${service}).`,
@@ -265,7 +301,6 @@ export default function OrderAndDirectory({
       id="how-to-order"
       className="relative isolate overflow-x-clip bg-transparent pt-0 text-[#121816]"
     >
-      {/* Top-faded silk background so it merges seamlessly from the top with no straight line */}
       {backgroundSrc && (
         <div
           aria-hidden
@@ -288,7 +323,6 @@ export default function OrderAndDirectory({
         </div>
       )}
 
-      {/* Embossed glass hexagons: pair top-right, single bottom-left (desktop only) */}
       <GlassHexes
         viewBox="0 0 170 130"
         shapes={[
@@ -317,14 +351,13 @@ export default function OrderAndDirectory({
         </div>
 
         <h2 className="mt-2 max-w-[900px] font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.01em] text-[#121816] min-[380px]:text-[32px] sm:text-[38px] lg:text-[44px]">
-          How to Order a Land Rover Defender Engine
+          How to Order a {modelName} Engine
           <span className="block italic text-[#08794D]">or Book a Rebuild</span>
         </h2>
 
         <div className="mt-5 grid min-w-0 items-start gap-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.02fr)] lg:gap-10 xl:gap-14">
-          {/* Vertical four-step guide */}
           <ol className="relative min-w-0 before:absolute before:bottom-[26px] before:left-[26px] before:top-[26px] before:w-px before:bg-[#08794D]/35">
-            {STEPS.map((s) => (
+            {steps.map((s) => (
               <li
                 key={s.n}
                 className="relative flex min-w-0 gap-5 pb-5 last:pb-0 sm:gap-6"
@@ -347,7 +380,6 @@ export default function OrderAndDirectory({
             ))}
           </ol>
 
-          {/* Transparent glass quote form */}
           <div
             className={`relative min-w-0 overflow-hidden rounded-[22px] p-5 sm:p-6 ${GLASS}`}
           >
@@ -390,7 +422,7 @@ export default function OrderAndDirectory({
                   className={`overflow-hidden rounded-[10px] focus-within:border-[#08794D] focus-within:ring-2 focus-within:ring-[#08794D]/15 ${GLASS_SUBTLE}`}
                 >
                   <label htmlFor={`${uid}-model`} className="sr-only">
-                    Defender model and variant
+                    {shortModel} model and variant
                   </label>
                   <select
                     id={`${uid}-model`}
@@ -402,11 +434,14 @@ export default function OrderAndDirectory({
                     className={`${inputBase} appearance-none`}
                   >
                     <option value="">Choose your model &amp; variant</option>
-                    {BODY_SIZES.map((b) => (
-                      <optgroup key={b.size} label={`Defender ${b.size}`}>
+                    {bodySizes.map((b) => (
+                      <optgroup
+                        key={b.size}
+                        label={`${shortModel} ${b.size}`}
+                      >
                         {b.models.map((m) => (
                           <option key={m.slug} value={m.slug}>
-                            {modelLabel(b.size, m.engine)}
+                            {formatVariantLabel(b.size, m.engine)}
                           </option>
                         ))}
                       </optgroup>
@@ -460,7 +495,7 @@ export default function OrderAndDirectory({
               </button>
 
               <p className="mt-3.5 text-center font-sans text-[13px] font-normal leading-[1.5] text-[#121816]/80">
-                {REASSURANCE}
+                {reassurance}
               </p>
 
               <p
@@ -527,16 +562,18 @@ export default function OrderAndDirectory({
             </div>
 
             <h2 className="mt-2.5 font-serif text-[30px] font-medium leading-[1.15] tracking-[-0.01em] text-[#121816] min-[380px]:text-[32px] sm:text-[38px] lg:text-[44px]">
-              Defender 90, 110 and 130
-              <span className="block italic text-[#08794D]">by Engine</span>
+              {directoryHeadingLead}
+              <span className="block italic text-[#08794D]">
+                {directoryHeadingItalic}
+              </span>
             </h2>
             <p className="mt-2.5 font-sans text-[17px] font-normal leading-[1.6] text-[#121816]">
-              Body-size pages for the Defender L663:
+              {directoryIntro}
             </p>
           </div>
 
           <ul className="relative mt-5 grid min-w-0 gap-5 md:grid-cols-3">
-            {BODY_SIZES.map((b) => (
+            {bodySizes.map((b) => (
               <li
                 key={b.size}
                 className={`relative min-w-0 overflow-hidden rounded-[20px] px-5 pb-3.5 pt-5 sm:px-6 sm:pb-4 sm:pt-5 ${GLASS}`}
@@ -548,14 +585,13 @@ export default function OrderAndDirectory({
 
                 <div className="flex flex-wrap items-center gap-3">
                   <h3 className="font-serif text-[26px] font-medium leading-[1.2] text-[#121816] sm:text-[30px]">
-                    Defender {b.size}
+                    {shortModel} {b.size}
                   </h3>
                   <span className="rounded-full border border-[#08794D]/35 bg-[#08794D]/12 px-3 py-0.5 font-sans text-[12px] font-medium text-[#063C29] backdrop-blur-sm">
                     L663
                   </span>
                 </div>
 
-                {/* Transparent frosted studio stage */}
                 <div className="relative mt-2 flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[14px] border border-[#063C29]/12 bg-transparent">
                   <div
                     aria-hidden
@@ -563,7 +599,7 @@ export default function OrderAndDirectory({
                   />
                   <Image
                     src={VEHICLE_IMAGES[b.size].src}
-                    alt={`Land Rover Defender ${b.size} in Keswick Green`}
+                    alt={`${modelName} ${b.size} in Keswick Green`}
                     width={VEHICLE_IMAGES[b.size].width}
                     height={VEHICLE_IMAGES[b.size].height}
                     sizes="(min-width: 1280px) 440px, (min-width: 768px) 34vw, 94vw"
@@ -578,7 +614,7 @@ export default function OrderAndDirectory({
                 </div>
 
                 <nav
-                  aria-label={`Defender ${b.size} engine pages`}
+                  aria-label={`${shortModel} ${b.size} engine pages`}
                   className="mt-1.5"
                 >
                   <ul
@@ -606,7 +642,7 @@ export default function OrderAndDirectory({
                             href={`${MODEL_BASE}/${m.slug}`}
                             className="flex min-h-[42px] items-center justify-center rounded-full border border-[#063C29]/18 bg-white/30 px-2.5 py-1.5 text-balance text-center font-sans text-[12.5px] font-medium leading-[1.35] text-[#063C29] shadow-[0_3px_10px_rgba(6,60,41,0.06)] backdrop-blur-md transition-colors hover:border-[#08794D]/50 hover:bg-white/45 hover:text-[#08794D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08794D] sm:text-[13px]"
                           >
-                            {modelLabel(b.size, m.engine)}
+                            {formatVariantLabel(b.size, m.engine)}
                           </Link>
                         </li>
                       );

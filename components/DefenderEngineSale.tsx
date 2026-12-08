@@ -34,13 +34,31 @@ const GLASS_SURFACE =
 const BACKGROUND_SRC = "/images/sectionone.png";
 
 /** Defender hero visual asset at images/front.png */
-const HERO_LAST_IMAGE = "images/front.png";
+const HERO_LAST_IMAGE = "/images/front.png";
 
-const ENGINE_ONLY_POINTS: {
-  icon: "tools" | "coins" | LucideIcon;
+export type EngineSalePoint = {
+  icon?: "tools" | "coins" | "file" | "box" | "shield" | LucideIcon;
   label: string;
   text: string;
-}[] = [
+};
+
+export type EngineSaleTypeItem = {
+  icon?: "used" | "reconditioned" | "rebuilt";
+  title: string;
+  text: string;
+};
+
+export type DefenderEngineSaleDynamicData = {
+  modelName?: string;
+  eyebrow?: string;
+  carImageSrc?: string;
+  carImageAlt?: string;
+  points?: readonly EngineSalePoint[];
+  engineTypes?: readonly EngineSaleTypeItem[];
+  bottomConfirmation?: string;
+};
+
+const ENGINE_ONLY_POINTS: readonly EngineSalePoint[] = [
   {
     icon: "tools",
     label: "Your garage fits it:",
@@ -52,27 +70,23 @@ const ENGINE_ONLY_POINTS: {
     text: "Request Current Price & Availability. We don't publish engine-only prices because market availability changes them.",
   },
   {
-    icon: FileText,
+    icon: "file",
     label: "Send us:",
     text: "your registration, VIN or engine number if you have it, and whether you want used or reconditioned.",
   },
   {
-    icon: Box,
+    icon: "box",
     label: "Availability:",
     text: "engines are sourced to order and confirmed on your quote. We never show a fixed price or an in-stock claim.",
   },
   {
-    icon: ShieldCheck,
+    icon: "shield",
     label: "Warranty:",
     text: "confirmed on the quotation.",
   },
 ];
 
-const ENGINE_TYPES: {
-  icon: "used" | "reconditioned" | "rebuilt";
-  title: string;
-  text: string;
-}[] = [
+const ENGINE_TYPES: readonly EngineSaleTypeItem[] = [
   {
     icon: "used",
     title: "Used:",
@@ -93,8 +107,21 @@ const ENGINE_TYPES: {
 const BOTTOM_CONFIRMATION =
   "We confirm the exact type, history, what is included and the warranty on your quote before you agree.";
 
-function LeftRowIcon({ icon }: { icon: "tools" | "coins" | LucideIcon }) {
+function LeftRowIcon({
+  icon,
+}: {
+  icon?: EngineSalePoint["icon"];
+}) {
   const cls = "text-[#0A3821]";
+  const resolvedIcon =
+    icon === "file"
+      ? FileText
+      : icon === "box"
+        ? Box
+        : icon === "shield"
+          ? ShieldCheck
+          : icon;
+
   return (
     <span
       aria-hidden
@@ -110,17 +137,17 @@ function LeftRowIcon({ icon }: { icon: "tools" | "coins" | LucideIcon }) {
         <path d="M25 6h50l25 44-25 44H25L0 50z" />
       </svg>
 
-      {icon === "tools" ? (
+      {resolvedIcon === "tools" ? (
         <span className="relative z-10 grid place-items-center text-[#0A3821]">
-          <Wrench size={22} strokeWidth={2.1} className="-rotate-45" />
-          <Wrench size={22} strokeWidth={2.1} className="absolute rotate-45" />
+          <Wrench size={22} strokeWidth={2.2} className="-rotate-45" />
+          <Wrench size={22} strokeWidth={2.2} className="absolute rotate-45" />
         </span>
-      ) : icon === "coins" ? (
-        <Coins size={24} strokeWidth={2.1} className={`relative z-10 ${cls}`} />
+      ) : resolvedIcon === "coins" || !resolvedIcon ? (
+        <Coins size={24} strokeWidth={2.2} className={`relative z-10 ${cls}`} />
       ) : (
         (() => {
-          const Icon = icon;
-          return <Icon size={24} strokeWidth={2.1} className={`relative z-10 ${cls}`} />;
+          const Icon = resolvedIcon;
+          return <Icon size={24} strokeWidth={2.2} className={`relative z-10 ${cls}`} />;
         })()
       )}
     </span>
@@ -133,7 +160,7 @@ function EngineSvg({ className = "" }: { className?: string }) {
       viewBox="0 0 48 48"
       fill="none"
       stroke="currentColor"
-      strokeWidth="2.1"
+      strokeWidth="2.35"
       strokeLinecap="round"
       strokeLinejoin="round"
       aria-hidden
@@ -145,22 +172,26 @@ function EngineSvg({ className = "" }: { className?: string }) {
   );
 }
 
-function EngineTypeGlyph({ kind }: { kind: "used" | "reconditioned" | "rebuilt" }) {
+function EngineTypeGlyph({
+  kind = "used",
+}: {
+  kind?: EngineSaleTypeItem["icon"];
+}) {
   if (kind === "reconditioned") {
     return (
       <span
         aria-hidden
-        className="relative grid h-14 w-14 shrink-0 place-items-center text-[#0A3821] sm:h-16 sm:w-16"
+        className="relative grid h-16 w-16 shrink-0 place-items-center text-[#0A3821] sm:h-[72px] sm:w-[72px]"
       >
         <RefreshCw
-          size={52}
-          strokeWidth={2}
-          className="sm:h-[58px] sm:w-[58px]"
+          size={62}
+          strokeWidth={2.25}
+          className="sm:h-[68px] sm:w-[68px]"
         />
         <Settings
-          size={21}
-          strokeWidth={2.1}
-          className="absolute sm:h-[24px] sm:w-[24px]"
+          size={25}
+          strokeWidth={2.3}
+          className="absolute sm:h-[28px] sm:w-[28px]"
         />
       </span>
     );
@@ -168,14 +199,14 @@ function EngineTypeGlyph({ kind }: { kind: "used" | "reconditioned" | "rebuilt" 
   return (
     <span
       aria-hidden
-      className="relative grid h-14 w-14 shrink-0 place-items-center text-[#0A3821] sm:h-16 sm:w-16"
+      className="relative grid h-16 w-16 shrink-0 place-items-center text-[#0A3821] sm:h-[72px] sm:w-[72px]"
     >
-      <EngineSvg className="h-12 w-12 sm:h-[58px] sm:w-[58px]" />
+      <EngineSvg className="h-14 w-14 sm:h-[68px] sm:w-[68px]" />
       {kind === "rebuilt" && (
         <Settings
-          size={20}
-          strokeWidth={2.2}
-          className="absolute -bottom-0.5 right-0 rounded-full bg-white/90 sm:h-[22px] sm:w-[22px]"
+          size={23}
+          strokeWidth={2.35}
+          className="absolute -bottom-0.5 right-0 rounded-full bg-white/90 sm:h-[26px] sm:w-[26px]"
         />
       )}
     </span>
@@ -194,8 +225,27 @@ function UkFlag() {
   );
 }
 
-export default function DefenderEngineSale() {
+type DefenderEngineSaleProps = {
+  data?: DefenderEngineSaleDynamicData;
+  backgroundSrc?: string;
+};
+
+export default function DefenderEngineSale({
+  data,
+  backgroundSrc = BACKGROUND_SRC,
+}: DefenderEngineSaleProps) {
   const rootRef = useRef<HTMLElement>(null);
+
+  const modelName = data?.modelName ?? "Land Rover Defender";
+  const eyebrow = data?.eyebrow ?? modelName;
+  const carSrc = data?.carImageSrc ?? HERO_LAST_IMAGE;
+  const carAlt = data?.carImageAlt ?? modelName;
+  const points = data?.points?.length ? data.points : ENGINE_ONLY_POINTS;
+  const engineTypes = data?.engineTypes?.length
+    ? data.engineTypes
+    : ENGINE_TYPES;
+  const bottomConfirmation =
+    data?.bottomConfirmation ?? BOTTOM_CONFIRMATION;
 
   const [lookupTab, setLookupTab] = useState<"reg" | "model">("reg");
   const [regPlate, setRegPlate] = useState("");
@@ -218,7 +268,7 @@ export default function DefenderEngineSale() {
       qa("[data-fade-up]").forEach((item) => {
         gsap.fromTo(
           item,
-          { y: 18, opacity: 0.75 },
+          { y: 14, opacity: 0.8 },
           {
             y: 0,
             opacity: 1,
@@ -226,7 +276,7 @@ export default function DefenderEngineSale() {
             scrollTrigger: {
               trigger: item,
               start: "top 96%",
-              end: "top 78%",
+              end: "top 80%",
               scrub: 0.5,
             },
           }
@@ -236,15 +286,15 @@ export default function DefenderEngineSale() {
       qa("[data-sale-row]").forEach((row) => {
         gsap.fromTo(
           row,
-          { x: -16, opacity: 0.65 },
+          { x: -12, opacity: 0.7 },
           {
             x: 0,
             opacity: 1,
             ease: "none",
             scrollTrigger: {
               trigger: row,
-              start: "top 92%",
-              end: "top 74%",
+              start: "top 94%",
+              end: "top 78%",
               scrub: 0.45,
             },
           }
@@ -254,15 +304,15 @@ export default function DefenderEngineSale() {
       qa("[data-type-col]").forEach((col, index) => {
         gsap.fromTo(
           col,
-          { y: 16 + index * 3, opacity: 0.7 },
+          { y: 12 + index * 2, opacity: 0.75 },
           {
             y: 0,
             opacity: 1,
             ease: "none",
             scrollTrigger: {
               trigger: col,
-              start: "top 92%",
-              end: "top 72%",
+              start: "top 94%",
+              end: "top 76%",
               scrub: 0.5,
             },
           }
@@ -278,7 +328,7 @@ export default function DefenderEngineSale() {
     const identifier =
       lookupTab === "reg"
         ? regPlate.trim() || "your UK registration"
-        : "your selected Defender model & variant";
+        : `your selected ${modelName} model & variant`;
     setSubmittedNotice(
       `Quote inquiry noted for ${identifier} (${selectedCondition}).`
     );
@@ -291,25 +341,49 @@ export default function DefenderEngineSale() {
   const tabOff =
     "border border-white/85 bg-white/65 text-[#1B1C1C] backdrop-blur-md hover:bg-white/85";
 
-  return (
+ return (
     <section
       id="defender-engines-for-sale"
       ref={rootRef}
-      className="relative isolate overflow-x-clip bg-[#F8F4F1] py-6 text-[#202122] sm:py-8 lg:py-9"
+      className="relative isolate overflow-x-clip bg-[#F8F4F1] pb-4 pt-6 text-[#202122] sm:pb-5 sm:pt-7 lg:pb-6 lg:pt-8"
     >
-      {/* Clearer sectionone.png background with soft vertical edge blending */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <div
+          className="relative h-full w-full"
+          style={{
+            WebkitMaskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.35) 110px, rgba(0,0,0,0.8) 180px, #000 240px, #000 calc(100% - 48px), rgba(0,0,0,0) 100%)",
+            maskImage:
+              "linear-gradient(to bottom, rgba(0,0,0,0) 0px, rgba(0,0,0,0.35) 110px, rgba(0,0,0,0.8) 180px, #000 240px, #000 calc(100% - 48px), rgba(0,0,0,0) 100%)",
+          }}
+        >
+          <Image
+            src={backgroundSrc}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[linear-gradient(180deg,#F8F4F1_0%,rgba(248,244,241,0.78)_42%,rgba(248,244,241,0.28)_76%,rgba(248,244,241,0)_100%)] sm:h-64" />
+        <div className="pointer-events-none absolute inset-0 bg-[#F8F4F1]/25" />
+      </div>
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 -z-10 bg-[#F8F4F1]"
         style={{
           WebkitMaskImage:
-            "linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%)",
+            "linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%)",
           maskImage:
-            "linear-gradient(to bottom, transparent 0, #000 48px, #000 calc(100% - 48px), transparent 100%)",
+            "linear-gradient(to bottom, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%)",
         }}
       >
         <Image
-          src={BACKGROUND_SRC}
+          src={backgroundSrc}
           alt=""
           fill
           priority
@@ -320,49 +394,47 @@ export default function DefenderEngineSale() {
       </div>
 
       <div className={`${WRAP} relative z-10`}>
-        {/* ===== TOP BAND: engine-only details | hero image + quote card ===== */}
-        <div className="grid min-w-0 items-center gap-6 lg:grid-cols-[minmax(0,0.98fr)_minmax(0,1.22fr)] lg:gap-5 xl:gap-7">
-          {/* Left: kicker, heading, 5 plain rows */}
+        <div className="grid min-w-0 items-center gap-4 lg:grid-cols-[minmax(0,0.98fr)_minmax(0,1.22fr)] lg:gap-5 xl:gap-6">
           <div className="min-w-0">
             <div data-fade-up>
               <div className="flex items-center gap-3">
                 <span className="h-[2px] w-7 bg-[#0A3821]" aria-hidden />
                 <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.2em] text-[#1B1C1C]">
-                  Land Rover Defender
+                  {eyebrow}
                 </span>
               </div>
 
-              <h2 className="mt-2 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
-                Defender Engines for Sale:
-                <span className="mt-1 block font-serif text-[32px] font-medium italic leading-[1.12] tracking-[-0.02em] text-[#0A3821] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
+              <h2 className="mt-1.5 font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
+                {modelName} Engines for Sale:
+                <span className="mt-1 block font-serif font-medium italic text-[#0A3821]">
                   Engine Only with UK Delivery
                 </span>
               </h2>
 
               <span
                 aria-hidden
-                className="mt-3 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
+                className="mt-2.5 block h-[3px] w-14 bg-[#0A3821] sm:w-16"
               />
             </div>
 
-            <ul className="mt-4 flex min-w-0 flex-col divide-y divide-[#E5E5E0]/80 sm:mt-5">
-              {ENGINE_ONLY_POINTS.map((item) => (
+            <ul className="mt-3 flex min-w-0 flex-col divide-y divide-[#E5E5E0]/80 sm:mt-4">
+              {points.map((item, idx) => (
                 <li
-                  key={item.label}
+                  key={`${item.label}-${idx}`}
                   data-sale-row
-                  className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-2 sm:grid-cols-[44px_136px_1px_minmax(0,1fr)] sm:items-center sm:gap-3.5"
+                  className="grid min-w-0 grid-cols-[auto_minmax(0,1fr)] items-start gap-3 py-1.5 sm:grid-cols-[44px_142px_1px_minmax(0,1fr)] sm:items-center sm:gap-3.5"
                 >
                   <LeftRowIcon icon={item.icon} />
 
                   <div className="min-w-0 sm:contents">
-                    <span className="block font-serif text-[18px] font-medium italic leading-[1.2] text-[#0A3821] sm:text-[19px]">
+                    <span className="block font-serif text-[19px] font-semibold italic leading-[1.2] text-[#0A3821] sm:text-[21px]">
                       {item.label}
                     </span>
                     <span
                       aria-hidden
-                      className="hidden h-8 w-px bg-[#0A3821]/25 sm:block"
+                      className="hidden h-7 w-px bg-[#0A3821]/25 sm:block"
                     />
-                    <p className="mt-0.5 font-sans text-[14px] font-normal leading-[1.55] text-[#202122] sm:mt-0">
+                    <p className="mt-0.5 font-sans text-[14px] font-normal leading-[1.5] text-[#202122] sm:mt-0">
                       {item.text}
                     </p>
                   </div>
@@ -371,23 +443,22 @@ export default function DefenderEngineSale() {
             </ul>
           </div>
 
-          {/* Right: clean car image + overlapping liquid-glass quote card */}
           <div
             data-fade-up
             className="relative min-w-0 lg:-mr-10 min-[1440px]:-mr-[60px]"
           >
-            <div className="relative mx-auto h-[290px] w-full max-w-[860px] min-[400px]:h-[335px] sm:h-[420px] lg:h-[495px] xl:h-[540px]">
+            <div className="relative mx-auto h-[270px] w-full max-w-[860px] min-[400px]:h-[310px] sm:h-[385px] lg:h-[455px] xl:h-[495px]">
               <div className="relative h-full w-full overflow-hidden rounded-[22px]">
                 <img
-                  src={HERO_LAST_IMAGE}
-                  alt="Land Rover Defender"
+                  src={carSrc}
+                  alt={carAlt}
                   className="pointer-events-none h-full w-full scale-105 object-contain object-center"
                 />
               </div>
             </div>
 
             <div
-              className={`${GLASS_CARD} relative z-20 mx-auto -mt-6 w-[calc(100%-16px)] max-w-[440px] rounded-[28px] p-4 sm:p-5 lg:-mt-12 lg:max-w-[440px] xl:absolute xl:right-3 xl:top-1/2 xl:mx-0 xl:mt-0 xl:w-[min(430px,54%)] xl:-translate-y-1/2 min-[1440px]:right-4`}
+              className={`${GLASS_CARD} relative z-20 mx-auto -mt-5 w-[calc(100%-16px)] max-w-[440px] rounded-[28px] p-4 sm:p-5 lg:-mt-10 lg:max-w-[440px] xl:absolute xl:right-3 xl:top-1/2 xl:mx-0 xl:mt-0 xl:w-[min(430px,54%)] xl:-translate-y-1/2 min-[1440px]:right-4`}
             >
               <span
                 aria-hidden
@@ -403,7 +474,7 @@ export default function DefenderEngineSale() {
 
               <h3 className="mt-1.5 font-serif text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-[#1B1C1C] sm:text-[26px] min-[1440px]:text-[30px]">
                 Request Your Free{" "}
-                <span className="font-serif text-[24px] font-medium italic leading-[1.2] text-[#0A3821] sm:text-[26px] min-[1440px]:text-[30px]">
+                <span className="font-serif font-medium italic text-[#0A3821]">
                   Engine Quote
                 </span>
               </h3>
@@ -532,30 +603,29 @@ export default function DefenderEngineSale() {
           </div>
         </div>
 
-        {/* ===== LOWER BAND: Used / Reconditioned / Rebuilt ===== */}
-        <div className="mt-7 sm:mt-8 lg:mt-9">
+        <div className="mt-4 sm:mt-5 lg:mt-5">
           <div data-fade-up className="text-left">
             <h3 className="font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] opacity-100 min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
-              Used, Reconditioned and Rebuilt Land Rover Defender{" "}
+              Used, Reconditioned and Rebuilt {modelName}{" "}
               <span className="font-serif font-medium italic text-[#0A3821]">
                 Engines
               </span>
             </h3>
             <span
               aria-hidden
-              className="mt-2 block h-[2.5px] w-14 bg-[#0A3821] sm:w-16"
+              className="mt-1.5 block h-[2.5px] w-14 bg-[#0A3821] sm:w-16"
             />
           </div>
 
-          <ul className="mt-4 grid min-w-0 grid-cols-1 gap-4 sm:mt-5 lg:grid-cols-3 lg:gap-4 xl:gap-5">
-            {ENGINE_TYPES.map((item) => (
+          <ul className="mt-3 grid min-w-0 grid-cols-1 gap-3.5 sm:mt-4 lg:grid-cols-3 lg:gap-4 xl:gap-5">
+            {engineTypes.map((item, idx) => (
               <li
-                key={item.title}
+                key={`${item.title}-${idx}`}
                 data-type-col
                 className="min-w-0 lg:[filter:drop-shadow(0_12px_22px_rgba(10,56,33,0.09))]"
               >
                 <div
-                  className={`${GLASS_SURFACE} relative flex h-full min-w-0 items-center gap-3.5 overflow-hidden rounded-[22px] p-4 sm:gap-4 sm:px-5 sm:py-4 lg:pl-6 lg:pr-6 xl:pl-7 xl:pr-7`}
+                  className={`${GLASS_SURFACE} relative flex h-full min-w-0 items-center gap-3.5 overflow-hidden rounded-[22px] p-3.5 sm:gap-4 sm:px-5 sm:py-3.5 lg:pl-6 lg:pr-6 xl:pl-7 xl:pr-7`}
                 >
                   <span
                     aria-hidden
@@ -567,10 +637,10 @@ export default function DefenderEngineSale() {
                     className="h-14 w-[1.5px] shrink-0 self-center bg-[#1B1C1C]/20"
                   />
                   <div className="min-w-0 flex-1">
-                    <h4 className="font-serif text-[20px] font-medium leading-[1.25] text-[#1B1C1C] sm:text-[22px] min-[1440px]:text-[24px]">
+                    <h4 className="font-serif text-[21px] font-semibold leading-[1.25] text-[#0A3821] sm:text-[23px] min-[1440px]:text-[25px]">
                       {item.title}
                     </h4>
-                    <p className="mt-1 font-sans text-[13.5px] font-normal leading-[1.55] text-[#202122] sm:text-[14px]">
+                    <p className="mt-1 font-sans text-[13.5px] font-normal leading-[1.5] text-[#202122] sm:text-[14px]">
                       {item.text}
                     </p>
                   </div>
@@ -579,14 +649,13 @@ export default function DefenderEngineSale() {
             ))}
           </ul>
 
-          {/* Bottom liquid-glass confirmation bar */}
           <div
-            className={`${GLASS_SURFACE} mt-4 flex min-w-0 flex-col overflow-hidden rounded-[20px] sm:flex-row sm:items-center`}
+            className={`${GLASS_SURFACE} mt-3 flex min-w-0 flex-col overflow-hidden rounded-[20px] sm:mt-3.5 sm:flex-row sm:items-center`}
           >
             <span
-              className={`inline-flex w-full shrink-0 items-center justify-center gap-2 px-7 py-3 text-white sm:w-auto sm:px-10 ${GREEN_GRADIENT}`}
+              className={`inline-flex w-full shrink-0 items-center justify-center gap-2 px-7 py-2.5 text-white sm:w-auto sm:px-10 ${GREEN_GRADIENT}`}
             >
-              <ShieldCheck size={26} strokeWidth={2} aria-hidden />
+              <ShieldCheck size={28} strokeWidth={2.2} aria-hidden />
               <span className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.14em] sm:sr-only">
                 Quote Guarantee
               </span>
@@ -595,8 +664,8 @@ export default function DefenderEngineSale() {
               aria-hidden
               className="hidden h-7 w-[1.5px] shrink-0 bg-[#1B1C1C]/20 sm:ml-4 sm:block"
             />
-            <p className="px-4 py-2.5 text-center font-serif text-[16px] font-normal italic leading-[1.4] text-[#202122] sm:px-5 sm:py-3 sm:text-left sm:text-[18px]">
-              {BOTTOM_CONFIRMATION}
+            <p className="px-4 py-2 text-center font-serif text-[16px] font-normal italic leading-[1.4] text-[#202122] sm:px-5 sm:py-2.5 sm:text-left sm:text-[18px]">
+              {bottomConfirmation}
             </p>
           </div>
         </div>

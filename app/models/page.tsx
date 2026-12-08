@@ -1,3 +1,5 @@
+
+
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
@@ -9,7 +11,11 @@ import { getAllModels } from "@/lib/models";
 export const metadata: Metadata = {
   title: "All Models | JLR Engine Specialists",
   description:
-    "Browse all Land Rover, Range Rover, and Jaguar models for engine rebuilds, supply & fit, and replacement engines.",
+    "Browse Land Rover, Range Rover and Jaguar model information from JLR Engine Specialists.",
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 const WRAP =
@@ -142,7 +148,6 @@ export default async function ModelsPage() {
                   brand="Land Rover"
                   slug={m.slug}
                   title={m.title}
-                  description={m.description}
                 />
               ))}
             </div>
@@ -169,7 +174,6 @@ export default async function ModelsPage() {
                   brand="Range Rover"
                   slug={m.slug}
                   title={m.title}
-                  description={m.description}
                 />
               ))}
             </div>
@@ -226,7 +230,6 @@ export default async function ModelsPage() {
                   brand="Jaguar"
                   slug={m.slug}
                   title={m.title}
-                  description={m.description}
                 />
               ))}
             </div>
@@ -241,12 +244,10 @@ function ModelCard({
   brand,
   slug,
   title,
-  description,
 }: {
   brand: string;
   slug: string;
   title: string;
-  description?: string;
 }) {
   return (
     <Link
@@ -263,19 +264,18 @@ function ModelCard({
           {brand}
         </span>
 
-        <h3 className="mt-1.5 font-[family-name:var(--font-cormorant)] text-[25px] font-medium leading-snug text-[#063C29] transition-colors group-hover:text-[#08794D]">
+        <h3 className="mt-2 font-[family-name:var(--font-cormorant)] text-[27px] font-medium leading-snug text-[#063C29] transition-colors group-hover:text-[#08794D]">
           {title}
         </h3>
 
-        {description && (
-          <p className="mt-2 line-clamp-2 text-[13px] leading-[1.65] text-[#46534B]">
-            {description}
-          </p>
-        )}
+        <p className="mt-2 text-[13px] leading-[1.7] text-[#68736C]">
+          Model information and engine guidance
+        </p>
       </div>
 
       <div className="mt-5 flex items-center justify-between border-t border-[#063C29]/10 pt-3 text-[13px] font-medium text-[#063C29] group-hover:text-[#08794D]">
-        <span>Open model page</span>
+        <span>View model page</span>
+
         <ArrowRight
           size={15}
           className="transition-transform group-hover:translate-x-1"

@@ -37,10 +37,67 @@ const RECOVERY_COPY =
 const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
 
-/**
-- Embossed glass hexagons (desktop only): flat-top hexagons with a soft white fill,
-- a thick rounded white rim, a faint etched inner line and a gentle shadow.
- */
+export type LogisticsCardIconKey =
+  | "shield"
+  | "wrench"
+  | "engine"
+  | "truck"
+  | "pin"
+  | "calendar";
+
+export type LogisticsCoverageCardItem = {
+  title: string;
+  text: string;
+  icon?: LogisticsCardIconKey;
+};
+
+export type LogisticsCoverageDynamicData = {
+  modelName?: string;
+  topBannerSrc?: string;
+  topBannerAlt?: string;
+  warrantyHref?: string;
+  recoveryTitle?: string;
+  recoveryCopy?: string;
+  recoveryEyebrow?: string;
+  recoveryPrice?: string;
+  recoveryTag?: string;
+  priceNote?: string;
+  cards?: readonly LogisticsCoverageCardItem[];
+};
+
+const DEFAULT_CARDS: readonly LogisticsCoverageCardItem[] = [
+  {
+    title: "Rebuild",
+    text: "12-month unlimited-mileage warranty, subject to terms.",
+    icon: "shield",
+  },
+  {
+    title: "Supply & fit",
+    text: "Confirmed in writing according to engine and supplier before you agree.",
+    icon: "wrench",
+  },
+  {
+    title: "Engine only",
+    text: "Warranty confirmed on the quotation.",
+    icon: "engine",
+  },
+  {
+    title: "Collection",
+    text: "UK-wide vehicle collection and return, quoted in advance. Vehicles from Europe are recovered on an individual quote.",
+    icon: "truck",
+  },
+  {
+    title: "Drop-off",
+    text: "Bring the vehicle to our Billericay workshop.",
+    icon: "pin",
+  },
+  {
+    title: "Timing",
+    text: "No delivery timetable is promised until sourcing and transport are confirmed.",
+    icon: "calendar",
+  },
+];
+
 function GlassHexes({
   className = "",
   viewBox,
@@ -81,7 +138,13 @@ function GlassHexes({
           <stop offset="1" stopColor="#F4F0EB" stopOpacity="0.72" />
         </linearGradient>
         <filter id={shadowId} x="-30%" y="-30%" width="160%" height="170%">
-          <feDropShadow dx="0" dy="4" stdDeviation="4" floodColor="#121816" floodOpacity="0.1" />
+          <feDropShadow
+            dx="0"
+            dy="4"
+            stdDeviation="4"
+            floodColor="#121816"
+            floodOpacity="0.1"
+          />
         </filter>
       </defs>
       {shapes.map(({ cx, cy, r }) => (
@@ -107,7 +170,6 @@ function GlassHexes({
   );
 }
 
-/** Bold outline flatbed recovery truck icon for the Vehicle Recovery banner. */
 function FlatbedTruckIcon({
   className = "",
   style,
@@ -137,7 +199,6 @@ function FlatbedTruckIcon({
   );
 }
 
-/** Bold outline engine icon (lucide has no engine glyph). */
 function EngineIcon({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -156,62 +217,70 @@ function EngineIcon({ className = "" }: { className?: string }) {
   );
 }
 
-const CARDS = [
-  {
-    title: "Rebuild",
-    text: "12-month unlimited-mileage warranty, subject to terms.",
-    icon: ShieldCheck,
-  },
-  {
-    title: "Supply & fit",
-    text: "Confirmed in writing according to engine and supplier before you agree.",
-    icon: Wrench,
-  },
-  {
-    title: "Engine only",
-    text: "Warranty confirmed on the quotation.",
-    icon: null,
-  },
-  {
-    title: "Collection",
-    text: "UK-wide vehicle collection and return, quoted in advance. Vehicles from Europe are recovered on an individual quote.",
-    icon: Truck,
-  },
-  {
-    title: "Drop-off",
-    text: "Bring the vehicle to our Billericay workshop.",
-    icon: MapPin,
-  },
-  {
-    title: "Timing",
-    text: "No delivery timetable is promised until sourcing and transport are confirmed.",
-    icon: CalendarDays,
-  },
-] as const;
+function renderLogisticsCardIcon(icon?: LogisticsCardIconKey) {
+  switch (icon) {
+    case "wrench":
+      return <Wrench size={42} strokeWidth={2.1} />;
+    case "engine":
+      return <EngineIcon className="h-[44px] w-[44px]" />;
+    case "truck":
+      return <Truck size={42} strokeWidth={2.1} />;
+    case "pin":
+      return <MapPin size={42} strokeWidth={2.1} />;
+    case "calendar":
+      return <CalendarDays size={42} strokeWidth={2.1} />;
+    case "shield":
+    default:
+      return <ShieldCheck size={42} strokeWidth={2.1} />;
+  }
+}
+
+function localizeModelText(text: string, modelName: string): string {
+  if (modelName === "Land Rover Defender") return text;
+  return text
+    .replaceAll("Land Rover Defender", modelName)
+    .replaceAll("Defender", modelName);
+}
 
 type Props = {
-  /** Full-section background image (defaults to /images/sectionone.png in /public). */
+  data?: LogisticsCoverageDynamicData;
   backgroundSrc?: string;
-  /** Tailwind classes for the section readability overlay. Pass "" to remove it. */
   overlayClassName?: string;
-  /** Image inside the highlighted top heading band (defaults to /images/logistics-bg.png). */
   topBannerSrc?: string;
   topBannerAlt?: string;
-  /** Target of the "Read the warranty terms" button. */
   warrantyHref?: string;
 };
 
 export default function LogisticsCoverage({
+  data,
   backgroundSrc = "/images/sectionone.png",
   overlayClassName = DEFAULT_OVERLAY,
   topBannerSrc = "/images/logistics-bg.png",
-  topBannerAlt = "Green Land Rover Defender on a UK rural road",
+  topBannerAlt,
   warrantyHref = "/warranty",
 }: Props) {
+  const modelName = data?.modelName ?? "Land Rover Defender";
+  const bannerSrc = data?.topBannerSrc ?? topBannerSrc;
+  const bannerAlt =
+    data?.topBannerAlt ??
+    topBannerAlt ??
+    `Green ${modelName} on a UK rural road`;
+  const href = data?.warrantyHref ?? warrantyHref;
+  const recoveryTitle = data?.recoveryTitle ?? "Vehicle recovery:";
+  const recoveryCopy = localizeModelText(
+    data?.recoveryCopy ?? RECOVERY_COPY,
+    modelName
+  );
+  const recoveryEyebrow = data?.recoveryEyebrow ?? "UK recovery";
+  const recoveryPrice = data?.recoveryPrice ?? "From £70";
+  const recoveryTag = data?.recoveryTag ?? "Zero markup";
+  const priceNote = localizeModelText(data?.priceNote ?? PRICE_NOTE, modelName);
+  const cards = data?.cards?.length ? data.cards : DEFAULT_CARDS;
+
   return (
     <section
       id="logistics"
-      className="relative isolate -mt-4 overflow-x-clip bg-alabaster pt-0 pb-16 sm:-mt-6 sm:pb-20 lg:-mt-8 lg:pb-24"
+      className="relative isolate -mt-1 overflow-x-clip bg-alabaster pb-6 pt-0 sm:-mt-2 sm:pb-8 lg:-mt-2 lg:pb-10"
     >
       {backgroundSrc && (
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10">
@@ -222,7 +291,9 @@ export default function LogisticsCoverage({
             sizes="100vw"
             className="object-cover object-center"
           />
-          {overlayClassName && <div className={`absolute inset-0 ${overlayClassName}`} />}
+          {overlayClassName && (
+            <div className={`absolute inset-0 ${overlayClassName}`} />
+          )}
         </div>
       )}
 
@@ -232,19 +303,19 @@ export default function LogisticsCoverage({
           { cx: 62, cy: 52, r: 38 },
           { cx: 130, cy: 88, r: 26 },
         ]}
-        className="right-[3.5%] top-6 -z-[5] h-[116px] w-[152px]"
+        className="right-[3.5%] top-3 -z-[5] h-[116px] w-[152px]"
       />
 
-      <div className={`${WRAP} relative z-10`}>
+      <div className={`${WRAP} relative z-10 pt-2 sm:pt-3 lg:pt-3`}>
         <div
           className="relative min-w-0 overflow-hidden rounded-[20px] border bg-white-arch/40 shadow-[0_8px_24px_-12px_rgba(20,23,21,0.14)]"
           style={{ borderColor: `${MATCHED_GREEN}40` }}
         >
-          {topBannerSrc && (
+          {bannerSrc && (
             <div aria-hidden className="pointer-events-none absolute inset-0">
               <Image
-                src={topBannerSrc}
-                alt={topBannerAlt}
+                src={bannerSrc}
+                alt={bannerAlt}
                 fill
                 sizes="(min-width: 1024px) 1320px, 94vw"
                 className="object-cover object-right contrast-[1.04] saturate-[1.05]"
@@ -253,7 +324,7 @@ export default function LogisticsCoverage({
             </div>
           )}
 
-          <div className="relative flex min-h-[220px] max-w-[680px] flex-col justify-center px-6 py-8 sm:min-h-[260px] sm:px-9 sm:py-10 lg:min-h-[300px] lg:py-12 lg:pl-28">
+          <div className="relative flex min-h-[190px] max-w-[680px] flex-col justify-center px-6 py-6 sm:min-h-[220px] sm:px-9 sm:py-7 lg:min-h-[250px] lg:py-8 lg:pl-28">
             <p className="eyebrow flex items-center gap-3 font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.18em] text-obsidian">
               Logistics &amp; Coverage
               <span
@@ -273,7 +344,7 @@ export default function LogisticsCoverage({
         </div>
 
         <div
-          className="glass-frosted mt-4 grid min-w-0 overflow-hidden rounded-[16px] border border-l-[6px] shadow-[0_8px_22px_-10px_rgba(20,23,21,0.14)] lg:grid-cols-[auto_minmax(0,1fr)_290px] lg:items-stretch"
+          className="glass-frosted mt-3.5 grid min-w-0 overflow-hidden rounded-[16px] border border-l-[6px] shadow-[0_8px_22px_-10px_rgba(20,23,21,0.14)] lg:grid-cols-[auto_minmax(0,1fr)_290px] lg:items-stretch"
           style={{
             borderColor: `${MATCHED_GREEN}33`,
             borderLeftColor: MATCHED_GREEN,
@@ -292,10 +363,10 @@ export default function LogisticsCoverage({
                 className="h-[34px] w-[66px] shrink-0 lg:hidden"
                 style={{ color: MATCHED_GREEN_LIGHT }}
               />
-              Vehicle recovery:
+              {recoveryTitle}
             </h3>
             <p className="mt-1.5 font-sans text-[14px] font-normal leading-[1.6] text-graphite">
-              {RECOVERY_COPY}
+              {recoveryCopy}
             </p>
           </div>
 
@@ -308,22 +379,22 @@ export default function LogisticsCoverage({
             }}
           >
             <p className="font-sans text-[12px] font-medium uppercase leading-[1.4] tracking-[0.18em] text-obsidian">
-              UK recovery
+              {recoveryEyebrow}
             </p>
             <p
               className="mt-0.5 font-serif text-[32px] font-medium italic leading-[1.15]"
               style={{ color: MATCHED_GREEN_LIGHT }}
             >
-              From £70
+              {recoveryPrice}
             </p>
             <p className="mt-0.5 font-serif text-[17px] font-medium italic leading-[1.25] text-obsidian">
-              Zero markup
+              {recoveryTag}
             </p>
           </div>
         </div>
 
         <div
-          className="glass-soft mt-3.5 flex min-w-0 flex-col gap-3 rounded-[14px] border px-6 py-3.5 shadow-[0_4px_14px_-10px_rgba(20,23,21,0.12)] sm:flex-row sm:items-center sm:gap-5"
+          className="glass-soft mt-3 flex min-w-0 flex-col gap-3 rounded-[14px] border px-6 py-3 shadow-[0_4px_14px_-10px_rgba(20,23,21,0.12)] sm:flex-row sm:items-center sm:gap-5"
           style={{ borderColor: `${MATCHED_GREEN}33` }}
         >
           <span
@@ -337,15 +408,15 @@ export default function LogisticsCoverage({
             Price note:
           </span>
           <p className="min-w-0 font-sans text-[13px] font-normal leading-[1.5] text-graphite">
-            {PRICE_NOTE}
+            {priceNote}
           </p>
         </div>
 
-        <ul className="mt-4 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {CARDS.map((c) => (
+        <ul className="mt-3.5 grid min-w-0 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {cards.map((c, idx) => (
             <li
-              key={c.title}
-              className="glass-frosted relative flex min-w-0 items-start gap-4 overflow-hidden rounded-[16px] border border-t-[3px] px-6 py-5 shadow-[0_8px_20px_-10px_rgba(20,23,21,0.14)]"
+              key={`${c.title}-${idx}`}
+              className="glass-frosted relative flex min-w-0 items-start gap-4 overflow-hidden rounded-[16px] border border-t-[3px] px-6 py-4 shadow-[0_8px_20px_-10px_rgba(20,23,21,0.14)]"
               style={{
                 borderColor: `${MATCHED_GREEN}2E`,
                 borderTopColor: MATCHED_GREEN,
@@ -356,27 +427,23 @@ export default function LogisticsCoverage({
                 className="mt-0.5 shrink-0"
                 style={{ color: MATCHED_GREEN_LIGHT }}
               >
-                {c.icon ? (
-                  <c.icon size={42} strokeWidth={2.1} />
-                ) : (
-                  <EngineIcon className="h-[44px] w-[44px]" />
-                )}
+                {renderLogisticsCardIcon(c.icon)}
               </span>
               <div className="min-w-0">
                 <h3 className="font-serif text-[23px] font-semibold leading-[1.25] text-obsidian xl:text-[25px]">
                   {c.title}
                 </h3>
                 <p className="mt-1 font-sans text-[14px] font-normal leading-[1.6] text-graphite">
-                  {c.text}
+                  {localizeModelText(c.text, modelName)}
                 </p>
               </div>
             </li>
           ))}
         </ul>
 
-        <div className="mt-4 flex sm:justify-end">
+        <div className="mt-3.5 flex sm:justify-end">
           <Link
-            href={warrantyHref}
+            href={href}
             className="inline-flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border-2 bg-white-arch/95 px-7 font-sans text-[15px] font-medium leading-[1.4] shadow-[0_4px_14px_-8px_rgba(10,56,33,0.25)] transition-colors duration-200 hover:text-white-arch sm:w-auto"
             style={{
               borderColor: MATCHED_GREEN,

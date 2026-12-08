@@ -28,7 +28,7 @@ const GLASS_SOFT =
 const WRAP =
   "mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-[60px]";
 
-type RepairCard = {
+export type RepairCard = {
   title: string;
   href: string;
   lead: string;
@@ -36,7 +36,33 @@ type RepairCard = {
   icon: "chain" | "head" | "gasket" | "engine" | "fleet";
 };
 
-const TOP_REPAIRS: RepairCard[] = [
+export type FaqItem = {
+  id: string;
+  question: string;
+  answer: string;
+};
+
+export type QuickLinkItem = {
+  label: string;
+  href: string;
+};
+
+export type RelatedRepairsAndFaqsDynamicData = {
+  modelName?: string;
+  topRepairs?: readonly RepairCard[];
+  secondRowRepairs?: readonly RepairCard[];
+  quickLinks?: readonly QuickLinkItem[];
+  faqIntro?: string;
+  faqs?: readonly FaqItem[];
+  priceNote?: string;
+  backgroundSrc?: string;
+  timingChainImageSrc?: string;
+  faqImageSrc?: string;
+  heroCarSrc?: string;
+  workshopImageSrc?: string;
+};
+
+const DEFAULT_TOP_REPAIRS: readonly RepairCard[] = [
   {
     title: "Timing chain replacement",
     href: "/services/timing-chain-replacement",
@@ -60,7 +86,7 @@ const TOP_REPAIRS: RepairCard[] = [
   },
 ];
 
-const SECOND_ROW_REPAIRS: RepairCard[] = [
+const DEFAULT_SECOND_ROW_REPAIRS: readonly RepairCard[] = [
   {
     title: "Engine exchange",
     href: "/services/engine-exchange",
@@ -75,22 +101,16 @@ const SECOND_ROW_REPAIRS: RepairCard[] = [
   },
 ];
 
-const QUICK_LINKS = [
+const DEFAULT_QUICK_LINKS: readonly QuickLinkItem[] = [
   { label: "Land Rover engines and models", href: "/engines" },
   { label: "Land Rover engine problems", href: "/engine-problems" },
   { label: "All models", href: "/models" },
   { label: "All engines by code", href: "/engines/by-code" },
   { label: "Engine codes A to Z", href: "/engines/codes-a-to-z" },
   { label: "Engine problems", href: "/problems" },
-] as const;
+];
 
-type FaqItem = {
-  id: string;
-  question: string;
-  answer: string;
-};
-
-const FAQS: FaqItem[] = [
+const DEFAULT_FAQS: readonly FaqItem[] = [
   {
     id: "rebuild-cost",
     question: "What does a Defender engine rebuild cost?",
@@ -146,6 +166,18 @@ const FAQS: FaqItem[] = [
       "Engine pricing is driven primarily by engine code and specification rather than wheelbase alone, though access, bay time, and transport details for 90, 110, or 130 models are confirmed on your quote.",
   },
 ];
+
+const DEFAULT_PRICE_NOTE =
+  "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
+
+function localizeModelText(text: string, modelName: string): string {
+  if (modelName === "Land Rover Defender") return text;
+  const shortModel = modelName.replace(/^Land Rover\s+/i, "");
+  return text
+    .replaceAll("Land Rover Defender", modelName)
+    .replaceAll("Defenders", `${shortModel}s`)
+    .replaceAll("Defender", shortModel);
+}
 
 function TimingChainIcon({ className = "" }: { className?: string }) {
   return (
@@ -327,8 +359,8 @@ function RepairCardItem({ item }: { item: RepairCard }) {
       href={item.href}
       className={`group relative flex h-full min-w-0 overflow-hidden rounded-[18px] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0E3F26]/40 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0E3F26] ${GLASS} ${
         compact
-          ? "min-h-[124px] flex-row items-center gap-4 p-5 sm:p-6"
-          : "min-h-[188px] flex-col justify-between p-5 sm:p-6"
+          ? "min-h-[120px] flex-row items-center gap-4 p-5"
+          : "min-h-[180px] flex-col justify-between p-5"
       }`}
     >
       <div
@@ -337,7 +369,7 @@ function RepairCardItem({ item }: { item: RepairCard }) {
         <RepairIcon type={item.icon} />
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex min-w-0 items-start justify-between gap-2">
-            <h3 className="min-w-0 font-serif text-[22px] font-medium leading-[1.15] text-[#1B1C1C] group-hover:text-[#0E3F26] sm:text-[26px]">
+            <h3 className="min-w-0 font-serif text-[22px] font-semibold leading-[1.15] text-[#1B1C1C] group-hover:text-[#0E3F26] sm:text-[26px]">
               {item.title}
             </h3>
             <ArrowRight
@@ -349,7 +381,7 @@ function RepairCardItem({ item }: { item: RepairCard }) {
 
           <p
             className={`font-sans text-[15px] font-normal leading-[1.6] text-[#202122]/85 sm:text-[16px] ${
-              compact ? "mt-1.5" : "mt-2.5"
+              compact ? "mt-1.5" : "mt-2"
             }`}
           >
             {item.lead}
@@ -370,7 +402,7 @@ function RepairCardItem({ item }: { item: RepairCard }) {
       </div>
 
       {!inlineCodes && item.codes && item.codes.length > 0 && (
-        <div className="mt-4 flex flex-wrap gap-2">
+        <div className="mt-3.5 flex flex-wrap gap-2">
           {item.codes.map((code) => (
             <span
               key={code}
@@ -385,52 +417,70 @@ function RepairCardItem({ item }: { item: RepairCard }) {
   );
 }
 
-export default function RelatedRepairsAndFaqs({
-  backgroundSrc = "/images/sectionone.png",
-  timingChainImageSrc = "/images/engine-new.png",
-  /** Rocky mountain & gravel scene behind the Defender cut-out. */
-  faqImageSrc = "/images/rockey.png",
-  /** Defender cut-out already added. */
-  heroCarSrc = "/images/defender-car.png",
-  workshopImageSrc = "/images/billericay-workshop.jpg",
-}: {
+type RelatedRepairsAndFaqsProps = {
+  data?: RelatedRepairsAndFaqsDynamicData;
   backgroundSrc?: string;
   timingChainImageSrc?: string;
   faqImageSrc?: string;
   heroCarSrc?: string;
   workshopImageSrc?: string;
-}) {
-  const [openFaqId, setOpenFaqId] = useState<string>(FAQS[0].id);
+};
+
+export default function RelatedRepairsAndFaqs({
+  data,
+  backgroundSrc = "/images/sectionone.png",
+  timingChainImageSrc = "/images/engine-new.png",
+  faqImageSrc = "/images/rockey.png",
+  heroCarSrc = "/images/defender-car.png",
+  workshopImageSrc = "/images/billericay-workshop.jpg",
+}: RelatedRepairsAndFaqsProps) {
+  const modelName = data?.modelName ?? "Land Rover Defender";
+  const shortModel = modelName.replace(/^Land Rover\s+/i, "");
+
+  const topRepairs = data?.topRepairs?.length
+    ? data.topRepairs
+    : DEFAULT_TOP_REPAIRS;
+  const secondRowRepairs = data?.secondRowRepairs?.length
+    ? data.secondRowRepairs
+    : DEFAULT_SECOND_ROW_REPAIRS;
+  const quickLinks = data?.quickLinks?.length
+    ? data.quickLinks
+    : DEFAULT_QUICK_LINKS;
+  const faqs = data?.faqs?.length ? data.faqs : DEFAULT_FAQS;
+  const faqIntro = localizeModelText(
+    data?.faqIntro ??
+      `Clear answers on rebuild costs, ${shortModel} identification, V8 pricing and European imports.`,
+    modelName
+  );
+  const priceNote = localizeModelText(
+    data?.priceNote ?? DEFAULT_PRICE_NOTE,
+    modelName
+  );
+
+  const bgImg = data?.backgroundSrc ?? backgroundSrc;
+  const chainImg = data?.timingChainImageSrc ?? timingChainImageSrc;
+  const faqImg = data?.faqImageSrc ?? faqImageSrc;
+  const carImg = data?.heroCarSrc ?? heroCarSrc;
+  const shopImg = data?.workshopImageSrc ?? workshopImageSrc;
+
+  const [openFaqId, setOpenFaqId] = useState<string>(faqs[0]?.id ?? "rebuild-cost");
 
   function toggleFaq(id: string) {
-    setOpenFaqId((prev) => (prev === id ? FAQS[0].id : id));
+    setOpenFaqId((prev) => (prev === id ? (faqs[0]?.id ?? id) : id));
   }
 
   return (
     <section
       aria-labelledby="related-repairs-heading"
-      className="relative isolate -mt-5 overflow-x-clip bg-[#F8F4F1] text-[#1B1C1C] sm:-mt-7 lg:-mt-8"
-      style={{
-        WebkitMaskImage:
-          "linear-gradient(to bottom, transparent 0%, #000 56px, #000 100%)",
-        maskImage:
-          "linear-gradient(to bottom, transparent 0%, #000 56px, #000 100%)",
-      }}
+      className="relative isolate -mt-2 overflow-x-clip bg-[#F8F4F1] text-[#1B1C1C] sm:-mt-3 lg:-mt-4"
     >
-      {/* Blended top transition into the previous section */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-0 z-20 h-14 bg-gradient-to-b from-[#F8F4F1] via-[#F8F4F1]/65 to-transparent"
-      />
-
-      {/* Silky sectionone.png background layer */}
-      {backgroundSrc && (
+      {bgImg && (
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-20 overflow-hidden"
         >
           <Image
-            src={backgroundSrc}
+            src={bgImg}
             alt=""
             fill
             sizes="100vw"
@@ -441,11 +491,10 @@ export default function RelatedRepairsAndFaqs({
       )}
 
       {/* ================= BLOCK 1: RELATED REPAIRS & SERVICES ================= */}
-      <div className="relative pb-6 pt-12 sm:pt-14 lg:pb-7 lg:pt-[88px]">
-        {/* Top-to-bottom angled timing chain photo sloping down-right */}
+      <div className="relative pb-4 pt-6 sm:pt-7 lg:pb-5 lg:pt-9">
         <div
           aria-hidden
-          className="pointer-events-none right-0 top-0 -z-10 h-[240px] w-full overflow-hidden sm:h-[280px] lg:absolute lg:h-[325px] lg:w-[68%]"
+          className="pointer-events-none right-0 top-0 -z-10 h-[220px] w-full overflow-hidden sm:h-[260px] lg:absolute lg:h-[300px] lg:w-[68%]"
           style={{
             clipPath: "polygon(34% 0, 100% 0, 100% 100%, 54% 100%)",
             WebkitMaskImage:
@@ -455,7 +504,7 @@ export default function RelatedRepairsAndFaqs({
           }}
         >
           <Image
-            src={timingChainImageSrc}
+            src={chainImg}
             alt=""
             fill
             sizes="(min-width: 1024px) 68vw, 100vw"
@@ -463,41 +512,37 @@ export default function RelatedRepairsAndFaqs({
           />
         </div>
 
-        {/* Hex pair floating near heading & chain edge */}
-        <HexPair className="left-[2%] top-7 z-10 h-[100px] w-[150px] xl:left-[1%]" />
+        <HexPair className="left-[2%] top-5 z-10 h-[100px] w-[150px] xl:left-[1%]" />
 
         <div className={`${WRAP} relative z-10`}>
           <Eyebrow label="Specialist workshop repairs" />
 
           <h2
             id="related-repairs-heading"
-            className="mt-3 max-w-[540px] font-serif text-[32px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] sm:text-[38px] lg:text-[44px]"
+            className="mt-2.5 max-w-[540px] font-serif text-[32px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] sm:text-[38px] lg:text-[44px]"
           >
             Related Repairs
             <span className="block italic text-[#0E3F26]">and Services</span>
           </h2>
 
-          {/* Row 1: 3 cards */}
-          <div className="mt-7 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-            {TOP_REPAIRS.map((item) => (
+          <div className="mt-5 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:mt-6 lg:grid-cols-3 lg:gap-5">
+            {topRepairs.map((item) => (
               <RepairCardItem key={item.title} item={item} />
             ))}
           </div>
 
-          {/* Row 2: 2 cards */}
-          <div className="mt-4 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:mt-6 lg:gap-6">
-            {SECOND_ROW_REPAIRS.map((item) => (
+          <div className="mt-4 grid auto-rows-fr gap-4 sm:grid-cols-2 lg:gap-5">
+            {secondRowRepairs.map((item) => (
               <RepairCardItem key={item.title} item={item} />
             ))}
           </div>
 
-          {/* Quick directory link bar */}
           <nav
             aria-label="Engine and model directory links"
-            className={`mt-5 rounded-[14px] px-3 py-3 sm:px-4 ${GLASS_SOFT}`}
+            className={`mt-4 rounded-[14px] px-3 py-2.5 sm:px-4 ${GLASS_SOFT}`}
           >
             <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-2 font-sans text-[13px] font-medium leading-[1.4] text-[#0E3F26] sm:gap-x-4">
-              {QUICK_LINKS.map((link, idx) => (
+              {quickLinks.map((link, idx) => (
                 <li key={link.href} className="flex items-center gap-3 sm:gap-4">
                   <Link
                     href={link.href}
@@ -505,7 +550,7 @@ export default function RelatedRepairsAndFaqs({
                   >
                     {link.label}
                   </Link>
-                  {idx < QUICK_LINKS.length - 1 && (
+                  {idx < quickLinks.length - 1 && (
                     <span aria-hidden className="text-[#0E3F26]/30">
                       |
                     </span>
@@ -520,7 +565,7 @@ export default function RelatedRepairsAndFaqs({
       {/* Wave separator */}
       <div
         aria-hidden
-        className="relative h-[38px] w-full overflow-hidden sm:h-[52px]"
+        className="relative h-[30px] w-full overflow-hidden sm:h-[38px]"
       >
         <svg
           viewBox="0 0 1440 90"
@@ -546,32 +591,23 @@ export default function RelatedRepairsAndFaqs({
         </svg>
       </div>
 
-      {/* ================= BLOCK 2: LAND ROVER DEFENDER ENGINE FAQS ================= */}
-      <div className="relative pb-8 pt-4 sm:pt-5 lg:pt-6">
+      {/* ================= BLOCK 2: ENGINE FAQS ================= */}
+      <div className="relative pb-5 pt-2 sm:pt-3 lg:pt-4">
         <div className={`${WRAP} relative z-10`}>
-          <div className="grid items-start gap-7 md:grid-cols-[minmax(0,0.86fr)_minmax(0,1.44fr)] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.6fr)] lg:gap-8">
-            {/* Left column: Heading + Rocky bg & Defender cut-out + CTA card */}
+          <div className="grid items-start gap-6 md:grid-cols-[minmax(0,0.86fr)_minmax(0,1.44fr)] lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.6fr)] lg:gap-7">
             <div className="relative min-w-0">
               <Eyebrow label="Frequently asked questions" />
 
-              <h2 className="mt-3 font-serif text-[32px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] sm:text-[38px] lg:text-[44px]">
-                Land Rover
-                <span className="block">Defender</span>
+              <h2 className="mt-2.5 font-serif text-[32px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] sm:text-[38px] lg:text-[44px]">
+                {modelName}
                 <span className="block italic text-[#0E3F26]">Engine FAQs</span>
               </h2>
 
-              <p className="mt-3.5 max-w-[340px] font-sans text-[14px] font-normal leading-[1.6] text-[#202122]/85">
-                Clear answers on rebuild costs, L316 vs. L663 identification, V8
-                pricing and European imports.
+              <p className="mt-3 max-w-[340px] font-sans text-[14px] font-normal leading-[1.6] text-[#202122]/85">
+                {faqIntro}
               </p>
 
-              {/*
-                Rocky scene + Defender cut-out (same idea as the rebuild section's left panel):
-                the scenery bleeds to the left edge of the screen and ends in a slanted right edge
-                with a thin green line, so it never runs under the FAQ glass. --bl is the distance
-                from the screen edge to the column.
-              */}
-              <div className="relative mt-6 h-[320px] w-full [--bl:16px] sm:h-[360px] sm:[--bl:24px] md:h-[400px] lg:h-[440px] lg:[--bl:calc(max(0px,(100vw_-_1440px)/2)_+_40px)] xl:h-[480px] xl:[--bl:calc(max(0px,(100vw_-_1440px)/2)_+_60px)]">
+              <div className="relative mt-4 h-[300px] w-full [--bl:16px] sm:h-[340px] sm:[--bl:24px] md:h-[380px] lg:h-[420px] lg:[--bl:calc(max(0px,(100vw_-_1440px)/2)_+_40px)] xl:h-[450px] xl:[--bl:calc(max(0px,(100vw_-_1440px)/2)_+_60px)]">
                 <div
                   aria-hidden
                   className="pointer-events-none absolute inset-y-0 -left-[var(--bl)] -right-4 overflow-hidden sm:-right-6 md:-right-[46%] md:[clip-path:polygon(0_0,64%_0,100%_100%,0_100%)]"
@@ -582,9 +618,9 @@ export default function RelatedRepairsAndFaqs({
                       "linear-gradient(to bottom, transparent 0, #000 24px, #000 calc(100% - 24px), transparent 100%)",
                   }}
                 >
-                  {faqImageSrc && (
+                  {faqImg && (
                     <Image
-                      src={faqImageSrc}
+                      src={faqImg}
                       alt=""
                       fill
                       sizes="(min-width: 1024px) 48vw, 100vw"
@@ -592,7 +628,6 @@ export default function RelatedRepairsAndFaqs({
                     />
                   )}
 
-                  {/* British Racing Green lines that follow the slanted edge: one bold, one fine */}
                   <svg
                     aria-hidden
                     viewBox="0 0 100 100"
@@ -622,13 +657,12 @@ export default function RelatedRepairsAndFaqs({
                   </svg>
                 </div>
 
-                {/* Defender cut-out sitting on the road, bottom-left */}
-                {heroCarSrc && (
+                {carImg && (
                   <div className="pointer-events-none absolute inset-0 z-10 flex items-end justify-start pb-3 sm:pb-4">
                     <div className="relative h-[80%] w-full max-w-[480px]">
                       <Image
-                        src={heroCarSrc}
-                        alt="Land Rover Defender"
+                        src={carImg}
+                        alt={modelName}
                         fill
                         sizes="(min-width: 1280px) 40vw, (min-width: 768px) 42vw, 100vw"
                         className="object-contain object-left-bottom drop-shadow-[0_14px_20px_rgba(10,56,33,0.28)]"
@@ -638,9 +672,8 @@ export default function RelatedRepairsAndFaqs({
                 )}
               </div>
 
-              {/* Left-aligned glass "Need exact engine confirmation?" CTA card */}
               <div
-                className={`relative z-20 -mt-8 w-full max-w-[330px] rounded-[18px] border-[#0E3F26]/25 p-4 text-center sm:p-5 ${GLASS}`}
+                className={`relative z-20 -mt-7 w-full max-w-[330px] rounded-[18px] border-[#0E3F26]/25 p-4 text-center sm:p-5 ${GLASS}`}
               >
                 <div className="flex items-center justify-center gap-2.5">
                   <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#0E3F26]/25 bg-white/65 text-[#0E3F26]">
@@ -649,7 +682,7 @@ export default function RelatedRepairsAndFaqs({
                       strokeWidth={2.2}
                     />
                   </span>
-                  <p className="font-serif text-[17px] font-medium leading-[1.25] text-[#1B1C1C]">
+                  <p className="font-serif text-[17px] font-semibold leading-[1.25] text-[#1B1C1C]">
                     Need exact engine confirmation?
                   </p>
                 </div>
@@ -668,12 +701,11 @@ export default function RelatedRepairsAndFaqs({
               </div>
             </div>
 
-            {/* Right column: Transparent Accordion FAQ list (always keeps one open) */}
             <div className="relative min-w-0">
               <div
                 className={`divide-y divide-[#0A3821]/12 overflow-hidden rounded-[18px] ${GLASS} !bg-white/65`}
               >
-                {FAQS.map((item) => {
+                {faqs.map((item) => {
                   const isOpen = openFaqId === item.id;
                   const panelId = `faq-panel-${item.id}`;
                   return (
@@ -686,10 +718,10 @@ export default function RelatedRepairsAndFaqs({
                         aria-expanded={isOpen}
                         aria-controls={panelId}
                         onClick={() => toggleFaq(item.id)}
-                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0E3F26] sm:px-6 sm:py-5"
+                        className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-inset focus-visible:outline-[#0E3F26] sm:px-6 sm:py-4.5"
                       >
-                        <span className="font-serif text-[19px] font-medium leading-[1.3] text-[#1B1C1C] sm:text-[21px]">
-                          {item.question}
+                        <span className="font-serif text-[19px] font-semibold leading-[1.3] text-[#1B1C1C] sm:text-[21px]">
+                          {localizeModelText(item.question, modelName)}
                         </span>
 
                         <span
@@ -707,10 +739,10 @@ export default function RelatedRepairsAndFaqs({
                       <div
                         id={panelId}
                         hidden={!isOpen}
-                        className="px-5 pb-5 sm:px-6 sm:pb-6"
+                        className="px-5 pb-4.5 sm:px-6 sm:pb-5"
                       >
                         <p className="font-sans text-[15px] font-normal leading-[1.65] text-[#202122]/85 sm:text-[16px]">
-                          {item.answer}
+                          {localizeModelText(item.answer, modelName)}
                         </p>
                       </div>
                     </div>
@@ -718,16 +750,14 @@ export default function RelatedRepairsAndFaqs({
                 })}
               </div>
 
-              {/* Lower-right decorative hex pair */}
-              <HexPair className="-bottom-12 -right-4 h-[120px] w-[185px]" />
+              <HexPair className="-bottom-10 -right-4 h-[120px] w-[185px]" />
             </div>
           </div>
 
-          {/* Transparent Price note strip */}
           <div
-            className={`relative z-10 mt-7 flex flex-col items-start gap-3 rounded-[16px] px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4 sm:px-5 ${GLASS_SOFT}`}
+            className={`relative z-10 mt-5 flex flex-col items-start gap-3 rounded-[16px] px-4 py-3.5 sm:flex-row sm:items-center sm:gap-4 sm:px-5 ${GLASS_SOFT}`}
           >
-            <span className="shrink-0 rounded-full border border-[#0E3F26]/25 bg-transparent px-3.5 py-1 font-serif text-[15px] italic font-medium leading-[1.25] text-[#0A3821]">
+            <span className="shrink-0 rounded-full border border-[#0E3F26]/25 bg-transparent px-3.5 py-1 font-serif text-[15px] italic font-semibold leading-[1.25] text-[#0A3821]">
               Price note:
             </span>
             <span
@@ -735,43 +765,38 @@ export default function RelatedRepairsAndFaqs({
               className="hidden h-7 w-px bg-[#0A3821]/15 sm:block"
             />
             <p className="font-sans text-[13px] font-normal leading-[1.5] text-[#202122]/85">
-              All advertised starting prices include VAT. The final written
-              quotation confirms the agreed scope, with any additional repairs
-              authorised separately before work begins. Recovery and return
-              transport are quoted separately where required.
+              {priceNote}
             </p>
           </div>
         </div>
       </div>
 
       {/* ================= BLOCK 3: BILLERICAY ENGINE WORKSHOP BANNER ================= */}
-      <div className={`${WRAP} relative z-10 pb-10 pt-3 sm:pb-12 lg:pb-[80px]`}>
+      <div className={`${WRAP} relative z-10 pb-6 pt-2 sm:pb-8 lg:pb-10`}>
         <div
           className={`relative overflow-hidden rounded-[20px] border-r-[3px] border-r-[#0E3F26]/80 ${GLASS}`}
         >
           <div className="grid items-center lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.72fr)_minmax(0,0.82fr)]">
-            {/* Left: Workshop details */}
             <div className="p-5 sm:p-6 lg:p-[24px]">
               <Eyebrow label="Billericay engine workshop" />
 
-              <h3 className="mt-3 font-serif text-[26px] font-medium leading-[1.2] text-[#1B1C1C] sm:text-[30px]">
+              <h3 className="mt-2.5 font-serif text-[26px] font-semibold leading-[1.2] text-[#1B1C1C] sm:text-[30px]">
                 <span className="italic text-[#0E3F26]">Contact our</span>{" "}
                 Billericay engine workshop
               </h3>
 
-              <p className="mt-4 font-sans text-[14px] font-normal leading-[1.6] text-[#202122]/85">
-                JLR Engine Specialists Ltd (Company No. 16500838) · Unit A5,
+              <p className="mt-3 font-sans text-[14px] font-normal leading-[1.6] text-[#202122]/85">
+                JLR Engine Specialists Ltd (Company No. 16500838) &middot; Unit A5,
                 Windsor Road Commercial Estate, Ramsden Heath, Billericay,
                 Essex, CM11 1QE.
               </p>
 
-              <p className="mt-3 font-sans text-[13px] font-normal leading-[1.5] text-[#202122]/65">
+              <p className="mt-2.5 font-sans text-[13px] font-normal leading-[1.5] text-[#202122]/65">
                 We are an independent specialist, not affiliated with Jaguar Land
                 Rover.
               </p>
             </div>
 
-            {/* Middle: Phone pill & green Contact Us button */}
             <div className="flex flex-col items-start justify-center gap-3.5 border-t border-[#0A3821]/12 px-6 py-5 lg:border-l lg:border-t-0 lg:px-6">
               <a
                 href="tel:02034884649"
@@ -794,21 +819,16 @@ export default function RelatedRepairsAndFaqs({
               </Link>
             </div>
 
-            {/* Right: Workshop storefront photo with slanted left edge & green accent */}
             <div
-              className="relative h-full min-h-[210px] w-full overflow-hidden border-r-[4px] border-r-[#0E3F26] sm:min-h-[240px] lg:min-h-[250px]"
+              className="relative h-full min-h-[210px] w-full overflow-hidden border-r-[4px] border-r-[#0E3F26] sm:min-h-[230px] lg:min-h-[240px]"
               style={{ clipPath: "polygon(18% 0,100% 0,100% 100%,0 100%)" }}
             >
               <Image
-                src={workshopImageSrc}
+                src={shopImg}
                 alt="JLR Engine Specialist workshop unit A5 in Billericay"
                 fill
                 sizes="(min-width: 1024px) 32vw, 100vw"
                 className="object-cover object-center"
-              />
-              <span
-                aria-hidden
-                className="pointer-events-none absolute inset-y-0 left-0 hidden w-[4px] bg-[#0E3F26]/75 lg:block"
               />
             </div>
           </div>

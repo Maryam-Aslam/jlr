@@ -24,8 +24,30 @@ const HEX_CLIP =
   "polygon(18% 0%, 82% 0%, 100% 50%, 82% 100%, 18% 100%, 0% 50%)";
 
 /* =========================================================
-   DATA
+   TYPES & DATA
 ========================================================= */
+
+export type PricesSectionRowItem = {
+  app: string;
+  sub?: string | null;
+  years: string;
+  rebuild: string;
+  supply: string;
+};
+
+export type PricesSectionDynamicData = {
+  modelName?: string;
+  rebuildPrice?: string;
+  rebuildWarranty?: string;
+  supplyFitPrice?: string;
+  supplyFitWarranty?: string;
+  engineOnlyNote?: string;
+  rows?: readonly PricesSectionRowItem[];
+  registrationNote?: readonly string[];
+  priceNote?: string;
+  engineImageSrc?: string;
+  engineImageAlt?: string;
+};
 
 const PRICE_NOTE =
   "All starting prices include VAT. Final quotation confirms the agreed scope, with any extra repairs authorised separately.";
@@ -37,18 +59,21 @@ const REGISTRATION_NOTE = [
 
 const SUMMARY = [
   {
+    id: "rebuild" as const,
     title: "Engine Rebuild",
     icon: Settings,
     price: "£4,794 – £9,600",
     note: "12 months, unlimited mileage",
   },
   {
+    id: "supply" as const,
     title: "Supply & Fit",
     icon: Layers,
     price: "£5,340 – £10,500",
     note: "12 months, subject to terms",
   },
   {
+    id: "engine-only" as const,
     title: "Engine Only",
     icon: null,
     price: null,
@@ -56,7 +81,7 @@ const SUMMARY = [
   },
 ] as const;
 
-const ROWS = [
+const ROWS: readonly PricesSectionRowItem[] = [
   {
     app: "Defender L316 2.2 Puma",
     sub: null,
@@ -78,7 +103,7 @@ const ROWS = [
     rebuild: "£8,394",
     supply: "£9,300",
   },
-] as const;
+];
 
 /* =========================================================
    ICONS & SECTION DIVIDERS
@@ -243,7 +268,15 @@ function BottomSilkDivider() {
    HEXAGON ENGINE IMAGE
 ========================================================= */
 
-function EngineHexagon({ mobile = false }: { mobile?: boolean }) {
+function EngineHexagon({
+  mobile = false,
+  src = ENGINE_IMAGE,
+  alt = "Land Rover Defender engine",
+}: {
+  mobile?: boolean;
+  src?: string;
+  alt?: string;
+}) {
   return (
     <div
       className={
@@ -274,8 +307,9 @@ function EngineHexagon({ mobile = false }: { mobile?: boolean }) {
             style={{ clipPath: HEX_CLIP }}
           >
             <Image
-              src={ENGINE_IMAGE}
-              alt="Land Rover Defender engine"
+              key={src}
+              src={src}
+              alt={alt}
               fill
               priority
               sizes={
@@ -312,6 +346,7 @@ const PRICE_CELL =
 ========================================================= */
 
 type PricesSectionProps = {
+  data?: PricesSectionDynamicData;
   backgroundSrc?: string;
 };
 
@@ -320,8 +355,39 @@ type PricesSectionProps = {
 ========================================================= */
 
 export default function PricesSection({
+  data,
   backgroundSrc = BACKGROUND,
 }: PricesSectionProps) {
+  const modelName = data?.modelName ?? "Land Rover Defender";
+  const activeRows = data?.rows?.length ? data.rows : ROWS;
+  const activeRegNote = data?.registrationNote?.length
+    ? data.registrationNote
+    : REGISTRATION_NOTE;
+  const activePriceNote = data?.priceNote ?? PRICE_NOTE;
+  const engineSrc = data?.engineImageSrc ?? ENGINE_IMAGE;
+  const engineAlt = data?.engineImageAlt ?? `${modelName} engine`;
+
+  const summaryItems = SUMMARY.map((item) => {
+    if (item.id === "rebuild") {
+      return {
+        ...item,
+        price: data?.rebuildPrice ?? item.price,
+        note: data?.rebuildWarranty ?? item.note,
+      };
+    }
+    if (item.id === "supply") {
+      return {
+        ...item,
+        price: data?.supplyFitPrice ?? item.price,
+        note: data?.supplyFitWarranty ?? item.note,
+      };
+    }
+    return {
+      ...item,
+      note: data?.engineOnlyNote ?? item.note,
+    };
+  });
+
   return (
     <section
       id="prices"
@@ -363,12 +429,12 @@ export default function PricesSection({
         ================================================ */}
         <div className="relative grid min-w-0 gap-5 lg:block lg:min-h-[385px] xl:min-h-[405px]">
           {/* HEXAGON ENGINE — DESKTOP */}
-          <EngineHexagon />
+          <EngineHexagon src={engineSrc} alt={engineAlt} />
 
           {/* LEFT CONTENT */}
           <div className="relative z-[2] min-w-0 lg:w-[76%] xl:w-[79%]">
             <h2 className="max-w-[950px] font-serif text-[32px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
-              Land Rover Defender Engine
+              {modelName} Engine
               <span className="mt-1 block font-serif text-[32px] font-medium italic leading-[1.12] tracking-[-0.02em] text-[#0A3821] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
                 Rebuild and Supply &amp; Fit Prices
               </span>
@@ -378,7 +444,7 @@ export default function PricesSection({
                 SERVICE SUMMARY CARDS
             ========================================== */}
             <ul className="mt-6 grid min-w-0 grid-cols-1 divide-y divide-[#E5E5E0] overflow-hidden rounded-[22px] border border-white/90 bg-white/80 shadow-[0_14px_38px_rgba(10,56,33,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl md:grid-cols-3 md:divide-x md:divide-y-0 lg:mt-7">
-              {SUMMARY.map((s) => (
+              {summaryItems.map((s) => (
                 <li
                   key={s.title}
                   className="flex min-w-0 flex-col items-center justify-center px-4 py-4 text-center md:px-2.5 md:py-5 lg:px-3 lg:py-5 xl:px-4"
@@ -422,7 +488,7 @@ export default function PricesSection({
           </div>
 
           {/* HEXAGON ENGINE — MOBILE / TABLET */}
-          <EngineHexagon mobile />
+          <EngineHexagon mobile src={engineSrc} alt={engineAlt} />
         </div>
 
         {/* ================================================
@@ -431,8 +497,8 @@ export default function PricesSection({
         <div className="relative z-10 mt-3 min-w-0 overflow-hidden rounded-[22px] border border-white/90 bg-white/90 shadow-[0_14px_38px_rgba(10,56,33,0.11)] backdrop-blur-xl sm:mt-4 lg:-mt-2">
           <table className="w-full border-collapse text-left max-md:block">
             <caption className="sr-only">
-              Land Rover Defender engine rebuild and supply and fit starting
-              prices by application
+              {modelName} engine rebuild and supply and fit starting prices by
+              application
             </caption>
 
             <thead className="max-md:sr-only">
@@ -500,9 +566,9 @@ export default function PricesSection({
             </thead>
 
             <tbody className="max-md:block">
-              {ROWS.map((r) => (
+              {activeRows.map((r, idx) => (
                 <tr
-                  key={r.app}
+                  key={`${r.app}-${r.years}-${idx}`}
                   className="border-t border-[#E5E5E0] first:border-t-0 max-md:grid max-md:min-w-0 max-md:grid-cols-2 max-md:gap-x-3 max-md:gap-y-2.5 max-md:p-4 max-md:[&:not(:first-child)]:border-t lg:h-[68px]"
                 >
                   <th
@@ -563,8 +629,8 @@ export default function PricesSection({
             </span>
 
             <p className="min-w-0 border-l border-[#0A3821]/25 pl-3 sm:pl-4">
-              {REGISTRATION_NOTE.map((line) => (
-                <span key={line} className="block">
+              {activeRegNote.map((line, idx) => (
+                <span key={`${line}-${idx}`} className="block">
                   {line}
                 </span>
               ))}
@@ -577,7 +643,7 @@ export default function PricesSection({
                 Price note:
               </span>
 
-              <p>{PRICE_NOTE}</p>
+              <p>{activePriceNote}</p>
             </div>
           </div>
         </div>

@@ -18,8 +18,14 @@ const DEFAULT_OVERLAY =
 const DIRECTORY_OVERLAY =
   "bg-[linear-gradient(180deg,rgba(248,244,241,0.34)_0%,rgba(248,244,241,0.12)_50%,rgba(248,244,241,0.24)_100%)]";
 
-const PRICE_NOTE =
+const DEFAULT_PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
+
+const DEFAULT_OVERVIEW_TEXT =
+  "The Defender name covers two mechanically unrelated vehicles: the earlier L316 and the modern L663. Body length alone can\u2019t identify a replacement engine, so we match yours by build year, badge and engine number.";
+
+const DEFAULT_DIRECTORY_INTRO =
+  "Find your generation, year and engine code. The price column shows rebuild / supply & fit starting prices.";
 
 /** Slanted shape used for the green portion of the border divider. */
 const SLANT_MARK = "polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)";
@@ -30,6 +36,24 @@ const GLASS_SURFACE =
 
 const GLASS_NOTE =
   "rounded-[20px] border border-white/70 bg-gradient-to-br from-white/60 via-white/45 to-white/35 shadow-[0_8px_22px_rgba(10,56,33,0.09),inset_0_1px_0_rgba(255,255,255,0.9)] ring-1 ring-white/40 backdrop-blur-xl backdrop-saturate-150";
+
+export type EnginesGlanceInfoIcon = "engine" | "body" | "pin";
+
+export type GlanceInfoCard = {
+  icon?: EnginesGlanceInfoIcon;
+  title: string;
+  text: string;
+};
+
+export type EnginesGlanceDynamicData = {
+  modelName?: string;
+  overviewSummary?: string;
+  stageImageSrc?: string;
+  stageImageAlt?: string;
+  infoCards?: readonly GlanceInfoCard[];
+  engines?: readonly EngineEntry[];
+  fitmentNote?: string;
+};
 
 /** Outline engine icon matching the first two cards. */
 function EngineIcon({ className = "" }: { className?: string }) {
@@ -51,7 +75,7 @@ function EngineIcon({ className = "" }: { className?: string }) {
   );
 }
 
-/** Crisp outline Defender silhouette matching the engine icon weight. */
+/** Crisp outline vehicle silhouette matching the engine icon weight. */
 function DefenderBodyIcon({ className = "" }: { className?: string }) {
   return (
     <svg
@@ -91,34 +115,36 @@ function EuropePinIcon({ className = "" }: { className?: string }) {
   );
 }
 
-const INFO = [
+function InfoGlyph({ kind }: { kind?: EnginesGlanceInfoIcon }) {
+  const cls = "h-10 w-10 shrink-0 text-racing sm:h-11 sm:w-11";
+  if (kind === "body") return <DefenderBodyIcon className={cls} />;
+  if (kind === "pin") return <EuropePinIcon className={cls} />;
+  return <EngineIcon className={cls} />;
+}
+
+const DEFAULT_INFO: readonly GlanceInfoCard[] = [
   {
-    icon: EngineIcon,
+    icon: "engine",
     title: "Defender L316 (2012–2016)",
     text: "One engine, the 2.2 Puma diesel, across 90, 110 and 130.",
   },
   {
-    icon: EngineIcon,
+    icon: "engine",
     title: "Defender L663 (2020 onward)",
     text: "2.0 four-cylinder and 3.0 six-cylinder Ingenium engines in petrol, diesel and plug-in hybrid, plus V8s.",
   },
   {
-    icon: DefenderBodyIcon,
+    icon: "body",
     title: "90, 110 or 130",
     text: "Doesn't decide the engine. Build year and badge do.",
   },
   {
-    icon: EuropePinIcon,
+    icon: "pin",
     title: "Vehicles from Europe",
     text: "We regularly work on vehicles brought over or recovered from Europe. Recovery is quoted individually.",
   },
-] as const;
+];
 
-/**
-- Border divider between the overview and the engine directory: a fine hairline that fades out
-- at both ends, with a short slanted British Racing Green portion in the middle. A straight
-- rule (no curves), so it reads differently from the hero's layered silk divider.
- */
 function BorderDivider({ className = "" }: { className?: string }) {
   return (
     <div aria-hidden className={`flex items-center gap-4 sm:gap-5 ${className}`}>
@@ -143,7 +169,7 @@ function BorderDivider({ className = "" }: { className?: string }) {
 }
 
 /** Vehicle showcase: just the car on the section background with a soft floor shadow. */
-function Stage() {
+function Stage({ src, alt }: { src: string; alt: string }) {
   return (
     <div className="relative mx-auto w-full max-w-[560px] min-w-0 sm:max-w-[640px] lg:ml-auto lg:mr-0 lg:max-w-[700px] xl:max-w-[760px]">
       <div className="relative aspect-[16/10] w-full sm:aspect-[16/9.5] lg:aspect-[16/9]">
@@ -154,8 +180,9 @@ function Stage() {
 
         <div className="absolute inset-0 z-10 flex items-end justify-center px-1 pb-[2%] pt-0 sm:px-2">
           <Image
-            src="/images/Land-Rover-Defender-PNG-HD.png"
-            alt="Land Rover Defender showcase view"
+            key={src}
+            src={src}
+            alt={alt}
             width={900}
             height={600}
             priority
@@ -263,6 +290,7 @@ function EngineCard({ e }: { e: EngineEntry }) {
 }
 
 type Props = {
+  data?: EnginesGlanceDynamicData;
   fitmentNote?: string;
   backgroundSrc?: string;
   overlayClassName?: string;
@@ -271,6 +299,7 @@ type Props = {
 };
 
 export default function EnginesGlance({
+  data,
   fitmentNote,
   backgroundSrc = "/images/sectionbg.png",
   overlayClassName = DEFAULT_OVERLAY,
@@ -279,6 +308,17 @@ export default function EnginesGlance({
 }: Props) {
   const root = useRef<HTMLElement>(null);
   useScrollReveal(root);
+
+  const modelName = data?.modelName ?? "Land Rover Defender";
+  const overviewText = data?.overviewSummary ?? DEFAULT_OVERVIEW_TEXT;
+  const stageSrc = data?.stageImageSrc ?? "/images/Land-Rover-Defender-PNG-HD.png";
+  const stageAlt = data?.stageImageAlt ?? `${modelName} showcase view`;
+  const cards = data?.infoCards ?? DEFAULT_INFO;
+  const engineList = data?.engines ?? ENGINES;
+  const resolvedFitmentNote = data?.fitmentNote ?? fitmentNote;
+  const headingAccent = "at a Glance";
+  const directoryIntro = DEFAULT_DIRECTORY_INTRO;
+  const priceNote = DEFAULT_PRICE_NOTE;
 
   return (
     <section
@@ -307,10 +347,12 @@ export default function EnginesGlance({
           <div className="flex min-w-0 flex-col gap-4 pt-4 sm:gap-5 sm:pt-6 lg:pt-8 xl:pt-10">
             <div>
               <h2 className="break-words font-serif text-[30px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian min-[375px]:text-[36px] sm:text-[42px] lg:text-[46px] xl:text-[52px] xl:leading-[1.1]">
-                Land Rover Defender Engines
-                <span className="mt-1 block font-medium italic text-racing">
-                  at a Glance
-                </span>
+                {`${modelName} Engines`}
+                {headingAccent && (
+                  <span className="mt-1 block font-medium italic text-racing">
+                    {headingAccent}
+                  </span>
+                )}
               </h2>
               <span
                 aria-hidden
@@ -319,28 +361,22 @@ export default function EnginesGlance({
             </div>
 
             <p className="max-w-[540px] break-words font-sans text-[14.5px] font-normal leading-[1.6] text-graphite sm:text-[16px] xl:text-[16.5px]">
-              The Defender name covers two mechanically unrelated vehicles: the
-              earlier L316 and the modern L663. Body length alone
-              can&rsquo;t identify a replacement engine, so we match yours by
-              build year, badge and engine number.
+              {overviewText}
             </p>
           </div>
 
-          <Stage />
+          <Stage src={stageSrc} alt={stageAlt} />
         </div>
 
         {/* FOUR COMPACT INFORMATION CARDS */}
         <ul className="mt-5 grid min-w-0 grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:-mt-3 lg:gap-5 xl:grid-cols-4">
-          {INFO.map((c) => (
+          {cards.map((c: GlanceInfoCard, idx: number) => (
             <li
-              key={c.title}
+              key={`${c.title}-${idx}`}
               className={`${GLASS_SURFACE} flex min-w-0 items-center gap-3 px-4 py-3.5 sm:gap-3.5 sm:px-5 sm:py-4`}
             >
               <span className="grid h-11 w-11 shrink-0 place-items-center text-racing sm:h-12 sm:w-12">
-                <c.icon
-                  className="h-10 w-10 shrink-0 text-racing sm:h-11 sm:w-11"
-                  aria-hidden
-                />
+                <InfoGlyph kind={c.icon} />
               </span>
 
               <span
@@ -386,7 +422,7 @@ export default function EnginesGlance({
 
           <div id="engine-directory" className="scroll-mt-20 sm:scroll-mt-24">
             <h2 className="break-words font-serif text-[30px] font-medium leading-[1.08] tracking-[-0.015em] text-obsidian min-[375px]:text-[36px] sm:text-[42px] lg:text-[46px] xl:text-[52px] xl:leading-[1.1]">
-              Land Rover Defender Engines by Year, Generation and{" "}
+              {`${modelName} Engines by Year, Generation and`}{" "}
               <em className="font-medium italic text-racing">Engine Code</em>
             </h2>
             <span
@@ -394,26 +430,25 @@ export default function EnginesGlance({
               className="mt-3 block h-[2px] w-12 bg-racing sm:mt-4 sm:w-16"
             />
             <p className="mt-3 break-words font-sans text-[14px] font-normal leading-[1.6] text-graphite sm:mt-4 sm:text-[16px]">
-              Find your generation, year and engine code. The price column
-              shows rebuild / supply &amp; fit starting prices.
+              {directoryIntro}
             </p>
           </div>
 
           <ul className="mt-5 grid min-w-0 grid-cols-1 gap-3.5 sm:mt-7 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-4 xl:gap-6">
-            {ENGINES.map((e) => (
+            {engineList.map((e) => (
               <EngineCard key={e.slug} e={e} />
             ))}
           </ul>
 
           <div className="mt-5 space-y-2.5 sm:mt-6">
-            {fitmentNote && (
+            {resolvedFitmentNote && (
               <p className={`${GLASS_NOTE} break-words px-3.5 py-3.5 font-sans text-[13px] font-normal leading-[1.55] text-graphite sm:px-6 sm:py-5`}>
-                {fitmentNote}
+                {resolvedFitmentNote}
               </p>
             )}
             <p className={`${GLASS_NOTE} break-words border-l-4 border-l-racing px-3.5 py-3.5 font-sans text-[13px] font-normal leading-[1.55] text-graphite sm:px-6 sm:py-5`}>
               <strong className="font-medium text-racing">Price note:</strong>{" "}
-              {PRICE_NOTE}
+              {priceNote}
             </p>
           </div>
         </div>

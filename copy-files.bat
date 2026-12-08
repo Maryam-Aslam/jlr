@@ -1,0 +1,10 @@
+@echo off
+set "SRC=C:\source\folder"
+copy /Y "%%SRC%%\components\Hero.tsx" "components\Hero.tsx"
+copy /Y "%%SRC%%\components\EnginesGlance.tsx" "components\EnginesGlance.tsx"
+copy /Y "%%SRC%%\components\templates\ModelTemplate.tsx" "components\templates\ModelTemplate.tsx"
+copy /Y "%%SRC%%\lib\modelTemplate.ts" "lib\modelTemplate.ts"
+copy /Y "%%SRC%%\lib\heroContent.ts" "lib\heroContent.ts"
+copy /Y "%%SRC%%\lib\enginesGlanceContent.ts" "lib\enginesGlanceContent.ts"
+copy /Y "%%SRC%%\lib\siteContent.ts" "lib\siteContent.ts"
+copy /Y "%%SRC%%\app\models\[slug]\page.tsx" "app\models\[slug]\page.tsx"

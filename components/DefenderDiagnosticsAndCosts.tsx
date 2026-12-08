@@ -27,18 +27,42 @@ const GLASS =
 const GLASS_SUBTLE =
   "border border-[#0A3821]/18 bg-[linear-gradient(135deg,rgba(244,246,245,0.42)_0%,rgba(244,246,245,0.2)_100%)] shadow-[0_8px_22px_rgba(10,56,33,0.06),inset_0_1px_0_rgba(248,250,249,0.68)] backdrop-blur-lg backdrop-saturate-150";
 
-interface DiagnosticRow {
-  engine: string;
-  symptoms: string;
-  checks: {
-    prefix?: string;
-    linkedTerm?: string;
-    linkedHref?: string;
-    suffix: string;
-  }[];
+export interface DiagnosticCheckSegment {
+  prefix?: string;
+  linkedTerm?: string;
+  linkedHref?: string;
+  suffix: string;
 }
 
-const DIAGNOSTIC_ROWS: DiagnosticRow[] = [
+export interface DiagnosticRow {
+  engine: string;
+  symptoms: string;
+  checks: DiagnosticCheckSegment[];
+}
+
+export type CostDriverKind = "engine-type" | "condition" | "replacement-route";
+
+export interface CostDriverCard {
+  id: CostDriverKind;
+  title: string;
+  text: string;
+}
+
+export interface PricingRow {
+  item: string;
+  howPriced: string;
+  isEngineOnlyLink?: boolean;
+}
+
+export interface DefenderDiagnosticsAndCostsDynamicData {
+  modelName?: string;
+  diagnosticRows?: readonly DiagnosticRow[];
+  reassuranceText?: string;
+  costDriverCards?: readonly CostDriverCard[];
+  pricingLedgerRows?: readonly PricingRow[];
+}
+
+const DEFAULT_DIAGNOSTIC_ROWS: DiagnosticRow[] = [
   {
     engine: "2.2 Puma (L316)",
     symptoms:
@@ -123,14 +147,10 @@ const DIAGNOSTIC_ROWS: DiagnosticRow[] = [
   },
 ];
 
-const REASSURANCE_TEXT =
+const DEFAULT_REASSURANCE_TEXT =
   "We agree the work and cost with you before we start. This is a guide to common faults, not a list of what every rebuild includes.";
 
-const COST_DRIVER_CARDS: {
-  id: "engine-type" | "condition" | "replacement-route";
-  title: string;
-  text: string;
-}[] = [
+const DEFAULT_COST_DRIVER_CARDS: CostDriverCard[] = [
   {
     id: "engine-type",
     title: "Engine type",
@@ -148,13 +168,7 @@ const COST_DRIVER_CARDS: {
   },
 ];
 
-interface PricingRow {
-  item: string;
-  howPriced: string;
-  isEngineOnlyLink?: boolean;
-}
-
-const PRICING_LEDGER_ROWS: PricingRow[] = [
+const DEFAULT_PRICING_LEDGER_ROWS: PricingRow[] = [
   {
     item: "Engine rebuild",
     howPriced: "Starting price by engine, shown above",
@@ -367,11 +381,7 @@ function EngineGlyph({ className = "" }: { className?: string }) {
   );
 }
 
-function CostDriverIcon({
-  kind,
-}: {
-  kind: "engine-type" | "condition" | "replacement-route";
-}) {
+function CostDriverIcon({ kind }: { kind: CostDriverKind }) {
   return (
     <span
       aria-hidden
@@ -406,8 +416,36 @@ function CheckText({ segments }: { segments: DiagnosticRow["checks"] }) {
   );
 }
 
-export default function DefenderDiagnosticsAndCosts() {
+function localizeModelText(text: string, modelName: string): string {
+  if (modelName === "Land Rover Defender") return text;
+  return text
+    .replaceAll("Land Rover Defender", modelName)
+    .replaceAll("Defender", modelName);
+}
+
+type DefenderDiagnosticsAndCostsProps = {
+  data?: DefenderDiagnosticsAndCostsDynamicData;
+};
+
+export default function DefenderDiagnosticsAndCosts({
+  data,
+}: DefenderDiagnosticsAndCostsProps) {
   const rootRef = useRef<HTMLElement>(null);
+
+  const modelName = data?.modelName ?? "Land Rover Defender";
+  const shortModel = modelName.replace(/^Land Rover\s+/i, "");
+
+  const diagnosticRows = data?.diagnosticRows?.length
+    ? data.diagnosticRows
+    : DEFAULT_DIAGNOSTIC_ROWS;
+  const reassuranceText =
+    data?.reassuranceText ?? DEFAULT_REASSURANCE_TEXT;
+  const costDriverCards = data?.costDriverCards?.length
+    ? data.costDriverCards
+    : DEFAULT_COST_DRIVER_CARDS;
+  const pricingLedgerRows = data?.pricingLedgerRows?.length
+    ? data.pricingLedgerRows
+    : DEFAULT_PRICING_LEDGER_ROWS;
 
   useEffect(() => {
     const el = rootRef.current;
@@ -474,7 +512,7 @@ export default function DefenderDiagnosticsAndCosts() {
           <SectionEyebrow label="Diagnostic & Inspection Guide" />
 
           <h2 className="mt-1.5 font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
-            Common Defender Engine Problems
+            Common {shortModel} Engine Problems
             <span className="mt-1 block font-serif font-medium italic text-[#0A3821]">
               and What We Check
             </span>
@@ -488,7 +526,7 @@ export default function DefenderDiagnosticsAndCosts() {
 
         {/* Phones / small tablets: stacked diagnostic cards */}
         <ul className="mt-5 grid gap-4 md:hidden">
-          {DIAGNOSTIC_ROWS.map((row) => (
+          {diagnosticRows.map((row) => (
             <li
               key={row.engine}
               data-diag-fade
@@ -524,7 +562,7 @@ export default function DefenderDiagnosticsAndCosts() {
         >
           <table className="w-full table-fixed border-collapse text-left">
             <caption className="sr-only">
-              Common Land Rover Defender engine problems and what we check
+              Common {modelName} engine problems and what we check
             </caption>
             <thead>
               <tr className="border-b border-[#0A3821]/18 bg-[#0A3821]/[0.05]">
@@ -549,7 +587,7 @@ export default function DefenderDiagnosticsAndCosts() {
               </tr>
             </thead>
             <tbody className="divide-y divide-[#0A3821]/12">
-              {DIAGNOSTIC_ROWS.map((row) => (
+              {diagnosticRows.map((row) => (
                 <tr
                   key={row.engine}
                   className="transition-colors hover:bg-[#F4F6F5]/25"
@@ -581,7 +619,7 @@ export default function DefenderDiagnosticsAndCosts() {
             <Check size={18} strokeWidth={2.4} />
           </span>
           <p className="font-sans text-[14px] font-normal leading-[1.6] text-[#202122]">
-            {REASSURANCE_TEXT}
+            {reassuranceText}
           </p>
         </div>
 
@@ -597,7 +635,7 @@ export default function DefenderDiagnosticsAndCosts() {
           <SectionEyebrow label="Transparent Cost Factors" />
 
           <h2 className="mt-3 font-serif text-[30px] font-medium leading-[1.12] tracking-[-0.02em] text-[#1B1C1C] min-[375px]:text-[36px] sm:text-[45px] min-[1440px]:text-[52px]">
-            Land Rover Defender Engine Cost Breakdown:
+            {modelName} Engine Cost Breakdown:
             <span className="mt-1 block font-serif font-medium italic text-[#0A3821]">
               What Changes the Price
             </span>
@@ -615,7 +653,7 @@ export default function DefenderDiagnosticsAndCosts() {
         >
           {/* Left: three cost-driver cards */}
           <div className="flex flex-col gap-3">
-            {COST_DRIVER_CARDS.map((card) => (
+            {costDriverCards.map((card) => (
               <div
                 key={card.id}
                 className={`relative flex items-center gap-4 overflow-hidden rounded-[16px] p-5 pl-7 transition-all hover:border-[#0A3821]/35 lg:flex-1 ${GLASS}`}
@@ -627,10 +665,10 @@ export default function DefenderDiagnosticsAndCosts() {
                 <CostDriverIcon kind={card.id} />
                 <div className="min-w-0 flex-1">
                   <h3 className="font-serif text-[21px] font-semibold leading-[1.25] text-[#1B1C1C] min-[1440px]:text-[23px]">
-                    {card.title}
+                    {localizeModelText(card.title, modelName)}
                   </h3>
                   <p className="mt-1 font-sans text-[14px] font-normal leading-[1.6] text-[#202122]">
-                    {card.text}
+                    {localizeModelText(card.text, modelName)}
                   </p>
                 </div>
               </div>
@@ -641,7 +679,7 @@ export default function DefenderDiagnosticsAndCosts() {
           <div className={`overflow-hidden rounded-[18px] ${GLASS}`}>
             <table className="w-full border-collapse text-left max-sm:block">
               <caption className="sr-only">
-                How each Land Rover Defender engine item is priced
+                How each {modelName} engine item is priced
               </caption>
               <thead className="max-sm:sr-only">
                 <tr className="border-b border-[#0A3821]/18 bg-[#0A3821]/[0.05]">
@@ -660,13 +698,13 @@ export default function DefenderDiagnosticsAndCosts() {
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#0A3821]/12 max-sm:block">
-                {PRICING_LEDGER_ROWS.map((row) => (
+                {pricingLedgerRows.map((row) => (
                   <tr
                     key={row.item}
                     className="transition-colors hover:bg-[#F4F6F5]/25 max-sm:flex max-sm:flex-col max-sm:gap-1 max-sm:px-5 max-sm:py-4"
                   >
                     <td className="px-5 py-3 font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] max-sm:p-0 max-sm:font-medium lg:px-6">
-                      {row.item}
+                      {localizeModelText(row.item, modelName)}
                     </td>
                     <td className="border-l border-[#0A3821]/12 px-5 py-3 font-sans text-[14px] font-normal leading-[1.6] text-[#202122] max-sm:border-l-0 max-sm:p-0 lg:px-6">
                       {row.isEngineOnlyLink ? (

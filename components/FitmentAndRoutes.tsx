@@ -30,44 +30,62 @@ const DEFAULT_OVERLAY =
 const PRICE_NOTE =
   "All advertised starting prices include VAT. The final written quotation confirms the agreed scope, with any additional repairs authorised separately before work begins. Recovery and return transport are quoted separately where required.";
 
-const STEPS: { icon: LucideIcon; title: string; text: string }[] = [
+export type FitmentStepItem = {
+  icon?: "car" | "file" | "globe" | "shield";
+  title: string;
+  text: string;
+};
+
+export type FeatureKey = "get" | "best" | "price" | "warranty";
+
+export type ServiceRouteItem = {
+  id: string;
+  name: string;
+  recommended?: boolean;
+  values: Record<FeatureKey, string | null>;
+};
+
+export type FitmentAndRoutesDynamicData = {
+  modelName?: string;
+  steps?: readonly FitmentStepItem[];
+  routes?: readonly ServiceRouteItem[];
+  rebuildReasons?: readonly string[];
+  rebuildCaveat?: string;
+  priceNote?: string;
+};
+
+const DEFAULT_STEPS: readonly FitmentStepItem[] = [
   {
-    icon: Car,
+    icon: "car",
     title: "Enter your registration",
     text: "We match the generation, year and badge.",
   },
   {
-    icon: FileText,
+    icon: "file",
     title: "Send what you have",
     text: "VIN, engine number, output, fuel type and a photo of the engine plate if you are unsure.",
   },
   {
-    icon: Globe,
+    icon: "globe",
     title: "Imported or European-market vehicle?",
     text: "These can carry engine specifications not sold in the UK. The VIN and engine number settle it.",
   },
   {
-    icon: ShieldCheck,
+    icon: "shield",
     title: "We confirm the code before we quote",
     text: "Matching covers the block, heads, sump, mountings, turbo hardware, injectors, emissions equipment and electronics, not just the badge.",
   },
 ];
 
-type FeatureKey = "get" | "best" | "price" | "warranty";
+const FEATURES: readonly { key: FeatureKey; label: string; icon: LucideIcon }[] =
+  [
+    { key: "get", label: "What you get", icon: Settings },
+    { key: "best", label: "Best when", icon: Crosshair },
+    { key: "price", label: "Price", icon: Coins },
+    { key: "warranty", label: "Warranty", icon: ShieldCheck },
+  ];
 
-const FEATURES: { key: FeatureKey; label: string; icon: LucideIcon }[] = [
-  { key: "get", label: "What you get", icon: Settings },
-  { key: "best", label: "Best when", icon: Crosshair },
-  { key: "price", label: "Price", icon: Coins },
-  { key: "warranty", label: "Warranty", icon: ShieldCheck },
-];
-
-const ROUTES: {
-  id: string;
-  name: string;
-  recommended?: boolean;
-  values: Record<FeatureKey, string | null>;
-}[] = [
+const DEFAULT_ROUTES: readonly ServiceRouteItem[] = [
   {
     id: "rebuild",
     name: "Rebuild your engine",
@@ -84,9 +102,10 @@ const ROUTES: {
     name: "Supply & fit",
     values: {
       get: "A replacement engine, supplied and fitted",
-      best: "The original can’t be recovered, or you prefer a swap",
+      best: "The original can\u2019t be recovered, or you prefer a swap",
       price: "From £5,340",
-      warranty: "12 months unlimited mileage, subject to supply-and-fit terms",
+      warranty:
+        "12 months unlimited mileage, subject to supply-and-fit terms",
     },
   },
   {
@@ -104,17 +123,23 @@ const ROUTES: {
 /** Column widths of the desktop table (first column + three equal route columns). */
 const FIRST_COL = 22;
 const ROUTE_COL = (100 - FIRST_COL) / 3;
-const RECOMMENDED_INDEX = ROUTES.findIndex((r) => r.recommended);
 
-const REBUILD_REASONS = [
+const DEFAULT_REBUILD_REASONS: readonly string[] = [
   "You keep your original engine and its engine number.",
   "There is no unknown donor history: mileage, repairs and how it was treated.",
   "Compatibility is built in. Outputs, turbos and electronics vary even on the same code.",
   "You know what was replaced.",
 ];
 
-const REBUILD_CAVEAT =
-  "We can’t promise a rebuild is possible until we inspect the engine, and a replacement is the right answer when the original can’t be recovered or you prefer a swap.";
+const DEFAULT_REBUILD_CAVEAT =
+  "We can\u2019t promise a rebuild is possible until we inspect the engine, and a replacement is the right answer when the original can\u2019t be recovered or you prefer a swap.";
+
+function stepIcon(kind?: FitmentStepItem["icon"]): LucideIcon {
+  if (kind === "file") return FileText;
+  if (kind === "globe") return Globe;
+  if (kind === "shield") return ShieldCheck;
+  return Car;
+}
 
 /**
  * Full-bleed layered British Racing Green & sage top border wave.
@@ -333,9 +358,11 @@ function RecommendedBadge({ className = "" }: { className?: string }) {
 function RouteValue({
   route,
   feature,
+  modelName,
 }: {
-  route: (typeof ROUTES)[number];
+  route: ServiceRouteItem;
   feature: FeatureKey;
+  modelName: string;
 }) {
   const value = route.values[feature];
 
@@ -354,30 +381,49 @@ function RouteValue({
     );
   }
 
+  const display =
+    typeof value === "string"
+      ? value
+          .replaceAll("Land Rover Defender", modelName)
+          .replaceAll("Defender", modelName)
+      : value;
+
   return (
     <span className="font-sans text-[13.5px] font-normal leading-[1.6] text-[#1B1C1C] sm:text-[14px] lg:text-[15px]">
-      {value}
+      {display}
     </span>
   );
 }
 
 type Props = {
+  data?: FitmentAndRoutesDynamicData;
   backgroundSrc?: string;
   overlayClassName?: string;
 };
 
-/** H2: original size and medium weight */
+/** Main H2: kept medium weight */
 const H2 =
-  "mt-3.5 max-w-[900px] font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] min-[380px]:text-[32px] sm:mt-4 sm:text-[42px] lg:text-[48px]";
+  "mt-3 max-w-[900px] font-serif text-[28px] font-medium leading-[1.15] tracking-[-0.015em] text-[#1B1C1C] min-[380px]:text-[32px] sm:mt-3.5 sm:text-[42px] lg:text-[48px]";
 
-/** Serif table heading: original size and medium weight */
+/** Secondary/table headings: bold */
 const TH_SERIF =
-  "font-serif text-[21px] font-medium leading-[1.25] text-[#1B1C1C] lg:text-[24px]";
+  "font-serif text-[21px] font-semibold leading-[1.25] text-[#1B1C1C] lg:text-[24px]";
 
 export default function FitmentAndRoutes({
+  data,
   backgroundSrc = "/images/sectionone.png",
   overlayClassName = DEFAULT_OVERLAY,
 }: Props) {
+  const modelName = data?.modelName ?? "Land Rover Defender";
+  const steps = data?.steps?.length ? data.steps : DEFAULT_STEPS;
+  const routes = data?.routes?.length ? data.routes : DEFAULT_ROUTES;
+  const rebuildReasons = data?.rebuildReasons?.length
+    ? data.rebuildReasons
+    : DEFAULT_REBUILD_REASONS;
+  const rebuildCaveat = data?.rebuildCaveat ?? DEFAULT_REBUILD_CAVEAT;
+  const priceNote = data?.priceNote ?? PRICE_NOTE;
+  const recommendedIndex = routes.findIndex((r) => r.recommended);
+
   return (
     <section
       id="fitment-routes"
@@ -400,7 +446,7 @@ export default function FitmentAndRoutes({
         </div>
       )}
 
-      <div className={`${WRAP} relative z-10 pb-6 pt-5 sm:pb-8 sm:pt-7 lg:pb-10 lg:pt-8`}>
+      <div className={`${WRAP} relative z-10 pb-2 pt-3 sm:pb-3 sm:pt-4 lg:pb-4 lg:pt-5`}>
         {/* PART 1: EXACT FITMENT VERIFICATION */}
         <div className="relative">
           <HexDecor
@@ -412,25 +458,23 @@ export default function FitmentAndRoutes({
           <h2 className={H2}>
             How to Identify the Right
             <span className="mt-1 block font-serif font-medium italic text-[#0A3821]">
-              Land Rover Defender Engine
+              {modelName} Engine
             </span>
           </h2>
 
-          <ol className="relative mt-6 grid min-w-0 gap-4 sm:mt-7 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4 lg:gap-5">
-            {/* Straight horizontal hairline across the step badges */}
+          <ol className="relative mt-5 grid min-w-0 gap-4 sm:mt-6 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4 lg:gap-5">
             <span
               aria-hidden
               className="pointer-events-none absolute left-[12.5%] right-[12.5%] top-[22px] z-0 hidden h-px bg-[#0A3821]/25 lg:block"
             />
 
-            {STEPS.map((step, i) => {
-              const Icon = step.icon;
+            {steps.map((step, i) => {
+              const Icon = stepIcon(step.icon);
               return (
                 <li
-                  key={step.title}
+                  key={`${step.title}-${i}`}
                   className="relative flex min-w-0 flex-col sm:items-center"
                 >
-                  {/* Desktop centered step circle */}
                   <span
                     aria-hidden
                     className="relative z-10 hidden h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[radial-gradient(circle_at_35%_25%,#1E633F,#0A3821_68%,#051E12)] font-serif text-[19px] font-medium leading-none text-[#F4F6F5] shadow-[0_6px_14px_rgba(10,56,33,0.28)] ring-4 ring-[#F4F6F5]/90 sm:grid"
@@ -438,16 +482,14 @@ export default function FitmentAndRoutes({
                     0{i + 1}
                   </span>
 
-                  {/* Card with flush curved top accent bar matching rounded-[20px] */}
                   <div
-                    className={`relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[20px] p-5 pt-6 transition-all hover:border-[#0A3821]/35 sm:mt-3.5 sm:px-6 sm:pb-6 sm:pt-7 ${GLASS}`}
+                    className={`relative flex h-full w-full min-w-0 flex-col overflow-hidden rounded-[20px] p-5 pt-5 transition-all hover:border-[#0A3821]/35 sm:mt-2.5 sm:px-6 sm:pb-5 sm:pt-6 ${GLASS}`}
                   >
                     <span
                       aria-hidden
                       className="pointer-events-none absolute inset-x-0 top-0 h-[5px] bg-[linear-gradient(90deg,#0A3821_0%,#174F31_55%,#0A3821_100%)]"
                     />
 
-                    {/* Mobile top row: step badge + icon */}
                     <div className="flex items-center justify-between gap-3 sm:block">
                       <Icon
                         size={30}
@@ -463,7 +505,7 @@ export default function FitmentAndRoutes({
                       </span>
                     </div>
 
-                    <h3 className="mt-3 font-serif text-[21px] font-medium leading-[1.22] text-[#1B1C1C] sm:mt-3.5 sm:text-[24px]">
+                    <h3 className="mt-3 font-serif text-[21px] font-semibold leading-[1.22] text-[#1B1C1C] sm:mt-3.5 sm:text-[24px]">
                       {step.title}
                     </h3>
                     <p className="mt-2 font-sans text-[13.5px] font-normal leading-[1.58] text-[#262927] sm:text-[14px] sm:leading-[1.6]">
@@ -477,7 +519,7 @@ export default function FitmentAndRoutes({
         </div>
 
         {/* PART 2: CHOOSE YOUR SERVICE ROUTE */}
-        <div className="relative mt-9 sm:mt-11 lg:mt-12">
+        <div className="relative mt-6 sm:mt-7 lg:mt-8">
           <HexDecor
             uid="p2"
             className="absolute -top-4 right-[3%] h-[150px] w-[220px]"
@@ -487,20 +529,19 @@ export default function FitmentAndRoutes({
           <h2 className={H2}>
             Rebuild, Supply &amp; Fit or Engine Only:
             <span className="mt-1 block font-serif font-medium italic text-[#0A3821]">
-              Which Is Right for Your Defender?
+              Which Is Right for Your {modelName}?
             </span>
           </h2>
 
-          {/* Desktop / tablet table */}
           <div
-            className={`relative mt-8 hidden rounded-[22px] md:block ${GLASS}`}
+            className={`relative mt-6 hidden rounded-[22px] md:block ${GLASS}`}
           >
-            {RECOMMENDED_INDEX >= 0 && (
+            {recommendedIndex >= 0 && (
               <div
                 aria-hidden
                 className="pointer-events-none absolute -top-3 bottom-0 z-0"
                 style={{
-                  left: `${FIRST_COL + RECOMMENDED_INDEX * ROUTE_COL}%`,
+                  left: `${FIRST_COL + recommendedIndex * ROUTE_COL}%`,
                   width: `${ROUTE_COL}%`,
                 }}
               >
@@ -511,23 +552,23 @@ export default function FitmentAndRoutes({
 
             <table className="relative z-10 w-full table-fixed border-collapse text-left">
               <caption className="sr-only">
-                Comparison of Land Rover Defender engine rebuild, supply and fit,
-                and engine only routes
+                Comparison of {modelName} engine rebuild, supply and fit, and
+                engine only routes
               </caption>
               <thead>
                 <tr>
                   <th
                     scope="col"
-                    className={`px-5 pb-4 pt-8 align-bottom lg:px-7 ${TH_SERIF}`}
+                    className={`px-5 pb-3.5 pt-7 align-bottom lg:px-7 ${TH_SERIF}`}
                     style={{ width: `${FIRST_COL}%` }}
                   >
                     Feature
                   </th>
-                  {ROUTES.map((r) => (
+                  {routes.map((r) => (
                     <th
                       key={r.id}
                       scope="col"
-                      className={`px-5 pb-4 pt-8 align-bottom lg:px-6 ${TH_SERIF} ${
+                      className={`px-5 pb-3.5 pt-7 align-bottom lg:px-6 ${TH_SERIF} ${
                         r.recommended ? "" : "border-l border-[#0A3821]/15"
                       }`}
                     >
@@ -546,7 +587,7 @@ export default function FitmentAndRoutes({
                     >
                       <th
                         scope="row"
-                        className="px-5 py-3.5 align-middle lg:px-7"
+                        className="px-5 py-3 align-middle lg:px-7"
                       >
                         <span className="flex items-center gap-3 lg:gap-4">
                           <Icon
@@ -555,19 +596,23 @@ export default function FitmentAndRoutes({
                             aria-hidden
                             className="shrink-0 text-[#0A3821] lg:h-[32px] lg:w-[32px]"
                           />
-                          <span className="font-serif text-[19px] font-medium leading-[1.25] text-[#1B1C1C] lg:text-[21px]">
+                          <span className="font-serif text-[19px] font-semibold leading-[1.25] text-[#1B1C1C] lg:text-[21px]">
                             {f.label}
                           </span>
                         </span>
                       </th>
-                      {ROUTES.map((r) => (
+                      {routes.map((r) => (
                         <td
                           key={r.id}
-                          className={`px-5 py-3.5 align-middle lg:px-6 ${
+                          className={`px-5 py-3 align-middle lg:px-6 ${
                             r.recommended ? "" : "border-l border-[#0A3821]/15"
                           }`}
                         >
-                          <RouteValue route={r} feature={f.key} />
+                          <RouteValue
+                            route={r}
+                            feature={f.key}
+                            modelName={modelName}
+                          />
                         </td>
                       ))}
                     </tr>
@@ -577,9 +622,8 @@ export default function FitmentAndRoutes({
             </table>
           </div>
 
-          {/* Phones: one card per route */}
-          <ul className="mt-6 grid gap-5 md:hidden">
-            {ROUTES.map((r) => (
+          <ul className="mt-5 grid gap-4 md:hidden">
+            {routes.map((r) => (
               <li
                 key={r.id}
                 className={`relative min-w-0 rounded-[18px] p-5 ${GLASS} ${
@@ -589,7 +633,7 @@ export default function FitmentAndRoutes({
                 {r.recommended && (
                   <RecommendedBadge className="absolute left-4 top-0 -translate-y-1/2" />
                 )}
-                <h3 className="font-serif text-[22px] font-medium leading-[1.25] text-[#1B1C1C]">
+                <h3 className="font-serif text-[22px] font-semibold leading-[1.25] text-[#1B1C1C]">
                   {r.name}
                 </h3>
                 <dl className="mt-3 divide-y divide-[#0A3821]/15">
@@ -607,11 +651,15 @@ export default function FitmentAndRoutes({
                           className="mt-0.5 shrink-0 text-[#0A3821]"
                         />
                         <div className="min-w-0">
-                          <dt className="font-serif text-[17px] font-medium leading-[1.25] text-[#1B1C1C]">
+                          <dt className="font-serif text-[17px] font-semibold leading-[1.25] text-[#1B1C1C]">
                             {f.label}
                           </dt>
                           <dd className="mt-0.5">
-                            <RouteValue route={r} feature={f.key} />
+                            <RouteValue
+                              route={r}
+                              feature={f.key}
+                              modelName={modelName}
+                            />
                           </dd>
                         </div>
                       </div>
@@ -623,17 +671,17 @@ export default function FitmentAndRoutes({
           </ul>
 
           <div
-            className={`mt-6 grid min-w-0 overflow-hidden rounded-[22px] border-l-[4px] border-l-[#0A3821] p-4 sm:mt-7 sm:border-l-[5px] sm:p-6 lg:grid-cols-[minmax(0,1.55fr)_1px_minmax(0,1fr)] lg:gap-8 ${GLASS}`}
+            className={`mt-4 grid min-w-0 overflow-hidden rounded-[22px] border-l-[4px] border-l-[#0A3821] p-4 sm:mt-5 sm:border-l-[5px] sm:p-5 lg:grid-cols-[minmax(0,1.55fr)_1px_minmax(0,1fr)] lg:gap-7 ${GLASS}`}
           >
             <div className="min-w-0">
-              <h3 className="font-serif text-[22px] font-medium leading-[1.22] text-[#1B1C1C] sm:text-[30px] lg:text-[32px]">
+              <h3 className="font-serif text-[22px] font-semibold leading-[1.22] text-[#1B1C1C] sm:text-[28px] lg:text-[32px]">
                 Why rebuilding is often the better route
               </h3>
-              <ul className="mt-3 grid divide-y divide-[#0A3821]/12 sm:mt-5 sm:grid-cols-2 sm:divide-y-0">
-                {REBUILD_REASONS.map((reason, i) => (
+              <ul className="mt-3 grid divide-y divide-[#0A3821]/12 sm:mt-4 sm:grid-cols-2 sm:divide-y-0">
+                {rebuildReasons.map((reason, i) => (
                   <li
-                    key={reason}
-                    className={`flex min-w-0 items-start gap-3 py-2.5 sm:gap-3.5 sm:py-3.5 ${
+                    key={`${reason}-${i}`}
+                    className={`flex min-w-0 items-start gap-3 py-2 sm:gap-3.5 sm:py-3 ${
                       i < 2 ? "sm:border-b sm:border-[#0A3821]/12" : ""
                     } ${
                       i % 2 === 0
@@ -657,7 +705,7 @@ export default function FitmentAndRoutes({
 
             <span
               aria-hidden
-              className="my-4 block h-px bg-[#0A3821]/20 sm:my-5 lg:my-0 lg:h-auto lg:w-px"
+              className="my-3 block h-px bg-[#0A3821]/20 sm:my-4 lg:my-0 lg:h-auto lg:w-px"
             />
 
             <div className="min-w-0 self-center">
@@ -667,14 +715,14 @@ export default function FitmentAndRoutes({
                 aria-hidden
                 className="text-[#0A3821] sm:h-[34px] sm:w-[34px]"
               />
-              <p className="mt-2.5 font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] sm:mt-3 sm:text-[16px] lg:text-[17px]">
-                {REBUILD_CAVEAT}
+              <p className="mt-2 font-sans text-[14px] font-normal leading-[1.6] text-[#1B1C1C] sm:mt-2.5 sm:text-[16px] lg:text-[17px]">
+                {rebuildCaveat}
               </p>
             </div>
           </div>
 
           <div
-            className={`mt-6 flex min-w-0 flex-col gap-2.5 rounded-[22px] p-4 sm:mt-7 sm:flex-row sm:items-center sm:gap-6 sm:px-7 sm:py-5 ${GLASS_SUBTLE}`}
+            className={`mt-4 flex min-w-0 flex-col gap-2.5 rounded-[22px] p-4 sm:mt-5 sm:flex-row sm:items-center sm:gap-6 sm:px-7 sm:py-4 ${GLASS_SUBTLE}`}
           >
             <div className="flex shrink-0 items-center gap-3">
               <span
@@ -687,7 +735,7 @@ export default function FitmentAndRoutes({
                   className="sm:h-[22px] sm:w-[22px]"
                 />
               </span>
-              <span className="font-serif text-[18px] font-medium italic leading-[1.25] text-[#0A3821] sm:text-[20px]">
+              <span className="font-serif text-[18px] font-semibold italic leading-[1.25] text-[#0A3821] sm:text-[20px]">
                 Price note:
               </span>
             </div>
@@ -696,13 +744,13 @@ export default function FitmentAndRoutes({
               className="hidden h-12 w-px shrink-0 bg-[#0A3821]/20 sm:block"
             />
             <p className="min-w-0 font-sans text-[12.5px] font-normal leading-[1.55] text-[#262927] sm:text-[13px]">
-              {PRICE_NOTE}
+              {priceNote}
             </p>
           </div>
         </div>
       </div>
 
-      <BottomSectionDivider className="mt-4 sm:mt-6" />
+      <BottomSectionDivider className="mt-1 sm:mt-2" />
     </section>
   );
 }

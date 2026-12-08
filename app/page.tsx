@@ -1,40 +1,17 @@
 import Header from "@/components/Header";
-import Hero from "@/components/Hero";
-import EnginesGlance from "@/components/EnginesGlance";
-import PricesSection from "@/components/PricesSection";
-import RebuildScope from "@/components/RebuildScope";
-import DefenderEngineSale from "@/components/DefenderEngineSale";
-import DefenderEngineCatalogue from "@/components/DefenderEngineCatalogue";
-import DefenderDiagnosticsAndCosts from "@/components/DefenderDiagnosticsAndCosts";
-import FitmentAndRoutes from "@/components/FitmentAndRoutes";
-import LogisticsCoverage from "@/components/LogisticsCoverage";
-import OrderAndDirectory from "@/components/OrderAndDirectory";
-import RelatedRepairsAndFaqs from "@/components/RelatedRepairsAndFaqs";
+import ModelTemplate from "@/components/templates/ModelTemplate";
+import { getModelBySlug } from "@/lib/models";
+import { buildTemplateData } from "@/lib/modelTemplate";
 
-export default function Page() {
+export default async function Home() {
+  const model = await getModelBySlug("land-rover-defender");
+  if (!model) throw new Error("Missing land-rover-defender.json");
+
   return (
     <>
       <Header />
       <main>
-        <Hero />
-        <EnginesGlance />
-        {/* Section 03: rebuild and supply & fit prices */}
-        <PricesSection />
-        <RebuildScope />
-
-        <DefenderEngineSale />
-        <DefenderEngineCatalogue />
-      
-        {/* Sections 4-11 follow */}
-        <FitmentAndRoutes />
-
-          <DefenderDiagnosticsAndCosts />
-
-          <LogisticsCoverage />
-
-          <OrderAndDirectory/>
-
-          <RelatedRepairsAndFaqs />
+        <ModelTemplate data={buildTemplateData(model)} />
       </main>
     </>
   );

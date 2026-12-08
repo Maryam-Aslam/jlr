@@ -1,6 +1,15 @@
 "use client";
-import { useId, useState } from "react";
-import { ArrowRight, Car, Check, ChevronDown, Info, LayoutGrid } from "lucide-react";
+
+import { useEffect, useId, useRef, useState } from "react";
+import {
+  ArrowRight,
+  Car,
+  Check,
+  ChevronDown,
+  Info,
+  LayoutGrid,
+  Search,
+} from "lucide-react";
 import { GENERATIONS, SERVICES, type Generation, type Service } from "@/lib/catalogue";
 
 type Mode = "registration" | "model";
@@ -15,8 +24,12 @@ function UkFlag() {
   const id = useId().replace(/:/g, "");
   return (
     <svg aria-hidden width="22" height="11" viewBox="0 0 60 30">
-      <clipPath id={`${id}s`}><path d="M0 0v30h60V0z" /></clipPath>
-      <clipPath id={`${id}t`}><path d="M30 15h30v15zv15H0V15zH0V0zV0h30z" /></clipPath>
+      <clipPath id={`${id}s`}>
+        <path d="M0 0v30h60V0z" />
+      </clipPath>
+      <clipPath id={`${id}t`}>
+        <path d="M30 15h30v15zv15H0V15zH0V0zV0h30z" />
+      </clipPath>
       <g clipPath={`url(#${id}s)`}>
         <path d="M0 0v30h60V0z" fill="#012169" />
         <path d="M0 0l60 30M60 0L0 30" stroke="#fff" strokeWidth="6" />
@@ -28,42 +41,206 @@ function UkFlag() {
   );
 }
 
-/** Select with a visible dropdown chevron (native arrow removed for a consistent look). */
-function SelectField({
+type DropdownOption = {
+  value: string;
+  label: string;
+  meta?: string;
+};
+
+/** Custom floating dropdown with search, active states, and keyboard support. */
+function BespokeDropdown({
   label,
+  placeholder,
   value,
+  options,
   onChange,
-  children,
+  searchable = false,
+  badgeText,
 }: {
   label: string;
+  placeholder: string;
   value: string;
+  options: DropdownOption[];
   onChange: (value: string) => void;
-  children: React.ReactNode;
+  searchable?: boolean;
+  badgeText?: string;
 }) {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const containerRef = useRef<HTMLDivElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const listboxId = useId();
+
+  const selectedOption = options.find((opt) => opt.value === value);
+
+  const filteredOptions = query.trim()
+    ? options.filter(
+        (opt) =>
+          opt.label.toLowerCase().includes(query.toLowerCase()) ||
+          opt.meta?.toLowerCase().includes(query.toLowerCase())
+      )
+    : options;
+
+  useEffect(() => {
+    function handleOutsideClick(e: MouseEvent) {
+      if (containerRef.current && !containerRef.current.contains(e.target as Node)) {
+        setOpen(false);
+        setQuery("");
+      }
+    }
+    function handleKeyDown(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setOpen(false);
+        setQuery("");
+      }
+    }
+    if (open) {
+      document.addEventListener("mousedown", handleOutsideClick);
+      document.addEventListener("keydown", handleKeyDown);
+      if (searchable) {
+        requestAnimationFrame(() => searchInputRef.current?.focus());
+      }
+    }
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [open, searchable]);
+
+  function handleSelect(nextValue: string) {
+    onChange(nextValue);
+    setOpen(false);
+    setQuery("");
+  }
+
   return (
-    <label className="relative block">
+    <div ref={containerRef} className="relative">
       <span className="sr-only">{label}</span>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="h-[54px] w-full appearance-none rounded-lg border border-hairline bg-white/80 pl-3 pr-10 font-sans text-[14px] text-obsidian focus:outline-none focus:ring-2 focus:ring-racing"
+
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-controls={listboxId}
+        onClick={() => setOpen((prev) => !prev)}
+        className={`group flex min-h-[54px] w-full items-center justify-between gap-2 rounded-xl border px-3.5 py-2 text-left font-sans transition-all focus:outline-none focus:ring-2 focus:ring-racing ${
+          open
+            ? "border-racing bg-white shadow-[0_8px_24px_rgba(10,56,33,0.12)] ring-2 ring-racing/20"
+            : selectedOption
+              ? "border-racing/40 bg-white/95 hover:border-racing/70 hover:bg-white"
+              : "border-hairline bg-white/85 hover:border-racing/40 hover:bg-white"
+        }`}
       >
-        {children}
-      </select>
-      <ChevronDown
-        size={18}
-        strokeWidth={2}
-        aria-hidden
-        className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-racing"
-      />
-    </label>
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          {badgeText && (
+            <span className="inline-flex shrink-0 items-center rounded-md bg-racing/10 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-racing">
+              {badgeText}
+            </span>
+          )}
+          <span
+            className={`truncate text-[13.5px] leading-snug ${
+              selectedOption ? "font-medium text-obsidian" : "font-normal text-obsidian/55"
+            }`}
+          >
+            {selectedOption ? selectedOption.label : placeholder}
+          </span>
+        </div>
+
+        <span
+          className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md transition-all ${
+            open
+              ? "rotate-180 bg-racing text-white"
+              : "bg-racing/10 text-racing group-hover:bg-racing/15"
+          }`}
+        >
+          <ChevronDown size={15} strokeWidth={2.2} aria-hidden />
+        </span>
+      </button>
+
+      {open && (
+        <div
+          id={listboxId}
+          role="listbox"
+          aria-label={label}
+          className="absolute left-0 right-0 top-[calc(100%+6px)] z-40 overflow-hidden rounded-2xl border border-racing/15 bg-white/98 p-1.5 shadow-[0_18px_40px_rgba(10,56,33,0.16)] backdrop-blur-2xl"
+        >
+          {searchable && (
+            <div className="mb-1 flex items-center gap-2 rounded-xl border border-hairline bg-obsidian/[0.03] px-2.5 py-1.5 focus-within:border-racing focus-within:bg-white">
+              <Search size={14} className="shrink-0 text-racing/70" aria-hidden />
+              <input
+                ref={searchInputRef}
+                type="text"
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                placeholder="Filter variant..."
+                className="w-full bg-transparent text-[13px] text-obsidian outline-none placeholder:text-obsidian/40"
+              />
+              {query && (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="text-[11px] font-medium text-obsidian/50 hover:text-obsidian"
+                >
+                  Clear
+                </button>
+              )}
+            </div>
+          )}
+
+          <div className="max-h-56 space-y-0.5 overflow-y-auto pr-0.5">
+            {filteredOptions.length === 0 ? (
+              <div className="px-3 py-5 text-center text-[13px] text-obsidian/55">
+                No matching variants found.
+              </div>
+            ) : (
+              filteredOptions.map((opt) => {
+                const isSelected = opt.value === value;
+                return (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    role="option"
+                    aria-selected={isSelected}
+                    onClick={() => handleSelect(opt.value)}
+                    className={`flex w-full items-center justify-between gap-2.5 rounded-xl px-3 py-2 text-left transition-colors ${
+                      isSelected
+                        ? "bg-cta text-white"
+                        : "text-obsidian hover:bg-racing/[0.07]"
+                    }`}
+                  >
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[13.5px] font-medium leading-snug">
+                        {opt.label}
+                      </div>
+                      {opt.meta && (
+                        <div
+                          className={`truncate text-[11px] ${
+                            isSelected ? "text-white/80" : "text-obsidian/55"
+                          }`}
+                        >
+                          {opt.meta}
+                        </div>
+                      )}
+                    </div>
+
+                    {isSelected && (
+                      <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-white/20">
+                        <Check size={12} strokeWidth={2.5} aria-hidden />
+                      </span>
+                    )}
+                  </button>
+                );
+              })
+            )}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }
 
 /**
- * Hero quote module. Uses the same frosted-glass surface as the prices section summary panel
- * (white/80, white border, inset highlight, backdrop blur) with slim side padding.
- * Heights follow the spec: input 54px, button 48px.
+ * Hero quote module. Frosted-glass surface with balanced padding and compact vertical rhythm.
  */
 export default function QuoteForm({ service, onServiceChange }: Props) {
   const [mode, setMode] = useState<Mode>("registration");
@@ -75,6 +252,18 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
 
   const engineOnly = service === "engine-only";
   const cta = engineOnly ? "Request Current Price & Availability" : "Request My Engine Quote";
+
+  const generationOptions: DropdownOption[] = Object.entries(GENERATIONS).map(([k, g]) => ({
+    value: k,
+    label: g.label,
+    meta: `${g.variants.length} ${g.variants.length === 1 ? "variant" : "variants"}`,
+  }));
+
+  const variantOptions: DropdownOption[] = GENERATIONS[gen].variants.map((v) => ({
+    value: v,
+    label: v,
+    meta: GENERATIONS[gen].label,
+  }));
 
   function submit(e: React.FormEvent) {
     e.preventDefault();
@@ -97,11 +286,11 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       onSubmit={submit}
       noValidate
       aria-labelledby="quote-title"
-      className="scroll-mt-28 rounded-[22px] border border-white/90 bg-white/80 px-3 pb-3 pt-3 shadow-[0_14px_38px_rgba(10,56,33,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:px-4 xl:px-4"
+      className="scroll-mt-28 rounded-[22px] border border-white/90 bg-white/80 p-4 shadow-[0_14px_38px_rgba(10,56,33,0.08),inset_0_1px_0_rgba(255,255,255,0.95)] backdrop-blur-xl sm:p-5"
     >
       <h2
         id="quote-title"
-        className="text-center font-serif text-[23px] font-medium leading-[1.2] tracking-[-0.01em] text-obsidian min-[375px]:text-[26px] sm:text-[28px] xl:text-[30px]"
+        className="text-center font-serif text-[23px] font-medium leading-[1.2] tracking-[-0.01em] text-obsidian min-[375px]:text-[26px] sm:text-[28px]"
       >
         Request Your Free Engine Quote
       </h2>
@@ -110,39 +299,45 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       <div
         role="tablist"
         aria-label="How to identify your Defender"
-        className="mt-2 grid grid-cols-[0.72fr_1.28fr] gap-1 rounded-xl bg-white/50 p-1 sm:grid-cols-2"
+        className="mt-3 grid grid-cols-[0.75fr_1.25fr] gap-1 rounded-xl bg-white/60 p-1 ring-1 ring-black/[0.04] sm:grid-cols-2"
       >
         {([
           ["registration", "Registration", Car],
           ["model", "Choose your model & variant", LayoutGrid],
-        ] as const).map(([id, label, Icon]) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={mode === id}
-            onClick={() => {
-              setMode(id);
-              setError("");
-            }}
-            className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-1.5 py-1 text-center font-sans text-[11px] font-medium leading-[1.2] transition-colors min-[375px]:text-[12px] sm:gap-2 sm:px-2 sm:text-[13.5px] ${
-              mode === id ? "bg-cta text-white shadow-sm" : "text-obsidian hover:bg-white/70"
-            }`}
-          >
-            <Icon size={16} aria-hidden className="hidden shrink-0 min-[400px]:block sm:h-[18px] sm:w-[18px]" />
-            <span>{label}</span>
-            {id === "model" && (
-              <ChevronDown size={14} strokeWidth={2.2} aria-hidden className="shrink-0 sm:h-4 sm:w-4" />
-            )}
-          </button>
-        ))}
+        ] as const).map(([id, label, Icon]) => {
+          const active = mode === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => {
+                setMode(id);
+                setError("");
+              }}
+              className={`flex min-h-[44px] items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-center font-sans text-[11.5px] font-medium leading-[1.2] transition-all min-[375px]:text-[12.5px] sm:gap-2 sm:px-3 sm:text-[13.5px] ${
+                active
+                  ? "bg-cta text-white shadow-sm"
+                  : "text-obsidian hover:bg-white/80"
+              }`}
+            >
+              <Icon
+                size={16}
+                aria-hidden
+                className="hidden shrink-0 min-[400px]:block sm:h-[17px] sm:w-[17px]"
+              />
+              <span>{label}</span>
+            </button>
+          );
+        })}
       </div>
 
       {/* Tab panel */}
       <div className="mt-2.5" role="tabpanel">
         {mode === "registration" ? (
-          <label className="flex h-[54px] overflow-hidden rounded-lg border border-hairline bg-white/80 focus-within:ring-2 focus-within:ring-racing">
-            <span className="grid w-[54px] shrink-0 place-items-center bg-racing text-[11px] font-medium leading-none text-white">
+          <label className="flex h-[54px] overflow-hidden rounded-xl border border-hairline bg-white/85 transition-all focus-within:border-racing focus-within:bg-white focus-within:ring-2 focus-within:ring-racing/25">
+            <span className="grid w-[56px] shrink-0 place-items-center bg-racing text-[11px] font-medium leading-none text-white">
               <span className="flex flex-col items-center gap-1">
                 <UkFlag />
                 UK
@@ -157,29 +352,35 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
               autoCapitalize="characters"
               spellCheck={false}
               maxLength={9}
-              className="w-full min-w-0 bg-transparent px-4 font-sans text-[17px] font-medium uppercase tracking-wider text-obsidian outline-none placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-obsidian/40"
+              className="w-full min-w-0 bg-transparent px-3.5 font-sans text-[17px] font-medium uppercase tracking-wider text-obsidian outline-none placeholder:font-normal placeholder:normal-case placeholder:tracking-normal placeholder:text-obsidian/40"
             />
           </label>
         ) : (
-          <div className="grid gap-2.5 sm:grid-cols-2">
-            <SelectField
+          <div className="grid gap-2 sm:grid-cols-2">
+            <BespokeDropdown
               label="Generation"
+              placeholder="Select generation"
+              badgeText="Gen"
               value={gen}
+              options={generationOptions}
               onChange={(v) => {
                 setGen(v as Generation);
                 setVariant("");
+                setError("");
               }}
-            >
-              {Object.entries(GENERATIONS).map(([k, g]) => (
-                <option key={k} value={k}>{g.label}</option>
-              ))}
-            </SelectField>
-            <SelectField label="Variant" value={variant} onChange={setVariant}>
-              <option value="">Choose variant</option>
-              {GENERATIONS[gen].variants.map((v) => (
-                <option key={v} value={v}>{v}</option>
-              ))}
-            </SelectField>
+            />
+            <BespokeDropdown
+              label="Variant"
+              placeholder="Choose variant"
+              badgeText="Spec"
+              value={variant}
+              options={variantOptions}
+              searchable={variantOptions.length > 5}
+              onChange={(v) => {
+                setVariant(v);
+                setError("");
+              }}
+            />
           </div>
         )}
       </div>
@@ -193,10 +394,10 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
             return (
               <label
                 key={s.id}
-                className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-lg border px-1.5 py-1 text-center font-sans text-[11.5px] font-medium leading-[1.2] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-racing min-[375px]:text-[12.5px] sm:text-[13.5px] ${
+                className={`flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border px-2 py-1.5 text-center font-sans text-[11.5px] font-medium leading-[1.2] transition-all has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-racing min-[375px]:text-[12.5px] sm:px-3 sm:text-[13.5px] ${
                   on
-                    ? "border-cta bg-white text-obsidian"
-                    : "border-transparent bg-white/60 text-obsidian/80 hover:bg-white/80"
+                    ? "border-cta bg-white text-obsidian shadow-xs"
+                    : "border-transparent bg-white/65 text-obsidian/80 hover:bg-white/90"
                 }`}
               >
                 <input
@@ -207,8 +408,14 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
                   onChange={() => onServiceChange(s.id)}
                   className="sr-only"
                 />
-                {on && <Check size={16} aria-hidden className="hidden shrink-0 rounded-full bg-cta p-[3px] text-white sm:block" />}
-                {s.label}
+                {on && (
+                  <Check
+                    size={15}
+                    aria-hidden
+                    className="hidden shrink-0 rounded-full bg-cta p-[2.5px] text-white sm:block"
+                  />
+                )}
+                <span>{s.label}</span>
               </label>
             );
           })}
@@ -216,24 +423,30 @@ export default function QuoteForm({ service, onServiceChange }: Props) {
       </fieldset>
 
       {error && (
-        <p role="alert" className="mt-3 font-sans text-[13px] text-[#8a1c1c]">
+        <p role="alert" className="mt-2 px-0.5 font-sans text-[13px] text-[#8a1c1c]">
           {error}
         </p>
       )}
 
       {sent ? (
-        <p role="status" className="mt-4 rounded-lg bg-white/80 p-4 text-center font-sans text-[14px] leading-[1.5] text-obsidian">
+        <p
+          role="status"
+          className="mt-3 rounded-xl border border-racing/15 bg-white/90 p-3.5 text-center font-sans text-[14px] leading-[1.5] text-obsidian"
+        >
           Thank you. We will confirm your engine code, price and warranty in writing.
         </p>
       ) : (
-        <button type="submit" className="btn-cta mt-2.5 min-h-[48px] w-full py-2.5 text-center font-serif !text-[16px] min-[375px]:!text-[17px] sm:!text-[19px]">
+        <button
+          type="submit"
+          className="btn-cta mt-3 min-h-[48px] w-full px-4 py-2.5 text-center font-serif !text-[16px] min-[375px]:!text-[17px] sm:!text-[19px]"
+        >
           <span>{cta}</span> <ArrowRight size={18} aria-hidden className="shrink-0" />
         </button>
       )}
 
-      <p className="mt-2.5 flex items-start justify-center gap-2 text-center font-sans text-[12px] leading-[1.5] sm:items-center sm:text-[13px]">
-        <Info size={14} aria-hidden className="mt-[3px] shrink-0 sm:mt-0" />
-        Final quote subject to engine identification and agreed scope.
+      <p className="mt-2.5 flex items-start justify-center gap-1.5 text-center font-sans text-[12px] leading-[1.45] text-obsidian/75 sm:items-center sm:text-[13px]">
+        <Info size={14} aria-hidden className="mt-[2px] shrink-0 text-racing/80 sm:mt-0" />
+        <span>Final quote subject to engine identification and agreed scope.</span>
       </p>
     </form>
   );
