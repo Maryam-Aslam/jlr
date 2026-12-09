@@ -41,60 +41,116 @@ export interface TemplateData {
 
 function safeImage(relPath: string, fallback: string): string {
   const normalized = relPath.startsWith("/") ? relPath : `/${relPath}`;
-  const diskPath = path.join(
-    process.cwd(),
-    "public",
-    normalized.replace(/\//g, "\\")
-  );
+  const diskPath = path.join(process.cwd(), "public", ...normalized.split("/"));
   return fs.existsSync(diskPath) ? normalized : fallback;
 }
 
-const MODEL_IMAGES: Record<
-  string,
-  { heroCar: string; glanceStage: string; rebuildCar: string }
-> = {
+type ModelImages = {
+  heroCar: string; // Hero
+  glanceStage: string; // EnginesGlance
+  rebuildCar: string; // RebuildScope
+  saleCar?: string; // DefenderEngineSale (falls back to heroCar)
+  catalogueCar?: string; // DefenderEngineCatalogue (falls back to heroCar)
+  repairsCar?: string; // RelatedRepairsAndFaqs (falls back to heroCar)
+};
+
+const MODEL_IMAGES: Record<string, ModelImages> = {
   "land-rover-defender": {
     heroCar: "/images/front.png",
     glanceStage: "/images/Land-Rover-Defender-PNG-HD.png",
     rebuildCar: "/images/maintwo.png",
   },
   "range-rover-sport": {
-    heroCar:
-      "/images/range-rover-mk4-l405-l405-luxury-suv-2012-2022-new-aruba silver-range rover mk4 l405 l405 primary defining-45-angle-front-view.webp",
-    glanceStage:
-      "/images/range-rover-mk4-l405-l405-luxury-suv-2012-2022-new-aruba silver-range rover mk4 l405 l405 primary defining-45-angle-front-view.webp",
-    rebuildCar:
-      "/images/range rover-mk3 l322-l322-luxury suv-2002\u20132012-new-firenze red-range rover mk3 l322 l322 primar-flat-side-view.webp",
+    heroCar: "/images/range-rover-sport-front-angle.webp",
+    glanceStage: "/images/range-rover-sport-black-front-angle.webp",
+    rebuildCar: "/images/range-rover-sport-back.webp",
+    saleCar: "/images/range-rover-sport-front.webp",
+    // catalogueCar / repairsCar not set: they reuse heroCar
   },
+
   "range-rover": {
-    heroCar:
-      "/images/range-rover-mainline-classic-modern-range-rover-family-luxury-suv-1970-present-new-british racing green-range rover mainline classic modern-flat-side-view.webp",
-    glanceStage:
-      "/images/range-rover-mainline-classic-modern-range-rover-family-luxury-suv-1970-present-new-british racing green-range rover mainline classic modern-flat-side-view.webp",
-    rebuildCar:
-      "/images/range rover-mk1-classic range rover-luxury suv-1970\u20131996-new-eiger grey-range rover mk1 classic range ro-45-angle-front-view.webp",
+    heroCar: "/images/range-rover-side.webp",
+    glanceStage: "/images/range-rover-back.webp",
+    rebuildCar: "/images/range-rover-front.webp",
+    // saleCar / catalogueCar / repairsCar not set: they reuse heroCar
   },
+
   "range-rover-evoque": {
-    heroCar:
-      "/images/land rover-range rover evoque-l551-compact luxury suv-2019\u2013present-expansion-yulong white-land rover range rover evoque l5-45-angle-front-view.webp",
-    glanceStage:
-      "/images/land rover-range rover evoque-l551-compact luxury suv-2019\u2013present-expansion-yulong white-land rover range rover evoque l5-45-angle-front-view.webp",
-    rebuildCar:
-      "/images/land-rover-range-rover-evoque-l551-r-dynamic-compact-luxury-suv-2019\u2013present-expansion-yulong white-land rover range rover evoque l551 r dynamic-flat-side-view.webp",
+    heroCar: "/images/evoque-se-front-angle.webp",
+    glanceStage: "/images/evoque-side.webp",
+    rebuildCar: "/images/evoque-s-back.webp",
+    saleCar: "/images/evoque-front.webp",
+    catalogueCar: "/images/evoque-s-front-angle.webp",
+    repairsCar: "/images/evoque-se-back.webp",
   },
+
+  "range-rover-velar": {
+    heroCar: "/images/range-rover-velar-front-angle.webp",
+    glanceStage: "/images/range-rover-velar-side.webp",
+    rebuildCar: "/images/range-rover-velar-back.webp",
+    saleCar: "/images/range-rover-velar-front.webp",
+    // catalogueCar / repairsCar not set: they reuse heroCar
+  },
+
   "land-rover-discovery-sport": {
-    heroCar:
-      "/images/land rover-discovery sport-l550-compact suv-2014\u2013present-expansion-estoril blue-land rover discovery sport l550-back-view.webp",
-    glanceStage:
-      "/images/land rover-discovery sport-l550-compact suv-2014\u2013present-expansion-estoril blue-land rover discovery sport l550-back-view.webp",
-    rebuildCar: "/images/discovery-cutout.png",
+    heroCar: "/images/discovery-sport-front-angle.webp",
+    glanceStage: "/images/discovery-sport-side.webp",
+    rebuildCar: "/images/discovery-sport-back.webp",
+    saleCar: "/images/discovery-sport-front.webp",
+    // catalogueCar / repairsCar not set: they reuse heroCar
   },
+
+  "land-rover-freelander": {
+    heroCar: "/images/freelander-front-angle.webp",
+    glanceStage: "/images/freelander-side.webp",
+    rebuildCar: "/images/freelander-back.webp",
+    saleCar: "/images/freelander-front.webp",
+    // catalogueCar / repairsCar not set: they reuse heroCar
+  },
+
   "land-rover-discovery": {
-    heroCar: "/images/discovery-cutout.png",
-    glanceStage: "/images/discovery-cutout.png",
-    rebuildCar: "/images/carfour.webp",
+    heroCar: "/images/discovery-front-angle.webp",
+    glanceStage: "/images/discovery-hse-front-angle.webp",
+    rebuildCar: "/images/discovery-side.webp",
+    saleCar: "/images/discovery-front.webp",
+    catalogueCar: "/images/discovery-back.webp",
   },
 };
+
+const DEFAULT_IMAGES: ModelImages = {
+  heroCar: "/images/front.png",
+  glanceStage: "/images/Land-Rover-Defender-PNG-HD.png",
+  rebuildCar: "/images/maintwo.png",
+};
+
+/**
+ * Finds the image set for a model OR any of its variants/generations.
+ * "land-rover-defender-d200" -> uses "land-rover-defender".
+ * Longest matching parent wins, so "land-rover-discovery-sport-d180"
+ * uses "land-rover-discovery-sport" (not "land-rover-discovery").
+ * Pass `parentSlug` when a variant's slug does not start with its model slug.
+ */
+export function findModelImages(slug: string, parentSlug?: string): ModelImages {
+  if (parentSlug && MODEL_IMAGES[parentSlug]) return MODEL_IMAGES[parentSlug];
+  if (MODEL_IMAGES[slug]) return MODEL_IMAGES[slug];
+  const parent = Object.keys(MODEL_IMAGES)
+    .filter((k) => slug.startsWith(`${k}-`))
+    .sort((a, b) => b.length - a.length)[0];
+  return parent ? MODEL_IMAGES[parent] : DEFAULT_IMAGES;
+}
+
+/** Final, existence-checked image paths for every section. Use this on model AND variant pages. */
+export function getModelImages(slug: string, parentSlug?: string) {
+  const raw = findModelImages(slug, parentSlug);
+  return {
+    heroCar: safeImage(raw.heroCar, DEFAULT_IMAGES.heroCar),
+    glanceStage: safeImage(raw.glanceStage, DEFAULT_IMAGES.glanceStage),
+    rebuildCar: safeImage(raw.rebuildCar, DEFAULT_IMAGES.rebuildCar),
+    saleCar: safeImage(raw.saleCar ?? raw.heroCar, DEFAULT_IMAGES.heroCar),
+    catalogueCar: safeImage(raw.catalogueCar ?? raw.heroCar, DEFAULT_IMAGES.heroCar),
+    repairsCar: safeImage(raw.repairsCar ?? raw.heroCar, DEFAULT_IMAGES.heroCar),
+  };
+}
 
 function stripMdLinks(s: string): string {
   return s
@@ -303,20 +359,7 @@ export function buildTemplateData(model: ModelData): TemplateData {
 
   const priceNoteMatch = pricesMd.match(/\*\*Price note:\*\*\s*(.+)/i);
 
-  const rawImgs = MODEL_IMAGES[model.slug] ?? {
-    heroCar: "/images/front.png",
-    glanceStage: "/images/Land-Rover-Defender-PNG-HD.png",
-    rebuildCar: "/images/maintwo.png",
-  };
-
-  const images = {
-    heroCar: safeImage(rawImgs.heroCar, "/images/front.png"),
-    glanceStage: safeImage(
-      rawImgs.glanceStage,
-      "/images/Land-Rover-Defender-PNG-HD.png"
-    ),
-    rebuildCar: safeImage(rawImgs.rebuildCar, "/images/maintwo.png"),
-  };
+  const images = getModelImages(model.slug);
 
   return {
     slug: model.slug,
@@ -334,6 +377,7 @@ export function buildTemplateData(model: ModelData): TemplateData {
       carAlt: `${model.title} in an architectural studio`,
     },
     glance: {
+      modelSlug: model.slug,
       modelName: model.title,
       overviewSummary: glancePara || firstParagraph,
       stageImageSrc: images.glanceStage,
@@ -367,12 +411,12 @@ export function buildTemplateData(model: ModelData): TemplateData {
     },
     engineSale: {
       modelName: model.title,
-      carImageSrc: images.heroCar,
+      carImageSrc: images.saleCar,
       carImageAlt: model.title,
     },
     engineCatalogue: {
       modelName: model.title,
-      carImageSrc: images.heroCar,
+      carImageSrc: images.catalogueCar,
       carImageAlt: `${model.title} replacement engine catalogue`,
       priceNote: priceNoteMatch ? stripMdLinks(priceNoteMatch[1]) : undefined,
     },
@@ -393,7 +437,7 @@ export function buildTemplateData(model: ModelData): TemplateData {
     },
     relatedRepairsAndFaqs: {
       modelName: model.title,
-      heroCarSrc: images.heroCar,
+      heroCarSrc: images.repairsCar,
       priceNote: priceNoteMatch ? stripMdLinks(priceNoteMatch[1]) : undefined,
     },
   };
