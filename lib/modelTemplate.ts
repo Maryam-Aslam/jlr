@@ -124,11 +124,11 @@ const DEFAULT_IMAGES: ModelImages = {
 };
 
 /**
- * Finds the image set for a model OR any of its variants/generations.
- * "land-rover-defender-d200" -> uses "land-rover-defender".
- * Longest matching parent wins, so "land-rover-discovery-sport-d180"
- * uses "land-rover-discovery-sport" (not "land-rover-discovery").
- * Pass `parentSlug` when a variant's slug does not start with its model slug.
+- Finds the image set for a model OR any of its variants/generations.
+- "land-rover-defender-d200" -> uses "land-rover-defender".
+- Longest matching parent wins, so "land-rover-discovery-sport-d180"
+- uses "land-rover-discovery-sport" (not "land-rover-discovery").
+- Pass `parentSlug` when a variant's slug does not start with its model slug.
  */
 export function findModelImages(slug: string, parentSlug?: string): ModelImages {
   if (parentSlug && MODEL_IMAGES[parentSlug]) return MODEL_IMAGES[parentSlug];
@@ -377,7 +377,6 @@ export function buildTemplateData(model: ModelData): TemplateData {
       carAlt: `${model.title} in an architectural studio`,
     },
     glance: {
-      modelSlug: model.slug,
       modelName: model.title,
       overviewSummary: glancePara || firstParagraph,
       stageImageSrc: images.glanceStage,
