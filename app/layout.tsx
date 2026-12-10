@@ -6,6 +6,7 @@ import "@fontsource/cormorant-garamond/500-italic.css";
 import "@fontsource/montserrat/400.css";
 import "@fontsource/montserrat/500.css";
 import "./globals.css";
+import Header from "../components/Header";
 import FooterServer from "../components/FooterServer";
 
 export const metadata: Metadata = {
@@ -19,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en-GB" suppressHydrationWarning>
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) inject attributes into <body> before React hydrates */}
       <body className="flex min-h-screen flex-col" suppressHydrationWarning>
+        <Header />
         <div className="flex-1">{children}</div>
         <FooterServer />
       </body>
