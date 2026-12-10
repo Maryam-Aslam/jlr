@@ -10,10 +10,14 @@ export interface PricingSheetManifestItem {
 
 const PRICING_DIR = path.join(process.cwd(), "src", "data", "pricing");
 
+function parseJsonSafe<T>(filePath: string): T {
+  const raw = fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, "");
+  return JSON.parse(raw) as T;
+}
+
 export function getPricingManifest(): PricingSheetManifestItem[] {
   const manifestPath = path.join(PRICING_DIR, "workbook-manifest.json");
-  const raw = fs.readFileSync(manifestPath, "utf8");
-  return JSON.parse(raw) as PricingSheetManifestItem[];
+  return parseJsonSafe<PricingSheetManifestItem[]>(manifestPath);
 }
 
 export function getPricingSheetBySlug(slug?: string): {
@@ -26,10 +30,10 @@ export function getPricingSheetBySlug(slug?: string): {
   if (!meta) return null;
 
   try {
-    const raw = fs.readFileSync(path.join(PRICING_DIR, meta.file), "utf8");
+    const data = parseJsonSafe<unknown>(path.join(PRICING_DIR, meta.file));
     return {
       meta,
-      data: JSON.parse(raw) as unknown,
+      data,
     };
   } catch {
     return null;
