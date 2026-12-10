@@ -6,10 +6,27 @@ import {
   getPricingManifest,
   getPricingSheetBySlug,
 } from "@/lib/pricing-sheets";
-import { isOfferPublicationAllowed } from "@/data/pricing";
+
+type PricingSheetRecord = Record<string, unknown>;
 
 export function generateStaticParams() {
-  return getPricingManifest().map((item) => ({ slug: item.slug }));
+  try {
+    const manifest = getPricingManifest();
+    if (!Array.isArray(manifest)) return [];
+    return manifest
+      .map((item) => {
+        const slug =
+          typeof item === "string"
+            ? item
+            : item && typeof item === "object" && "slug" in item
+              ? String((item as { slug?: unknown }).slug ?? "")
+              : "";
+        return slug ? { slug } : null;
+      })
+      .filter((entry): entry is { slug: string } => entry !== null);
+  } catch {
+    return [];
+  }
 }
 
 export const dynamicParams = false;
@@ -20,12 +37,18 @@ export async function generateMetadata({
   params: Promise<{ slug?: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const sheet = getPricingSheetBySlug(slug);
-  if (!sheet) return { title: "Pricing Sheet Not Found" };
+  const sheet = slug ? getPricingSheetBySlug(slug) : null;
+
+  if (!sheet) {
+    return { title: "Pricing Sheet Not Found" };
+  }
+
+  const sheetName = sheet.meta?.sheetName ?? slug ?? "Pricing Sheet";
+  const rowCount = sheet.meta?.rowCount ?? 0;
 
   return {
-    title: `${sheet.meta.sheetName} | Pricing`,
-    description: `Workbook sheet ${sheet.meta.sheetName} (${sheet.meta.rowCount} rows).`,
+    title: `${sheetName} | Pricing`,
+    description: `Workbook sheet ${sheetName} (${rowCount} rows).`,
   };
 }
 
@@ -37,21 +60,43 @@ function formatCell(value: unknown): string {
   return String(value);
 }
 
+function isOfferPublicationAllowed(data: unknown): boolean {
+  if (!data || typeof data !== "object" || Array.isArray(data)) return false;
+  const record = data as PricingSheetRecord;
+  if (record.allowPublicOffers === true || record.publishable === true) {
+    return true;
+  }
+  return false;
+}
+
 export default async function PricingSheetDetailPage({
   params,
 }: {
   params: Promise<{ slug?: string }>;
 }) {
   const { slug } = await params;
-  const sheet = getPricingSheetBySlug(slug);
-  if (!sheet) notFound();
+  if (!slug) {
+    notFound();
+  }
 
-  const publicationAllowed = isOfferPublicationAllowed();
-  const rows = Array.isArray(sheet.data)
-    ? (sheet.data as Record<string, unknown>[])
+  const sheet = getPricingSheetBySlug(slug);
+  if (!sheet) {
+    notFound();
+  }
+
+  const publicationAllowed = isOfferPublicationAllowed(sheet.data);
+  const rows: PricingSheetRecord[] = Array.isArray(sheet.data)
+    ? sheet.data.filter(
+        (item): item is PricingSheetRecord =>
+          Boolean(item) && typeof item === "object" && !Array.isArray(item)
+      )
     : sheet.data && typeof sheet.data === "object"
-    ? [sheet.data as Record<string, unknown>]
-    : [];
+      ? [sheet.data as PricingSheetRecord]
+      : [];
+
+  const sheetName = sheet.meta?.sheetName ?? slug;
+  const fileName = sheet.meta?.file ?? `${slug}.json`;
+  const rowCount = sheet.meta?.rowCount ?? rows.length;
 
   return (
     <>
@@ -67,11 +112,11 @@ export default async function PricingSheetDetailPage({
         </div>
 
         <h1 className="text-3xl font-bold tracking-tight text-obsidian sm:text-4xl">
-          {sheet.meta.sheetName}
+          {sheetName}
         </h1>
         <p className="mt-2 text-sm text-obsidian/70">
-          File: <span className="font-mono">{sheet.meta.file}</span> &middot;
-          Rows: {sheet.meta.rowCount} &middot; Public Offer Publishing:{" "}
+          File: <span className="font-mono">{fileName}</span> &middot; Rows:{" "}
+          {rowCount} &middot; Public Offer Publishing:{" "}
           <span className="font-semibold">
             {publicationAllowed ? "Allowed" : "Held Pending Verification"}
           </span>
@@ -83,9 +128,9 @@ export default async function PricingSheetDetailPage({
               const entries = Object.entries(row).filter(
                 ([key]) => !key.startsWith("_")
               );
-              const priceId = formatCell(row["Price ID"]);
-              const brand = formatCell(row["Brand"]);
-              const model = formatCell(row["Model"]);
+              const priceId = formatCell(row["Price ID"] ?? row.priceId ?? row.id);
+              const brand = formatCell(row["Brand"] ?? row.brand);
+              const model = formatCell(row["Model"] ?? row.model);
               const title =
                 priceId !== "—"
                   ? `${priceId} — ${brand !== "—" ? brand : ""} ${model !== "—" ? model : ""}`.trim()
@@ -93,7 +138,7 @@ export default async function PricingSheetDetailPage({
 
               return (
                 <article
-                  key={String(row["_row"] ?? index)}
+                  key={String(row["_row"] ?? row.id ?? index)}
                   className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
                 >
                   <h2 className="border-b border-gray-100 pb-2.5 text-base font-semibold text-gray-900">
@@ -117,7 +162,7 @@ export default async function PricingSheetDetailPage({
           </div>
         ) : (
           <pre className="mt-8 overflow-x-auto rounded-xl border border-gray-200 bg-gray-950 p-6 text-xs leading-relaxed text-gray-100">
-            <code>{JSON.stringify(sheet.data, null, 2)}</code>
+            <code>{JSON.stringify(sheet.data ?? {}, null, 2)}</code>
           </pre>
         )}
       </main>
