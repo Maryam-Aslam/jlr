@@ -1,8 +1,9 @@
-﻿import Link from "next/link";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Metadata } from "next";
+import Header from "@/components/Header";
 
 type LegalPageData = {
   slug: string;
@@ -70,36 +71,39 @@ export default async function LegalSlugPage({
     .replace(/\b\w/g, (c) => c.toUpperCase());
 
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16">
-      <div className="mb-8">
-        <Link
-          href="/legal"
-          className="text-sm font-medium text-emerald-800 hover:underline"
-        >
-          &larr; All Legal Policies &amp; Warranties
-        </Link>
-      </div>
+    <>
+      <Header />
+      <main className="mx-auto max-w-4xl px-6 pb-16 pt-28">
+        <div className="mb-8">
+          <Link
+            href="/legal"
+            className="text-sm font-medium text-emerald-800 hover:underline"
+          >
+            &larr; All Legal Policies &amp; Warranties
+          </Link>
+        </div>
 
-      <article>
-        <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
-          {doc.title || fallbackTitle}
-        </h1>
-        {doc.description && (
-          <p className="mt-3 text-neutral-600">{doc.description}</p>
+        <article>
+          <h1 className="text-3xl font-semibold tracking-tight text-neutral-900">
+            {doc.title || fallbackTitle}
+          </h1>
+          {doc.description && (
+            <p className="mt-3 text-neutral-600">{doc.description}</p>
+          )}
+
+          <div
+            className="mt-8 space-y-4 text-neutral-800 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-medium [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-6 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-neutral-300 [&_th]:bg-neutral-100 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_td]:border [&_td]:border-neutral-300 [&_td]:px-3 [&_td]:py-2"
+            dangerouslySetInnerHTML={{ __html: doc.contentHtml }}
+          />
+        </article>
+
+        {Boolean(doc.jsonLd) && (
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{ __html: JSON.stringify(doc.jsonLd) }}
+          />
         )}
-
-        <div
-          className="mt-8 space-y-4 text-neutral-800 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-6 [&_h3]:text-lg [&_h3]:font-medium [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-6 [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-neutral-300 [&_th]:bg-neutral-100 [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_td]:border [&_td]:border-neutral-300 [&_td]:px-3 [&_td]:py-2"
-          dangerouslySetInnerHTML={{ __html: doc.contentHtml }}
-        />
-      </article>
-
-      {Boolean(doc.jsonLd) && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(doc.jsonLd) }}
-        />
-      )}
-    </main>
+      </main>
+    </>
   );
 }

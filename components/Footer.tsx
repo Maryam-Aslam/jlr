@@ -1,81 +1,174 @@
-﻿import Link from "next/link";
+﻿"use client";
 
-const REMAINING_FOLDERS = [
-  { code: "01", folder: "01-homepage", label: "Homepage", href: "/" },
-  { code: "08", folder: "08-shared-nextjs", label: "Shared Next.js", href: "/locations" },
-  { code: "09", folder: "09-redirects-and-seo", label: "Redirects & SEO", href: "/sitemap.xml" },
-  { code: "10", folder: "10-pricing", label: "Pricing", href: "/services/pricing" },
-  { code: "11", folder: "11-QA-and-handover", label: "QA & Handover", href: "/services/faqs" },
-  { code: "12", folder: "12-source-provenance", label: "Source Provenance", href: "/services/company-information" },
-];
+import React from "react";
+import Link from "next/link";
+import { ChevronDown } from "lucide-react";
 
-export default function Footer() {
+export interface FooterSubLink {
+  label: string;
+  href: string;
+}
+
+export interface FooterGroup {
+  id: string;
+  title: string;
+  href?: string;
+  items: FooterSubLink[];
+}
+
+export interface FooterProps {
+  groups?: FooterGroup[];
+  pricingSubLinks?: FooterSubLink[];
+  qaSubLinks?: FooterSubLink[];
+  provenanceSubLinks?: FooterSubLink[];
+  brandName?: string;
+  tagline?: string;
+}
+
+function buildFooterGroups({
+  groups,
+  pricingSubLinks = [],
+  qaSubLinks = [],
+  provenanceSubLinks = [],
+}: FooterProps): FooterGroup[] {
+  if (groups && groups.length > 0) {
+    return groups;
+  }
+
+  return [
+    {
+      id: "08",
+      title: "08 · Engines & Fitment",
+      href: "/engines",
+      items: [
+        { label: "Defender Engines", href: "/engines" },
+        { label: "Models & Trims", href: "/models" },
+        { label: "Engine Variants", href: "/variants" },
+      ],
+    },
+    {
+      id: "09",
+      title: "09 · SEO & Discovery",
+      href: "/seo",
+      items: [
+        { label: "SEO Overview", href: "/seo" },
+        { label: "Sitemap XML", href: "/sitemap.xml" },
+        { label: "Robots Rules", href: "/robots.txt" },
+      ],
+    },
+    {
+      id: "10",
+      title: "10 · Pricing & Policy",
+      href: "/pricing",
+      items:
+        pricingSubLinks.length > 0
+          ? pricingSubLinks
+          : [{ label: "Pricing Overview", href: "/pricing" }],
+    },
+    {
+      id: "11",
+      title: "11 · QA & Handover",
+      href: "/qa-and-handover",
+      items:
+        qaSubLinks.length > 0
+          ? qaSubLinks
+          : [{ label: "QA Records", href: "/qa-and-handover" }],
+    },
+    {
+      id: "12",
+      title: "12 · Source Provenance",
+      href: "/source-provenance",
+      items:
+        provenanceSubLinks.length > 0
+          ? provenanceSubLinks
+          : [{ label: "All Provenance Records", href: "/source-provenance" }],
+    },
+  ];
+}
+
+export default function Footer(props: FooterProps) {
+  const {
+    brandName = "JLR Engine Specialists",
+    tagline = "Billericay JLR engine specialists — rebuilds, supply & fit, and sourcing across every Defender.",
+  } = props;
+
+  const navGroups = buildFooterGroups(props);
+
   return (
-    <footer className="border-t border-white/15 bg-racing text-white/85">
-      <div className="mx-auto w-full max-w-[1500px] px-4 py-12 sm:px-6 lg:px-10 min-[1440px]:px-[60px]">
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-5">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-3.5"
-              aria-label="JLR Engine Specialists home"
-            >
-              <span className="font-serif text-[40px] font-medium leading-none tracking-[-0.03em] text-white">
-                JLR
-              </span>
-              <span className="h-8 w-px bg-white/30" />
-              <span className="font-sans text-[11px] font-medium leading-[1.25] tracking-[0.24em] text-white">
-                ENGINE
-                <br />
-                SPECIALISTS
-              </span>
-            </Link>
-
-            <p className="mt-4 max-w-sm font-sans text-[13.5px] leading-relaxed text-white/75">
-              Unit A5, Billericay, Essex, CM11 1QE · 0203 488 4649
+    <footer className="mt-auto border-t border-emerald-950/70 bg-racing text-white/90">
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
+          {/* Brand Column */}
+          <div className="space-y-3 lg:col-span-4">
+            <p className="font-serif text-2xl tracking-tight text-white">
+              {brandName}
+            </p>
+            <p className="max-w-sm text-xs leading-relaxed text-white/70 sm:text-sm">
+              {tagline}
             </p>
           </div>
 
-          <div className="lg:col-span-7">
-            <h2 className="font-sans text-[11px] font-semibold uppercase tracking-[0.18em] text-white/60">
-              Remaining Sections (01 &amp; 08–12)
-            </h2>
-            <ul className="mt-3.5 grid gap-2.5 sm:grid-cols-2 font-sans text-[13.5px]">
-              {REMAINING_FOLDERS.map((item) => (
-                <li key={item.folder}>
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center gap-2 text-white/85 transition-colors hover:text-white"
-                  >
-                    <span className="font-mono text-[11px] text-white/55">
-                      {item.code}
+          {/* Hover-Expandable Section Cards */}
+          <nav
+            aria-label="Footer navigation"
+            className="grid items-start gap-3 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3"
+          >
+            {navGroups.map((group) => (
+              <div
+                key={group.id}
+                tabIndex={0}
+                className="group relative rounded-xl border border-white/12 bg-black/15 outline-none transition-colors duration-200 hover:border-white/30 hover:bg-black/25 focus-within:border-white/30 focus-within:bg-black/25"
+              >
+                <div className="flex items-center justify-between gap-2 px-4 py-3">
+                  {group.href ? (
+                    <Link
+                      href={group.href}
+                      className="min-w-0 flex-1 truncate text-xs font-medium tracking-wide text-white transition hover:text-emerald-200 sm:text-sm"
+                    >
+                      {group.title}
+                    </Link>
+                  ) : (
+                    <span className="min-w-0 flex-1 truncate text-xs font-medium tracking-wide text-white sm:text-sm">
+                      {group.title}
                     </span>
-                    <span>{item.label}</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+                  )}
+
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-white/70 transition-transform duration-200 group-hover:rotate-180 group-hover:text-emerald-200 group-focus-within:rotate-180 group-focus-within:text-emerald-200"
+                  />
+                </div>
+
+                {/* Only expands for the hovered or focused group */}
+                <div className="grid grid-rows-[0fr] opacity-0 transition-all duration-200 ease-out group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-within:grid-rows-[1fr] group-focus-within:opacity-100">
+                  <div className="overflow-hidden">
+                    <ul className="max-h-56 space-y-1 overflow-y-auto border-t border-white/10 px-3 py-2.5">
+                      {group.items.map((item) => (
+                        <li key={`${group.id}-${item.href}`}>
+                          <Link
+                            href={item.href}
+                            className="block rounded-lg px-2.5 py-1.5 text-xs text-white/80 transition hover:bg-white/10 hover:text-white"
+                          >
+                            {item.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </nav>
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-6 font-sans text-[12px] text-white/60 sm:flex-row sm:items-center">
+        {/* Footer Base */}
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/12 pt-6 text-xs text-white/60 sm:flex-row sm:items-center">
           <p>
-            &copy; {new Date().getFullYear()} JLR Engine Specialists. All rights reserved.
+            &copy; {new Date().getFullYear()} {brandName}. All rights reserved.
           </p>
-          <div className="flex flex-wrap gap-5">
-            <Link href="/legal" className="hover:text-white">
-              Legal Policies
-            </Link>
-            <Link href="/legal/privacy-policy" className="hover:text-white">
-              Privacy Policy
-            </Link>
-            <Link href="/legal/terms-and-conditions" className="hover:text-white">
-              Terms &amp; Conditions
-            </Link>
-            <Link href="/legal/cookie-policy" className="hover:text-white">
-              Cookie Policy
-            </Link>
-          </div>
+          <p className="font-mono text-[11px] text-white/50">
+            Hover any section to open sub-links
+          </p>
         </div>
       </div>
     </footer>

@@ -6,7 +6,7 @@ import "@fontsource/cormorant-garamond/500-italic.css";
 import "@fontsource/montserrat/400.css";
 import "@fontsource/montserrat/500.css";
 import "./globals.css";
-import Footer from "../components/Footer";
+import FooterServer from "../components/FooterServer";
 
 export const metadata: Metadata = {
   title: "Land Rover Defender Replacement Engines for Sale | JLR Engine Specialists",
@@ -18,9 +18,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-GB" suppressHydrationWarning>
       {/* suppressHydrationWarning: browser extensions (e.g. ColorZilla) inject attributes into <body> before React hydrates */}
-      <body suppressHydrationWarning>
-        {children}
-        <Footer />
+      <body className="flex min-h-screen flex-col" suppressHydrationWarning>
+        <div className="flex-1">{children}</div>
+        <FooterServer />
       </body>
     </html>
   );
