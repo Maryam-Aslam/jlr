@@ -40,15 +40,103 @@ export interface HomePageData {
 let cachedHomepageDoc: HomepageV14Doc | null = null;
 let cachedJsonLd: Record<string, unknown> | null = null;
 
+function toSlug(text: string): string {
+  return (
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s-]/g, "")
+      .replace(/\s+/g, "-")
+      .replace(/^-+|-+$/g, "") || "section"
+  );
+}
+
+function parseMarkdownToHomepageDoc(markdown: string, jsonLdExists: boolean): HomepageV14Doc {
+  const normalized = markdown.replace(/\r\n/g, "\n").replace(/\r/g, "\n").trim();
+  const titleMatch = normalized.match(/^#\s+(.+)$/m);
+  const title = titleMatch ? titleMatch[1].trim() : "Jaguar Land Rover Engine Specialist";
+
+  const lines = normalized.split("\n");
+  const sections: HomepageSection[] = [];
+  let currentHeading = "Overview";
+  let currentLevel = 0;
+  let currentSlug = "overview";
+  let buffer: string[] = [];
+  let order = 0;
+
+  const flush = () => {
+    const content = buffer.join("\n").trim();
+    if (currentHeading !== "Overview" || content.length > 0) {
+      order += 1;
+      sections.push({
+        order,
+        id: `${currentSlug}-${order}`,
+        heading: currentHeading,
+        level: currentLevel,
+        content,
+      });
+    }
+    buffer = [];
+  };
+
+  for (const line of lines) {
+    const headingMatch = line.match(/^(#{1,3})\s+(.+)$/);
+    if (headingMatch) {
+      flush();
+      currentLevel = headingMatch[1].length;
+      currentHeading = headingMatch[2].trim();
+      currentSlug = toSlug(currentHeading);
+    } else {
+      buffer.push(line);
+    }
+  }
+  flush();
+
+  return {
+    slug: "homepage-v14-final",
+    title,
+    sourceFile: "01-homepage/homepage-v14-final.md",
+    jsonLdRef: jsonLdExists ? "01-homepage/json-ld/homepage-v14.json" : null,
+    updatedAt: new Date().toISOString().slice(0, 10),
+    sectionCount: sections.length,
+    characterCount: normalized.length,
+    sections,
+    rawMarkdown: normalized,
+  };
+}
+
 export function getHomepageV14Doc(): HomepageV14Doc {
   if (cachedHomepageDoc) {
     return cachedHomepageDoc;
   }
 
-  const filePath = path.join(process.cwd(), "01-homepage", "homepage-v14-final.json");
-  const raw = fs.readFileSync(filePath, "utf8").replace(/^\uFEFF/, "");
-  cachedHomepageDoc = JSON.parse(raw) as HomepageV14Doc;
-  return cachedHomepageDoc;
+  const baseDir = path.join(process.cwd(), "01-homepage");
+  const jsonFilePath = path.join(baseDir, "homepage-v14-final.json");
+  const mdFilePath = path.join(baseDir, "homepage-v14-final.md");
+  const jsonLdPath = path.join(baseDir, "json-ld", "homepage-v14.json");
+
+  if (fs.existsSync(jsonFilePath)) {
+    const raw = fs.readFileSync(jsonFilePath, "utf8").replace(/^\uFEFF/, "");
+    cachedHomepageDoc = JSON.parse(raw) as HomepageV14Doc;
+    return cachedHomepageDoc;
+  }
+
+  if (fs.existsSync(mdFilePath)) {
+    const rawMd = fs.readFileSync(mdFilePath, "utf8").replace(/^\uFEFF/, "");
+    cachedHomepageDoc = parseMarkdownToHomepageDoc(rawMd, fs.existsSync(jsonLdPath));
+    return cachedHomepageDoc;
+  }
+
+  return {
+    slug: "homepage-v14-final",
+    title: "Jaguar Land Rover Engine Specialist",
+    sourceFile: "01-homepage/homepage-v14-final.md",
+    jsonLdRef: null,
+    updatedAt: "",
+    sectionCount: 0,
+    characterCount: 0,
+    sections: [],
+    rawMarkdown: "",
+  };
 }
 
 export function getHomepageSections(options?: { includeEmptyOverview?: boolean }): HomepageSection[] {
