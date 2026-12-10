@@ -1,0 +1,761 @@
+{
+  "schemaVersion": "5.1-batch-01",
+  "city": "Glasgow",
+  "slug": "glasgow",
+  "nation": "Scotland",
+  "region": "Glasgow City",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/glasgow/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "V5.1 owner-instructed VAT-exclusive display; numeric source register rows unchanged; commercial compliance review required | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Glasgow",
+    "description": "Specialist JLR engine rebuilding and fitted replacements for Glasgow, with recovery to our Billericay workshop arranged by quotation.",
+    "priceHooks": [
+      {
+        "label": "Range Rover Evoque 204DTA engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-013",
+        "engineCode": "204DTA",
+        "model": "Range Rover Evoque",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      },
+      {
+        "label": "Land Rover Discovery Sport 204DTD supplied & fitted engines",
+        "service": "supply_and_fit",
+        "registerId": "R-LR-026",
+        "engineCode": "204DTD",
+        "model": "Discovery Sport",
+        "priceGBPExVAT": 4450,
+        "priceGBP": 5340
+      },
+      {
+        "label": "Jaguar F-Pace 204DTD engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-012",
+        "engineCode": "204DTD",
+        "model": "F-Pace",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794
+      }
+    ],
+    "photoSlot": "REAL_BILLERICAY_WORKSHOP_IMAGE",
+    "photoPlacement": "right",
+    "leftCTA": {
+      "input": "UK vehicle registration",
+      "button": "Get My Engine Quote",
+      "nextStep": "verified lead form with customer details and engine issue"
+    },
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "Glasgow Engine Rebuilding, Replacement Fitting & Engine Supply",
+    "photoSlot": "REAL_JLR_ENGINE_IMAGE",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay",
+    "paragraphs": [
+      "A Glasgow driver with a failed Jaguar, Land Rover or Range Rover engine has three different commercial routes to consider. We first discuss whether rebuilding the original unit is technically sensible. If inspection shows that a compatible replacement is more appropriate, we can quote supply and fitting at our specialist workshop. For independent garages that are handling installation themselves, we can also quote engine-only supply and delivery after checking the exact application.",
+      "The repair and installation work is carried out at **Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex, CM11 1QE**. There is no workshop in Glasgow. Customers can ask for a third-party recovery and return quotation from Glasgow and the surrounding Glasgow City area, or discuss a direct handover when the vehicle is roadworthy. A recovery booking requires an exact postcode and vehicle condition; it is not included automatically in the advertised engine prices.",
+      "Your original-engine rebuild has a **12-month unlimited-mileage warranty**, subject to the written terms. A donor engine or engine-only supply has warranty terms confirmed on its own quotation, not automatically the rebuild warranty. The right engine code, year, vehicle and supplied components must be checked before ordering. We do not advertise a fixed engine-only stock price."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-013",
+      "model": "Range Rover Evoque",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-026",
+      "model": "Discovery Sport",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-012",
+      "model": "F-Pace",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-009",
+      "model": "XF",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-004",
+      "model": "XE",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-010",
+      "model": "Range Rover Velar",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Glasgow Engine Rebuild & Replacement Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Glasgow vehicle recovery, return and collection access",
+    "paragraphs": [
+      "For a Glasgow collection, the first useful detail is the exact location of the car, not merely the city. Access in Finnieston, Dennistoun and Govan can differ. Say whether it is at home, with a garage or in restricted parking. If the engine is locked or the vehicle cannot be moved into neutral, the recovery company must know before sending equipment. We never quote recovery from the city name alone.",
+      "The surrounding coverage includes enquiries from Paisley, East Kilbride, Clydebank and Rutherglen. Give a postcode, contact number and description of the parking surface. Gated sites and sloping drives need an access check. Third-party recovery has no workshop markup. The £70 each-way figure is a starting minimum, not a quoted transport price from Glasgow.",
+      "Glasgow has an enforced Low Emission Zone in part of its centre. Non-compliant vehicles may receive penalties, so the operator must check the vehicle and route against current LEZ information. The operator still checks the actual route. Any vehicle return is separately quoted to the agreed delivery address.",
+      "If the engine has already been removed by a Glasgow garage, ask whether the technician can supply the original engine reference and a record of any dismantling. Engine-only delivery may be preferable to moving a whole vehicle, but it is not automatically cheaper once donor equipment, fitting and warranty differences are considered. When the complete car is recovered to Billericay, the written proposal distinguishes assessment, the approved rebuild scope and any additional components we recommend after inspection."
+    ],
+    "source": "https://www.traffic.gov.scot/greener-travel/what-are-low-emission-zones",
+    "districts": [
+      "Finnieston",
+      "Dennistoun",
+      "Govan",
+      "Merchant City"
+    ],
+    "nearby": [
+      "Paisley",
+      "East Kilbride",
+      "Clydebank",
+      "Rutherglen"
+    ],
+    "type": "lez",
+    "accessSummary": "Scotland low-emission zone and longer-distance recovery",
+    "officialRule": "Glasgow has an enforced Low Emission Zone in part of its centre. Non-compliant vehicles may receive penalties, so the operator must check the vehicle and route against current LEZ information."
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Jaguar XF Engine Rebuilds from Glasgow",
+      "model": "Jaguar XF",
+      "slug": "jaguar-xf",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "XF buyers encounter both four-cylinder Ingenium diesels and older V6 diesel or petrol units. Identical “XF engine” adverts may describe assemblies that cannot be interchanged.",
+        "For a Jaguar XF held in Govan or Clydebank, request the original engine reference and report before agreeing any donor. A local garage report is helpful evidence but cannot establish every internal repair operation before inspection.",
+        "For the selected Jaguar XF 306DT engine, rebuilding starts from **£5,994** and a supplied-and-fitted replacement from **£6,660**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-JAG-009"
+    },
+    {
+      "heading": "Jaguar F-Pace Replacement Engines & Fitting for Glasgow customers",
+      "model": "Jaguar F-Pace",
+      "slug": "jaguar-f-pace",
+      "url": "/models/jaguar-f-pace/",
+      "paragraphs": [
+        "A four-cylinder F-Pace diesel is a completely different supply or rebuilding proposition from a V6 diesel or high-output petrol SVR application.",
+        "For a Jaguar F-Pace held in Merchant City or Paisley, request the original engine reference and report before agreeing any donor. The 12-month unlimited-mileage warranty applies to the original-engine rebuilding service, subject to its written terms.",
+        "For the selected Jaguar F-Pace 204DTD engine, rebuilding starts from **£4,794** and a supplied-and-fitted replacement from **£5,340**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-JAG-012"
+    },
+    {
+      "heading": "Jaguar XE Engine Rebuild Prices in Glasgow",
+      "model": "Jaguar XE",
+      "slug": "jaguar-xe",
+      "url": "/models/jaguar-xe/",
+      "paragraphs": [
+        "Many Jaguar XE enquiries involve the 2.0 Ingenium diesel or petrol, but performance and running hardware can vary with model year and output. We identify the precise engine before estimating rebuild or replacement scope.",
+        "For a Jaguar XE held in Finnieston or Clydebank, request the original engine reference and report before agreeing any donor. If a vehicle has had a previous repair or engine change, the registration may identify only its original factory configuration.",
+        "For the selected Jaguar XE PT204 engine, rebuilding starts from **£4,794** and a supplied-and-fitted replacement from **£5,340**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-JAG-004"
+    },
+    {
+      "heading": "Range Rover Sport Rebuild or Supply & Fit serving Glasgow owners",
+      "model": "Range Rover Sport",
+      "slug": "range-rover-sport",
+      "url": "/models/range-rover-sport/",
+      "paragraphs": [
+        "Range Rover Sport applications span older TDV6 and SDV6 engines, the 4.4 diesel V8, supercharged petrol engines and later Ingenium configurations. The right repair depends on the underlying engine, not the Sport badge.",
+        "For a Range Rover Sport held in Dennistoun or Paisley, request the original engine reference and report before agreeing any donor. A donor engine should be matched by code and version, including emission hardware and transferred equipment.",
+        "Because the Range Rover Sport engine family spans substantially different versions, we do not borrow a starting figure from an unrelated engine. Send the registration and engine identification for a quote with the full fitting and warranty terms."
+      ],
+      "priceRegisterId": null
+    },
+    {
+      "heading": "Discovery Sport Engine Rebuilds from Glasgow",
+      "model": "Discovery Sport",
+      "slug": "land-rover-discovery-sport",
+      "url": "/models/land-rover-discovery-sport/",
+      "paragraphs": [
+        "The Discovery Sport crosses a technical boundary between earlier 2.2 diesel cars and later Ingenium applications. A 2.0 diesel badge also conceals different outputs and associated equipment.",
+        "For a Discovery Sport held in Govan or Clydebank, request the original engine reference and report before agreeing any donor. When a vehicle is already with a local garage, arrange release of the keys, V5C where needed, and a named contact before an external operator collects it.",
+        "For the selected Discovery Sport 204DTD engine, rebuilding starts from **£4,794** and a supplied-and-fitted replacement from **£5,340**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-LR-026"
+    },
+    {
+      "heading": "Range Rover Velar Replacement Engines & Fitting for Glasgow customers",
+      "model": "Range Rover Velar",
+      "slug": "range-rover-velar",
+      "url": "/models/range-rover-velar/",
+      "paragraphs": [
+        "Velar engine enquiries need particular attention to D300 naming because different engine generations can appear under the same marketing badge. Petrol and diesel assemblies must also be treated separately.",
+        "For a Range Rover Velar held in Merchant City or Paisley, request the original engine reference and report before agreeing any donor. The advertised rebuilding starting package relates to an identified engine and agreed baseline work.",
+        "For the selected Range Rover Velar PT204 engine, rebuilding starts from **£5,394** and a supplied-and-fitted replacement from **£5,994**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-LR-010"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "204DTA 2.0 twin-turbo Ingenium replacement in Glasgow",
+      "engineCode": "204DTA",
+      "url": "/engines/204dta/",
+      "paragraph": "A high-output twin-turbo 2.0 diesel cannot automatically be substituted with a lower-output 204DTD simply because displacement is the same. Compare identification and associated hardware. For a Glasgow vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    },
+    {
+      "heading": "306PS 3.0 supercharged petrol V6 replacement for Glasgow vehicle owners",
+      "engineCode": "306PS",
+      "url": "/engines/306ps/",
+      "paragraph": "The earlier supercharged V6 needs matching to the actual vehicle application and accessory package. V6 capacity alone does not prove donor compatibility. For a Glasgow vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    },
+    {
+      "heading": "204DTD 2.0 Ingenium diesel engine rebuilds in Glasgow",
+      "engineCode": "204DTD",
+      "url": "/engines/204dtd/",
+      "paragraph": "A timing-system complaint does not establish how much internal damage exists. Inspection may need to consider lubrication, debris and downstream component damage before an original-engine rebuild is agreed. For a Glasgow vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    },
+    {
+      "heading": "22DT 2.2 Puma diesel rebuilding for Glasgow vehicle owners",
+      "engineCode": "22DT",
+      "url": "/engines/22dt/",
+      "paragraph": "This Defender-family diesel should not be confused with the unrelated 2.2 TD4/SD4 used elsewhere. Ask for the actual original marking and failure history before an engine-only order. For a Glasgow vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-040",
+      "label": "Discovery Sport P300e (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-p300e/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-077",
+      "label": "Range Rover Sport 3.0 TDV6 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-3-0-tdv6/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-078",
+      "label": "Range Rover Sport 3.0 SDV6 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-3-0-sdv6/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-082",
+      "label": "Range Rover Sport SVR 5.0 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-svr-5-0/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-086",
+      "label": "Range Rover Sport P400e (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-p400e/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-095",
+      "label": "Range Rover Sport D350 (L461)",
+      "targetUrl": "/models/range-rover-sport/l461-d350/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-121",
+      "label": "Range Rover Velar D180 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d180/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-122",
+      "label": "Range Rover Velar D240 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d240/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-123",
+      "label": "Range Rover Velar D300 (3.0 V6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-v6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-125",
+      "label": "Range Rover Velar D300 (3.0 I6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-i6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-132",
+      "label": "XE 20d 163 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-163/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-133",
+      "label": "XE 20d 180 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-180/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-134",
+      "label": "XE 25d 240 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-25d-240/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-135",
+      "label": "XE D200 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-d200/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-143",
+      "label": "XF 2.2d 163 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-163/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-144",
+      "label": "XF 2.2d 190 / 200 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-190-200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-004",
+      "label": "Defender D200 (3.0 I6 diesel) (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d200-3-0-i6-diesel/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-005",
+      "label": "Defender D250 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d250/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-006",
+      "label": "Defender D300 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d300/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-009",
+      "label": "Defender P400 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-p400/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-019",
+      "label": "Discovery Td6 (3.0 V6) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How is recovery priced for Glasgow and Paisley?",
+      "answer": "Third-party recovery starts from £70 each way nationally. The actual Glasgow quote depends on postcode, loading, distance and route. We add no markup and confirm costs before booking."
+    },
+    {
+      "question": "Can you collect a non-running car in Finnieston?",
+      "answer": "Ask for a quote and share the exact location, whether the car rolls and whether a flatbed can safely reach it. The provider confirms acceptance. Route and emission rules should be checked against the relevant authority guidance."
+    },
+    {
+      "question": "Do you have a Glasgow Jaguar or Range Rover workshop?",
+      "answer": "No. Repairs take place at our Billericay, Essex workshop; recovery or engine-only delivery can be discussed by quotation."
+    },
+    {
+      "question": "What does a Jaguar XF rebuild starting price cover?",
+      "answer": "Our approved starting rebuild package includes engine removal and refitting. Additional damage requires approval. Rebuilding carries a 12-month unlimited-mileage warranty, subject to terms."
+    },
+    {
+      "question": "Can a Glasgow garage order a Jaguar F-Pace engine only?",
+      "answer": "Yes, subject to fitment and availability. Send the registration, exact engine code and receiving garage address. Price, carriage and warranty are quoted individually."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Glasgow JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Glasgow Jaguar, Land Rover and Range Rover engine rebuilds and fitted replacements. Prices by model and engine code, workshop in Essex and recovery quoted.",
+  "distanceBlock": {
+    "title": "How far is Glasgow from our Billericay workshop?",
+    "paragraph": "Glasgow is a long way from Billericay, roughly 435 road miles (approximate), so this is a planned recovery rather than a quick collection. The carrier prices distance, access and equipment; the £70 each way starting figure applies to short runs only. Ask for the outward and return legs in one written quotation so you can compare the total cost with the work quoted.",
+    "nearbyPages": [
+      {
+        "slug": "kilmarnock",
+        "city": "Kilmarnock",
+        "miles": 20
+      },
+      {
+        "slug": "falkirk",
+        "city": "Falkirk",
+        "miles": 20
+      },
+      {
+        "slug": "stirling",
+        "city": "Stirling",
+        "miles": 21
+      }
+    ],
+    "alsoCovers": [
+      "East Kilbride",
+      "Hamilton",
+      "Paisley"
+    ]
+  },
+  "launch": {
+    "status": "wave1",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/glasgow/#engine-rebuilding",
+      "name": "Glasgow JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Glasgow"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/glasgow/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Discovery Sport 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/glasgow/#supply-and-fit",
+      "name": "Glasgow JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Glasgow"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/glasgow/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Discovery Sport 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/glasgow/#engine-only",
+      "name": "Glasgow JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Glasgow"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave1",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: 435"
+}

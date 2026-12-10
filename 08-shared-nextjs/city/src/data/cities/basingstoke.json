@@ -1,0 +1,747 @@
+{
+  "schemaVersion": "5.1-batch-03",
+  "city": "Basingstoke",
+  "slug": "basingstoke",
+  "nation": "England",
+  "region": "Hampshire",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/basingstoke/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "Batch 01/02 approved price register; latest owner instruction: display ex-VAT with small note after table; numeric prices unchanged; UK consumer-advertising compliance unresolved | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Basingstoke",
+    "description": "Specialist rebuilds and fitted replacement engines for Basingstoke owners, with recovery to our Billericay workshop quoted for your vehicle.",
+    "priceHooks": [
+      {
+        "label": "Land Rover Discovery Sport 204DTA original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-027",
+        "model": "Discovery Sport",
+        "engineCode": "204DTA",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      },
+      {
+        "label": "Jaguar F-Pace PT204 supplied and fitted",
+        "service": "supply_and_fit",
+        "registerId": "R-JAG-015",
+        "model": "F-Pace",
+        "engineCode": "PT204",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Jaguar XF 204DTA original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-006",
+        "model": "XF",
+        "engineCode": "204DTA",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      }
+    ],
+    "photoSlot": "approved Billericay workshop",
+    "photoPlacement": "right",
+    "leftCTA": "registration enquiry; no instant price",
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "JLR Engine Rebuilding and Replacement Support for Basingstoke",
+    "photoSlot": "approved genuine JLR engine photograph",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay, Essex",
+    "paragraphs": [
+      "For drivers in **Basingstoke**, we arrange specialist assessment and repair at our engine workshop in **Billericay, Essex**. We start with the engine already in your vehicle: retaining and rebuilding the original unit can avoid the uncertainty of an unverified donor, but suitability depends on the damage found.",
+      "Our service covers original-engine rebuilding with the agreed removal and refitting, plus a separately quoted compatible engine **supplied and fitted**. If a Basingstoke-area garage is undertaking its own installation, it may request **engine-only supply**; stock, condition, warranty and delivery are quoted rather than advertised at a fixed stock price.",
+      "We can discuss recovery from Chineham, Popley and nearby Oakley, with actual transport agreed in advance. The workshop is **not a local Basingstoke branch**. Both original-engine rebuilds and replacement engines supplied and fitted by us carry a **12-month unlimited-mileage warranty**, subject to written terms and the required first service. Engine-only donor warranty is quoted separately."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-027",
+      "model": "Discovery Sport",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-015",
+      "model": "F-Pace",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-022",
+      "model": "Discovery",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-006",
+      "model": "XF",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-014",
+      "model": "Range Rover Evoque",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-023",
+      "model": "F-Type",
+      "engineCode": "AJ126",
+      "rebuildPriceGBPExVAT": 6495,
+      "rebuildPriceGBP": 7794,
+      "supplyFitPriceGBPExVAT": 7195,
+      "supplyFitPriceGBP": 8634,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Basingstoke Engine Rebuild and Supply & Fit Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Basingstoke Vehicle Recovery, Workshop Handover and Return Delivery",
+    "paragraphs": [
+      "Basingstoke collections depend on the position and condition of the actual vehicle, not the city label. A failed engine at a business park may be behind access-controlled gates. Provide the estate name, loading point and site telephone number.",
+      "Compare transport for the whole vehicle with engine-only delivery to a trusted local garage only after confirming which option matches the actual fault. Describe the reason the car is not driveable, whether its steering and wheels are free, and whether keys and a collection contact are available.",
+      "Enquiries may come from Hatch Warren, South Ham or neighbouring Oakley, Hook, Tadley. A customer sometimes wants the rebuilt car returned to a different location; give both postcodes so the outbound and return transport legs can be discussed separately.",
+      "For a vehicle unable to move under its own power, the recovery operator needs its condition and accurate loading address. A nearby workshop can alternatively discuss engine-only supply after exact fitment is confirmed. Independent recovery begins from £70 each way as a national starting rate, **not a guaranteed price for Basingstoke**. The third-party carrier quotes the job and our workshop adds no markup."
+    ],
+    "source": null,
+    "districts": [
+      "Chineham",
+      "Popley",
+      "Hatch Warren",
+      "South Ham"
+    ],
+    "nearby": [
+      "Oakley",
+      "Hook",
+      "Tadley",
+      "Old Basing"
+    ],
+    "type": "business parks and outward commuter roads",
+    "accessSummary": "A failed engine at a business park may be behind access-controlled gates. Provide the estate name, loading point and site telephone number.",
+    "officialRule": null
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Land Rover Discovery Sport 204DTA Engine Rebuild Prices in Basingstoke",
+      "model": "Land Rover Discovery Sport",
+      "slug": "discovery-sport",
+      "url": "/models/land-rover-discovery-sport/",
+      "paragraphs": [
+        "A two-litre Ingenium code cannot be quoted from the model badge alone. Diesel and petrol versions have different assemblies; turbo, emissions and ancillary differences also matter.",
+        "For a vehicle being held at a garage in Chineham, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **Discovery Sport 204DTA** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-027"
+    },
+    {
+      "heading": "Jaguar F-Pace Replacement Engines Supplied & Fitted for Basingstoke",
+      "model": "Jaguar F-Pace",
+      "slug": "f-pace",
+      "url": "/models/jaguar-f-pace/",
+      "paragraphs": [
+        "F-Pace engine specifications vary across years and powertrains. A 2.0 Ingenium application is not a direct substitute for a V6 simply because both vehicles wear the F-Pace badge.",
+        "For a non-running Jaguar F-Pace around Popley, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **F-Pace PT204** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-015"
+    },
+    {
+      "heading": "Land Rover Discovery Engine Rebuilding and Replacement in Basingstoke",
+      "model": "Land Rover Discovery",
+      "slug": "discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "Discovery 4 V6 diesel applications and later Discovery 5 Ingenium engines must not be treated as interchangeable simply because an advert says “Discovery engine”.",
+        "If the car is currently at an independent workshop near Hatch Warren, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **Discovery 204DTD** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-022"
+    },
+    {
+      "heading": "Jaguar XF 204DTA Engine Rebuild or Fitted Replacement — Basingstoke",
+      "model": "Jaguar XF",
+      "slug": "xf",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "The XF badge covers four-cylinder Ingenium units and other petrol and diesel families. The owner should verify engine code, generation and component specification before agreeing to a fitted replacement.",
+        "For a vehicle being held at a garage in South Ham, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **XF 204DTA** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-006"
+    },
+    {
+      "heading": "Range Rover Evoque Engine Replacement Prices for Basingstoke Owners",
+      "model": "Range Rover Evoque",
+      "slug": "range-rover-evoque",
+      "url": "/models/range-rover-evoque/",
+      "paragraphs": [
+        "An Evoque 2.0 Ingenium diesel and the PT204 petrol application are not equivalents. The exact code, build details and original ancillaries determine the appropriate quotation.",
+        "For a non-running Range Rover Evoque around Chineham, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **Range Rover Evoque PT204** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-014"
+    },
+    {
+      "heading": "Jaguar F-Type AJ126 Engine Services in Basingstoke",
+      "model": "Jaguar F-Type",
+      "slug": "f-type",
+      "url": "/models/jaguar-f-type/",
+      "paragraphs": [
+        "F-Type petrol engine applications include multiple output and hardware arrangements; model trim alone is not sufficient proof that a donor matches.",
+        "If the car is currently at an independent workshop near Popley, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **F-Type AJ126** entry in the approved register, rebuilding the original engine starts from **£7,794**; a compatible supplied-and-fitted replacement starts from **£8,634**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-023"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "306DT Engine Rebuild & Replacement Options for Basingstoke",
+      "engineCode": "306DT",
+      "url": "/engines/306dt/",
+      "paragraph": "The 306DT V6 has a front camshaft timing belt, a rear high-pressure fuel-pump belt and short internal cam-to-cam chains. Routine belt work and serious crankshaft or lubrication failure are different jobs. Request diagnosis and the original build information before deciding whether rebuilding is sensible or a replacement must be sourced. For a Basingstoke owner, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. If a garage has already dismantled the engine, ask it to identify components that will not accompany the car or replacement unit."
+    },
+    {
+      "heading": "508PN Engine Compatibility and Supply Enquiries in Basingstoke",
+      "engineCode": "508PN",
+      "url": "/engines/508pn/",
+      "paragraph": "The naturally aspirated 508PN V8 is distinct from supercharged variants, even where both are described in adverts as Jaguar Land Rover 5.0 engines. The vehicle details, engine code and supplier condition must be agreed before a replacement is ordered. For a Basingstoke owner, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. An engine-only enquiry needs the receiving garage’s delivery postcode and its list of required ancillaries."
+    },
+    {
+      "heading": "PT204 Engine Rebuild Pricing and Fitted-Replacement Checks",
+      "engineCode": "PT204",
+      "url": "/engines/pt204/",
+      "paragraph": "The PT204 is an Ingenium petrol family. Do not confuse it with a same-capacity diesel or assume all petrol variants share identical ancillaries and control systems. Confirm turbo, cooling and management configuration, the original engine ID and what parts will remain with the vehicle. For a Basingstoke owner with a Jaguar F-Pace, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A rebuild assessment should explain why retaining the existing unit is mechanically suitable before cost alone is considered."
+    },
+    {
+      "heading": "204DTA Rebuilding and Matching Replacement Engines for Basingstoke",
+      "engineCode": "204DTA",
+      "url": "/engines/204dta/",
+      "paragraph": "The 204DTA twin-turbo arrangement needs application-specific turbocharging, pipework, sensors and emissions checks. Similar two-litre displacement is not a compatibility certificate. Confirm the original code and ancillary equipment before sourcing a donor. A fitting quotation must identify any hardware transferred from the failed unit. For a Basingstoke owner with a Land Rover Discovery Sport, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A replacement quotation should record the donor specification and any hardware to be transferred from the failed engine."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-105",
+      "label": "Range Rover Evoque 2.2 TD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-td4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-027",
+      "label": "Discovery Sport 2.2 TD4 / eD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-td4-ed4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-035",
+      "label": "Discovery Sport D200 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-d200/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-112",
+      "label": "Range Rover Evoque D165 (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-d165/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-187",
+      "label": "F-Pace 20d 163 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-163/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-019",
+      "label": "Discovery Td6 (3.0 V6) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-156",
+      "label": "XF D200 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-d200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-179",
+      "label": "F-Type S 380 (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-s-380/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-155",
+      "label": "XF 30d 300 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-30d-300/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-199",
+      "label": "F-Pace P400e (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-p400e/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-028",
+      "label": "Discovery Sport 2.2 SD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-sd4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-144",
+      "label": "XF 2.2d 190 / 200 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-190-200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-191",
+      "label": "F-Pace D165 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-d165/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-180",
+      "label": "F-Type 400 Sport (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-400-sport/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-188",
+      "label": "F-Pace 20d 180 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-180/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-143",
+      "label": "XF 2.2d 163 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-163/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-178",
+      "label": "F-Type 3.0 Supercharged 340 (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-3-0-supercharged-340/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-104",
+      "label": "Range Rover Evoque 2.2 eD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-ed4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-029",
+      "label": "Discovery Sport 2.0 eD4 / TD4 (Ingenium) (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-0-ed4-td4-ingenium/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-108",
+      "label": "Range Rover Evoque 2.0 eD4 / TD4 (Ingenium) (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-0-ed4-td4-ingenium/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-132",
+      "label": "XE 20d 163 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-163/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can you collect a non-running Jaguar or Land Rover from Basingstoke?",
+      "answer": "You can request separately quoted vehicle recovery from Basingstoke. Send the exact postcode, whether the car rolls, its access conditions and the receiving details. A third-party transporter confirms the price before booking; the £70 each-way starting rate is not a Basingstoke quote."
+    },
+    {
+      "question": "Do you have a Jaguar Land Rover workshop in Basingstoke?",
+      "answer": "No. The workshop is Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. This page explains service availability and transport for Basingstoke customers; it does not represent a local branch."
+    },
+    {
+      "question": "Which Basingstoke engine rebuild prices can I rely on?",
+      "answer": "The listed figures apply to identified model and engine-code combinations, not every badge or year. They are VAT-inclusive starting prices under the current city-page pricing brief. Confirm fault assessment, additional damage and transport in a written quotation."
+    },
+    {
+      "question": "Does a fitted replacement include the same warranty as rebuilding my original engine?",
+      "answer": "Yes. Both original-engine rebuilds and replacement engines supplied and fitted by our workshop carry a 12-month unlimited-mileage warranty, subject to written terms and the required first service. Engine-only donor warranty is separately quoted."
+    },
+    {
+      "question": "Can a garage near Basingstoke order only the engine?",
+      "answer": "Yes, subject to matching the original engine and current availability. Provide the registration, engine code, required parts and delivery postcode. We do not show an engine-only stock price; the written quote confirms condition, delivery and warranty."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Basingstoke JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Basingstoke Jaguar, Land Rover and Range Rover engine rebuilds and fitted replacements with example prices. Recovery to Billericay quoted separately.",
+  "distanceBlock": {
+    "title": "How far is Basingstoke from our Billericay workshop?",
+    "paragraph": "Basingstoke is roughly 85 road miles from our Billericay workshop (approximate). Recovery at this distance is normally by flatbed and is priced by distance, vehicle position and equipment, so the starting figure of £70 each way will not be the final price for this route. Ask for the outward and return legs in one written quotation so the total is clear before you agree.",
+    "nearbyPages": [
+      {
+        "slug": "reading",
+        "city": "Reading",
+        "miles": 14
+      },
+      {
+        "slug": "winchester",
+        "city": "Winchester",
+        "miles": 17
+      },
+      {
+        "slug": "guildford",
+        "city": "Guildford",
+        "miles": 22
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "wave2",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/basingstoke/#engine-rebuilding",
+      "name": "Basingstoke JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Basingstoke"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/basingstoke/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Discovery Sport 204DTA only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4495,
+          "price": 5394,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/basingstoke/#supply-and-fit",
+      "name": "Basingstoke JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Basingstoke"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/basingstoke/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Discovery Sport 204DTA only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4995,
+          "price": 5994,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/basingstoke/#engine-only",
+      "name": "Basingstoke JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Basingstoke"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave2",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: 85"
+}

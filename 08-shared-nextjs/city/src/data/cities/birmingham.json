@@ -1,0 +1,722 @@
+{
+  "schemaVersion": "5.1-compact-hero",
+  "city": "Birmingham",
+  "slug": "birmingham",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/birmingham/",
+  "robots": "noindex,follow",
+  "sourcePricingVersion": "Approved Birmingham V5.1 owner ex-VAT display; numeric amounts held unchanged | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "featuredModelServices": [
+    {
+      "heading": "Range Rover Sport 3.0 TDV6 & SDV6 Engine Rebuilds in Birmingham",
+      "model": "Range Rover Sport 3.0 TDV6 & SDV6",
+      "url": "/models/range-rover-sport/",
+      "paragraphs": [
+        "**Range Rover Sport.** For a Range Rover Sport with suspected lower-engine damage, rebuilding the original 306DT can be preferable to buying a donor with an uncertain history—but only after the internal condition is assessed. Crankshaft, bearing and lubrication damage can affect whether it is technically and commercially viable. We do not describe the 306DT as interchangeable with the newer DT306 straight-six.",
+        "For Birmingham customers, the proposal covers vehicle recovery to the Billericay workshop separately, then whichever approved repair path is justified. A replacement engine is matched to the vehicle generation, code and ancillaries before fitting."
+      ]
+    },
+    {
+      "heading": "Land Rover Discovery 4 & 5 Engine Rebuild and Replacement in Birmingham",
+      "model": "Land Rover Discovery 4 & 5",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "**Land Rover Discovery.** Discovery owners need the generation checked before comparing prices. A Discovery 4 TDV6/SDV6 is not the same engine family as a later Discovery 5 D250, and even Discovery 5 four-cylinder and six-cylinder diesels require different specifications. A fault report from a Birmingham garage can help establish the damage, but code confirmation still matters.",
+        "For selected 306DT Discovery applications, rebuilding starts at £5,994 and a fitted replacement at £6,660. Selected 204DTD Discovery applications start at £5,394 and £5,994. A Discovery 5 V8 enquiry requires vehicle-specific fitment verification; a generic V8 price is not displayed."
+      ]
+    },
+    {
+      "heading": "Jaguar XF 2.0d and 3.0d Engine Rebuild Prices in Birmingham",
+      "model": "Jaguar XF 2.0d and 3.0d",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "**Jaguar XF.** The XF has been sold with different generations of diesel engines, and searches for “XF 2.0 engine for sale” can refer to more than one configuration. We distinguish a four-cylinder Ingenium unit from a 3.0 V6 diesel and check whether the customer needs a complete fitted replacement or only an engine delivered to their own garage.",
+        "For selected XF 204DTD applications, published starting prices are £5,394 rebuild and £5,994 fitted replacement. Other XF engines require their own quotation and may involve different parts and labour."
+      ]
+    },
+    {
+      "heading": "Range Rover Evoque Engine Rebuild and Replacement in Birmingham",
+      "model": "Range Rover Evoque",
+      "url": "/models/range-rover-evoque/",
+      "paragraphs": [
+        "**Range Rover Evoque.** Evoque owners may be quoted for a “timing-chain job” without any confirmation of how far the failure has progressed. A diagnosis should distinguish an external symptom from the internal condition of the engine; replacing a timing component cannot reverse serious oil starvation or bearing damage. We would first identify whether the car uses the earlier 2.2 diesel or a later Ingenium application.",
+        "For selected Evoque 204DTD applications, rebuilding begins at £4,794 and a compatible supplied-and-fitted replacement at £5,340. Engine-only availability is quoted when a specific donor can be confirmed."
+      ]
+    },
+    {
+      "heading": "Land Rover Discovery Sport 2.0 Ingenium Engine Rebuilds in Birmingham",
+      "model": "Land Rover Discovery Sport 2.0 Ingenium",
+      "url": "/models/land-rover-discovery-sport/",
+      "paragraphs": [
+        "**Land Rover Discovery Sport.** The Discovery Sport offers more engine variation than its familiar body shape suggests. Some vehicles retain a Ford-era 2.2 diesel while others use distinct Ingenium versions. An engine removed at another garage needs the label, code, build details and transferred ancillaries documented. Otherwise an apparently matching unit may create installation problems.",
+        "For selected 204DTD Discovery Sport applications the approved rebuild starting price is £4,794, with supply and fit from £5,340. Additional damage and vehicle recovery are separately quoted."
+      ]
+    },
+    {
+      "heading": "Jaguar F-Pace Diesel Engine Rebuild & V8 Fitting in Birmingham",
+      "model": "Jaguar F-Pace Diesel",
+      "url": "/models/jaguar-f-pace/",
+      "paragraphs": [
+        "**Jaguar F-Pace.** A four-cylinder F-Pace diesel is a very different procurement job from an SVR V8. We do not mix the engine-only price of a donor into the rebuild labour figure or claim that high-performance units are always in stock. The engine code and version need matching before any purchase decision.",
+        "Selected F-Pace 204DTD diesel applications start at £4,794 for rebuilding and £5,340 fitted replacement. Higher-output petrol engines need their own application-specific quotation; the four-cylinder diesel price does not apply to those vehicles."
+      ]
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "306DT SDV6 / TDV6: engine rebuild and replacement in Birmingham",
+      "engineCode": "306DT",
+      "url": "/engines/306dt/",
+      "paragraph": "This engine has front timing belt and rear fuel-pump belt drive as well as short camshaft-to-camshaft chains inside the heads. Belt servicing and major internal failures are different tasks. A crankshaft-related failure can require much more than routine timing work."
+    },
+    {
+      "heading": "204DTD 2.0 Ingenium diesel: symptoms and repair choices",
+      "engineCode": "204DTD",
+      "url": "/engines/204dtd/",
+      "paragraph": "A timing-system concern is not itself a complete diagnosis. We inspect for related damage, including contamination or lubrication issues, before telling a Birmingham customer whether rebuilding offers a sound long-term route."
+    },
+    {
+      "heading": "204DTA 2.0 twin-turbo: fitted engine compatibility",
+      "engineCode": "204DTA",
+      "url": "/engines/204dta/",
+      "paragraph": "Two engines described as 2.0 Ingenium diesel may have different performance, turbo and emissions hardware. The twin-turbo application needs its own donor and ancillaries check; capacity alone is insufficient."
+    },
+    {
+      "heading": "508PS supercharged V8: engine supply or specialist rebuild",
+      "engineCode": "508PS",
+      "url": "/engines/508ps/",
+      "paragraph": "The 5.0 supercharged petrol V8 appears in several performance vehicles, but fitment and equipment vary. We check the precise original application, and we never equate the donor warranty with the 12-month rebuild warranty."
+    }
+  ],
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-021",
+      "model": "Discovery",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-022",
+      "model": "Discovery",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-005",
+      "model": "XF",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-012",
+      "model": "Range Rover Evoque",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-026",
+      "model": "Discovery Sport",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-012",
+      "model": "F-Pace",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-019",
+      "label": "Discovery Td6 (3.0 V6) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-023",
+      "label": "Discovery D250 (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-d250/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-027",
+      "label": "Discovery Sport 2.2 TD4 / eD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-td4-ed4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-028",
+      "label": "Discovery Sport 2.2 SD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-sd4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-029",
+      "label": "Discovery Sport 2.0 eD4 / TD4 (Ingenium) (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-0-ed4-td4-ingenium/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-035",
+      "label": "Discovery Sport D200 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-d200/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-040",
+      "label": "Discovery Sport P300e (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-p300e/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-077",
+      "label": "Range Rover Sport 3.0 TDV6 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-3-0-tdv6/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-078",
+      "label": "Range Rover Sport 3.0 SDV6 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-3-0-sdv6/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-082",
+      "label": "Range Rover Sport SVR 5.0 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-svr-5-0/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-086",
+      "label": "Range Rover Sport P400e (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-p400e/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-095",
+      "label": "Range Rover Sport D350 (L461)",
+      "targetUrl": "/models/range-rover-sport/l461-d350/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-104",
+      "label": "Range Rover Evoque 2.2 eD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-ed4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-002",
+      "label": "Defender D200 (2.0 diesel) (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d200-2-0-diesel/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-003",
+      "label": "Defender D240 (2.0 diesel) (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d240-2-0-diesel/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-004",
+      "label": "Defender D200 (3.0 I6 diesel) (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d200-3-0-i6-diesel/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-005",
+      "label": "Defender D250 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d250/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-006",
+      "label": "Defender D300 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d300/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-009",
+      "label": "Defender P400 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-p400/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-041",
+      "label": "Freelander 2.2 TD4 (Freelander 2 (L359))",
+      "targetUrl": "/models/land-rover-freelander/l359-2-2-td4/",
+      "href": "/models/land-rover-freelander/",
+      "parentModelUrl": "/models/land-rover-freelander/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-042",
+      "label": "Freelander 2.2 SD4 (Freelander 2 (L359))",
+      "targetUrl": "/models/land-rover-freelander/l359-2-2-sd4/",
+      "href": "/models/land-rover-freelander/",
+      "parentModelUrl": "/models/land-rover-freelander/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Will Birmingham Clean Air Zone charges affect vehicle recovery?",
+      "answer": "The zone operates inside the A4540 Middleway. The recovery operator checks any applicable vehicle or route charge and includes relevant costs in its individual quote. Share the full collection address."
+    },
+    {
+      "question": "Can you collect from Solihull, Walsall or Sutton Coldfield?",
+      "answer": "We accept enquiries across the West Midlands. The third-party recovery price depends on postcode, vehicle condition and loading requirements; £70 each way is only the national starting figure."
+    },
+    {
+      "question": "Can I get a quote using a Birmingham garage’s diagnostic report?",
+      "answer": "Yes. Send its written findings, codes and available photographs, but an exact rebuild scope may still require our own inspection of the engine and its components."
+    },
+    {
+      "question": "Does an SDV6 rebuild include removing and refitting the engine?",
+      "answer": "The approved rebuild starting-package scope includes removal and refitting at our workshop. Additional internal damage and non-standard parts are assessed separately and agreed before work proceeds."
+    },
+    {
+      "question": "Can you supply only a replacement XF or F-Pace engine?",
+      "answer": "Yes, subject to matching and current availability. Send registration or VIN, original engine details and the receiving garage’s postcode for a live price and warranty quotation."
+    }
+  ],
+  "workshopIsInCity": false,
+  "localSources": [
+    {
+      "label": "Birmingham City Council CAZ",
+      "url": "https://www.birmingham.gov.uk/info/20076/pollution/1763/a_clean_air_zone_for_birmingham"
+    },
+    {
+      "label": "Government Clean Air Zone checker",
+      "url": "https://www.gov.uk/guidance/driving-in-a-clean-air-zone"
+    }
+  ],
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Birmingham",
+    "description": "Specialist rebuilds and fitted replacement engines for Birmingham drivers, with vehicle recovery to our Billericay workshop arranged by quotation.",
+    "priceHooks": [
+      {
+        "label": "Range Rover Evoque 204DTD engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-012",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794,
+        "model": "Range Rover Evoque",
+        "engineCode": "204DTD"
+      },
+      {
+        "label": "Land Rover Discovery Sport 204DTD supplied & fitted engines",
+        "service": "supply_and_fit",
+        "registerId": "R-LR-026",
+        "priceGBPExVAT": 4450,
+        "priceGBP": 5340,
+        "model": "Discovery Sport",
+        "engineCode": "204DTD"
+      },
+      {
+        "label": "Jaguar XF 204DTD engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-005",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394,
+        "model": "XF",
+        "engineCode": "204DTD"
+      }
+    ],
+    "photoSlot": "BIRMINGHAM_REAL_WORKSHOP_PHOTO",
+    "photoPlacement": "right",
+    "leftCTA": {
+      "input": "UK vehicle registration",
+      "button": "Get My Engine Quote",
+      "nextStep": "contact and vehicle issue form"
+    },
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "Birmingham Engine Rebuilding, Replacement Fitting & Engine Supply",
+    "photoSlot": "JLR_ENGINE_CLOSEUP_PHOTO",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay",
+    "collection": "third-party recovery by quotation",
+    "paragraphs": [
+      "A failed JLR engine does not automatically need replacing. Our first option is to assess whether your own unit can be rebuilt, keeping its identity and fitment requirements clear. When rebuilding is not viable or cost-effective, we can quote a compatible replacement engine supplied and fitted at our specialist workshop. Garages that already have the vehicle can also request an **engine-only supply and delivery quotation**, subject to availability and matching.",
+      "The work takes place at **Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex, CM11 1QE**, not at a Birmingham branch. For non-running vehicles, we can arrange a third-party transporter from Birmingham and surrounding areas, with the collection and return costs confirmed before booking. The rebuild service carries a **12-month unlimited-mileage warranty**, subject to terms; warranties for donor and engine-only supplies are confirmed on the written quote."
+    ]
+  },
+  "priceTableSection": "Birmingham JLR Engine Rebuild & Replacement Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "seoTitle": "Birmingham JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Birmingham Jaguar, Land Rover and Range Rover engine rebuilds, engine codes, approved starting prices and quoted recovery.",
+  "draft": true,
+  "distanceBlock": {
+    "title": "How far is Birmingham from our Billericay workshop?",
+    "paragraph": "The workshop is about 145 road miles from Birmingham (approximate). A non-running or unsafe car will usually need a flatbed, and the carrier prices the job by distance and access. Recovery quotes start from £70 each way, but expect a distance-based figure for this route; the return delivery after the work is quoted separately.",
+    "nearbyPages": [
+      {
+        "slug": "wolverhampton",
+        "city": "Wolverhampton",
+        "miles": 12
+      },
+      {
+        "slug": "redditch",
+        "city": "Redditch",
+        "miles": 13
+      },
+      {
+        "slug": "kidderminster",
+        "city": "Kidderminster",
+        "miles": 17
+      }
+    ],
+    "alsoCovers": [
+      "Solihull",
+      "West Bromwich"
+    ]
+  },
+  "launch": {
+    "status": "wave1",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/birmingham/#engine-rebuilding",
+      "name": "Birmingham JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Birmingham"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/birmingham/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Evoque 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/birmingham/#supply-and-fit",
+      "name": "Birmingham JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Birmingham"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/birmingham/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Evoque 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/birmingham/#engine-only",
+      "name": "Birmingham JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Birmingham"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave1",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: 145"
+}

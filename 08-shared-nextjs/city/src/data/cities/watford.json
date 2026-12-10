@@ -1,0 +1,747 @@
+{
+  "schemaVersion": "5.1-batch-03",
+  "city": "Watford",
+  "slug": "watford",
+  "nation": "England",
+  "region": "Hertfordshire",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/watford/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "Batch 01/02 approved price register; latest owner instruction: display ex-VAT with small note after table; numeric prices unchanged; UK consumer-advertising compliance unresolved | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Watford",
+    "description": "Specialist rebuilds and fitted replacement engines for Watford owners, with recovery to our Billericay workshop quoted for your vehicle.",
+    "priceHooks": [
+      {
+        "label": "Range Rover PT204 original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-004",
+        "model": "Range Rover",
+        "engineCode": "PT204",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Jaguar XE 204DTA supplied and fitted",
+        "service": "supply_and_fit",
+        "registerId": "R-JAG-002",
+        "model": "XE",
+        "engineCode": "204DTA",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Jaguar XJ 306DT original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-025",
+        "model": "XJ",
+        "engineCode": "306DT",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      }
+    ],
+    "photoSlot": "approved Billericay workshop",
+    "photoPlacement": "right",
+    "leftCTA": "registration enquiry; no instant price",
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "JLR Engine Rebuilding and Replacement Support for Watford",
+    "photoSlot": "approved genuine JLR engine photograph",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay, Essex",
+    "paragraphs": [
+      "For drivers in **Watford**, we arrange specialist assessment and repair at our engine workshop in **Billericay, Essex**. We start with the engine already in your vehicle: retaining and rebuilding the original unit can avoid the uncertainty of an unverified donor, but suitability depends on the damage found.",
+      "Our service covers original-engine rebuilding with the agreed removal and refitting, plus a separately quoted compatible engine **supplied and fitted**. If a Watford-area garage is undertaking its own installation, it may request **engine-only supply**; stock, condition, warranty and delivery are quoted rather than advertised at a fixed stock price.",
+      "We can discuss recovery from Cassiobury, Nascot Wood and nearby Bushey, with actual transport agreed in advance. The workshop is **not a local Watford branch**. Both original-engine rebuilds and replacement engines supplied and fitted by us carry a **12-month unlimited-mileage warranty**, subject to written terms and the required first service. Engine-only donor warranty is quoted separately."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-004",
+      "model": "Range Rover",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-002",
+      "model": "XE",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-023",
+      "model": "Discovery",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-025",
+      "model": "XJ",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-008",
+      "model": "Range Rover Velar",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-006",
+      "model": "XF",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Watford Engine Rebuild and Supply & Fit Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Watford Vehicle Recovery, Workshop Handover and Return Delivery",
+    "paragraphs": [
+      "Watford collections depend on the position and condition of the actual vehicle, not the city label. Town-centre streets and private car parks can impose loading constraints. Include the collection postcode and a photograph of the actual vehicle location.",
+      "A diagnosis from a local garage is valuable, but it should identify the fitted engine rather than assume a donor will match from the registration alone. Describe the reason the car is not driveable, whether its steering and wheels are free, and whether keys and a collection contact are available.",
+      "Enquiries may come from West Watford, Oxhey or neighbouring Bushey, Rickmansworth, Abbots Langley. A customer sometimes wants the rebuilt car returned to a different location; give both postcodes so the outbound and return transport legs can be discussed separately.",
+      "For a vehicle unable to move under its own power, the recovery operator needs its condition and accurate loading address. A nearby workshop can alternatively discuss engine-only supply after exact fitment is confirmed. Independent recovery begins from £70 each way as a national starting rate, **not a guaranteed price for Watford**. The third-party carrier quotes the job and our workshop adds no markup."
+    ],
+    "source": null,
+    "districts": [
+      "Cassiobury",
+      "Nascot Wood",
+      "West Watford",
+      "Oxhey"
+    ],
+    "nearby": [
+      "Bushey",
+      "Rickmansworth",
+      "Abbots Langley",
+      "Kings Langley"
+    ],
+    "type": "busy town-centre pickup and garage-to-garage handover",
+    "accessSummary": "Town-centre streets and private car parks can impose loading constraints. Include the collection postcode and a photograph of the actual vehicle location.",
+    "officialRule": null
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Range Rover Engine Replacement Prices for Watford Owners",
+      "model": "Range Rover",
+      "slug": "range-rover",
+      "url": "/models/range-rover/",
+      "paragraphs": [
+        "The Range Rover badge spans different engines and generations. An L405 V6 diesel and a later Ingenium six-cylinder unit are materially different applications.",
+        "For a vehicle being held at a garage in Cassiobury, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **Range Rover PT204** entry in the approved register, rebuilding the original engine starts from **£5,994**; a compatible supplied-and-fitted replacement starts from **£6,660**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-004"
+    },
+    {
+      "heading": "Jaguar XE 204DTA Engine Services in Watford",
+      "model": "Jaguar XE",
+      "slug": "xe",
+      "url": "/models/jaguar-xe/",
+      "paragraphs": [
+        "The XE can use 2.0-litre diesel or petrol engines with different injection, turbocharging and emissions systems; check the installed code rather than ordering by “XE 2.0” alone.",
+        "For a non-running Jaguar XE around Nascot Wood, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **XE 204DTA** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-002"
+    },
+    {
+      "heading": "Land Rover Discovery 204DTA Engine Rebuild Prices in Watford",
+      "model": "Land Rover Discovery",
+      "slug": "discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "Discovery 4 V6 diesel applications and later Discovery 5 Ingenium engines must not be treated as interchangeable simply because an advert says “Discovery engine”.",
+        "If the car is currently at an independent workshop near West Watford, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **Discovery 204DTA** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-023"
+    },
+    {
+      "heading": "Jaguar XJ Replacement Engines Supplied & Fitted for Watford",
+      "model": "Jaguar XJ",
+      "slug": "xj",
+      "url": "/models/jaguar-xj/",
+      "paragraphs": [
+        "The XJ is not a single engine family: diesel, supercharged V6 and V8 applications need different parts and compatibility checks.",
+        "For a vehicle being held at a garage in Oxhey, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **XJ 306DT** entry in the approved register, rebuilding the original engine starts from **£5,994**; a compatible supplied-and-fitted replacement starts from **£6,660**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-025"
+    },
+    {
+      "heading": "Range Rover Velar Engine Rebuilding and Replacement in Watford",
+      "model": "Range Rover Velar",
+      "slug": "range-rover-velar",
+      "url": "/models/range-rover-velar/",
+      "paragraphs": [
+        "The Velar uses several diesel and petrol applications. Capacity alone is not enough to determine whether the supplied unit will operate with the original engine management and ancillaries.",
+        "For a non-running Range Rover Velar around Cassiobury, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **Range Rover Velar 204DTD** entry in the approved register, rebuilding the original engine starts from **£4,794**; a compatible supplied-and-fitted replacement starts from **£5,340**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-008"
+    },
+    {
+      "heading": "Jaguar XF 204DTA Engine Rebuild or Fitted Replacement — Watford",
+      "model": "Jaguar XF",
+      "slug": "xf",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "The XF badge covers four-cylinder Ingenium units and other petrol and diesel families. The owner should verify engine code, generation and component specification before agreeing to a fitted replacement.",
+        "If the car is currently at an independent workshop near Nascot Wood, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **XF 204DTA** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-006"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "DT306 Engine Rebuild & Replacement Options for Watford",
+      "engineCode": "DT306",
+      "url": "/engines/dt306/",
+      "paragraph": "DT306 is a newer Ingenium in-line six diesel, not the older 306DT V6. Output badges alone cannot establish interchangeability across these families. Supply the vehicle generation, fitted engine reference, gearbox and required peripherals for a compatibility assessment. For a Watford owner, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. If a garage has already dismantled the engine, ask it to identify components that will not accompany the car or replacement unit."
+    },
+    {
+      "heading": "204DTA Engine Compatibility and Supply Enquiries in Watford",
+      "engineCode": "204DTA",
+      "url": "/engines/204dta/",
+      "paragraph": "The 204DTA twin-turbo arrangement needs application-specific turbocharging, pipework, sensors and emissions checks. Similar two-litre displacement is not a compatibility certificate. Confirm the original code and ancillary equipment before sourcing a donor. A fitting quotation must identify any hardware transferred from the failed unit. For a Watford owner with a Jaguar XE, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. An engine-only enquiry needs the receiving garage’s delivery postcode and its list of required ancillaries."
+    },
+    {
+      "heading": "306DT Engine Rebuild Pricing and Fitted-Replacement Checks",
+      "engineCode": "306DT",
+      "url": "/engines/306dt/",
+      "paragraph": "The 306DT V6 has a front camshaft timing belt, a rear high-pressure fuel-pump belt and short internal cam-to-cam chains. Routine belt work and serious crankshaft or lubrication failure are different jobs. Request diagnosis and the original build information before deciding whether rebuilding is sensible or a replacement must be sourced. For a Watford owner with a Jaguar XJ, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A rebuild assessment should explain why retaining the existing unit is mechanically suitable before cost alone is considered."
+    },
+    {
+      "heading": "204DTD Rebuilding and Matching Replacement Engines for Watford",
+      "engineCode": "204DTD",
+      "url": "/engines/204dtd/",
+      "paragraph": "For the 204DTD Ingenium diesel, establish whether timing-system wear, lubricant condition or bottom-end damage has been verified. A code match is necessary but does not prove that every donor ancillary is correct. The registration and original engine label should be supplied with workshop fault notes. Rebuilding and supply-and-fit quotes have different component and labour scopes. For a Watford owner with a Range Rover Velar, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A replacement quotation should record the donor specification and any hardware to be transferred from the failed engine."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-134",
+      "label": "XE 25d 240 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-25d-240/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-123",
+      "label": "Range Rover Velar D300 (3.0 V6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-v6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-164",
+      "label": "XJ 2.0 petrol 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-2-0-petrol-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-133",
+      "label": "XE 20d 180 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-180/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-063",
+      "label": "Range Rover D350 (L460)",
+      "targetUrl": "/models/range-rover/l460-d350/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-122",
+      "label": "Range Rover Velar D240 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d240/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-156",
+      "label": "XF D200 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-d200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-165",
+      "label": "XJ 3.0d 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0d-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-125",
+      "label": "Range Rover Velar D300 (3.0 I6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-i6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-143",
+      "label": "XF 2.2d 163 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-163/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-050",
+      "label": "Range Rover 3.0 TDV6 (L405)",
+      "targetUrl": "/models/range-rover/l405-3-0-tdv6/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-132",
+      "label": "XE 20d 163 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-163/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-019",
+      "label": "Discovery Td6 (3.0 V6) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-121",
+      "label": "Range Rover Velar D180 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d180/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-155",
+      "label": "XF 30d 300 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-30d-300/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-135",
+      "label": "XE D200 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-d200/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-144",
+      "label": "XF 2.2d 190 / 200 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-190-200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-169",
+      "label": "XJ 3.0 Supercharged 380 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0-supercharged-380/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-053",
+      "label": "Range Rover 4.4 SDV8 (L405)",
+      "targetUrl": "/models/range-rover/l405-4-4-sdv8/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-051",
+      "label": "Range Rover 3.0 SDV6 (L405)",
+      "targetUrl": "/models/range-rover/l405-3-0-sdv6/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-188",
+      "label": "F-Pace 20d 180 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-180/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can you collect a non-running Jaguar or Land Rover from Watford?",
+      "answer": "You can request separately quoted vehicle recovery from Watford. Send the exact postcode, whether the car rolls, its access conditions and the receiving details. A third-party transporter confirms the price before booking; the £70 each-way starting rate is not a Watford quote."
+    },
+    {
+      "question": "Do you have a Jaguar Land Rover workshop in Watford?",
+      "answer": "No. The workshop is Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. This page explains service availability and transport for Watford customers; it does not represent a local branch."
+    },
+    {
+      "question": "Which Watford engine rebuild prices can I rely on?",
+      "answer": "The listed figures apply to identified model and engine-code combinations, not every badge or year. They are VAT-inclusive starting prices under the current city-page pricing brief. Confirm fault assessment, additional damage and transport in a written quotation."
+    },
+    {
+      "question": "Does a fitted replacement include the same warranty as rebuilding my original engine?",
+      "answer": "Yes. Both original-engine rebuilds and replacement engines supplied and fitted by our workshop carry a 12-month unlimited-mileage warranty, subject to written terms and the required first service. Engine-only donor warranty is separately quoted."
+    },
+    {
+      "question": "Can a garage near Watford order only the engine?",
+      "answer": "Yes, subject to matching the original engine and current availability. Provide the registration, engine code, required parts and delivery postcode. We do not show an engine-only stock price; the written quote confirms condition, delivery and warranty."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Watford JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Watford Jaguar, Land Rover and Range Rover engine rebuilds, supply and fit, model-specific starting prices and separately quoted recovery to our Essex workshop.",
+  "distanceBlock": {
+    "title": "How far is Watford from our Billericay workshop?",
+    "paragraph": "Watford is roughly 45 road miles from our Billericay workshop (approximate). A car with an engine fault is better moved by flatbed than driven this distance, because a further breakdown can turn a repairable engine into a damaged one. Recovery starts from £70 each way and is quoted by distance and vehicle position; describe the symptoms first and we can advise before you book.",
+    "nearbyPages": [
+      {
+        "slug": "st-albans",
+        "city": "St Albans",
+        "miles": 7
+      },
+      {
+        "slug": "slough",
+        "city": "Slough",
+        "miles": 13
+      },
+      {
+        "slug": "high-wycombe",
+        "city": "High Wycombe",
+        "miles": 15
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "wave2",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/watford/#engine-rebuilding",
+      "name": "Watford JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Watford"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/watford/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Velar 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/watford/#supply-and-fit",
+      "name": "Watford JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Watford"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/watford/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Velar 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/watford/#engine-only",
+      "name": "Watford JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Watford"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave2",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: 45"
+}

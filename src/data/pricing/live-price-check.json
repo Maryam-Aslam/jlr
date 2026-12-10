@@ -1,0 +1,79 @@
+﻿[
+    {
+        "_row":  2,
+        "Brand":  "BMW",
+        "Engine":  "N47",
+        "Live-site \"Typical rebuild cost\" (From £)":  1900,
+        "Live page":  "https://bmwgarage.uk (homepage, \"BMW Engine Problems We See Every Week\")",
+        "Workbook lowest price £ for this engine":  2000,
+        "Difference £ (workbook - live)":  100,
+        "Status":  "WORKBOOK HIGHER",
+        "Note":  "Live homepage fetched 2026-10-28"
+    },
+    {
+        "_row":  3,
+        "Brand":  "BMW",
+        "Engine":  "N57",
+        "Live-site \"Typical rebuild cost\" (From £)":  2800,
+        "Live page":  "https://bmwgarage.uk (homepage, \"BMW Engine Problems We See Every Week\")",
+        "Workbook lowest price £ for this engine":  5000,
+        "Difference £ (workbook - live)":  2200,
+        "Status":  "WORKBOOK HIGHER",
+        "Note":  "Live homepage fetched 2026-10-28"
+    },
+    {
+        "_row":  4,
+        "Brand":  "BMW",
+        "Engine":  "B47",
+        "Live-site \"Typical rebuild cost\" (From £)":  1900,
+        "Live page":  "https://bmwgarage.uk (homepage, \"BMW Engine Problems We See Every Week\")",
+        "Workbook lowest price £ for this engine":  3500,
+        "Difference £ (workbook - live)":  1600,
+        "Status":  "WORKBOOK HIGHER",
+        "Note":  "Live homepage fetched 2026-10-28"
+    },
+    {
+        "_row":  5,
+        "Brand":  "BMW",
+        "Engine":  "N63",
+        "Live-site \"Typical rebuild cost\" (From £)":  4500,
+        "Live page":  "https://bmwgarage.uk (homepage, \"BMW Engine Problems We See Every Week\")",
+        "Workbook lowest price £ for this engine":  7000,
+        "Difference £ (workbook - live)":  2500,
+        "Status":  "WORKBOOK HIGHER",
+        "Note":  "Live homepage fetched 2026-10-28"
+    },
+    {
+        "_row":  6,
+        "Brand":  "BMW",
+        "Engine":  "S55",
+        "Live-site \"Typical rebuild cost\" (From £)":  5500,
+        "Live page":  "https://bmwgarage.uk (homepage, \"BMW Engine Problems We See Every Week\")",
+        "Workbook lowest price £ for this engine":  7000,
+        "Difference £ (workbook - live)":  1500,
+        "Status":  "WORKBOOK HIGHER",
+        "Note":  "Live homepage fetched 2026-10-28"
+    },
+    {
+        "_row":  7,
+        "Brand":  "BMW",
+        "Engine":  "N20",
+        "Live-site \"Typical rebuild cost\" (From £)":  2600,
+        "Live page":  "https://bmwgarage.uk (homepage, \"BMW Engine Problems We See Every Week\")",
+        "Workbook lowest price £ for this engine":  "not in workbook",
+        "Difference £ (workbook - live)":  null,
+        "Status":  "NO WORKBOOK PRICE",
+        "Note":  "Live homepage fetched 2026-10-28"
+    },
+    {
+        "_row":  9,
+        "Brand":  "Other live-site price teasers seen on the BMW homepage (model \"Rebuild From\" prices, e.g. 1 Series From £1,695, 3 Series From £1,895, X5 From £2,895) also sit below workbook figures. Owner to say which source governs for blogs. Blogs must not contradict the live site.",
+        "Engine":  null,
+        "Live-site \"Typical rebuild cost\" (From £)":  null,
+        "Live page":  null,
+        "Workbook lowest price £ for this engine":  null,
+        "Difference £ (workbook - live)":  null,
+        "Status":  null,
+        "Note":  null
+    }
+]

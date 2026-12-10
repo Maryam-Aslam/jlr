@@ -1,0 +1,194 @@
+[
+  {
+    "unbuilt_source_route": "/crankshaft-replacement/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 34,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/cylinder-head-repair/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 160,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-codes/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 48,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-compatibility-guide/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 16,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-exchange/",
+    "replacement_existing_destination": "/engine-supply-and-fit/",
+    "references_rewritten": 236,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-families/1-5-three-cylinder/",
+    "replacement_existing_destination": "/engines/pt153/",
+    "references_rewritten": 1,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-families/2-0-ingenium-diesel/",
+    "replacement_existing_destination": "/engines/204dtd/",
+    "references_rewritten": 3,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-families/2-0-petrol/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 2,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-families/2-2-diesel/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 2,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-families/3-0-ingenium-i6/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 2,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-families/4-4-v8/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 2,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-families/aj126/",
+    "replacement_existing_destination": "/engines/306ps/",
+    "references_rewritten": 1,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-families/aj133/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 2,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/engine-problems/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 48,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/fleet-enquiries/",
+    "replacement_existing_destination": "/get-a-quote/",
+    "references_rewritten": 3,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/fuel-injector-replacement/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 20,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/head-gasket-repair/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 1,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/head-gasket-replacement/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 134,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/how-to-find-your-engine-code/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 1,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/jaguar-engine-problems/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 16,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/jaguar-engine-rebuild-cost/",
+    "replacement_existing_destination": "/pricing/",
+    "references_rewritten": 9,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/jaguar-engine-replacement-cost/",
+    "replacement_existing_destination": "/pricing/",
+    "references_rewritten": 9,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/jaguar-engines/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 18,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/jlr-engine-codes-explained/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 31,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/land-rover-engine-problems/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 4,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/land-rover-engines/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 4,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/oil-pump-replacement/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 52,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/range-rover-engine-problems/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 4,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/range-rover-engines/",
+    "replacement_existing_destination": "/engines/",
+    "references_rewritten": 4,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/timing-belt-replacement/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 31,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/timing-chain-replacement/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 199,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  },
+  {
+    "unbuilt_source_route": "/turbocharger-repair/",
+    "replacement_existing_destination": "/engine-inspection/",
+    "references_rewritten": 60,
+    "editorial_note": "Old URL not present in supplied release; deep link remapped to relevant existing route. Restore only when dedicated content is actually deployed."
+  }
+]

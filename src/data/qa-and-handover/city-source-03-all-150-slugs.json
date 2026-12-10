@@ -1,0 +1,1202 @@
+[
+  {
+    "slug": "aberdeen",
+    "city": "Aberdeen",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/aberdeen/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "aberystwyth",
+    "city": "Aberystwyth",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/aberystwyth/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "antrim",
+    "city": "Antrim",
+    "nation": "Northern Ireland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/antrim/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "armagh",
+    "city": "Armagh",
+    "nation": "Northern Ireland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/armagh/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "ashford",
+    "city": "Ashford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/ashford/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "aylesbury",
+    "city": "Aylesbury",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/aylesbury/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "ayr",
+    "city": "Ayr",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/ayr/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "ballymena",
+    "city": "Ballymena",
+    "nation": "Northern Ireland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/ballymena/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "bangor-northern-ireland",
+    "city": "Bangor",
+    "nation": "Northern Ireland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/bangor-northern-ireland/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "bangor-wales",
+    "city": "Bangor (Wales)",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/bangor-wales/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "barnsley",
+    "city": "Barnsley",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/barnsley/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "barry",
+    "city": "Barry",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/barry/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "basildon",
+    "city": "Basildon",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/basildon/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "basingstoke",
+    "city": "Basingstoke",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/basingstoke/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "bath",
+    "city": "Bath",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/bath/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "bedford",
+    "city": "Bedford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/bedford/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "belfast",
+    "city": "Belfast",
+    "nation": "Northern Ireland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/belfast/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "birmingham",
+    "city": "Birmingham",
+    "nation": "",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/birmingham/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "blackpool",
+    "city": "Blackpool",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/blackpool/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "bolton",
+    "city": "Bolton",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/bolton/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "bournemouth",
+    "city": "Bournemouth",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/bournemouth/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "bradford",
+    "city": "Bradford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/bradford/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "braintree",
+    "city": "Braintree",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/braintree/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "brentwood",
+    "city": "Brentwood",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/brentwood/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "bridgend",
+    "city": "Bridgend",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/bridgend/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "brighton",
+    "city": "Brighton",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/brighton/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "bristol",
+    "city": "Bristol",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/bristol/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "caerphilly",
+    "city": "Caerphilly",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/caerphilly/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "cambridge",
+    "city": "Cambridge",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/cambridge/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "canterbury",
+    "city": "Canterbury",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/canterbury/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "cardiff",
+    "city": "Cardiff",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/cardiff/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "carlisle",
+    "city": "Carlisle",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/carlisle/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "chelmsford",
+    "city": "Chelmsford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/chelmsford/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "cheltenham",
+    "city": "Cheltenham",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/cheltenham/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "chester",
+    "city": "Chester",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/chester/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "clacton-on-sea",
+    "city": "Clacton-on-Sea",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/clacton-on-sea/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "colchester",
+    "city": "Colchester",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/colchester/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "coventry",
+    "city": "Coventry",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/coventry/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "crawley",
+    "city": "Crawley",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/crawley/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "crewe",
+    "city": "Crewe",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/crewe/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "cwmbran",
+    "city": "Cwmbran",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/cwmbran/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "dartford",
+    "city": "Dartford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/dartford/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "derby",
+    "city": "Derby",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/derby/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "derry-londonderry",
+    "city": "Derry/Londonderry",
+    "nation": "Northern Ireland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/derry-londonderry/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "doncaster",
+    "city": "Doncaster",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/doncaster/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "dover",
+    "city": "Dover",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/dover/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "dudley",
+    "city": "Dudley",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/dudley/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "dumfries",
+    "city": "Dumfries",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/dumfries/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "dundee",
+    "city": "Dundee",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/dundee/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "dunfermline",
+    "city": "Dunfermline",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/dunfermline/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "durham",
+    "city": "Durham",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/durham/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "east-kilbride",
+    "city": "East Kilbride",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/east-kilbride/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "eastbourne",
+    "city": "Eastbourne",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/eastbourne/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "edinburgh",
+    "city": "Edinburgh",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/edinburgh/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "epping",
+    "city": "Epping",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/epping/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "exeter",
+    "city": "Exeter",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/exeter/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "falkirk",
+    "city": "Falkirk",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/falkirk/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "glasgow",
+    "city": "Glasgow",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/glasgow/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "gloucester",
+    "city": "Gloucester",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/gloucester/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "gravesend",
+    "city": "Gravesend",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/gravesend/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "grays",
+    "city": "Grays",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/grays/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "guildford",
+    "city": "Guildford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/guildford/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "halifax",
+    "city": "Halifax",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/halifax/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "hamilton",
+    "city": "Hamilton",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/hamilton/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "harlow",
+    "city": "Harlow",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/harlow/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "harrogate",
+    "city": "Harrogate",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/harrogate/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "hastings",
+    "city": "Hastings",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/hastings/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "hemel-hempstead",
+    "city": "Hemel Hempstead",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/hemel-hempstead/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "hereford",
+    "city": "Hereford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/hereford/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "high-wycombe",
+    "city": "High Wycombe",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/high-wycombe/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "huddersfield",
+    "city": "Huddersfield",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/huddersfield/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "hull",
+    "city": "Kingston upon Hull",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/hull/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "inverness",
+    "city": "Inverness",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/inverness/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "ipswich",
+    "city": "Ipswich",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/ipswich/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "kettering",
+    "city": "Kettering",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/kettering/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "kidderminster",
+    "city": "Kidderminster",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/kidderminster/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "kilmarnock",
+    "city": "Kilmarnock",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/kilmarnock/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "kirkcaldy",
+    "city": "Kirkcaldy",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/kirkcaldy/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "leeds",
+    "city": "Leeds",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/leeds/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "leicester",
+    "city": "Leicester",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/leicester/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "lincoln",
+    "city": "Lincoln",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/lincoln/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "lisburn",
+    "city": "Lisburn",
+    "nation": "Northern Ireland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/lisburn/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "liverpool",
+    "city": "Liverpool",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/liverpool/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "livingston",
+    "city": "Livingston",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/livingston/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "llanelli",
+    "city": "Llanelli",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/llanelli/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "london",
+    "city": "London",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/london/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "luton",
+    "city": "Luton",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/luton/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "macclesfield",
+    "city": "Macclesfield",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/macclesfield/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "maidstone",
+    "city": "Maidstone",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/maidstone/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "manchester",
+    "city": "Manchester",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/manchester/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "merthyr-tydfil",
+    "city": "Merthyr Tydfil",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/merthyr-tydfil/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "middlesbrough",
+    "city": "Middlesbrough",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/middlesbrough/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "milton-keynes",
+    "city": "Milton Keynes",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/milton-keynes/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "neath",
+    "city": "Neath",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/neath/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "newcastle-upon-tyne",
+    "city": "Newcastle upon Tyne",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/newcastle-upon-tyne/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "newport-wales",
+    "city": "Newport",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/newport-wales/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "newry",
+    "city": "Newry",
+    "nation": "Northern Ireland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/newry/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "northampton",
+    "city": "Northampton",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/northampton/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "norwich",
+    "city": "Norwich",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/norwich/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "nottingham",
+    "city": "Nottingham",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/nottingham/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "nuneaton",
+    "city": "Nuneaton",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/nuneaton/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "oldham",
+    "city": "Oldham",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/oldham/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "oxford",
+    "city": "Oxford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/oxford/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "paisley",
+    "city": "Paisley",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/paisley/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "perth",
+    "city": "Perth",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/perth/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "peterborough",
+    "city": "Peterborough",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/peterborough/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "plymouth",
+    "city": "Plymouth",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/plymouth/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "pontypridd",
+    "city": "Pontypridd",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/pontypridd/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "port-talbot",
+    "city": "Port Talbot",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/port-talbot/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "portsmouth",
+    "city": "Portsmouth",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/portsmouth/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "preston",
+    "city": "Preston",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/preston/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "reading",
+    "city": "Reading",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/reading/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "redditch",
+    "city": "Redditch",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/redditch/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "rochdale",
+    "city": "Rochdale",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/rochdale/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "rotherham",
+    "city": "Rotherham",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/rotherham/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "rugby",
+    "city": "Rugby",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/rugby/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "scarborough",
+    "city": "Scarborough",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/scarborough/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "sheffield",
+    "city": "Sheffield",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/sheffield/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "shrewsbury",
+    "city": "Shrewsbury",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/shrewsbury/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "slough",
+    "city": "Slough",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/slough/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "solihull",
+    "city": "Solihull",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/solihull/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "southampton",
+    "city": "Southampton",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/southampton/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "southend-on-sea",
+    "city": "Southend-on-Sea",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/southend-on-sea/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "st-albans",
+    "city": "St Albans",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/st-albans/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "stafford",
+    "city": "Stafford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/stafford/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "stevenage",
+    "city": "Stevenage",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/stevenage/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "stirling",
+    "city": "Stirling",
+    "nation": "Scotland",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/stirling/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "stockport",
+    "city": "Stockport",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/stockport/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "stoke-on-trent",
+    "city": "Stoke-on-Trent",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/stoke-on-trent/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "sunderland",
+    "city": "Sunderland",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/sunderland/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "swansea",
+    "city": "Swansea",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/swansea/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "swindon",
+    "city": "Swindon",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/swindon/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "taunton",
+    "city": "Taunton",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/taunton/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "telford",
+    "city": "Telford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/telford/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "torquay",
+    "city": "Torquay",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/torquay/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "truro",
+    "city": "Truro",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/truro/",
+    "robots": "noindex,follow",
+    "source_batch": "5"
+  },
+  {
+    "slug": "tunbridge-wells",
+    "city": "Tunbridge Wells",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/tunbridge-wells/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "wakefield",
+    "city": "Wakefield",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/wakefield/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "walsall",
+    "city": "Walsall",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/walsall/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "warrington",
+    "city": "Warrington",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/warrington/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "watford",
+    "city": "Watford",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/watford/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "west-bromwich",
+    "city": "West Bromwich",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/west-bromwich/",
+    "robots": "noindex,follow",
+    "source_batch": "4"
+  },
+  {
+    "slug": "wigan",
+    "city": "Wigan",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/wigan/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  },
+  {
+    "slug": "winchester",
+    "city": "Winchester",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/winchester/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "woking",
+    "city": "Woking",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/woking/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "wolverhampton",
+    "city": "Wolverhampton",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/wolverhampton/",
+    "robots": "noindex,follow",
+    "source_batch": "1"
+  },
+  {
+    "slug": "worcester",
+    "city": "Worcester",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/worcester/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "worthing",
+    "city": "Worthing",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/worthing/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "wrexham",
+    "city": "Wrexham",
+    "nation": "Wales",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/wrexham/",
+    "robots": "noindex,follow",
+    "source_batch": "3"
+  },
+  {
+    "slug": "york",
+    "city": "York",
+    "nation": "England",
+    "canonical": "https://jaguarlandroverspecialist.uk/locations/york/",
+    "robots": "noindex,follow",
+    "source_batch": "2"
+  }
+]

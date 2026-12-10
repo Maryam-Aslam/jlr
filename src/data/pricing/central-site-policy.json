@@ -1,0 +1,69 @@
+{
+  "operator": {
+    "legalName": "JLR Engine Specialists Ltd",
+    "companyNumber": "16500838",
+    "workshop": "Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE",
+    "telephone": "0203 488 4649",
+    "email": "info@jlrengines.co.uk",
+    "website": "https://jaguarlandroverspecialist.uk"
+  },
+  "warranties": {
+    "rebuild": {
+      "months": 12,
+      "unlimitedMileage": true
+    },
+    "supplyAndFit": {
+      "months": 12,
+      "unlimitedMileage": true
+    },
+    "engineOnly": {
+      "standardCommercialWarranty": null,
+      "possibleQuotedDurationsDays": [
+        0,
+        30,
+        60,
+        90
+      ],
+      "statutoryRightsPreserved": true
+    },
+    "firstService": {
+      "calendarMonths": 2,
+      "miles": 2000,
+      "trigger": "whichever comes first",
+      "workshopOnly": true,
+      "chargeableUnlessIncludedInQuote": true,
+      "notAutomaticStatutoryVoid": true
+    }
+  },
+  "cookies": {
+    "essentialOnly": true,
+    "analytics": false,
+    "ads": false,
+    "metaPixel": false
+  },
+  "pricing": {
+    "sourceAmountsAssumedExcludeVATPerOwner": true,
+    "standardVATRate": 0.2,
+    "consumerDisplayIncludesVAT": true,
+    "sourceWorkbookOriginallyLabelledVATInclusive": true,
+    "accountantReconciliationRequired": true,
+    "publishedOffersHeldUntilVerified": true,
+    "engineOnlyHeroExVAT": 3495,
+    "engineOnlyHeroInclusiveVAT": 4194,
+    "engineOnlyHeroOnly": true
+  },
+  "status": {
+    "allPagesShipNoindex": true,
+    "technicalHeldEngineCodes": [
+      "204dth",
+      "volvo-3-2"
+    ],
+    "engineCodeRedirect": {
+      "204dtf": "204dtd"
+    },
+    "variantSourceCount": 226,
+    "userRecollection": 224,
+    "cityMergeCount": 22,
+    "cityIndexCandidates": 128
+  }
+}

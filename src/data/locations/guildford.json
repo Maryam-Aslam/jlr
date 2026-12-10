@@ -1,0 +1,749 @@
+{
+  "slug": "guildford",
+  "city": "Guildford",
+  "schemaVersion": "5.1-batch-03",
+  "nation": "England",
+  "region": "Surrey",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/guildford/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "Batch 01/02 approved price register; latest owner instruction: display ex-VAT with small note after table; numeric prices unchanged; UK consumer-advertising compliance unresolved | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Guildford",
+    "description": "Specialist rebuilds and fitted replacement engines for Guildford owners, with recovery to our Billericay workshop quoted for your vehicle.",
+    "priceHooks": [
+      {
+        "label": "Range Rover Evoque 204DTD original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-012",
+        "model": "Range Rover Evoque",
+        "engineCode": "204DTD",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794
+      },
+      {
+        "label": "Jaguar F-Pace AJ126 supplied and fitted",
+        "service": "supply_and_fit",
+        "registerId": "R-JAG-017",
+        "model": "F-Pace",
+        "engineCode": "AJ126",
+        "priceGBPExVAT": 6650,
+        "priceGBP": 7980
+      },
+      {
+        "label": "Jaguar XE PT204 original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-004",
+        "model": "XE",
+        "engineCode": "PT204",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794
+      }
+    ],
+    "photoSlot": "approved Billericay workshop",
+    "photoPlacement": "right",
+    "leftCTA": "registration enquiry; no instant price",
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "JLR Engine Rebuilding and Replacement Support for Guildford",
+    "photoSlot": "approved genuine JLR engine photograph",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay, Essex",
+    "paragraphs": [
+      "For drivers in **Guildford**, we arrange specialist assessment and repair at our engine workshop in **Billericay, Essex**. We start with the engine already in your vehicle: retaining and rebuilding the original unit can avoid the uncertainty of an unverified donor, but suitability depends on the damage found.",
+      "Our service covers original-engine rebuilding with the agreed removal and refitting, plus a separately quoted compatible engine **supplied and fitted**. If a Guildford-area garage is undertaking its own installation, it may request **engine-only supply**; stock, condition, warranty and delivery are quoted rather than advertised at a fixed stock price.",
+      "We can discuss recovery from Burpham, Stoughton and nearby Godalming, with actual transport agreed in advance. The workshop is **not a local Guildford branch**. Both original-engine rebuilds and replacement engines supplied and fitted by us carry a **12-month unlimited-mileage warranty**, subject to written terms and the required first service. Engine-only donor warranty is quoted separately."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-012",
+      "model": "Range Rover Evoque",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-017",
+      "model": "F-Pace",
+      "engineCode": "AJ126",
+      "rebuildPriceGBPExVAT": 5995,
+      "rebuildPriceGBP": 7194,
+      "supplyFitPriceGBPExVAT": 6650,
+      "supplyFitPriceGBP": 7980,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-010",
+      "model": "Range Rover Velar",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-004",
+      "model": "XE",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-022",
+      "model": "Discovery",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-010",
+      "model": "XF",
+      "engineCode": "AJ126",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Guildford Engine Rebuild and Supply & Fit Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Guildford Vehicle Recovery, Workshop Handover and Return Delivery",
+    "paragraphs": [
+      "Guildford collections depend on the position and condition of the actual vehicle, not the city label. Steep or restricted driveways can affect how a non-running SUV is loaded. Send a photo and advise whether its gearbox can be placed in neutral.",
+      "Garage handover usually works best when the existing engine label, fault notes and any parts removed are documented before transport. Describe the reason the car is not driveable, whether its steering and wheels are free, and whether keys and a collection contact are available.",
+      "Enquiries may come from Merrow, Onslow Village or neighbouring Godalming, Shalford, Woking. A customer sometimes wants the rebuilt car returned to a different location; give both postcodes so the outbound and return transport legs can be discussed separately.",
+      "For a vehicle unable to move under its own power, the recovery operator needs its condition and accurate loading address. A nearby workshop can alternatively discuss engine-only supply after exact fitment is confirmed. Independent recovery begins from £70 each way as a national starting rate, **not a guaranteed price for Guildford**. The third-party carrier quotes the job and our workshop adds no markup."
+    ],
+    "source": null,
+    "districts": [
+      "Burpham",
+      "Stoughton",
+      "Merrow",
+      "Onslow Village"
+    ],
+    "nearby": [
+      "Godalming",
+      "Shalford",
+      "Woking",
+      "Worplesdon"
+    ],
+    "type": "hillside access and parking restrictions near central Guildford",
+    "accessSummary": "Steep or restricted driveways can affect how a non-running SUV is loaded. Send a photo and advise whether its gearbox can be placed in neutral.",
+    "officialRule": null
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Range Rover Evoque Replacement Engines Supplied & Fitted for Guildford",
+      "model": "Range Rover Evoque",
+      "slug": "range-rover-evoque",
+      "url": "/models/range-rover-evoque/",
+      "paragraphs": [
+        "An Evoque 2.0 Ingenium diesel and the PT204 petrol application are not equivalents. The exact code, build details and original ancillaries determine the appropriate quotation.",
+        "For a vehicle being held at a garage in Onslow Village, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **Range Rover Evoque 204DTD** entry in the approved register, rebuilding the original engine starts from **£4,794**; a compatible supplied-and-fitted replacement starts from **£5,340**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-012"
+    },
+    {
+      "heading": "Jaguar F-Pace Engine Rebuilding and Replacement in Guildford",
+      "model": "Jaguar F-Pace",
+      "slug": "f-pace",
+      "url": "/models/jaguar-f-pace/",
+      "paragraphs": [
+        "F-Pace engine specifications vary across years and powertrains. A 2.0 Ingenium application is not a direct substitute for a V6 simply because both vehicles wear the F-Pace badge.",
+        "For a non-running Jaguar F-Pace around Burpham, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **F-Pace AJ126** entry in the approved register, rebuilding the original engine starts from **£7,194**; a compatible supplied-and-fitted replacement starts from **£7,980**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-017"
+    },
+    {
+      "heading": "Range Rover Velar PT204 Engine Rebuild or Fitted Replacement — Guildford",
+      "model": "Range Rover Velar",
+      "slug": "range-rover-velar",
+      "url": "/models/range-rover-velar/",
+      "paragraphs": [
+        "The Velar uses several diesel and petrol applications. Capacity alone is not enough to determine whether the supplied unit will operate with the original engine management and ancillaries.",
+        "If the car is currently at an independent workshop near Stoughton, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **Range Rover Velar PT204** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-010"
+    },
+    {
+      "heading": "Jaguar XE Engine Replacement Prices for Guildford Owners",
+      "model": "Jaguar XE",
+      "slug": "xe",
+      "url": "/models/jaguar-xe/",
+      "paragraphs": [
+        "The XE can use 2.0-litre diesel or petrol engines with different injection, turbocharging and emissions systems; check the installed code rather than ordering by “XE 2.0” alone.",
+        "For a vehicle being held at a garage in Merrow, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **XE PT204** entry in the approved register, rebuilding the original engine starts from **£4,794**; a compatible supplied-and-fitted replacement starts from **£5,340**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-004"
+    },
+    {
+      "heading": "Land Rover Discovery 204DTD Engine Services in Guildford",
+      "model": "Land Rover Discovery",
+      "slug": "discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "Discovery 4 V6 diesel applications and later Discovery 5 Ingenium engines must not be treated as interchangeable simply because an advert says “Discovery engine”.",
+        "For a non-running Land Rover Discovery around Onslow Village, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **Discovery 204DTD** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-022"
+    },
+    {
+      "heading": "Jaguar XF AJ126 Engine Rebuild Prices in Guildford",
+      "model": "Jaguar XF",
+      "slug": "xf",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "The XF badge covers four-cylinder Ingenium units and other petrol and diesel families. The owner should verify engine code, generation and component specification before agreeing to a fitted replacement.",
+        "If the car is currently at an independent workshop near Burpham, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **XF AJ126** entry in the approved register, rebuilding the original engine starts from **£5,994**; a compatible supplied-and-fitted replacement starts from **£6,660**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-010"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "BMW 4.4 V8 Rebuilding and Matching Replacement Engines for Guildford",
+      "engineCode": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "paragraph": "Confirm the full engine reference and vehicle application. An engine code alone can cover build and ancillary distinctions. Any available replacement must be checked against the original equipment before a price or donor condition is agreed. For a Guildford owner, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. If a garage has already dismantled the engine, ask it to identify components that will not accompany the car or replacement unit."
+    },
+    {
+      "heading": "204DTY Engine Rebuild & Replacement Options for Guildford",
+      "engineCode": "204DTY",
+      "url": "/engines/204dty/",
+      "paragraph": "For a 204DTY mild-hybrid diesel, distinguish the combustion engine from the associated electrified vehicle equipment; these are not simply interchangeable with an earlier non-hybrid diesel. The quotation must state which ancillary and hybrid-related components are included, retained or installed separately. For a Guildford owner, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. An engine-only enquiry needs the receiving garage’s delivery postcode and its list of required ancillaries."
+    },
+    {
+      "heading": "204DTD Engine Compatibility and Supply Enquiries in Guildford",
+      "engineCode": "204DTD",
+      "url": "/engines/204dtd/",
+      "paragraph": "For the 204DTD Ingenium diesel, establish whether timing-system wear, lubricant condition or bottom-end damage has been verified. A code match is necessary but does not prove that every donor ancillary is correct. The registration and original engine label should be supplied with workshop fault notes. Rebuilding and supply-and-fit quotes have different component and labour scopes. For a Guildford owner with a Range Rover Evoque, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A rebuild assessment should explain why retaining the existing unit is mechanically suitable before cost alone is considered."
+    },
+    {
+      "heading": "PT204 Engine Rebuild Pricing and Fitted-Replacement Checks",
+      "engineCode": "PT204",
+      "url": "/engines/pt204/",
+      "paragraph": "The PT204 is an Ingenium petrol family. Do not confuse it with a same-capacity diesel or assume all petrol variants share identical ancillaries and control systems. Confirm turbo, cooling and management configuration, the original engine ID and what parts will remain with the vehicle. For a Guildford owner with a Range Rover Velar, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A replacement quotation should record the donor specification and any hardware to be transferred from the failed engine."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-188",
+      "label": "F-Pace 20d 180 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-180/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-112",
+      "label": "Range Rover Evoque D165 (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-d165/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-133",
+      "label": "XE 20d 180 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-180/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-191",
+      "label": "F-Pace D165 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-d165/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-134",
+      "label": "XE 25d 240 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-25d-240/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-187",
+      "label": "F-Pace 20d 163 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-163/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-144",
+      "label": "XF 2.2d 190 / 200 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-190-200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-123",
+      "label": "Range Rover Velar D300 (3.0 V6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-v6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-104",
+      "label": "Range Rover Evoque 2.2 eD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-ed4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-135",
+      "label": "XE D200 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-d200/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-143",
+      "label": "XF 2.2d 163 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-163/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-156",
+      "label": "XF D200 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-d200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-122",
+      "label": "Range Rover Velar D240 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d240/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-108",
+      "label": "Range Rover Evoque 2.0 eD4 / TD4 (Ingenium) (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-0-ed4-td4-ingenium/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-155",
+      "label": "XF 30d 300 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-30d-300/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-199",
+      "label": "F-Pace P400e (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-p400e/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-019",
+      "label": "Discovery Td6 (3.0 V6) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-125",
+      "label": "Range Rover Velar D300 (3.0 I6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-i6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-105",
+      "label": "Range Rover Evoque 2.2 TD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-td4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-121",
+      "label": "Range Rover Velar D180 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d180/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-132",
+      "label": "XE 20d 163 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-163/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can you collect a non-running Jaguar or Land Rover from Guildford?",
+      "answer": "You can request separately quoted vehicle recovery from Guildford. Send the exact postcode, whether the car rolls, its access conditions and the receiving details. A third-party transporter confirms the price before booking; the £70 each-way starting rate is not a Guildford quote."
+    },
+    {
+      "question": "Do you have a Jaguar Land Rover workshop in Guildford?",
+      "answer": "No. The workshop is Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. This page explains service availability and transport for Guildford customers; it does not represent a local branch."
+    },
+    {
+      "question": "Which Guildford engine rebuild prices can I rely on?",
+      "answer": "The listed figures apply to identified model and engine-code combinations, not every badge or year. They are VAT-inclusive starting prices under the current city-page pricing brief. Confirm fault assessment, additional damage and transport in a written quotation."
+    },
+    {
+      "question": "Does a fitted replacement include the same warranty as rebuilding my original engine?",
+      "answer": "Yes. Both original-engine rebuilds and replacement engines supplied and fitted by our workshop carry a 12-month unlimited-mileage warranty, subject to written terms and the required first service. Engine-only donor warranty is separately quoted."
+    },
+    {
+      "question": "Can a garage near Guildford order only the engine?",
+      "answer": "Yes, subject to matching the original engine and current availability. Provide the registration, engine code, required parts and delivery postcode. We do not show an engine-only stock price; the written quote confirms condition, delivery and warranty."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Guildford JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Guildford Jaguar, Land Rover and Range Rover engine rebuilds and fitted replacements with example prices. Recovery to Billericay quoted separately.",
+  "distanceBlock": {
+    "title": "How far is Guildford from our Billericay workshop?",
+    "paragraph": "The workshop is about 65 road miles from Guildford (approximate). A non-running or unsafe car will usually need a flatbed, and the carrier prices the job by distance and access. Recovery quotes start from £70 each way, but expect a distance-based figure for this route; the return delivery after the work is quoted separately.",
+    "nearbyPages": [
+      {
+        "slug": "crawley",
+        "city": "Crawley",
+        "miles": 19
+      },
+      {
+        "slug": "slough",
+        "city": "Slough",
+        "miles": 19
+      },
+      {
+        "slug": "basingstoke",
+        "city": "Basingstoke",
+        "miles": 22
+      }
+    ],
+    "alsoCovers": [
+      "Woking"
+    ]
+  },
+  "launch": {
+    "status": "wave2",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/guildford/#engine-rebuilding",
+      "name": "Guildford JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Guildford"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/guildford/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Evoque 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/guildford/#supply-and-fit",
+      "name": "Guildford JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Guildford"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/guildford/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Evoque 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/guildford/#engine-only",
+      "name": "Guildford JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Guildford"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave2",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: 65"
+}

@@ -1,0 +1,747 @@
+{
+  "slug": "antrim",
+  "city": "Antrim",
+  "schemaVersion": "5.1-batch-05",
+  "nation": "Northern Ireland",
+  "region": "County Antrim",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/antrim/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "Rows carried forward unchanged from Batch 4 approved price reference map; visible ex-VAT instruction conflicts with earlier VAT-inclusive workbook; final compliance sign-off required | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Antrim",
+    "description": "Specialist JLR engine rebuilding and fitted replacements for Antrim owners, with separately quoted collection to our Essex workshop.",
+    "priceHooks": [
+      {
+        "label": "Land Rover Discovery 306DT original-engine rebuild",
+        "service": "rebuild",
+        "registerId": "R-LR-021",
+        "model": "Discovery",
+        "engineCode": "306DT",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Range Rover Evoque 204DTD engine supply and fit",
+        "service": "supply_and_fit",
+        "registerId": "R-LR-012",
+        "model": "Range Rover Evoque",
+        "engineCode": "204DTD",
+        "priceGBPExVAT": 4450,
+        "priceGBP": 5340
+      },
+      {
+        "label": "Jaguar E-Pace 204DTD original-engine rebuild",
+        "service": "rebuild",
+        "registerId": "R-JAG-019",
+        "model": "E-Pace",
+        "engineCode": "204DTD",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794
+      }
+    ],
+    "photoSlot": "approved real Billericay garage photograph",
+    "photoPlacement": "right",
+    "leftCTA": "registration-based enquiry; no automatic price",
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "JLR Engine Rebuilding, Replacement and Collection for Antrim",
+    "photoSlot": "approved real JLR engine photograph",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay, Essex",
+    "paragraphs": [
+      "We assist Jaguar, Land Rover and Range Rover owners in **Antrim**, including enquiries from Greystone, Stiles and garages towards Randalstown. The actual engine work is carried out at our **Billericay, Essex** workshop rather than at a branch in Antrim. Customers can ask about rebuilding their own engine, a confirmed compatible replacement supplied and fitted, or a separate engine-only quote for a chosen garage.",
+      "The vehicle might need recovery as a complete car, or the owner may already have a removed engine at a garage. Those produce different transport, inspection and fitting quotations; specify which situation applies from the outset. A vehicle in Parkhall may need collection, while an engine already removed near Crumlin can call for freight instead. We need to know which is involved, together with the engine code, current vehicle condition and the written diagnosis.",
+      "For Antrim in Northern Ireland, a collection to Essex needs a full ferry-aware price and timing agreement before anything is booked. A model badge may cover several engine generations. We need the original code and model year together, then check the appropriate catalogue entries; the registration is a starting point rather than a complete interchangeability test. Original-engine rebuilding and our supplied-and-fitted replacements carry a 12-month unlimited-mileage warranty, subject to written terms. Engine-only donor terms depend on the particular supplied unit."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-JAG-019",
+      "model": "E-Pace",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-025",
+      "model": "XJ",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-021",
+      "model": "Discovery",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-012",
+      "model": "Range Rover Evoque",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-010",
+      "model": "Range Rover Velar",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-013",
+      "model": "F-Pace",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Antrim Engine Rebuild Prices and Replacement Engines Supplied & Fitted",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Antrim Vehicle Recovery, Collection Access and Return Delivery",
+    "districts": [
+      "Greystone",
+      "Stiles",
+      "Parkhall",
+      "Muckamore"
+    ],
+    "nearby": [
+      "Randalstown",
+      "Crumlin",
+      "Templepatrick",
+      "Ballyclare"
+    ],
+    "type": "Northern Ireland town",
+    "accessSummary": "town garages and airport-corridor business units",
+    "source": null,
+    "officialRule": "No city-specific charge or guaranteed route has been assumed. Confirm any restrictions with the carrier for the actual collection address.",
+    "paragraphs": [
+      "**Collection around Antrim:** Requests can start from Greystone and Stiles, while a receiving garage might be based towards Randalstown or Crumlin. A vehicle on a private compound needs site-release arrangements before any ferry-dependent recovery is priced. We ask for the true collection postcode, not simply “Antrim”, plus a named person who can release the vehicle. The carrier needs to know whether it can roll, steer and be loaded without further preparation.",
+      "**Road access and equipment:** The M22 and M2 approaches may be relevant to the eventual journey, but no particular route or transit time is promised. The operational issue here is town garages and airport-corridor business units. Before requesting a collection slot, confirm unit address, custodian and ferry-inclusive quote. If parts are already removed, advise whether the engine, gearbox or exhaust is still supported and whether the garage can help load the car safely.",
+      "**Northern Ireland to Essex:** A complete-vehicle move for work at our Billericay workshop may need ferry arrangements and a separate mainland leg. This is not a local Antrim repair branch, and the £70 recovery starting point should never be read as a Antrim-to-Essex price. Ask for a written, all-leg quotation that explains collection, ferry-dependent movement, any return journey and handover responsibility. A removed engine sent to a specialist may have different logistics from a vehicle transported whole.",
+      "**Recovery price and scope:** Third-party vehicle recovery starts from **£70 each way**, with the actual Antrim quote confirmed in writing before booking. The carrier is paid directly; we add no markup. The vehicle repair remains at Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. Tell us in advance if the battery is flat, wheels are seized or the car is partly dismantled."
+    ]
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Jaguar E-Pace 204DTD Original-Engine Rebuilding for Antrim",
+      "model": "Jaguar E-Pace",
+      "slug": "jaguar-e-pace",
+      "url": "/models/jaguar-e-pace/",
+      "paragraphs": [
+        "**Jaguar E-Pace replacement engine choice:** A donor advertised as the right size is not proof of compatibility. For the 204DTD 2.0-litre Ingenium diesel, turbocharger, injection, emissions equipment and sensor specifications are application-specific. Confirm whether the vehicle can steer, roll and be loaded safely. A recovery price quoted for a rolling car might not cover a vehicle immobilised on a steep driveway or with removed drivetrain parts.",
+        "An independent garage around Ballyclare may have the engine apart already; ask it to list missing or removed parts. For a vehicle parked in Muckamore, the quotation must also account for whether recovery equipment can reach it. **Jaguar E-Pace 204DTD** original-engine rebuilding starts from **£4,794**; supply and fit starts from **£5,340**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-JAG-019"
+    },
+    {
+      "heading": "Jaguar XJ Replacement Engine Prices and Compatibility near Antrim",
+      "model": "Jaguar XJ",
+      "slug": "jaguar-xj",
+      "url": "/models/jaguar-xj/",
+      "paragraphs": [
+        "**A Jaguar XJ 306DT enquiry:** This 3.0-litre TDV6/SDV6 V6 diesel needs an application-led quote rather than a generic model-level price. A third-party garage ordering an engine-only unit should specify its expected delivery condition and which components it will install. The engine-only price is quoted from current availability, not derived from our fitted-engine price list. In particular, check the front timing belt, rear high-pressure fuel-pump belt and short internal camshaft chains where inspection makes them relevant.",
+        "Where the car is held at a premises towards Crumlin, verify the opening hours and release contact. A vehicle stranded near Greystone may instead need loading instructions and a separately costed return leg. **Jaguar XJ 306DT** original-engine rebuilding starts from **£5,994**; supply and fit starts from **£6,660**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-JAG-025"
+    },
+    {
+      "heading": "Land Rover Discovery Engine Rebuilding, Diagnosis and Fitting for Antrim",
+      "model": "Land Rover Discovery",
+      "slug": "land-rover-discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "**Land Rover Discovery rebuild assessment:** The 306DT 3.0-litre TDV6/SDV6 V6 diesel must be matched to the actual fitted unit. Check the front timing belt, rear high-pressure fuel-pump belt and short internal camshaft chains where inspection makes them relevant. Before committing to a donor, understand the supplier’s return conditions and the written warranty. The 12-month unlimited-mileage warranty described for an original-engine rebuild must not automatically be applied to a third-party supplied engine.",
+        "A removed engine at a trade garage around Ballyclare is not the same logistical job as transporting the complete vehicle from Stiles. We need to know whether inspection, supply only, or removal and refitting is being requested. **Land Rover Discovery 306DT** original-engine rebuilding starts from **£5,994**; supply and fit starts from **£6,660**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-LR-021"
+    },
+    {
+      "heading": "Range Rover Evoque 204DTD Engine Rebuild Prices for Antrim Owners",
+      "model": "Range Rover Evoque",
+      "slug": "range-rover-evoque",
+      "url": "/models/range-rover-evoque/",
+      "paragraphs": [
+        "**Engine identification for Range Rover Evoque:** Start with the original 204DTD label and vehicle details. Before agreeing a complete rebuild or replacement, inspect timing-system evidence, lubrication history and any contamination before deciding whether the original unit is rebuildable. An oil-pressure warning needs a different assessment from an emissions-related warning. Stop using a vehicle showing serious oil-pressure symptoms and give the specialist the fault history before arranging collection.",
+        "The final recovery arrangement from Parkhall depends on safe loading, not merely distance. If a workshop near Crumlin already has the car, confirm who can sign the release and whether the vehicle rolls freely. **Range Rover Evoque 204DTD** original-engine rebuilding starts from **£4,794**; supply and fit starts from **£5,340**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-LR-012"
+    },
+    {
+      "heading": "Range Rover Velar Engine Replacement and Rebuild Options in Antrim",
+      "model": "Range Rover Velar",
+      "slug": "range-rover-velar",
+      "url": "/models/range-rover-velar/",
+      "paragraphs": [
+        "**Range Rover Velar PT204:** This 2.0-litre Ingenium petrol needs to be distinguished from other engine families offered within the same model range. For this particular engine, distinguish cooling-system or timing-related symptoms from unrelated electrical and fuel-system faults. Provide the original garage report, relevant service history and photographs of any damaged components. A specialist can then decide which additional inspection is necessary without making promises about the engine before seeing it.",
+        "An independent garage around Ballyclare may have the engine apart already; ask it to list missing or removed parts. For a vehicle parked in Muckamore, the quotation must also account for whether recovery equipment can reach it. **Range Rover Velar PT204** original-engine rebuilding starts from **£5,394**; supply and fit starts from **£5,994**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-LR-010"
+    },
+    {
+      "heading": "Jaguar F-Pace 204DTA Supplied-and-Fitted Engine Quotes in Antrim",
+      "model": "Jaguar F-Pace",
+      "slug": "jaguar-f-pace",
+      "url": "/models/jaguar-f-pace/",
+      "paragraphs": [
+        "**Jaguar F-Pace replacement engine choice:** A donor advertised as the right size is not proof of compatibility. For the 204DTA 2.0-litre Ingenium twin-turbo diesel, twin-turbo hardware, emissions equipment and calibration differ from other 2.0 diesels. If coolant loss or overheating prompted the quote, describe when it occurred and whether the vehicle was driven afterwards. Inspection should establish the resulting damage before an engine-rebuild starting price is treated as the final charge.",
+        "Where the car is held at a premises towards Crumlin, verify the opening hours and release contact. A vehicle stranded near Greystone may instead need loading instructions and a separately costed return leg. **Jaguar F-Pace 204DTA** original-engine rebuilding starts from **£5,394**; supply and fit starts from **£5,994**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-JAG-013"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "2.0-Litre Ingenium Diesel 204DTD Supply and Rebuild Choices for Antrim",
+      "engineCode": "204DTD",
+      "url": "/engines/204dtd/",
+      "paragraph": "The 204DTD is a 2.0-litre Ingenium diesel. The correct technical starting point is to inspect timing-system evidence, lubrication history and any contamination before deciding whether the original unit is rebuildable; turbocharger, injection, emissions equipment and sensor specifications are application-specific. Confirm the price of vehicle transport separately from engine work, particularly for a car that does not roll or steer normally. A vehicle at Muckamore may need recovery, while an engine sent to a mechanic near Randalstown is separately quoted. Donor stock is checked before an order is agreed."
+    },
+    {
+      "heading": "306DT Engine Rebuild and Replacement Quotes for Antrim",
+      "engineCode": "306DT",
+      "url": "/engines/306dt/",
+      "paragraph": "The 306DT is a 3.0-litre TDV6/SDV6 V6 diesel. The correct technical starting point is to confirm whether the failure involves crankshaft or bearing damage before treating a rebuild as suitable; check the front timing belt, rear high-pressure fuel-pump belt and short internal camshaft chains where inspection makes them relevant. If the first garage has already dismantled the vehicle, clarify what is still available for inspection before a complete rebuild quote is given. A vehicle at Greystone may need recovery, while an engine sent to a mechanic near Crumlin is separately quoted. Donor stock is checked before an order is agreed."
+    },
+    {
+      "heading": "PT204 Engine Supply, Fitment and Fault Review in Antrim",
+      "engineCode": "PT204",
+      "url": "/engines/pt204/",
+      "paragraph": "The PT204 is a 2.0-litre Ingenium petrol. The correct technical starting point is to distinguish cooling-system or timing-related symptoms from unrelated electrical and fuel-system faults; the installed management system, sensors, mounts and ancillaries must match the donor specification. The original-engine repair may be economical where damage is localised, while extensive internal damage can change the recommended route. A vehicle at Stiles may need recovery, while an engine sent to a mechanic near Templepatrick is separately quoted. Donor stock is checked before an order is agreed."
+    },
+    {
+      "heading": "204DTA Engine Repair Prices and Diagnosis near Antrim",
+      "engineCode": "204DTA",
+      "url": "/engines/204dta/",
+      "paragraph": "The 204DTA is a 2.0-litre Ingenium twin-turbo diesel. The correct technical starting point is to review oil-supply findings, cooling condition and the evidence behind any timing or turbocharger diagnosis; twin-turbo hardware, emissions equipment and calibration differ from other 2.0 diesels. Use the fault observations to decide whether the original engine can be rebuilt, rather than committing to a donor simply because the warning light is on. A vehicle at Parkhall may need recovery, while an engine sent to a mechanic near Ballyclare is separately quoted. Donor stock is checked before an order is agreed."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-191",
+      "label": "F-Pace D165 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-d165/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-204",
+      "label": "E-Pace D180 (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-d180/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-112",
+      "label": "Range Rover Evoque D165 (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-d165/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-104",
+      "label": "Range Rover Evoque 2.2 eD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-ed4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-027",
+      "label": "Discovery Sport 2.2 TD4 / eD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-td4-ed4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-040",
+      "label": "Discovery Sport P300e (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-p300e/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-199",
+      "label": "F-Pace P400e (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-p400e/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-122",
+      "label": "Range Rover Velar D240 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d240/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-125",
+      "label": "Range Rover Velar D300 (3.0 I6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-i6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-121",
+      "label": "Range Rover Velar D180 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d180/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-187",
+      "label": "F-Pace 20d 163 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-163/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-134",
+      "label": "XE 25d 240 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-25d-240/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-132",
+      "label": "XE 20d 163 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-163/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-133",
+      "label": "XE 20d 180 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-180/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-005",
+      "label": "Defender D250 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d250/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-086",
+      "label": "Range Rover Sport P400e (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-p400e/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-009",
+      "label": "Defender P400 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-p400/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-042",
+      "label": "Freelander 2.2 SD4 (Freelander 2 (L359))",
+      "targetUrl": "/models/land-rover-freelander/l359-2-2-sd4/",
+      "href": "/models/land-rover-freelander/",
+      "parentModelUrl": "/models/land-rover-freelander/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-078",
+      "label": "Range Rover Sport 3.0 SDV6 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-3-0-sdv6/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-053",
+      "label": "Range Rover 4.4 SDV8 (L405)",
+      "targetUrl": "/models/range-rover/l405-4-4-sdv8/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-082",
+      "label": "Range Rover Sport SVR 5.0 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-svr-5-0/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-180",
+      "label": "F-Type 400 Sport (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-400-sport/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-043",
+      "label": "Freelander 2.2 eD4 (Freelander 2 (L359))",
+      "targetUrl": "/models/land-rover-freelander/l359-2-2-ed4/",
+      "href": "/models/land-rover-freelander/",
+      "parentModelUrl": "/models/land-rover-freelander/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can you arrange recovery of a non-running Jaguar or Land Rover from Antrim?",
+      "answer": "You can request a third-party recovery quotation using the exact address in Antrim, whether the car is near Greystone or already at a garage towards Randalstown. Tell us whether it rolls, steers and can be accessed by a transporter. Recovery starts from £70 each way in general; the actual location-specific cost, including any additional travel arrangements, is confirmed before booking."
+    },
+    {
+      "question": "Do you have a Jaguar Land Rover engine workshop in Antrim?",
+      "answer": "No. Our engine workshop is at Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. Antrim is a service area from which customers may enquire about original-engine rebuilding, a fitted replacement or engine-only supply. We do not claim a branch, a stockroom or technicians permanently based in Antrim."
+    },
+    {
+      "question": "How do I find the correct engine code for my Antrim rebuild quote?",
+      "answer": "Start with the registration and model year, then ask the garage to check the actual fitted engine identifier and any documentation. For example, E-Pace 204DTD and XJ 306DT need their exact variants confirmed before an engine is supplied. A V5C record or an advertised badge alone is not proof of donor interchangeability."
+    },
+    {
+      "question": "What is included with a rebuild and what warranty applies for Antrim customers?",
+      "answer": "Our approved original-engine rebuild starting scope includes removal and refitting of the customer’s engine. The rebuild service carries a **12-month unlimited-mileage warranty**, subject to the written warranty terms. Extra faults and work outside the agreed scope are assessed and authorised separately. Supplied-and-fitted donor units and engine-only items may carry different warranty conditions, which are specified in their own quotations."
+    },
+    {
+      "question": "Can a garage near Antrim order an engine without fitting?",
+      "answer": "Yes, subject to a confirmed engine specification and current supplier availability. Engine-only units have no published fixed price: request the unit condition, included ancillaries, carriage, and warranty terms in a written quotation. A garage near Crumlin should provide the original engine code, the receiving vehicle details and a suitable delivery address. If the whole vehicle instead needs rebuilding, we can discuss a separate recovery quotation."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Antrim JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Antrim Jaguar, Land Rover and Range Rover engine rebuilds and fitted replacements with example prices. Recovery to Billericay quoted separately.",
+  "distanceBlock": {
+    "title": "How far is Antrim from our Billericay workshop?",
+    "paragraph": "Antrim is in Northern Ireland, so a vehicle coming to our Billericay workshop needs a ferry crossing as well as a road journey to Essex. The usual routes are Belfast to Cairnryan or Birkenhead with Stena Line, and Larne to Cairnryan with P&O, followed by a long road leg. The recovery operator prices the crossing, the road distance and the return journey together, so ask for a written quotation covering both directions before you book. Recovery starts from £70 each way, but a Northern Ireland collection is quoted individually and the starting figure should not be read as the price for this route.",
+    "nearbyPages": [
+      {
+        "slug": "ballymena",
+        "city": "Ballymena",
+        "miles": 10
+      },
+      {
+        "slug": "belfast",
+        "city": "Belfast",
+        "miles": 14
+      },
+      {
+        "slug": "bangor-northern-ireland",
+        "city": "Bangor",
+        "miles": 22
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "wave2",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/antrim/#engine-rebuilding",
+      "name": "Antrim JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Antrim"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/antrim/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/antrim/#supply-and-fit",
+      "name": "Antrim JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Antrim"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/antrim/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/antrim/#engine-only",
+      "name": "Antrim JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Antrim"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave2",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: ferry"
+}

@@ -1,0 +1,3222 @@
+[
+  {
+    "page_type": "homepage",
+    "path": "/",
+    "content_file": "01-homepage/homepage-v14-final.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "VAT/accountant and trust-photo checks"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/22dt/",
+    "content_file": "02-engine-pages/markdown/22dt.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/224dt/",
+    "content_file": "02-engine-pages/markdown/224dt.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/204dtd/",
+    "content_file": "02-engine-pages/markdown/204dtd.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/204dta/",
+    "content_file": "02-engine-pages/markdown/204dta.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/204dth/",
+    "content_file": "02-engine-pages/markdown/204dth.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "technical release gate"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/204dty/",
+    "content_file": "02-engine-pages/markdown/204dty.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/306dt/",
+    "content_file": "02-engine-pages/markdown/306dt.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/448dt/",
+    "content_file": "02-engine-pages/markdown/448dt.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/dt306/",
+    "content_file": "02-engine-pages/markdown/dt306.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/204pt/",
+    "content_file": "02-engine-pages/markdown/204pt.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/pt204/",
+    "content_file": "02-engine-pages/markdown/pt204.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/pt153/",
+    "content_file": "02-engine-pages/markdown/pt153.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/pt306/",
+    "content_file": "02-engine-pages/markdown/pt306.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/306ps/",
+    "content_file": "02-engine-pages/markdown/306ps.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/508pn/",
+    "content_file": "02-engine-pages/markdown/508pn.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/508ps/",
+    "content_file": "02-engine-pages/markdown/508ps.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/bmw-4-4-v8/",
+    "content_file": "02-engine-pages/markdown/bmw-4-4-v8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "engine",
+    "path": "/engines/volvo-3-2/",
+    "content_file": "02-engine-pages/markdown/volvo-3-2.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "technical release gate"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/land-rover-defender/",
+    "content_file": "03-model-pages/markdown/land-rover-defender.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/land-rover-discovery/",
+    "content_file": "03-model-pages/markdown/land-rover-discovery.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/land-rover-discovery-sport/",
+    "content_file": "03-model-pages/markdown/land-rover-discovery-sport.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/land-rover-freelander/",
+    "content_file": "03-model-pages/markdown/land-rover-freelander.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/range-rover/",
+    "content_file": "03-model-pages/markdown/range-rover.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/range-rover-sport/",
+    "content_file": "03-model-pages/markdown/range-rover-sport.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/range-rover-evoque/",
+    "content_file": "03-model-pages/markdown/range-rover-evoque.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/range-rover-velar/",
+    "content_file": "03-model-pages/markdown/range-rover-velar.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/jaguar-xe/",
+    "content_file": "03-model-pages/markdown/jaguar-xe.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/jaguar-xf/",
+    "content_file": "03-model-pages/markdown/jaguar-xf.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/jaguar-xj/",
+    "content_file": "03-model-pages/markdown/jaguar-xj.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/jaguar-xk/",
+    "content_file": "03-model-pages/markdown/jaguar-xk.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/jaguar-f-type/",
+    "content_file": "03-model-pages/markdown/jaguar-f-type.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/jaguar-f-pace/",
+    "content_file": "03-model-pages/markdown/jaguar-f-pace.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/jaguar-e-pace/",
+    "content_file": "03-model-pages/markdown/jaguar-e-pace.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/jaguar-x-type/",
+    "content_file": "03-model-pages/markdown/jaguar-x-type.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "model",
+    "path": "/models/jaguar-s-type/",
+    "content_file": "03-model-pages/markdown/jaguar-s-type.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "publication QA"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l316-2-2-tdci-puma/",
+    "content_file": "04-variant-pages/markdown/v-001-l316-2-2-tdci-puma.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-d200-2-0-diesel/",
+    "content_file": "04-variant-pages/markdown/v-002-l663-d200-2-0-diesel.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-d240-2-0-diesel/",
+    "content_file": "04-variant-pages/markdown/v-003-l663-d240-2-0-diesel.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-d200-3-0-i6-diesel/",
+    "content_file": "04-variant-pages/markdown/v-004-l663-d200-3-0-i6-diesel.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-d250/",
+    "content_file": "04-variant-pages/markdown/v-005-l663-d250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-d300/",
+    "content_file": "04-variant-pages/markdown/v-006-l663-d300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-d350/",
+    "content_file": "04-variant-pages/markdown/v-007-l663-d350.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-p300/",
+    "content_file": "04-variant-pages/markdown/v-008-l663-p300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-p400/",
+    "content_file": "04-variant-pages/markdown/v-009-l663-p400.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-p400e/",
+    "content_file": "04-variant-pages/markdown/v-010-l663-p400e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-p525-5-0-v8/",
+    "content_file": "04-variant-pages/markdown/v-011-l663-p525-5-0-v8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-p425-5-0-v8/",
+    "content_file": "04-variant-pages/markdown/v-012-l663-p425-5-0-v8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-octa-p635/",
+    "content_file": "04-variant-pages/markdown/v-013-l663-octa-p635.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l319-3-0-tdv6/",
+    "content_file": "04-variant-pages/markdown/v-014-l319-3-0-tdv6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l319-3-0-sdv6/",
+    "content_file": "04-variant-pages/markdown/v-015-l319-3-0-sdv6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l319-5-0-v8/",
+    "content_file": "04-variant-pages/markdown/v-016-l319-5-0-v8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+    "content_file": "04-variant-pages/markdown/v-017-l462-td4-2-0-diesel.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+    "content_file": "04-variant-pages/markdown/v-018-l462-sd4-2-0-diesel.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+    "content_file": "04-variant-pages/markdown/v-019-l462-td6-3-0-v6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-sdv6-sd6-3-0-v6/",
+    "content_file": "04-variant-pages/markdown/v-020-l462-sdv6-sd6-3-0-v6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-si6-3-0-supercharged/",
+    "content_file": "04-variant-pages/markdown/v-021-l462-si6-3-0-supercharged.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-si4-2-0-petrol/",
+    "content_file": "04-variant-pages/markdown/v-022-l462-si4-2-0-petrol.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-d250/",
+    "content_file": "04-variant-pages/markdown/v-023-l462-d250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-d300/",
+    "content_file": "04-variant-pages/markdown/v-024-l462-d300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-p300-2-0-petrol/",
+    "content_file": "04-variant-pages/markdown/v-025-l462-p300-2-0-petrol.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery/l462-p360/",
+    "content_file": "04-variant-pages/markdown/v-026-l462-p360.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-2-2-td4-ed4/",
+    "content_file": "04-variant-pages/markdown/v-027-l550-2-2-td4-ed4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-2-2-sd4/",
+    "content_file": "04-variant-pages/markdown/v-028-l550-2-2-sd4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-2-0-ed4-td4-ingenium/",
+    "content_file": "04-variant-pages/markdown/v-029-l550-2-0-ed4-td4-ingenium.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-2-0-sd4/",
+    "content_file": "04-variant-pages/markdown/v-030-l550-2-0-sd4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-2-0-si4-ford-petrol/",
+    "content_file": "04-variant-pages/markdown/v-031-l550-2-0-si4-ford-petrol.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-d150/",
+    "content_file": "04-variant-pages/markdown/v-032-l550-d150.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-d165/",
+    "content_file": "04-variant-pages/markdown/v-033-l550-d165.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-d180/",
+    "content_file": "04-variant-pages/markdown/v-034-l550-d180.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-d200/",
+    "content_file": "04-variant-pages/markdown/v-035-l550-d200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-d240/",
+    "content_file": "04-variant-pages/markdown/v-036-l550-d240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-p200/",
+    "content_file": "04-variant-pages/markdown/v-037-l550-p200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-p250/",
+    "content_file": "04-variant-pages/markdown/v-038-l550-p250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-p290/",
+    "content_file": "04-variant-pages/markdown/v-039-l550-p290.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-discovery-sport/l550-p300e/",
+    "content_file": "04-variant-pages/markdown/v-040-l550-p300e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-freelander/l359-2-2-td4/",
+    "content_file": "04-variant-pages/markdown/v-041-l359-2-2-td4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-freelander/l359-2-2-sd4/",
+    "content_file": "04-variant-pages/markdown/v-042-l359-2-2-sd4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-freelander/l359-2-2-ed4/",
+    "content_file": "04-variant-pages/markdown/v-043-l359-2-2-ed4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-freelander/l359-2-0-si4/",
+    "content_file": "04-variant-pages/markdown/v-044-l359-2-0-si4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-freelander/l359-3-2-si6/",
+    "content_file": "04-variant-pages/markdown/v-045-l359-3-2-si6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l322-4-4-tdv8/",
+    "content_file": "04-variant-pages/markdown/v-046-l322-4-4-tdv8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l322-3-0-tdv6/",
+    "content_file": "04-variant-pages/markdown/v-047-l322-3-0-tdv6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l322-5-0-v8-na/",
+    "content_file": "04-variant-pages/markdown/v-048-l322-5-0-v8-na.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l322-5-0-v8-supercharged/",
+    "content_file": "04-variant-pages/markdown/v-049-l322-5-0-v8-supercharged.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-3-0-tdv6/",
+    "content_file": "04-variant-pages/markdown/v-050-l405-3-0-tdv6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-3-0-sdv6/",
+    "content_file": "04-variant-pages/markdown/v-051-l405-3-0-sdv6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-3-0-sdv6-hybrid/",
+    "content_file": "04-variant-pages/markdown/v-052-l405-3-0-sdv6-hybrid.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-4-4-sdv8/",
+    "content_file": "04-variant-pages/markdown/v-053-l405-4-4-sdv8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-5-0-v8-na/",
+    "content_file": "04-variant-pages/markdown/v-054-l405-5-0-v8-na.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-5-0-v8-supercharged/",
+    "content_file": "04-variant-pages/markdown/v-055-l405-5-0-v8-supercharged.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-3-0-si6-supercharged/",
+    "content_file": "04-variant-pages/markdown/v-056-l405-3-0-si6-supercharged.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-p400e/",
+    "content_file": "04-variant-pages/markdown/v-057-l405-p400e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-d300-3-0-i6/",
+    "content_file": "04-variant-pages/markdown/v-058-l405-d300-3-0-i6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-d350-3-0-i6/",
+    "content_file": "04-variant-pages/markdown/v-059-l405-d350-3-0-i6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l405-p400-3-0-i6/",
+    "content_file": "04-variant-pages/markdown/v-060-l405-p400-3-0-i6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-d250/",
+    "content_file": "04-variant-pages/markdown/v-061-l460-d250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-d300/",
+    "content_file": "04-variant-pages/markdown/v-062-l460-d300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-d350/",
+    "content_file": "04-variant-pages/markdown/v-063-l460-d350.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-p360/",
+    "content_file": "04-variant-pages/markdown/v-064-l460-p360.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-p400/",
+    "content_file": "04-variant-pages/markdown/v-065-l460-p400.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-p440e/",
+    "content_file": "04-variant-pages/markdown/v-066-l460-p440e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-p460e/",
+    "content_file": "04-variant-pages/markdown/v-067-l460-p460e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-p510e/",
+    "content_file": "04-variant-pages/markdown/v-068-l460-p510e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-p550e/",
+    "content_file": "04-variant-pages/markdown/v-069-l460-p550e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-p530/",
+    "content_file": "04-variant-pages/markdown/v-070-l460-p530.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover/l460-p615-sv/",
+    "content_file": "04-variant-pages/markdown/v-071-l460-p615-sv.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l320-3-0-tdv6/",
+    "content_file": "04-variant-pages/markdown/v-072-l320-3-0-tdv6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l320-3-0-sdv6/",
+    "content_file": "04-variant-pages/markdown/v-073-l320-3-0-sdv6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l320-4-4-tdv8/",
+    "content_file": "04-variant-pages/markdown/v-074-l320-4-4-tdv8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l320-5-0-v8-na/",
+    "content_file": "04-variant-pages/markdown/v-075-l320-5-0-v8-na.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l320-5-0-v8-supercharged/",
+    "content_file": "04-variant-pages/markdown/v-076-l320-5-0-v8-supercharged.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-3-0-tdv6/",
+    "content_file": "04-variant-pages/markdown/v-077-l494-3-0-tdv6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-3-0-sdv6/",
+    "content_file": "04-variant-pages/markdown/v-078-l494-3-0-sdv6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-3-0-sdv6-hybrid/",
+    "content_file": "04-variant-pages/markdown/v-079-l494-3-0-sdv6-hybrid.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-4-4-sdv8/",
+    "content_file": "04-variant-pages/markdown/v-080-l494-4-4-sdv8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-5-0-v8-supercharged/",
+    "content_file": "04-variant-pages/markdown/v-081-l494-5-0-v8-supercharged.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-svr-5-0/",
+    "content_file": "04-variant-pages/markdown/v-082-l494-svr-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-3-0-si6-supercharged/",
+    "content_file": "04-variant-pages/markdown/v-083-l494-3-0-si6-supercharged.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-2-0-sd4/",
+    "content_file": "04-variant-pages/markdown/v-084-l494-2-0-sd4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-2-0-si4/",
+    "content_file": "04-variant-pages/markdown/v-085-l494-2-0-si4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-p400e/",
+    "content_file": "04-variant-pages/markdown/v-086-l494-p400e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-d250/",
+    "content_file": "04-variant-pages/markdown/v-087-l494-d250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-d300/",
+    "content_file": "04-variant-pages/markdown/v-088-l494-d300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-p360/",
+    "content_file": "04-variant-pages/markdown/v-089-l494-p360.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-p400/",
+    "content_file": "04-variant-pages/markdown/v-090-l494-p400.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-d350/",
+    "content_file": "04-variant-pages/markdown/v-091-l494-d350.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l494-p525-5-0/",
+    "content_file": "04-variant-pages/markdown/v-092-l494-p525-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-d250/",
+    "content_file": "04-variant-pages/markdown/v-093-l461-d250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-d300/",
+    "content_file": "04-variant-pages/markdown/v-094-l461-d300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-d350/",
+    "content_file": "04-variant-pages/markdown/v-095-l461-d350.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-p360/",
+    "content_file": "04-variant-pages/markdown/v-096-l461-p360.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-p400/",
+    "content_file": "04-variant-pages/markdown/v-097-l461-p400.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-p440e/",
+    "content_file": "04-variant-pages/markdown/v-098-l461-p440e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-p460e/",
+    "content_file": "04-variant-pages/markdown/v-099-l461-p460e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-p510e/",
+    "content_file": "04-variant-pages/markdown/v-100-l461-p510e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-p550e/",
+    "content_file": "04-variant-pages/markdown/v-101-l461-p550e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-p530/",
+    "content_file": "04-variant-pages/markdown/v-102-l461-p530.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-sport/l461-p635-sv/",
+    "content_file": "04-variant-pages/markdown/v-103-l461-p635-sv.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l538-2-2-ed4/",
+    "content_file": "04-variant-pages/markdown/v-104-l538-2-2-ed4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l538-2-2-td4/",
+    "content_file": "04-variant-pages/markdown/v-105-l538-2-2-td4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l538-2-2-sd4/",
+    "content_file": "04-variant-pages/markdown/v-106-l538-2-2-sd4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l538-2-0-si4-ford-petrol/",
+    "content_file": "04-variant-pages/markdown/v-107-l538-2-0-si4-ford-petrol.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l538-2-0-ed4-td4-ingenium/",
+    "content_file": "04-variant-pages/markdown/v-108-l538-2-0-ed4-td4-ingenium.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l538-2-0-sd4/",
+    "content_file": "04-variant-pages/markdown/v-109-l538-2-0-sd4.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l538-2-0-si4-ingenium-petrol/",
+    "content_file": "04-variant-pages/markdown/v-110-l538-2-0-si4-ingenium-petrol.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-d150/",
+    "content_file": "04-variant-pages/markdown/v-111-l551-d150.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-d165/",
+    "content_file": "04-variant-pages/markdown/v-112-l551-d165.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-d180/",
+    "content_file": "04-variant-pages/markdown/v-113-l551-d180.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-d200/",
+    "content_file": "04-variant-pages/markdown/v-114-l551-d200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-d240/",
+    "content_file": "04-variant-pages/markdown/v-115-l551-d240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-p160/",
+    "content_file": "04-variant-pages/markdown/v-116-l551-p160.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-p200/",
+    "content_file": "04-variant-pages/markdown/v-117-l551-p200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-p250/",
+    "content_file": "04-variant-pages/markdown/v-118-l551-p250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-p300/",
+    "content_file": "04-variant-pages/markdown/v-119-l551-p300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-evoque/l551-p300e/",
+    "content_file": "04-variant-pages/markdown/v-120-l551-p300e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-d180/",
+    "content_file": "04-variant-pages/markdown/v-121-l560-d180.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-d240/",
+    "content_file": "04-variant-pages/markdown/v-122-l560-d240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-d300-3-0-v6/",
+    "content_file": "04-variant-pages/markdown/v-123-l560-d300-3-0-v6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-d200/",
+    "content_file": "04-variant-pages/markdown/v-124-l560-d200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-d300-3-0-i6/",
+    "content_file": "04-variant-pages/markdown/v-125-l560-d300-3-0-i6.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-p250/",
+    "content_file": "04-variant-pages/markdown/v-126-l560-p250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-p300/",
+    "content_file": "04-variant-pages/markdown/v-127-l560-p300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-p380/",
+    "content_file": "04-variant-pages/markdown/v-128-l560-p380.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-p400/",
+    "content_file": "04-variant-pages/markdown/v-129-l560-p400.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-p400e/",
+    "content_file": "04-variant-pages/markdown/v-130-l560-p400e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/range-rover-velar/l560-svautobiography-dynamic-5-0/",
+    "content_file": "04-variant-pages/markdown/v-131-l560-svautobiography-dynamic-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-20d-163/",
+    "content_file": "04-variant-pages/markdown/v-132-x760-20d-163.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-20d-180/",
+    "content_file": "04-variant-pages/markdown/v-133-x760-20d-180.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-25d-240/",
+    "content_file": "04-variant-pages/markdown/v-134-x760-25d-240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-d200/",
+    "content_file": "04-variant-pages/markdown/v-135-x760-d200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-20t-200/",
+    "content_file": "04-variant-pages/markdown/v-136-x760-20t-200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-25t-250/",
+    "content_file": "04-variant-pages/markdown/v-137-x760-25t-250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-30t-300/",
+    "content_file": "04-variant-pages/markdown/v-138-x760-30t-300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-p250/",
+    "content_file": "04-variant-pages/markdown/v-139-x760-p250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-p300/",
+    "content_file": "04-variant-pages/markdown/v-140-x760-p300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-s-3-0-supercharged/",
+    "content_file": "04-variant-pages/markdown/v-141-x760-s-3-0-supercharged.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xe/x760-sv-project-8-5-0/",
+    "content_file": "04-variant-pages/markdown/v-142-x760-sv-project-8-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x250-2-2d-163/",
+    "content_file": "04-variant-pages/markdown/v-143-x250-2-2d-163.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x250-2-2d-190-200/",
+    "content_file": "04-variant-pages/markdown/v-144-x250-2-2d-190-200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x250-3-0d-240/",
+    "content_file": "04-variant-pages/markdown/v-145-x250-3-0d-240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x250-3-0d-s-275/",
+    "content_file": "04-variant-pages/markdown/v-146-x250-3-0d-s-275.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x250-2-0-petrol-240/",
+    "content_file": "04-variant-pages/markdown/v-147-x250-2-0-petrol-240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x250-3-0-supercharged-340/",
+    "content_file": "04-variant-pages/markdown/v-148-x250-3-0-supercharged-340.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x250-5-0-v8-na/",
+    "content_file": "04-variant-pages/markdown/v-149-x250-5-0-v8-na.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x250-xfr-5-0/",
+    "content_file": "04-variant-pages/markdown/v-150-x250-xfr-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x250-xfr-s-5-0/",
+    "content_file": "04-variant-pages/markdown/v-151-x250-xfr-s-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-20d-163/",
+    "content_file": "04-variant-pages/markdown/v-152-x260-20d-163.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-20d-180/",
+    "content_file": "04-variant-pages/markdown/v-153-x260-20d-180.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-25d-240/",
+    "content_file": "04-variant-pages/markdown/v-154-x260-25d-240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-30d-300/",
+    "content_file": "04-variant-pages/markdown/v-155-x260-30d-300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-d200/",
+    "content_file": "04-variant-pages/markdown/v-156-x260-d200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-20t-200/",
+    "content_file": "04-variant-pages/markdown/v-157-x260-20t-200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-25t-250/",
+    "content_file": "04-variant-pages/markdown/v-158-x260-25t-250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-30t-300/",
+    "content_file": "04-variant-pages/markdown/v-159-x260-30t-300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-p250/",
+    "content_file": "04-variant-pages/markdown/v-160-x260-p250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-p300/",
+    "content_file": "04-variant-pages/markdown/v-161-x260-p300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-35t-340/",
+    "content_file": "04-variant-pages/markdown/v-162-x260-35t-340.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xf/x260-s-380/",
+    "content_file": "04-variant-pages/markdown/v-163-x260-s-380.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-2-0-petrol-240/",
+    "content_file": "04-variant-pages/markdown/v-164-x351-2-0-petrol-240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-3-0d-240/",
+    "content_file": "04-variant-pages/markdown/v-165-x351-3-0d-240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-3-0d-275/",
+    "content_file": "04-variant-pages/markdown/v-166-x351-3-0d-275.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-3-0d-300/",
+    "content_file": "04-variant-pages/markdown/v-167-x351-3-0d-300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-3-0-supercharged-340/",
+    "content_file": "04-variant-pages/markdown/v-168-x351-3-0-supercharged-340.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-3-0-supercharged-380/",
+    "content_file": "04-variant-pages/markdown/v-169-x351-3-0-supercharged-380.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-5-0-v8-na/",
+    "content_file": "04-variant-pages/markdown/v-170-x351-5-0-v8-na.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-5-0-v8-supercharged/",
+    "content_file": "04-variant-pages/markdown/v-171-x351-5-0-v8-supercharged.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-xjr-550/",
+    "content_file": "04-variant-pages/markdown/v-172-x351-xjr-550.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xj/x351-xjr-575/",
+    "content_file": "04-variant-pages/markdown/v-173-x351-xjr-575.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xk/x150-5-0-v8-na/",
+    "content_file": "04-variant-pages/markdown/v-174-x150-5-0-v8-na.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xk/x150-xkr-5-0/",
+    "content_file": "04-variant-pages/markdown/v-175-x150-xkr-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xk/x150-xkr-s-5-0/",
+    "content_file": "04-variant-pages/markdown/v-176-x150-xkr-s-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-xk/x150-xkr-s-gt/",
+    "content_file": "04-variant-pages/markdown/v-177-x150-xkr-s-gt.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-type/x152-3-0-supercharged-340/",
+    "content_file": "04-variant-pages/markdown/v-178-x152-3-0-supercharged-340.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-type/x152-s-380/",
+    "content_file": "04-variant-pages/markdown/v-179-x152-s-380.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-type/x152-400-sport/",
+    "content_file": "04-variant-pages/markdown/v-180-x152-400-sport.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-type/x152-2-0-300/",
+    "content_file": "04-variant-pages/markdown/v-181-x152-2-0-300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-type/x152-2-0-250/",
+    "content_file": "04-variant-pages/markdown/v-182-x152-2-0-250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-type/x152-v8-s-495/",
+    "content_file": "04-variant-pages/markdown/v-183-x152-v8-s-495.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-type/x152-r-550-575/",
+    "content_file": "04-variant-pages/markdown/v-184-x152-r-550-575.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-type/x152-svr-575/",
+    "content_file": "04-variant-pages/markdown/v-185-x152-svr-575.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-type/x152-p450-5-0/",
+    "content_file": "04-variant-pages/markdown/v-186-x152-p450-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-20d-163/",
+    "content_file": "04-variant-pages/markdown/v-187-x761-20d-163.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-20d-180/",
+    "content_file": "04-variant-pages/markdown/v-188-x761-20d-180.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-25d-240/",
+    "content_file": "04-variant-pages/markdown/v-189-x761-25d-240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-30d-300/",
+    "content_file": "04-variant-pages/markdown/v-190-x761-30d-300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-d165/",
+    "content_file": "04-variant-pages/markdown/v-191-x761-d165.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-d200/",
+    "content_file": "04-variant-pages/markdown/v-192-x761-d200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-d250/",
+    "content_file": "04-variant-pages/markdown/v-193-x761-d250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-d300/",
+    "content_file": "04-variant-pages/markdown/v-194-x761-d300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-20t-25t-250/",
+    "content_file": "04-variant-pages/markdown/v-195-x761-20t-25t-250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-30t-300/",
+    "content_file": "04-variant-pages/markdown/v-196-x761-30t-300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-p250/",
+    "content_file": "04-variant-pages/markdown/v-197-x761-p250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-p400/",
+    "content_file": "04-variant-pages/markdown/v-198-x761-p400.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-p400e/",
+    "content_file": "04-variant-pages/markdown/v-199-x761-p400e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-35t-340/",
+    "content_file": "04-variant-pages/markdown/v-200-x761-35t-340.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-s-380/",
+    "content_file": "04-variant-pages/markdown/v-201-x761-s-380.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-f-pace/x761-svr-5-0/",
+    "content_file": "04-variant-pages/markdown/v-202-x761-svr-5-0.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-d150/",
+    "content_file": "04-variant-pages/markdown/v-203-x540-d150.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-d180/",
+    "content_file": "04-variant-pages/markdown/v-204-x540-d180.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-d240/",
+    "content_file": "04-variant-pages/markdown/v-205-x540-d240.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-d165/",
+    "content_file": "04-variant-pages/markdown/v-206-x540-d165.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-d200/",
+    "content_file": "04-variant-pages/markdown/v-207-x540-d200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-p200/",
+    "content_file": "04-variant-pages/markdown/v-208-x540-p200.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-p250/",
+    "content_file": "04-variant-pages/markdown/v-209-x540-p250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-p300/",
+    "content_file": "04-variant-pages/markdown/v-210-x540-p300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-p160/",
+    "content_file": "04-variant-pages/markdown/v-211-x540-p160.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/jaguar-e-pace/x540-p300e/",
+    "content_file": "04-variant-pages/markdown/v-212-x540-p300e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-90-d250/",
+    "content_file": "04-variant-pages/markdown/v-213-l663-90-d250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-90-d300/",
+    "content_file": "04-variant-pages/markdown/v-214-l663-90-d300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-90-p300/",
+    "content_file": "04-variant-pages/markdown/v-215-l663-90-p300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-90-p400/",
+    "content_file": "04-variant-pages/markdown/v-216-l663-90-p400.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-90-p525-5-0-v8/",
+    "content_file": "04-variant-pages/markdown/v-217-l663-90-p525-5-0-v8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-110-d250/",
+    "content_file": "04-variant-pages/markdown/v-218-l663-110-d250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-110-d300/",
+    "content_file": "04-variant-pages/markdown/v-219-l663-110-d300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-110-p300/",
+    "content_file": "04-variant-pages/markdown/v-220-l663-110-p300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-110-p400/",
+    "content_file": "04-variant-pages/markdown/v-221-l663-110-p400.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-110-p400e/",
+    "content_file": "04-variant-pages/markdown/v-222-l663-110-p400e.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-110-p525-5-0-v8/",
+    "content_file": "04-variant-pages/markdown/v-223-l663-110-p525-5-0-v8.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-130-d250/",
+    "content_file": "04-variant-pages/markdown/v-224-l663-130-d250.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-130-d300/",
+    "content_file": "04-variant-pages/markdown/v-225-l663-130-d300.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "variant",
+    "path": "/models/land-rover-defender/l663-130-p400/",
+    "content_file": "04-variant-pages/markdown/v-226-l663-130-p400.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "verify original 226 vs user count 224; inspect price and fitment flags"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/high-wycombe/",
+    "content_file": "05-city-pages/nextjs-data/high-wycombe.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/halifax/",
+    "content_file": "05-city-pages/nextjs-data/halifax.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/bangor-wales/",
+    "content_file": "05-city-pages/nextjs-data/bangor-wales.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/nuneaton/",
+    "content_file": "05-city-pages/nextjs-data/nuneaton.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/ashford/",
+    "content_file": "05-city-pages/nextjs-data/ashford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/wolverhampton/",
+    "content_file": "05-city-pages/nextjs-data/wolverhampton.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/bath/",
+    "content_file": "05-city-pages/nextjs-data/bath.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/cwmbran/",
+    "content_file": "05-city-pages/nextjs-data/cwmbran.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/epping/",
+    "content_file": "05-city-pages/nextjs-data/epping.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/dover/",
+    "content_file": "05-city-pages/nextjs-data/dover.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/wigan/",
+    "content_file": "05-city-pages/nextjs-data/wigan.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/kilmarnock/",
+    "content_file": "05-city-pages/nextjs-data/kilmarnock.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/bangor-northern-ireland/",
+    "content_file": "05-city-pages/nextjs-data/bangor-northern-ireland.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/chelmsford/",
+    "content_file": "05-city-pages/nextjs-data/chelmsford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/hastings/",
+    "content_file": "05-city-pages/nextjs-data/hastings.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/braintree/",
+    "content_file": "05-city-pages/nextjs-data/braintree.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/preston/",
+    "content_file": "05-city-pages/nextjs-data/preston.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/ballymena/",
+    "content_file": "05-city-pages/nextjs-data/ballymena.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/carlisle/",
+    "content_file": "05-city-pages/nextjs-data/carlisle.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/stockport/",
+    "content_file": "05-city-pages/nextjs-data/stockport.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/huddersfield/",
+    "content_file": "05-city-pages/nextjs-data/huddersfield.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/st-albans/",
+    "content_file": "05-city-pages/nextjs-data/st-albans.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/kidderminster/",
+    "content_file": "05-city-pages/nextjs-data/kidderminster.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/harlow/",
+    "content_file": "05-city-pages/nextjs-data/harlow.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/ipswich/",
+    "content_file": "05-city-pages/nextjs-data/ipswich.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/dudley/",
+    "content_file": "05-city-pages/nextjs-data/dudley.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/derby/",
+    "content_file": "05-city-pages/nextjs-data/derby.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/inverness/",
+    "content_file": "05-city-pages/nextjs-data/inverness.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/northampton/",
+    "content_file": "05-city-pages/nextjs-data/northampton.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/macclesfield/",
+    "content_file": "05-city-pages/nextjs-data/macclesfield.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/portsmouth/",
+    "content_file": "05-city-pages/nextjs-data/portsmouth.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/oldham/",
+    "content_file": "05-city-pages/nextjs-data/oldham.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/gravesend/",
+    "content_file": "05-city-pages/nextjs-data/gravesend.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/torquay/",
+    "content_file": "05-city-pages/nextjs-data/torquay.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/sunderland/",
+    "content_file": "05-city-pages/nextjs-data/sunderland.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/slough/",
+    "content_file": "05-city-pages/nextjs-data/slough.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/doncaster/",
+    "content_file": "05-city-pages/nextjs-data/doncaster.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/grays/",
+    "content_file": "05-city-pages/nextjs-data/grays.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/woking/",
+    "content_file": "05-city-pages/nextjs-data/woking.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/solihull/",
+    "content_file": "05-city-pages/nextjs-data/solihull.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/dundee/",
+    "content_file": "05-city-pages/nextjs-data/dundee.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/aylesbury/",
+    "content_file": "05-city-pages/nextjs-data/aylesbury.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/scarborough/",
+    "content_file": "05-city-pages/nextjs-data/scarborough.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/hull/",
+    "content_file": "05-city-pages/nextjs-data/hull.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/edinburgh/",
+    "content_file": "05-city-pages/nextjs-data/edinburgh.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/glasgow/",
+    "content_file": "05-city-pages/nextjs-data/glasgow.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/guildford/",
+    "content_file": "05-city-pages/nextjs-data/guildford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/worcester/",
+    "content_file": "05-city-pages/nextjs-data/worcester.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/peterborough/",
+    "content_file": "05-city-pages/nextjs-data/peterborough.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/brighton/",
+    "content_file": "05-city-pages/nextjs-data/brighton.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/swansea/",
+    "content_file": "05-city-pages/nextjs-data/swansea.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/perth/",
+    "content_file": "05-city-pages/nextjs-data/perth.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/hemel-hempstead/",
+    "content_file": "05-city-pages/nextjs-data/hemel-hempstead.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/livingston/",
+    "content_file": "05-city-pages/nextjs-data/livingston.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/stafford/",
+    "content_file": "05-city-pages/nextjs-data/stafford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/walsall/",
+    "content_file": "05-city-pages/nextjs-data/walsall.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/clacton-on-sea/",
+    "content_file": "05-city-pages/nextjs-data/clacton-on-sea.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/sheffield/",
+    "content_file": "05-city-pages/nextjs-data/sheffield.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/hamilton/",
+    "content_file": "05-city-pages/nextjs-data/hamilton.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/winchester/",
+    "content_file": "05-city-pages/nextjs-data/winchester.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/warrington/",
+    "content_file": "05-city-pages/nextjs-data/warrington.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/milton-keynes/",
+    "content_file": "05-city-pages/nextjs-data/milton-keynes.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/middlesbrough/",
+    "content_file": "05-city-pages/nextjs-data/middlesbrough.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/watford/",
+    "content_file": "05-city-pages/nextjs-data/watford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/rugby/",
+    "content_file": "05-city-pages/nextjs-data/rugby.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/canterbury/",
+    "content_file": "05-city-pages/nextjs-data/canterbury.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/coventry/",
+    "content_file": "05-city-pages/nextjs-data/coventry.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/basingstoke/",
+    "content_file": "05-city-pages/nextjs-data/basingstoke.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/liverpool/",
+    "content_file": "05-city-pages/nextjs-data/liverpool.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/barnsley/",
+    "content_file": "05-city-pages/nextjs-data/barnsley.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/lincoln/",
+    "content_file": "05-city-pages/nextjs-data/lincoln.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/taunton/",
+    "content_file": "05-city-pages/nextjs-data/taunton.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/nottingham/",
+    "content_file": "05-city-pages/nextjs-data/nottingham.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/tunbridge-wells/",
+    "content_file": "05-city-pages/nextjs-data/tunbridge-wells.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/lisburn/",
+    "content_file": "05-city-pages/nextjs-data/lisburn.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/aberdeen/",
+    "content_file": "05-city-pages/nextjs-data/aberdeen.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/plymouth/",
+    "content_file": "05-city-pages/nextjs-data/plymouth.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/brentwood/",
+    "content_file": "05-city-pages/nextjs-data/brentwood.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/rotherham/",
+    "content_file": "05-city-pages/nextjs-data/rotherham.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/exeter/",
+    "content_file": "05-city-pages/nextjs-data/exeter.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/harrogate/",
+    "content_file": "05-city-pages/nextjs-data/harrogate.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/falkirk/",
+    "content_file": "05-city-pages/nextjs-data/falkirk.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/hereford/",
+    "content_file": "05-city-pages/nextjs-data/hereford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/bournemouth/",
+    "content_file": "05-city-pages/nextjs-data/bournemouth.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/bridgend/",
+    "content_file": "05-city-pages/nextjs-data/bridgend.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/wrexham/",
+    "content_file": "05-city-pages/nextjs-data/wrexham.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/redditch/",
+    "content_file": "05-city-pages/nextjs-data/redditch.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/bolton/",
+    "content_file": "05-city-pages/nextjs-data/bolton.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/norwich/",
+    "content_file": "05-city-pages/nextjs-data/norwich.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/derry-londonderry/",
+    "content_file": "05-city-pages/nextjs-data/derry-londonderry.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/leicester/",
+    "content_file": "05-city-pages/nextjs-data/leicester.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/cambridge/",
+    "content_file": "05-city-pages/nextjs-data/cambridge.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/manchester/",
+    "content_file": "05-city-pages/nextjs-data/manchester.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/birmingham/",
+    "content_file": "05-city-pages/nextjs-data/birmingham.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/stirling/",
+    "content_file": "05-city-pages/nextjs-data/stirling.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/leeds/",
+    "content_file": "05-city-pages/nextjs-data/leeds.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/crawley/",
+    "content_file": "05-city-pages/nextjs-data/crawley.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/dartford/",
+    "content_file": "05-city-pages/nextjs-data/dartford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/eastbourne/",
+    "content_file": "05-city-pages/nextjs-data/eastbourne.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/bradford/",
+    "content_file": "05-city-pages/nextjs-data/bradford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/newcastle-upon-tyne/",
+    "content_file": "05-city-pages/nextjs-data/newcastle-upon-tyne.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/newry/",
+    "content_file": "05-city-pages/nextjs-data/newry.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/newport-wales/",
+    "content_file": "05-city-pages/nextjs-data/newport-wales.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/durham/",
+    "content_file": "05-city-pages/nextjs-data/durham.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/armagh/",
+    "content_file": "05-city-pages/nextjs-data/armagh.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/blackpool/",
+    "content_file": "05-city-pages/nextjs-data/blackpool.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/reading/",
+    "content_file": "05-city-pages/nextjs-data/reading.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/worthing/",
+    "content_file": "05-city-pages/nextjs-data/worthing.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/east-kilbride/",
+    "content_file": "05-city-pages/nextjs-data/east-kilbride.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/ayr/",
+    "content_file": "05-city-pages/nextjs-data/ayr.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/truro/",
+    "content_file": "05-city-pages/nextjs-data/truro.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/london/",
+    "content_file": "05-city-pages/nextjs-data/london.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/cardiff/",
+    "content_file": "05-city-pages/nextjs-data/cardiff.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/crewe/",
+    "content_file": "05-city-pages/nextjs-data/crewe.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/barry/",
+    "content_file": "05-city-pages/nextjs-data/barry.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/luton/",
+    "content_file": "05-city-pages/nextjs-data/luton.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/york/",
+    "content_file": "05-city-pages/nextjs-data/york.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/pontypridd/",
+    "content_file": "05-city-pages/nextjs-data/pontypridd.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/kettering/",
+    "content_file": "05-city-pages/nextjs-data/kettering.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/oxford/",
+    "content_file": "05-city-pages/nextjs-data/oxford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/bedford/",
+    "content_file": "05-city-pages/nextjs-data/bedford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/belfast/",
+    "content_file": "05-city-pages/nextjs-data/belfast.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/basildon/",
+    "content_file": "05-city-pages/nextjs-data/basildon.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/llanelli/",
+    "content_file": "05-city-pages/nextjs-data/llanelli.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/cheltenham/",
+    "content_file": "05-city-pages/nextjs-data/cheltenham.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/southampton/",
+    "content_file": "05-city-pages/nextjs-data/southampton.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/west-bromwich/",
+    "content_file": "05-city-pages/nextjs-data/west-bromwich.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/merthyr-tydfil/",
+    "content_file": "05-city-pages/nextjs-data/merthyr-tydfil.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/dumfries/",
+    "content_file": "05-city-pages/nextjs-data/dumfries.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/port-talbot/",
+    "content_file": "05-city-pages/nextjs-data/port-talbot.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/shrewsbury/",
+    "content_file": "05-city-pages/nextjs-data/shrewsbury.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/dunfermline/",
+    "content_file": "05-city-pages/nextjs-data/dunfermline.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/bristol/",
+    "content_file": "05-city-pages/nextjs-data/bristol.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/aberystwyth/",
+    "content_file": "05-city-pages/nextjs-data/aberystwyth.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/kirkcaldy/",
+    "content_file": "05-city-pages/nextjs-data/kirkcaldy.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/wakefield/",
+    "content_file": "05-city-pages/nextjs-data/wakefield.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/colchester/",
+    "content_file": "05-city-pages/nextjs-data/colchester.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/southend-on-sea/",
+    "content_file": "05-city-pages/nextjs-data/southend-on-sea.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/swindon/",
+    "content_file": "05-city-pages/nextjs-data/swindon.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/stevenage/",
+    "content_file": "05-city-pages/nextjs-data/stevenage.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/stoke-on-trent/",
+    "content_file": "05-city-pages/nextjs-data/stoke-on-trent.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/rochdale/",
+    "content_file": "05-city-pages/nextjs-data/rochdale.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/gloucester/",
+    "content_file": "05-city-pages/nextjs-data/gloucester.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/telford/",
+    "content_file": "05-city-pages/nextjs-data/telford.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/neath/",
+    "content_file": "05-city-pages/nextjs-data/neath.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/caerphilly/",
+    "content_file": "05-city-pages/nextjs-data/caerphilly.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/paisley/",
+    "content_file": "05-city-pages/nextjs-data/paisley.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/chester/",
+    "content_file": "05-city-pages/nextjs-data/chester.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/maidstone/",
+    "content_file": "05-city-pages/nextjs-data/maidstone.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "city",
+    "path": "/locations/antrim/",
+    "content_file": "05-city-pages/nextjs-data/antrim.json",
+    "current_robots": "noindex,follow",
+    "release_gate": "22 merge candidates from city plan; mileage estimates require verification"
+  },
+  {
+    "page_type": "essential",
+    "path": "/contact-us/",
+    "content_file": "06-essential-and-service-pages/contact-us.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/about-us/",
+    "content_file": "06-essential-and-service-pages/about-us.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/delivery-and-collection-policy/",
+    "content_file": "06-essential-and-service-pages/delivery-and-collection-policy.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/complaints-procedure/",
+    "content_file": "06-essential-and-service-pages/complaints-procedure.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/website-terms/",
+    "content_file": "06-essential-and-service-pages/website-terms.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/company-information/",
+    "content_file": "06-essential-and-service-pages/company-information.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/accessibility/",
+    "content_file": "06-essential-and-service-pages/accessibility.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/pricing/",
+    "content_file": "06-essential-and-service-pages/pricing.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/how-it-works/",
+    "content_file": "06-essential-and-service-pages/how-it-works.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/get-a-quote/",
+    "content_file": "06-essential-and-service-pages/get-a-quote.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/request-current-price/",
+    "content_file": "06-essential-and-service-pages/request-current-price.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/faqs/",
+    "content_file": "06-essential-and-service-pages/faqs.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/thank-you/",
+    "content_file": "06-essential-and-service-pages/thank-you.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/engine-supply-and-fit/",
+    "content_file": "06-essential-and-service-pages/engine-supply-and-fit.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/jaguar-engine-supply-and-fit/",
+    "content_file": "06-essential-and-service-pages/jaguar-engine-supply-and-fit.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/land-rover-engine-supply-and-fit/",
+    "content_file": "06-essential-and-service-pages/land-rover-engine-supply-and-fit.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/range-rover-engine-supply-and-fit/",
+    "content_file": "06-essential-and-service-pages/range-rover-engine-supply-and-fit.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/engine-rebuilding/",
+    "content_file": "06-essential-and-service-pages/engine-rebuilding.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/jaguar-engine-rebuilding/",
+    "content_file": "06-essential-and-service-pages/jaguar-engine-rebuilding.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/land-rover-engine-rebuilding/",
+    "content_file": "06-essential-and-service-pages/land-rover-engine-rebuilding.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/range-rover-engine-rebuilding/",
+    "content_file": "06-essential-and-service-pages/range-rover-engine-rebuilding.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/engine-supply-only/",
+    "content_file": "06-essential-and-service-pages/engine-supply-only.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/jaguar-engine-supply-only/",
+    "content_file": "06-essential-and-service-pages/jaguar-engine-supply-only.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/land-rover-engine-supply-only/",
+    "content_file": "06-essential-and-service-pages/land-rover-engine-supply-only.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/range-rover-engine-supply-only/",
+    "content_file": "06-essential-and-service-pages/range-rover-engine-supply-only.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/engines-for-sale/",
+    "content_file": "06-essential-and-service-pages/engines-for-sale.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/jaguar-engines-for-sale/",
+    "content_file": "06-essential-and-service-pages/jaguar-engines-for-sale.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/land-rover-engines-for-sale/",
+    "content_file": "06-essential-and-service-pages/land-rover-engines-for-sale.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/range-rover-engines-for-sale/",
+    "content_file": "06-essential-and-service-pages/range-rover-engines-for-sale.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/used-jlr-engines/",
+    "content_file": "06-essential-and-service-pages/used-jlr-engines.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/reconditioned-jlr-engines/",
+    "content_file": "06-essential-and-service-pages/reconditioned-jlr-engines.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/engine-condition-explained/",
+    "content_file": "06-essential-and-service-pages/engine-condition-explained.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/engine-removal-and-refitting/",
+    "content_file": "06-essential-and-service-pages/engine-removal-and-refitting.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/engine-inspection/",
+    "content_file": "06-essential-and-service-pages/engine-inspection.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/engine-rebuild-process/",
+    "content_file": "06-essential-and-service-pages/engine-rebuild-process.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/engine-strip-down-report/",
+    "content_file": "06-essential-and-service-pages/engine-strip-down-report.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/vehicle-collection-and-delivery/",
+    "content_file": "06-essential-and-service-pages/vehicle-collection-and-delivery.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "essential",
+    "path": "/rebuild-or-replace/",
+    "content_file": "06-essential-and-service-pages/rebuild-or-replace.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "content QA, service proof and links"
+  },
+  {
+    "page_type": "legal",
+    "path": "/terms-and-conditions/",
+    "content_file": "07-legal-policies/terms-and-conditions.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "legal/actual runtime sign-off"
+  },
+  {
+    "page_type": "legal",
+    "path": "/privacy-policy/",
+    "content_file": "07-legal-policies/privacy-policy.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "legal/actual runtime sign-off"
+  },
+  {
+    "page_type": "legal",
+    "path": "/cookie-policy/",
+    "content_file": "07-legal-policies/cookie-policy.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "legal/actual runtime sign-off"
+  },
+  {
+    "page_type": "legal",
+    "path": "/engine-warranty/",
+    "content_file": "07-legal-policies/engine-warranty.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "legal/actual runtime sign-off"
+  },
+  {
+    "page_type": "legal",
+    "path": "/replacement-engine-warranty/",
+    "content_file": "07-legal-policies/replacement-engine-warranty.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "legal/actual runtime sign-off"
+  },
+  {
+    "page_type": "legal",
+    "path": "/engine-only-terms/",
+    "content_file": "07-legal-policies/engine-only-terms.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "legal/actual runtime sign-off"
+  },
+  {
+    "page_type": "legal",
+    "path": "/returns-and-cancellation/",
+    "content_file": "07-legal-policies/returns-and-cancellation.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "legal/actual runtime sign-off"
+  },
+  {
+    "page_type": "directory",
+    "path": "/engines/",
+    "content_file": "06-essential-and-service-pages/engines.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "directory integration / page QA"
+  },
+  {
+    "page_type": "directory",
+    "path": "/models/",
+    "content_file": "06-essential-and-service-pages/models.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "directory integration / page QA"
+  },
+  {
+    "page_type": "directory",
+    "path": "/locations/",
+    "content_file": "06-essential-and-service-pages/locations.md",
+    "current_robots": "noindex,follow",
+    "release_gate": "directory integration / page QA"
+  }
+]

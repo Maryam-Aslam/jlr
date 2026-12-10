@@ -1,0 +1,12 @@
+{
+  "slug": "accessibility",
+  "title": "Accessibility Statement",
+  "description": "Our commitment to making this website usable for everyone, known limitations, and how to ask for information in another format.",
+  "canonical": "https://jaguarlandroverspecialist.uk/accessibility/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "pageType": "essential-or-service",
+  "contentMarkdown": "# Accessibility Statement\n\nWe want everyone to be able to use this website, find prices and contact us.\n\n## Our Aim\n\nWe aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA: readable text and colour contrast, keyboard navigation, descriptive image text and clearly labelled forms.\n\n## Known Limitations\n\n- Some older photos may not yet have full descriptions.\n- Embedded maps and third-party tools may not be fully accessible.\n\n## Other Ways to Reach Us\n\nIf any part of the site is hard to use, call [0203 488 4649](tel:02034884649), message us on WhatsApp ([07975 827 396](https://wa.me/447975827396)) or email [info@jaguarlandroverspecialist.uk](mailto:info@jaguarlandroverspecialist.uk). We can read out a quote, or send information in another format.\n\n## Feedback\n\nTell us about any accessibility problem so we can fix it. This statement was last reviewed on 16 November 2026.",
+  "contentHtml": "<h1>Accessibility Statement</h1>\n<p>We want everyone to be able to use this website, find prices and contact us.</p>\n<h2>Our Aim</h2>\n<p>We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA: readable text and colour contrast, keyboard navigation, descriptive image text and clearly labelled forms.</p>\n<h2>Known Limitations</h2>\n<ul>\n<li>Some older photos may not yet have full descriptions.</li>\n<li>Embedded maps and third-party tools may not be fully accessible.</li>\n</ul>\n<h2>Other Ways to Reach Us</h2>\n<p>If any part of the site is hard to use, call <a>0203 488 4649</a>, message us on WhatsApp (<a href=\"https://wa.me/447975827396\">07975 827 396</a>) or email <a href=\"mailto:info@jaguarlandroverspecialist.uk\">info@jaguarlandroverspecialist.uk</a>. We can read out a quote, or send information in another format.</p>\n<h2>Feedback</h2>\n<p>Tell us about any accessibility problem so we can fix it. This statement was last reviewed on 16 November 2026.</p>\n",
+  "extraJson": null
+}

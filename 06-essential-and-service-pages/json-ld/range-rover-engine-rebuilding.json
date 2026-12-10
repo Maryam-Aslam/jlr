@@ -1,0 +1,243 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "AutoRepair",
+      "@id": "https://jaguarlandroverspecialist.uk/#organization",
+      "name": "Jaguar Land Rover Specialist",
+      "legalName": "JLR Engine Specialists Ltd",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "logo": "https://jaguarlandroverspecialist.uk/images/logo.png",
+      "image": "https://jaguarlandroverspecialist.uk/images/workshop-billericay.jpg",
+      "description": "Dedicated JLR engine specialists supplying and fitting replacement engines, and rebuilding engines, for Jaguar, Land Rover and Range Rover vehicles across the UK.",
+      "telephone": "+442034884649",
+      "email": "info@jaguarlandroverspecialist.uk",
+      "identifier": {
+        "@type": "PropertyValue",
+        "name": "Companies House number",
+        "value": "16500838"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Unit A5, Windsor Road Commercial Estate",
+        "addressLocality": "Ramsden Heath, Billericay",
+        "addressRegion": "Essex",
+        "postalCode": "CM11 1QE",
+        "addressCountry": "GB"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.637092,
+        "longitude": 0.48083
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "opens": "09:00",
+          "closes": "18:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Saturday",
+          "opens": "11:00",
+          "closes": "14:00"
+        }
+      ],
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "telephone": "+442034884649",
+          "email": "info@jaguarlandroverspecialist.uk",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        },
+        {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "telephone": "+447975827396",
+          "areaServed": "GB",
+          "availableLanguage": "English"
+        }
+      ],
+      "sameAs": [
+        "https://www.facebook.com/JLREngineSpecialists",
+        "https://www.instagram.com/jlr_engine_specialists_ltd",
+        "https://www.tiktok.com/@land.rover.engine",
+        "https://jlrengines.co.uk/"
+      ],
+      "knowsAbout": [
+        "Jaguar engines",
+        "Land Rover engines",
+        "Range Rover engines",
+        "Engine supply and fitting",
+        "Engine rebuilding"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://jaguarlandroverspecialist.uk/#website",
+      "url": "https://jaguarlandroverspecialist.uk/",
+      "name": "Jaguar Land Rover Specialist",
+      "publisher": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jaguarlandroverspecialist.uk/range-rover-engine-rebuilding/#webpage",
+      "url": "https://jaguarlandroverspecialist.uk/range-rover-engine-rebuilding/",
+      "name": "Range Rover Engine Rebuilding | From £4,794",
+      "description": "Range Rover engine rebuilds from £4,794 at our Billericay workshop. Your own engine, inspected and rebuilt, 12-month unlimited-mileage warranty.",
+      "isPartOf": {
+        "@id": "https://jaguarlandroverspecialist.uk/#website"
+      },
+      "about": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://jaguarlandroverspecialist.uk/range-rover-engine-rebuilding/#breadcrumb"
+      },
+      "inLanguage": "en-GB"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://jaguarlandroverspecialist.uk/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Range Rover Engine Rebuilding",
+          "item": "https://jaguarlandroverspecialist.uk/range-rover-engine-rebuilding/"
+        }
+      ],
+      "@id": "https://jaguarlandroverspecialist.uk/range-rover-engine-rebuilding/#breadcrumb"
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/range-rover-engine-rebuilding/#service",
+      "name": "Range Rover engine rebuilding",
+      "serviceType": "Engine rebuilding",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "United Kingdom"
+      },
+      "offers": {
+        "@type": "Offer",
+        "priceCurrency": "GBP",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "minPriceExVAT": 3995,
+          "minPrice": 4794,
+          "priceCurrency": "GBP"
+        },
+        "description": "Starting price; confirmed in a written quote."
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jaguarlandroverspecialist.uk/range-rover-engine-rebuilding/#models",
+      "name": "Range Rover models",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Range Rover",
+          "url": "https://jaguarlandroverspecialist.uk/models/range-rover/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Range Rover Sport",
+          "url": "https://jaguarlandroverspecialist.uk/models/range-rover-sport/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Range Rover Evoque",
+          "url": "https://jaguarlandroverspecialist.uk/models/range-rover-evoque/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Range Rover Velar",
+          "url": "https://jaguarlandroverspecialist.uk/models/range-rover-velar/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jaguarlandroverspecialist.uk/range-rover-engine-rebuilding/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much does a Range Rover engine rebuild cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rebuilds start from £4,794 and run to £8,394, depending on the engine. We confirm your price in writing after inspection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can my engine be rebuilt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many engines can, including some with serious internal damage. We confirm after inspection and tell you honestly if a replacement makes more sense."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the crankshaft is damaged?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A replacement crankshaft is not included in the rebuild starting price. We stop, show you the evidence and quote it separately before doing anything."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How long does a rebuild take?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on what inspection finds, parts and machining. We give you an estimate with your quote and keep you updated."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What warranty do I get?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "12 months with unlimited mileage, subject to the post-rebuild service at about 2,000 miles and the other terms on our warranty page."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you rebuild engines from vehicles brought from Europe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. We regularly work on vehicles brought over or recovered from Europe. Recovery is quoted individually."
+          }
+        }
+      ]
+    }
+  ]
+}

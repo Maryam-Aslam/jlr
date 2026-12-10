@@ -1,0 +1,747 @@
+{
+  "slug": "ballymena",
+  "city": "Ballymena",
+  "schemaVersion": "5.1-batch-05",
+  "nation": "Northern Ireland",
+  "region": "County Antrim",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/ballymena/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "Rows carried forward unchanged from Batch 4 approved price reference map; visible ex-VAT instruction conflicts with earlier VAT-inclusive workbook; final compliance sign-off required | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Ballymena",
+    "description": "Specialist JLR engine rebuilding and fitted replacements for Ballymena owners, with separately quoted collection to our Essex workshop.",
+    "priceHooks": [
+      {
+        "label": "Range Rover Evoque 204DTD original-engine rebuild",
+        "service": "rebuild",
+        "registerId": "R-LR-012",
+        "model": "Range Rover Evoque",
+        "engineCode": "204DTD",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794
+      },
+      {
+        "label": "Land Rover Discovery 204DTD engine supply and fit",
+        "service": "supply_and_fit",
+        "registerId": "R-LR-022",
+        "model": "Discovery",
+        "engineCode": "204DTD",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Jaguar E-Pace 204DTD original-engine rebuild",
+        "service": "rebuild",
+        "registerId": "R-JAG-019",
+        "model": "E-Pace",
+        "engineCode": "204DTD",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794
+      }
+    ],
+    "photoSlot": "approved real Billericay garage photograph",
+    "photoPlacement": "right",
+    "leftCTA": "registration-based enquiry; no automatic price",
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "JLR Engine Rebuilding, Replacement and Collection for Ballymena",
+    "photoSlot": "approved real JLR engine photograph",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay, Essex",
+    "paragraphs": [
+      "We assist Jaguar, Land Rover and Range Rover owners in **Ballymena**, including enquiries from Galgorm, Ballykeel and garages towards Cullybackey. The actual engine work is carried out at our **Billericay, Essex** workshop rather than at a branch in Ballymena. Customers can ask about rebuilding their own engine, a confirmed compatible replacement supplied and fitted, or a separate engine-only quote for a chosen garage.",
+      "If the vehicle is still at home, the first practical decision is whether the engine can be assessed without driving it. A low-oil-pressure warning, heavy mechanical knock or severe overheating is a reason to stop and describe the symptoms rather than attempt the journey. A vehicle in Dunclug may need collection, while an engine already removed near Kells can call for freight instead. We need to know which is involved, together with the engine code, current vehicle condition and the written diagnosis.",
+      "For Ballymena in Northern Ireland, a collection to Essex needs a full ferry-aware price and timing agreement before anything is booked. A rebuild quotation should distinguish the base approved work from additional damage found once the engine is stripped. If the crankshaft, block or ancillary systems are affected, ask for a written reassessment before approving the extra work. Original-engine rebuilding and our supplied-and-fitted replacements carry a 12-month unlimited-mileage warranty, subject to written terms. Engine-only donor terms depend on the particular supplied unit."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-JAG-019",
+      "model": "E-Pace",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-012",
+      "model": "Range Rover Evoque",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-022",
+      "model": "Discovery",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-025",
+      "model": "XJ",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-002",
+      "model": "XE",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-004",
+      "model": "Range Rover",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Ballymena Engine Rebuild Prices and Replacement Engines Supplied & Fitted",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Ballymena Vehicle Recovery, Collection Access and Return Delivery",
+    "districts": [
+      "Galgorm",
+      "Ballykeel",
+      "Dunclug",
+      "Broughshane Road"
+    ],
+    "nearby": [
+      "Cullybackey",
+      "Kells",
+      "Ahoghill",
+      "Broughshane"
+    ],
+    "type": "Northern Ireland market town",
+    "accessSummary": "rural lanes and market-town parking",
+    "source": null,
+    "officialRule": "No city-specific charge or guaranteed route has been assumed. Confirm any restrictions with the carrier for the actual collection address.",
+    "paragraphs": [
+      "**Collection around Ballymena:** Requests can start from Galgorm and Ballykeel, while a receiving garage might be based towards Cullybackey or Kells. A vehicle at an outlying village garage may have different loading and operator-access needs from one in the centre. We ask for the true collection postcode, not simply “Ballymena”, plus a named person who can release the vehicle. The carrier needs to know whether it can roll, steer and be loaded without further preparation.",
+      "**Road access and equipment:** The A26 and regional approaches may be relevant to the eventual journey, but no particular route or transit time is promised. The operational issue here is rural lanes and market-town parking. Before requesting a collection slot, confirm garage contact, narrow-road access and ferry-inclusive total. If parts are already removed, advise whether the engine, gearbox or exhaust is still supported and whether the garage can help load the car safely.",
+      "**Northern Ireland to Essex:** A complete-vehicle move for work at our Billericay workshop may need ferry arrangements and a separate mainland leg. This is not a local Ballymena repair branch, and the £70 recovery starting point should never be read as a Ballymena-to-Essex price. Ask for a written, all-leg quotation that explains collection, ferry-dependent movement, any return journey and handover responsibility. A removed engine sent to a specialist may have different logistics from a vehicle transported whole.",
+      "**Recovery price and scope:** Third-party vehicle recovery starts from **£70 each way**, with the actual Ballymena quote confirmed in writing before booking. The carrier is paid directly; we add no markup. The vehicle repair remains at Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. Tell us in advance if the battery is flat, wheels are seized or the car is partly dismantled."
+    ]
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Jaguar E-Pace Replacement Engine Prices and Compatibility near Ballymena",
+      "model": "Jaguar E-Pace",
+      "slug": "jaguar-e-pace",
+      "url": "/models/jaguar-e-pace/",
+      "paragraphs": [
+        "**Engine identification for Jaguar E-Pace:** Start with the original 204DTD label and vehicle details. Before agreeing a complete rebuild or replacement, inspect timing-system evidence, lubrication history and any contamination before deciding whether the original unit is rebuildable. If someone has blamed the timing system, ask how that conclusion was reached and what other internal components were inspected. The correct repair scope follows the evidence rather than a generic known-fault list.",
+        "A customer comparing a local garage estimate in Galgorm with our specialist service should align the scopes. Clarify which ancillaries the local quotation covers and whether an engine delivered to a garage in Cullybackey is intended for third-party fitting. **Jaguar E-Pace 204DTD** original-engine rebuilding starts from **£4,794**; supply and fit starts from **£5,340**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-JAG-019"
+    },
+    {
+      "heading": "Range Rover Evoque Engine Rebuilding, Diagnosis and Fitting for Ballymena",
+      "model": "Range Rover Evoque",
+      "slug": "range-rover-evoque",
+      "url": "/models/range-rover-evoque/",
+      "paragraphs": [
+        "**Range Rover Evoque 204DTD:** This 2.0-litre Ingenium diesel needs to be distinguished from other engine families offered within the same model range. For this particular engine, inspect timing-system evidence, lubrication history and any contamination before deciding whether the original unit is rebuildable. Request a copy of the inspection notes before assuming the internal engine is beyond repair. A fault code, rough running or a warning lamp is evidence to investigate, not a complete mechanical diagnosis.",
+        "Before moving the car from Ballykeel, record its fitted engine identification, condition and any parts removed during diagnosis. If a garage in Ahoghill will receive an engine-only unit, obtain its delivery requirements separately. **Range Rover Evoque 204DTD** original-engine rebuilding starts from **£4,794**; supply and fit starts from **£5,340**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-LR-012"
+    },
+    {
+      "heading": "Land Rover Discovery 204DTD Engine Rebuild Prices for Ballymena Owners",
+      "model": "Land Rover Discovery",
+      "slug": "land-rover-discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "**Land Rover Discovery replacement engine choice:** A donor advertised as the right size is not proof of compatibility. For the 204DTD 2.0-litre Ingenium diesel, turbocharger, injection, emissions equipment and sensor specifications are application-specific. Compare an original-engine rebuild and a compatible replacement on the same basis: agreed work, parts retained, fitting, warranty and any further authorised repairs. A cheaper donor price is not automatically the lower final vehicle cost.",
+        "For a non-running car in Dunclug, describe its loading position before scheduling an independent carrier. A receiving garage towards Cullybackey can provide photographs of the engine label before it authorises removal. **Land Rover Discovery 204DTD** original-engine rebuilding starts from **£5,394**; supply and fit starts from **£5,994**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-LR-022"
+    },
+    {
+      "heading": "Jaguar XJ Engine Replacement and Rebuild Options in Ballymena",
+      "model": "Jaguar XJ",
+      "slug": "jaguar-xj",
+      "url": "/models/jaguar-xj/",
+      "paragraphs": [
+        "**A Jaguar XJ 306DT enquiry:** This 3.0-litre TDV6/SDV6 V6 diesel needs an application-led quote rather than a generic model-level price. An additional repair discovered after dismantling should be described, priced and authorised before it proceeds. The starting price is a useful comparison point, not permission for unlimited extra work. In particular, check the front timing belt, rear high-pressure fuel-pump belt and short internal camshaft chains where inspection makes them relevant.",
+        "If your vehicle is still at home in Broughshane Road, do not drive it simply to avoid the recovery quote when an oil-pressure or serious overheating fault has been reported. Ask a garage near Ahoghill to send any scan and mechanical findings first. **Jaguar XJ 306DT** original-engine rebuilding starts from **£5,994**; supply and fit starts from **£6,660**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-JAG-025"
+    },
+    {
+      "heading": "Jaguar XE 204DTA Supplied-and-Fitted Engine Quotes in Ballymena",
+      "model": "Jaguar XE",
+      "slug": "jaguar-xe",
+      "url": "/models/jaguar-xe/",
+      "paragraphs": [
+        "**Jaguar XE rebuild assessment:** The 204DTA 2.0-litre Ingenium twin-turbo diesel must be matched to the actual fitted unit. Twin-turbo hardware, emissions equipment and calibration differ from other 2.0 diesels. If the original engine has been partly dismantled, tell us which parts are loose and what the first garage found. The transport method and inspection scope may differ from a complete vehicle still awaiting diagnosis.",
+        "A customer comparing a local garage estimate in Galgorm with our specialist service should align the scopes. Clarify which ancillaries the local quotation covers and whether an engine delivered to a garage in Cullybackey is intended for third-party fitting. **Jaguar XE 204DTA** original-engine rebuilding starts from **£5,394**; supply and fit starts from **£5,994**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-JAG-002"
+    },
+    {
+      "heading": "Range Rover PT204 Original-Engine Rebuilding for Ballymena",
+      "model": "Range Rover",
+      "slug": "range-rover",
+      "url": "/models/range-rover/",
+      "paragraphs": [
+        "**Engine identification for Range Rover:** Start with the original PT204 label and vehicle details. Before agreeing a complete rebuild or replacement, distinguish cooling-system or timing-related symptoms from unrelated electrical and fuel-system faults. Ask for the physical engine reference as well as the registration and VIN-supported application information. Even where a code is correct, its fitted ancillaries and calibration still need checking.",
+        "Before moving the car from Ballykeel, record its fitted engine identification, condition and any parts removed during diagnosis. If a garage in Ahoghill will receive an engine-only unit, obtain its delivery requirements separately. **Range Rover PT204** original-engine rebuilding starts from **£5,994**; supply and fit starts from **£6,660**. Final scope and transport are confirmed in writing."
+      ],
+      "priceRegisterId": "R-LR-004"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "204DTD Engine Rebuild and Replacement Quotes for Ballymena",
+      "engineCode": "204DTD",
+      "url": "/engines/204dtd/",
+      "paragraph": "The 204DTD is a 2.0-litre Ingenium diesel. The correct technical starting point is to inspect timing-system evidence, lubrication history and any contamination before deciding whether the original unit is rebuildable; turbocharger, injection, emissions equipment and sensor specifications are application-specific. A supposedly identical replacement still needs to be matched for the intended emissions specification and original vehicle installation. A vehicle at Galgorm may need recovery, while an engine sent to a mechanic near Cullybackey is separately quoted. Donor stock is checked before an order is agreed."
+    },
+    {
+      "heading": "306DT Engine Supply, Fitment and Fault Review in Ballymena",
+      "engineCode": "306DT",
+      "url": "/engines/306dt/",
+      "paragraph": "The 306DT is a 3.0-litre TDV6/SDV6 V6 diesel. The correct technical starting point is to confirm whether the failure involves crankshaft or bearing damage before treating a rebuild as suitable; check the front timing belt, rear high-pressure fuel-pump belt and short internal camshaft chains where inspection makes them relevant. Confirm the price of vehicle transport separately from engine work, particularly for a car that does not roll or steer normally. A vehicle at Ballykeel may need recovery, while an engine sent to a mechanic near Kells is separately quoted. Donor stock is checked before an order is agreed."
+    },
+    {
+      "heading": "204DTA Engine Repair Prices and Diagnosis near Ballymena",
+      "engineCode": "204DTA",
+      "url": "/engines/204dta/",
+      "paragraph": "The 204DTA is a 2.0-litre Ingenium twin-turbo diesel. The correct technical starting point is to review oil-supply findings, cooling condition and the evidence behind any timing or turbocharger diagnosis; twin-turbo hardware, emissions equipment and calibration differ from other 2.0 diesels. If the first garage has already dismantled the vehicle, clarify what is still available for inspection before a complete rebuild quote is given. A vehicle at Dunclug may need recovery, while an engine sent to a mechanic near Ahoghill is separately quoted. Donor stock is checked before an order is agreed."
+    },
+    {
+      "heading": "2.0-Litre Ingenium Petrol PT204 Supply and Rebuild Choices for Ballymena",
+      "engineCode": "PT204",
+      "url": "/engines/pt204/",
+      "paragraph": "The PT204 is a 2.0-litre Ingenium petrol. The correct technical starting point is to distinguish cooling-system or timing-related symptoms from unrelated electrical and fuel-system faults; the installed management system, sensors, mounts and ancillaries must match the donor specification. The original-engine repair may be economical where damage is localised, while extensive internal damage can change the recommended route. A vehicle at Broughshane Road may need recovery, while an engine sent to a mechanic near Broughshane is separately quoted. Donor stock is checked before an order is agreed."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-125",
+      "label": "Range Rover Velar D300 (3.0 I6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-i6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-028",
+      "label": "Discovery Sport 2.2 SD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-sd4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-108",
+      "label": "Range Rover Evoque 2.0 eD4 / TD4 (Ingenium) (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-0-ed4-td4-ingenium/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-120",
+      "label": "Range Rover Evoque P300e (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-p300e/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-112",
+      "label": "Range Rover Evoque D165 (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-d165/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-029",
+      "label": "Discovery Sport 2.0 eD4 / TD4 (Ingenium) (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-0-ed4-td4-ingenium/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-027",
+      "label": "Discovery Sport 2.2 TD4 / eD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-td4-ed4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-204",
+      "label": "E-Pace D180 (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-d180/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-132",
+      "label": "XE 20d 163 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-163/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-040",
+      "label": "Discovery Sport P300e (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-p300e/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-077",
+      "label": "Range Rover Sport 3.0 TDV6 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-3-0-tdv6/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-155",
+      "label": "XF 30d 300 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-30d-300/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-179",
+      "label": "F-Type S 380 (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-s-380/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-043",
+      "label": "Freelander 2.2 eD4 (Freelander 2 (L359))",
+      "targetUrl": "/models/land-rover-freelander/l359-2-2-ed4/",
+      "href": "/models/land-rover-freelander/",
+      "parentModelUrl": "/models/land-rover-freelander/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-187",
+      "label": "F-Pace 20d 163 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-163/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-002",
+      "label": "Defender D200 (2.0 diesel) (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d200-2-0-diesel/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-006",
+      "label": "Defender D300 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d300/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-144",
+      "label": "XF 2.2d 190 / 200 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-190-200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-188",
+      "label": "F-Pace 20d 180 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-180/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-175",
+      "label": "XK XKR 5.0 (X150)",
+      "targetUrl": "/models/jaguar-xk/x150-xkr-5-0/",
+      "href": "/models/jaguar-xk/",
+      "parentModelUrl": "/models/jaguar-xk/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-174",
+      "label": "XK 5.0 V8 NA (X150)",
+      "targetUrl": "/models/jaguar-xk/x150-5-0-v8-na/",
+      "href": "/models/jaguar-xk/",
+      "parentModelUrl": "/models/jaguar-xk/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-199",
+      "label": "F-Pace P400e (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-p400e/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    },
+    {
+      "id": "V-042",
+      "label": "Freelander 2.2 SD4 (Freelander 2 (L359))",
+      "targetUrl": "/models/land-rover-freelander/l359-2-2-sd4/",
+      "href": "/models/land-rover-freelander/",
+      "parentModelUrl": "/models/land-rover-freelander/",
+      "linkState": "parent_model_fallback_until_live_variant_verified"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can you arrange recovery of a non-running Jaguar or Land Rover from Ballymena?",
+      "answer": "You can request a third-party recovery quotation using the exact address in Ballymena, whether the car is near Galgorm or already at a garage towards Cullybackey. Tell us whether it rolls, steers and can be accessed by a transporter. Recovery starts from £70 each way in general; the actual location-specific cost, including any additional travel arrangements, is confirmed before booking."
+    },
+    {
+      "question": "Do you have a Jaguar Land Rover engine workshop in Ballymena?",
+      "answer": "No. Our engine workshop is at Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. Ballymena is a service area from which customers may enquire about original-engine rebuilding, a fitted replacement or engine-only supply. We do not claim a branch, a stockroom or technicians permanently based in Ballymena."
+    },
+    {
+      "question": "How do I find the correct engine code for my Ballymena rebuild quote?",
+      "answer": "Start with the registration and model year, then ask the garage to check the actual fitted engine identifier and any documentation. For example, E-Pace 204DTD and Range Rover Evoque 204DTD need their exact variants confirmed before an engine is supplied. A V5C record or an advertised badge alone is not proof of donor interchangeability."
+    },
+    {
+      "question": "What is included with a rebuild and what warranty applies for Ballymena customers?",
+      "answer": "Our approved original-engine rebuild starting scope includes removal and refitting of the customer’s engine. The rebuild service carries a **12-month unlimited-mileage warranty**, subject to the written warranty terms. Extra faults and work outside the agreed scope are assessed and authorised separately. Supplied-and-fitted donor units and engine-only items may carry different warranty conditions, which are specified in their own quotations."
+    },
+    {
+      "question": "Can a garage near Ballymena order an engine without fitting?",
+      "answer": "Yes, subject to a confirmed engine specification and current supplier availability. Engine-only units have no published fixed price: request the unit condition, included ancillaries, carriage, and warranty terms in a written quotation. A garage near Kells should provide the original engine code, the receiving vehicle details and a suitable delivery address. If the whole vehicle instead needs rebuilding, we can discuss a separate recovery quotation."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Ballymena JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Ballymena Jaguar, Land Rover and Range Rover engine rebuilds and fitted replacements with example prices. Recovery to Billericay quoted separately.",
+  "distanceBlock": {
+    "title": "How far is Ballymena from our Billericay workshop?",
+    "paragraph": "Ballymena is in Northern Ireland, so a vehicle coming to our Billericay workshop needs a ferry crossing as well as a road journey to Essex. The usual routes are Belfast to Cairnryan or Birkenhead with Stena Line, and Larne to Cairnryan with P&O, followed by a long road leg. The recovery operator prices the crossing, the road distance and the return journey together, so ask for a written quotation covering both directions before you book. Recovery starts from £70 each way, but a Northern Ireland collection is quoted individually and the starting figure should not be read as the price for this route.",
+    "nearbyPages": [
+      {
+        "slug": "antrim",
+        "city": "Antrim",
+        "miles": 10
+      },
+      {
+        "slug": "belfast",
+        "city": "Belfast",
+        "miles": 23
+      },
+      {
+        "slug": "bangor-northern-ireland",
+        "city": "Bangor",
+        "miles": 28
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "wave2",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/ballymena/#engine-rebuilding",
+      "name": "Ballymena JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Ballymena"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/ballymena/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/ballymena/#supply-and-fit",
+      "name": "Ballymena JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Ballymena"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/ballymena/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/ballymena/#engine-only",
+      "name": "Ballymena JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Ballymena"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave2",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: ferry"
+}

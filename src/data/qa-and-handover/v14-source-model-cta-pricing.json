@@ -1,0 +1,121 @@
+[
+  {
+    "slug": "land-rover-defender",
+    "short_label": "Defender",
+    "workbook_base_ex_vat_per_owner_latest": "4995",
+    "visible_incl_vat_20pc": "£5,994",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "land-rover-discovery",
+    "short_label": "Discovery",
+    "workbook_base_ex_vat_per_owner_latest": "4495",
+    "visible_incl_vat_20pc": "£5,394",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "land-rover-discovery-sport",
+    "short_label": "Discovery Sport",
+    "workbook_base_ex_vat_per_owner_latest": "3995",
+    "visible_incl_vat_20pc": "£4,794",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "land-rover-freelander",
+    "short_label": "Freelander 2",
+    "workbook_base_ex_vat_per_owner_latest": "3995",
+    "visible_incl_vat_20pc": "£4,794",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "range-rover",
+    "short_label": "Range Rover",
+    "workbook_base_ex_vat_per_owner_latest": "4495",
+    "visible_incl_vat_20pc": "£5,394",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "range-rover-sport",
+    "short_label": "Range Rover Sport",
+    "workbook_base_ex_vat_per_owner_latest": "4995",
+    "visible_incl_vat_20pc": "£5,994",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "range-rover-evoque",
+    "short_label": "Evoque",
+    "workbook_base_ex_vat_per_owner_latest": "3995",
+    "visible_incl_vat_20pc": "£4,794",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "range-rover-velar",
+    "short_label": "Velar",
+    "workbook_base_ex_vat_per_owner_latest": "3995",
+    "visible_incl_vat_20pc": "£4,794",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "jaguar-xe",
+    "short_label": "XE",
+    "workbook_base_ex_vat_per_owner_latest": "3995",
+    "visible_incl_vat_20pc": "£4,794",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "jaguar-xf",
+    "short_label": "XF",
+    "workbook_base_ex_vat_per_owner_latest": "4495",
+    "visible_incl_vat_20pc": "£5,394",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "jaguar-xj",
+    "short_label": "XJ",
+    "workbook_base_ex_vat_per_owner_latest": "4995",
+    "visible_incl_vat_20pc": "£5,994",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "jaguar-f-pace",
+    "short_label": "F-Pace",
+    "workbook_base_ex_vat_per_owner_latest": "3995",
+    "visible_incl_vat_20pc": "£4,794",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "jaguar-e-pace",
+    "short_label": "E-Pace",
+    "workbook_base_ex_vat_per_owner_latest": "3995",
+    "visible_incl_vat_20pc": "£4,794",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "jaguar-f-type",
+    "short_label": "F-Type",
+    "workbook_base_ex_vat_per_owner_latest": "4495",
+    "visible_incl_vat_20pc": "£5,394",
+    "status": "SUBJECT TO PRICE-TAX RECONCILIATION"
+  },
+  {
+    "slug": "jaguar-xk",
+    "short_label": "XK",
+    "workbook_base_ex_vat_per_owner_latest": "",
+    "visible_incl_vat_20pc": "Quote on registration",
+    "status": "NO APPROVED ROW"
+  },
+  {
+    "slug": "jaguar-x-type",
+    "short_label": "X-Type",
+    "workbook_base_ex_vat_per_owner_latest": "",
+    "visible_incl_vat_20pc": "Quote on registration",
+    "status": "NO APPROVED ROW"
+  },
+  {
+    "slug": "jaguar-s-type",
+    "short_label": "S-Type",
+    "workbook_base_ex_vat_per_owner_latest": "",
+    "visible_incl_vat_20pc": "Quote on registration",
+    "status": "NO APPROVED ROW"
+  }
+]

@@ -1,0 +1,757 @@
+{
+  "schemaVersion": "5.1-batch-01",
+  "city": "Chelmsford",
+  "slug": "chelmsford",
+  "nation": "England",
+  "region": "Essex",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/chelmsford/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "V5.1 owner-instructed VAT-exclusive display; numeric source register rows unchanged; commercial compliance review required | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Chelmsford",
+    "description": "Specialist JLR engine rebuilding and fitted replacements for Chelmsford, with recovery to our Billericay workshop arranged by quotation.",
+    "priceHooks": [
+      {
+        "label": "Range Rover Evoque 204DTD engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-012",
+        "engineCode": "204DTD",
+        "model": "Range Rover Evoque",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794
+      },
+      {
+        "label": "Land Rover Discovery 204DTD supplied & fitted engines",
+        "service": "supply_and_fit",
+        "registerId": "R-LR-022",
+        "engineCode": "204DTD",
+        "model": "Discovery",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Jaguar XE 204DTD engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-001",
+        "engineCode": "204DTD",
+        "model": "XE",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      }
+    ],
+    "photoSlot": "REAL_BILLERICAY_WORKSHOP_IMAGE",
+    "photoPlacement": "right",
+    "leftCTA": {
+      "input": "UK vehicle registration",
+      "button": "Get My Engine Quote",
+      "nextStep": "verified lead form with customer details and engine issue"
+    },
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "Chelmsford Engine Rebuilding, Replacement Fitting & Engine Supply",
+    "photoSlot": "REAL_JLR_ENGINE_IMAGE",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay",
+    "paragraphs": [
+      "A Chelmsford driver with a failed Jaguar, Land Rover or Range Rover engine has three different commercial routes to consider. We first discuss whether rebuilding the original unit is technically sensible. If inspection shows that a compatible replacement is more appropriate, we can quote supply and fitting at our specialist workshop. For independent garages that are handling installation themselves, we can also quote engine-only supply and delivery after checking the exact application.",
+      "The repair and installation work is carried out at **Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex, CM11 1QE**. There is no workshop in Chelmsford. Customers can ask for a third-party recovery and return quotation from Chelmsford and the surrounding Essex area, or discuss a direct handover when the vehicle is roadworthy. A recovery booking requires an exact postcode and vehicle condition; it is not included automatically in the advertised engine prices.",
+      "Your original-engine rebuild has a **12-month unlimited-mileage warranty**, subject to the written terms. A donor engine or engine-only supply has warranty terms confirmed on its own quotation, not automatically the rebuild warranty. The right engine code, year, vehicle and supplied components must be checked before ordering. We do not advertise a fixed engine-only stock price."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-012",
+      "model": "Range Rover Evoque",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-022",
+      "model": "Discovery",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-001",
+      "model": "XE",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-004",
+      "model": "Range Rover",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-006",
+      "model": "XF",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-020",
+      "model": "E-Pace",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Chelmsford Engine Rebuild & Replacement Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Chelmsford vehicle recovery, return and collection access",
+    "paragraphs": [
+      "For a Chelmsford collection, the first useful detail is the exact location of the car, not merely the city. Access in Springfield, Moulsham and Great Baddow can differ. Say whether it is at home, with a garage or in restricted parking. If the engine is locked or the vehicle cannot be moved into neutral, the recovery company must know before sending equipment. We never quote recovery from the city name alone.",
+      "The surrounding coverage includes enquiries from Braintree, Witham, Maldon and Danbury. Give a postcode, contact number and description of the parking surface. Gated sites and sloping drives need an access check. Third-party recovery has no workshop markup. The £70 each-way figure is a starting minimum, not a quoted transport price from Chelmsford.",
+      "The workshop is in nearby Billericay. If the engine is healthy enough to travel, a booked arrival may be practical; a knocking, overheating or low-oil-pressure vehicle should be recovered instead. The operator still checks the actual route. Any vehicle return is separately quoted to the agreed delivery address.",
+      "If the engine has already been removed by a Chelmsford garage, ask whether the technician can supply the original engine reference and a record of any dismantling. Engine-only delivery may be preferable to moving a whole vehicle, but it is not automatically cheaper once donor equipment, fitting and warranty differences are considered. When the complete car is recovered to Billericay, the written proposal distinguishes assessment, the approved rebuild scope and any additional components we recommend after inspection."
+    ],
+    "source": "",
+    "districts": [
+      "Springfield",
+      "Moulsham",
+      "Great Baddow",
+      "Writtle"
+    ],
+    "nearby": [
+      "Braintree",
+      "Witham",
+      "Maldon",
+      "Danbury"
+    ],
+    "type": "near",
+    "accessSummary": "shorter Essex transfer and a possible direct workshop drop-off",
+    "officialRule": "The workshop is in nearby Billericay. If the engine is healthy enough to travel, a booked arrival may be practical; a knocking, overheating or low-oil-pressure vehicle should be recovered instead."
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Range Rover Engine Rebuilds from Chelmsford",
+      "model": "Range Rover",
+      "slug": "range-rover",
+      "url": "/models/range-rover/",
+      "paragraphs": [
+        "An L405 diesel V6, its 4.4 SDV8 counterpart and newer L460 engines differ substantially in construction and donor compatibility. A vehicle badge does not establish what engine is installed.",
+        "For a Range Rover held in Great Baddow or Maldon, request the original engine reference and report before agreeing any donor. A local garage report is helpful evidence but cannot establish every internal repair operation before inspection.",
+        "For the selected Range Rover PT204 engine, rebuilding starts from **£5,994** and a supplied-and-fitted replacement from **£6,660**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-LR-004"
+    },
+    {
+      "heading": "Discovery Replacement Engines & Fitting for Chelmsford customers",
+      "model": "Discovery",
+      "slug": "land-rover-discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "Discovery 4 owners often arrive with concerns about the 3.0 V6 diesel, while Discovery 5 adds distinct four- and six-cylinder configurations. We need the generation and actual engine identification before applying a published starting price.",
+        "For a Discovery held in Writtle or Braintree, request the original engine reference and report before agreeing any donor. The 12-month unlimited-mileage warranty applies to the original-engine rebuilding service, subject to its written terms.",
+        "For the selected Discovery 204DTD engine, rebuilding starts from **£5,394** and a supplied-and-fitted replacement from **£5,994**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-LR-022"
+    },
+    {
+      "heading": "Jaguar XF Engine Rebuild Prices in Chelmsford",
+      "model": "Jaguar XF",
+      "slug": "jaguar-xf",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "XF buyers encounter both four-cylinder Ingenium diesels and older V6 diesel or petrol units. Identical “XF engine” adverts may describe assemblies that cannot be interchanged.",
+        "For a Jaguar XF held in Springfield or Maldon, request the original engine reference and report before agreeing any donor. If a vehicle has had a previous repair or engine change, the registration may identify only its original factory configuration.",
+        "For the selected Jaguar XF 204DTA engine, rebuilding starts from **£5,394** and a supplied-and-fitted replacement from **£5,994**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-JAG-006"
+    },
+    {
+      "heading": "Defender Rebuild or Supply & Fit serving Chelmsford owners",
+      "model": "Defender",
+      "slug": "land-rover-defender",
+      "url": "/models/land-rover-defender/",
+      "paragraphs": [
+        "On a classic Puma diesel, cooling and lubrication history matters before condemning the whole unit. Modern Defender engines may instead use the Ingenium family or a specialist petrol V8. These are different jobs despite the same name on the bonnet.",
+        "For a Defender held in Moulsham or Braintree, request the original engine reference and report before agreeing any donor. A donor engine should be matched by code and version, including emission hardware and transferred equipment.",
+        "Because the Defender engine family spans substantially different versions, we do not borrow a starting figure from an unrelated engine. Send the registration and engine identification for a quote with the full fitting and warranty terms."
+      ],
+      "priceRegisterId": null
+    },
+    {
+      "heading": "Jaguar E-Pace Engine Rebuilds from Chelmsford",
+      "model": "Jaguar E-Pace",
+      "slug": "jaguar-e-pace",
+      "url": "/models/jaguar-e-pace/",
+      "paragraphs": [
+        "E-Pace models include several Ingenium diesel and petrol outputs, and some electrified variants. A combined hybrid power figure cannot be used as the output of the combustion engine alone.",
+        "For a Jaguar E-Pace held in Great Baddow or Maldon, request the original engine reference and report before agreeing any donor. When a vehicle is already with a local garage, arrange release of the keys, V5C where needed, and a named contact before an external operator collects it.",
+        "For the selected Jaguar E-Pace 204DTA engine, rebuilding starts from **£4,794** and a supplied-and-fitted replacement from **£5,340**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-JAG-020"
+    },
+    {
+      "heading": "Range Rover Evoque Replacement Engines & Fitting for Chelmsford customers",
+      "model": "Range Rover Evoque",
+      "slug": "range-rover-evoque",
+      "url": "/models/range-rover-evoque/",
+      "paragraphs": [
+        "The Evoque has used earlier 2.2 diesels, later 2.0 Ingenium engines and petrol or electrified arrangements. Similar model badges across production years can hide a materially different engine.",
+        "For a Range Rover Evoque held in Writtle or Braintree, request the original engine reference and report before agreeing any donor. The advertised rebuilding starting package relates to an identified engine and agreed baseline work.",
+        "For the selected Range Rover Evoque 204DTD engine, rebuilding starts from **£4,794** and a supplied-and-fitted replacement from **£5,340**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-LR-012"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "204DTA 2.0 twin-turbo Ingenium replacement in Chelmsford",
+      "engineCode": "204DTA",
+      "url": "/engines/204dta/",
+      "paragraph": "A high-output twin-turbo 2.0 diesel cannot automatically be substituted with a lower-output 204DTD simply because displacement is the same. Compare identification and associated hardware. For a Chelmsford vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    },
+    {
+      "heading": "306PS 3.0 supercharged petrol V6 replacement for Chelmsford vehicle owners",
+      "engineCode": "306PS",
+      "url": "/engines/306ps/",
+      "paragraph": "The earlier supercharged V6 needs matching to the actual vehicle application and accessory package. V6 capacity alone does not prove donor compatibility. For a Chelmsford vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    },
+    {
+      "heading": "204DTD 2.0 Ingenium diesel engine rebuilds in Chelmsford",
+      "engineCode": "204DTD",
+      "url": "/engines/204dtd/",
+      "paragraph": "A timing-system complaint does not establish how much internal damage exists. Inspection may need to consider lubrication, debris and downstream component damage before an original-engine rebuild is agreed. For a Chelmsford vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    },
+    {
+      "heading": "22DT 2.2 Puma diesel rebuilding for Chelmsford vehicle owners",
+      "engineCode": "22DT",
+      "url": "/engines/22dt/",
+      "paragraph": "This Defender-family diesel should not be confused with the unrelated 2.2 TD4/SD4 used elsewhere. Ask for the actual original marking and failure history before an engine-only order. For a Chelmsford vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-019",
+      "label": "Discovery Td6 (3.0 V6) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-023",
+      "label": "Discovery D250 (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-d250/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-050",
+      "label": "Range Rover 3.0 TDV6 (L405)",
+      "targetUrl": "/models/range-rover/l405-3-0-tdv6/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-051",
+      "label": "Range Rover 3.0 SDV6 (L405)",
+      "targetUrl": "/models/range-rover/l405-3-0-sdv6/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-053",
+      "label": "Range Rover 4.4 SDV8 (L405)",
+      "targetUrl": "/models/range-rover/l405-4-4-sdv8/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-063",
+      "label": "Range Rover D350 (L460)",
+      "targetUrl": "/models/range-rover/l460-d350/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-104",
+      "label": "Range Rover Evoque 2.2 eD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-ed4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-105",
+      "label": "Range Rover Evoque 2.2 TD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-td4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-108",
+      "label": "Range Rover Evoque 2.0 eD4 / TD4 (Ingenium) (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-0-ed4-td4-ingenium/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-112",
+      "label": "Range Rover Evoque D165 (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-d165/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-120",
+      "label": "Range Rover Evoque P300e (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-p300e/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-143",
+      "label": "XF 2.2d 163 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-163/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-144",
+      "label": "XF 2.2d 190 / 200 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-190-200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-122",
+      "label": "Range Rover Velar D240 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d240/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-123",
+      "label": "Range Rover Velar D300 (3.0 V6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-v6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-125",
+      "label": "Range Rover Velar D300 (3.0 I6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-i6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-132",
+      "label": "XE 20d 163 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-163/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-133",
+      "label": "XE 20d 180 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-20d-180/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-134",
+      "label": "XE 25d 240 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-25d-240/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-135",
+      "label": "XE D200 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-d200/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-164",
+      "label": "XJ 2.0 petrol 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-2-0-petrol-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How is recovery priced for Chelmsford and Braintree?",
+      "answer": "Third-party recovery starts from £70 each way nationally. The actual Chelmsford quote depends on postcode, loading, distance and route. We add no markup and confirm costs before booking."
+    },
+    {
+      "question": "Can you collect a non-running car in Springfield?",
+      "answer": "Ask for a quote and share the exact location, whether the car rolls and whether a flatbed can safely reach it. The provider confirms acceptance."
+    },
+    {
+      "question": "Do you have a Chelmsford Jaguar or Range Rover workshop?",
+      "answer": "No. Repairs take place at our Billericay, Essex workshop; recovery or engine-only delivery can be discussed by quotation."
+    },
+    {
+      "question": "What does a Range Rover rebuild starting price cover?",
+      "answer": "Our approved starting rebuild package includes engine removal and refitting. Additional damage requires approval. Rebuilding carries a 12-month unlimited-mileage warranty, subject to terms."
+    },
+    {
+      "question": "Can a Chelmsford garage order a Discovery engine only?",
+      "answer": "Yes, subject to fitment and availability. Send the registration, exact engine code and receiving garage address. Price, carriage and warranty are quoted individually."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Chelmsford JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Chelmsford Jaguar, Land Rover and Range Rover engine rebuilds and fitted replacements. Prices by model and engine code, workshop in Essex and recovery quoted.",
+  "distanceBlock": {
+    "title": "How far is Chelmsford from our Billericay workshop?",
+    "paragraph": "Billericay is only about 10 road miles from Chelmsford (approximate). That makes a drive-in assessment realistic for some cars, provided the engine is running safely; if oil pressure has dropped, the engine is knocking or it is overheating, stop driving and ask for recovery instead. Short-distance recovery starts from £70 each way, quoted for your actual address.",
+    "nearbyPages": [
+      {
+        "slug": "braintree",
+        "city": "Braintree",
+        "miles": 10
+      },
+      {
+        "slug": "brentwood",
+        "city": "Brentwood",
+        "miles": 11
+      },
+      {
+        "slug": "basildon",
+        "city": "Basildon",
+        "miles": 11
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "wave1",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/chelmsford/#engine-rebuilding",
+      "name": "Chelmsford JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Chelmsford"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/chelmsford/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Evoque 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/chelmsford/#supply-and-fit",
+      "name": "Chelmsford JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Chelmsford"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/chelmsford/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Evoque 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/chelmsford/#engine-only",
+      "name": "Chelmsford JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Chelmsford"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave1",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: 10"
+}

@@ -1,0 +1,747 @@
+{
+  "schemaVersion": "5.1-batch-03",
+  "city": "Woking",
+  "slug": "woking",
+  "nation": "England",
+  "region": "Surrey",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/woking/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "Batch 01/02 approved price register; latest owner instruction: display ex-VAT with small note after table; numeric prices unchanged; UK consumer-advertising compliance unresolved | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Woking",
+    "description": "Specialist rebuilds and fitted replacement engines for Woking owners, with recovery to our Billericay workshop quoted for your vehicle.",
+    "priceHooks": [
+      {
+        "label": "Range Rover PT204 original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-004",
+        "model": "Range Rover",
+        "engineCode": "PT204",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Jaguar XJ AJ126 supplied and fitted",
+        "service": "supply_and_fit",
+        "registerId": "R-JAG-026",
+        "model": "XJ",
+        "engineCode": "AJ126",
+        "priceGBPExVAT": 5550,
+        "priceGBP": 6660
+      },
+      {
+        "label": "Jaguar F-Type PT204 original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-022",
+        "model": "F-Type",
+        "engineCode": "PT204",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      }
+    ],
+    "photoSlot": "approved Billericay workshop",
+    "photoPlacement": "right",
+    "leftCTA": "registration enquiry; no instant price",
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "JLR Engine Rebuilding and Replacement Support for Woking",
+    "photoSlot": "approved genuine JLR engine photograph",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay, Essex",
+    "paragraphs": [
+      "For drivers in **Woking**, we arrange specialist assessment and repair at our engine workshop in **Billericay, Essex**. We start with the engine already in your vehicle: retaining and rebuilding the original unit can avoid the uncertainty of an unverified donor, but suitability depends on the damage found.",
+      "Our service covers original-engine rebuilding with the agreed removal and refitting, plus a separately quoted compatible engine **supplied and fitted**. If a Woking-area garage is undertaking its own installation, it may request **engine-only supply**; stock, condition, warranty and delivery are quoted rather than advertised at a fixed stock price.",
+      "We can discuss recovery from Horsell, Knaphill and nearby West Byfleet, with actual transport agreed in advance. The workshop is **not a local Woking branch**. Both original-engine rebuilds and replacement engines supplied and fitted by us carry a **12-month unlimited-mileage warranty**, subject to written terms and the required first service. Engine-only donor warranty is quoted separately."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-004",
+      "model": "Range Rover",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-026",
+      "model": "XJ",
+      "engineCode": "AJ126",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-022",
+      "model": "Discovery",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-022",
+      "model": "F-Type",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-030",
+      "model": "Discovery Sport",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-020",
+      "model": "E-Pace",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Woking Engine Rebuild and Supply & Fit Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Woking Vehicle Recovery, Workshop Handover and Return Delivery",
+    "paragraphs": [
+      "Woking collections depend on the position and condition of the actual vehicle, not the city label. For vehicles in multistorey or station parking areas, tell the recovery provider about clearance barriers and whether the car is accessible outside opening hours.",
+      "When a vehicle is already with a repairer, ask for the original fault-code readout and a named garage contact before arranging uplift. Describe the reason the car is not driveable, whether its steering and wheels are free, and whether keys and a collection contact are available.",
+      "Enquiries may come from Sheerwater, Maybury or neighbouring West Byfleet, Byfleet, Chobham. A customer sometimes wants the rebuilt car returned to a different location; give both postcodes so the outbound and return transport legs can be discussed separately.",
+      "For a vehicle unable to move under its own power, the recovery operator needs its condition and accurate loading address. A nearby workshop can alternatively discuss engine-only supply after exact fitment is confirmed. Independent recovery begins from £70 each way as a national starting rate, **not a guaranteed price for Woking**. The third-party carrier quotes the job and our workshop adds no markup."
+    ],
+    "source": null,
+    "districts": [
+      "Horsell",
+      "Knaphill",
+      "Sheerwater",
+      "Maybury"
+    ],
+    "nearby": [
+      "West Byfleet",
+      "Byfleet",
+      "Chobham",
+      "Addlestone"
+    ],
+    "type": "access to workshop compounds and commuter parking",
+    "accessSummary": "For vehicles in multistorey or station parking areas, tell the recovery provider about clearance barriers and whether the car is accessible outside opening hours.",
+    "officialRule": null
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Range Rover Engine Rebuilding and Replacement in Woking",
+      "model": "Range Rover",
+      "slug": "range-rover",
+      "url": "/models/range-rover/",
+      "paragraphs": [
+        "The Range Rover badge spans different engines and generations. An L405 V6 diesel and a later Ingenium six-cylinder unit are materially different applications.",
+        "For a vehicle being held at a garage in Horsell, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **Range Rover PT204** entry in the approved register, rebuilding the original engine starts from **£5,994**; a compatible supplied-and-fitted replacement starts from **£6,660**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-004"
+    },
+    {
+      "heading": "Jaguar XJ AJ126 Engine Rebuild or Fitted Replacement — Woking",
+      "model": "Jaguar XJ",
+      "slug": "xj",
+      "url": "/models/jaguar-xj/",
+      "paragraphs": [
+        "The XJ is not a single engine family: diesel, supercharged V6 and V8 applications need different parts and compatibility checks.",
+        "For a non-running Jaguar XJ around Knaphill, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **XJ AJ126** entry in the approved register, rebuilding the original engine starts from **£5,994**; a compatible supplied-and-fitted replacement starts from **£6,660**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-026"
+    },
+    {
+      "heading": "Land Rover Discovery Engine Replacement Prices for Woking Owners",
+      "model": "Land Rover Discovery",
+      "slug": "discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "Discovery 4 V6 diesel applications and later Discovery 5 Ingenium engines must not be treated as interchangeable simply because an advert says “Discovery engine”.",
+        "If the car is currently at an independent workshop near Sheerwater, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **Discovery 204DTD** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-022"
+    },
+    {
+      "heading": "Jaguar F-Type PT204 Engine Services in Woking",
+      "model": "Jaguar F-Type",
+      "slug": "f-type",
+      "url": "/models/jaguar-f-type/",
+      "paragraphs": [
+        "F-Type petrol engine applications include multiple output and hardware arrangements; model trim alone is not sufficient proof that a donor matches.",
+        "For a vehicle being held at a garage in Maybury, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **F-Type PT204** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-022"
+    },
+    {
+      "heading": "Land Rover Discovery Sport PT204 Engine Rebuild Prices in Woking",
+      "model": "Land Rover Discovery Sport",
+      "slug": "discovery-sport",
+      "url": "/models/land-rover-discovery-sport/",
+      "paragraphs": [
+        "A two-litre Ingenium code cannot be quoted from the model badge alone. Diesel and petrol versions have different assemblies; turbo, emissions and ancillary differences also matter.",
+        "For a non-running Land Rover Discovery Sport around Horsell, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **Discovery Sport PT204** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-030"
+    },
+    {
+      "heading": "Jaguar E-Pace Replacement Engines Supplied & Fitted for Woking",
+      "model": "Jaguar E-Pace",
+      "slug": "e-pace",
+      "url": "/models/jaguar-e-pace/",
+      "paragraphs": [
+        "For the E-Pace, distinguish 204DTD diesel, 204DTA and petrol or hybrid combustion engines by actual code. The hybrid system’s combined output is not the combustion engine’s output.",
+        "If the car is currently at an independent workshop near Knaphill, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **E-Pace 204DTA** entry in the approved register, rebuilding the original engine starts from **£4,794**; a compatible supplied-and-fitted replacement starts from **£5,340**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-020"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "508PS Engine Rebuild & Replacement Options for Woking",
+      "engineCode": "508PS",
+      "url": "/engines/508ps/",
+      "paragraph": "A 508PS supercharged V8 has mechanical and fitment requirements distinct from naturally aspirated 508PN and later BMW-sourced petrol V8 applications. A V8 donor price is always individual: no engine-only price is promised until the exact application and stock condition are confirmed. For a Woking owner, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. If a garage has already dismantled the engine, ask it to identify components that will not accompany the car or replacement unit."
+    },
+    {
+      "heading": "204DTA Engine Compatibility and Supply Enquiries in Woking",
+      "engineCode": "204DTA",
+      "url": "/engines/204dta/",
+      "paragraph": "The 204DTA twin-turbo arrangement needs application-specific turbocharging, pipework, sensors and emissions checks. Similar two-litre displacement is not a compatibility certificate. Confirm the original code and ancillary equipment before sourcing a donor. A fitting quotation must identify any hardware transferred from the failed unit. For a Woking owner with a Jaguar E-Pace, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. An engine-only enquiry needs the receiving garage’s delivery postcode and its list of required ancillaries."
+    },
+    {
+      "heading": "PT306 Engine Rebuild Pricing and Fitted-Replacement Checks",
+      "engineCode": "PT306",
+      "url": "/engines/pt306/",
+      "paragraph": "For PT306 in-line six petrol, the fitted model and any hybrid-system configuration matter. Do not use combined system PS as the internal combustion engine rating. Confirm the original code and required ancillary components before assuming compatibility. For a Woking owner, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A rebuild assessment should explain why retaining the existing unit is mechanically suitable before cost alone is considered."
+    },
+    {
+      "heading": "AJ126 Rebuilding and Matching Replacement Engines for Woking",
+      "engineCode": "AJ126",
+      "url": null,
+      "paragraph": "An AJ126 supercharged V6 petrol should be identified by actual code and application. Other Jaguar petrol engines of the same nominal size do not automatically share its mechanical specification. A diagnosis of cooling, lubrication or internal mechanical damage should accompany the enquiry before approving an engine purchase. For a Woking owner with a Jaguar XJ, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A replacement quotation should record the donor specification and any hardware to be transferred from the failed engine."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-179",
+      "label": "F-Type S 380 (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-s-380/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-180",
+      "label": "F-Type 400 Sport (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-400-sport/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-027",
+      "label": "Discovery Sport 2.2 TD4 / eD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-td4-ed4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-051",
+      "label": "Range Rover 3.0 SDV6 (L405)",
+      "targetUrl": "/models/range-rover/l405-3-0-sdv6/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-165",
+      "label": "XJ 3.0d 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0d-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-050",
+      "label": "Range Rover 3.0 TDV6 (L405)",
+      "targetUrl": "/models/range-rover/l405-3-0-tdv6/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-029",
+      "label": "Discovery Sport 2.0 eD4 / TD4 (Ingenium) (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-0-ed4-td4-ingenium/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-164",
+      "label": "XJ 2.0 petrol 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-2-0-petrol-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-203",
+      "label": "E-Pace D150 (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-d150/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-035",
+      "label": "Discovery Sport D200 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-d200/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-053",
+      "label": "Range Rover 4.4 SDV8 (L405)",
+      "targetUrl": "/models/range-rover/l405-4-4-sdv8/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-019",
+      "label": "Discovery Td6 (3.0 V6) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-169",
+      "label": "XJ 3.0 Supercharged 380 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0-supercharged-380/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-063",
+      "label": "Range Rover D350 (L460)",
+      "targetUrl": "/models/range-rover/l460-d350/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-028",
+      "label": "Discovery Sport 2.2 SD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-sd4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-212",
+      "label": "E-Pace P300e (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-p300e/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-178",
+      "label": "F-Type 3.0 Supercharged 340 (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-3-0-supercharged-340/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-204",
+      "label": "E-Pace D180 (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-d180/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-112",
+      "label": "Range Rover Evoque D165 (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-d165/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-078",
+      "label": "Range Rover Sport 3.0 SDV6 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-3-0-sdv6/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-104",
+      "label": "Range Rover Evoque 2.2 eD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-ed4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can you collect a non-running Jaguar or Land Rover from Woking?",
+      "answer": "You can request separately quoted vehicle recovery from Woking. Send the exact postcode, whether the car rolls, its access conditions and the receiving details. A third-party transporter confirms the price before booking; the £70 each-way starting rate is not a Woking quote."
+    },
+    {
+      "question": "Do you have a Jaguar Land Rover workshop in Woking?",
+      "answer": "No. The workshop is Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. This page explains service availability and transport for Woking customers; it does not represent a local branch."
+    },
+    {
+      "question": "Which Woking engine rebuild prices can I rely on?",
+      "answer": "The listed figures apply to identified model and engine-code combinations, not every badge or year. They are VAT-inclusive starting prices under the current city-page pricing brief. Confirm fault assessment, additional damage and transport in a written quotation."
+    },
+    {
+      "question": "Does a fitted replacement include the same warranty as rebuilding my original engine?",
+      "answer": "Yes. Both original-engine rebuilds and replacement engines supplied and fitted by our workshop carry a 12-month unlimited-mileage warranty, subject to written terms and the required first service. Engine-only donor warranty is separately quoted."
+    },
+    {
+      "question": "Can a garage near Woking order only the engine?",
+      "answer": "Yes, subject to matching the original engine and current availability. Provide the registration, engine code, required parts and delivery postcode. We do not show an engine-only stock price; the written quote confirms condition, delivery and warranty."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Woking JLR Engine Rebuilds & Replacement | Prices & Recovery",
+  "seoDescription": "Woking Jaguar, Land Rover and Range Rover engine rebuilds, supply and fit, model-specific starting prices and separately quoted recovery to our Essex workshop.",
+  "distanceBlock": {
+    "title": "How far is Woking from our Billericay workshop?",
+    "paragraph": "Woking is roughly 60 road miles from our Billericay workshop (approximate). A car with an engine fault is better moved by flatbed than driven this distance, because a further breakdown can turn a repairable engine into a damaged one. Recovery starts from £70 each way and is quoted by distance and vehicle position; describe the symptoms first and we can advise before you book.",
+    "nearbyPages": [
+      {
+        "slug": "guildford",
+        "city": "Guildford",
+        "miles": 6
+      },
+      {
+        "slug": "slough",
+        "city": "Slough",
+        "miles": 13
+      },
+      {
+        "slug": "reading",
+        "city": "Reading",
+        "miles": 20
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "merge",
+    "mergeInto": "guildford"
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/woking/#engine-rebuilding",
+      "name": "Woking JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Woking"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/woking/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTA only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/woking/#supply-and-fit",
+      "name": "Woking JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Woking"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/woking/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTA only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/woking/#engine-only",
+      "name": "Woking JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Woking"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "merge",
+  "mergeInto": "guildford",
+  "approxRoadMiles": "unverified estimate: 60"
+}

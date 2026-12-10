@@ -1,0 +1,747 @@
+{
+  "schemaVersion": "5.1-batch-03",
+  "city": "Basildon",
+  "slug": "basildon",
+  "nation": "England",
+  "region": "South Essex",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/basildon/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "Batch 01/02 approved price register; latest owner instruction: display ex-VAT with small note after table; numeric prices unchanged; UK consumer-advertising compliance unresolved | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Basildon",
+    "description": "Specialist rebuilds and fitted replacement engines for Basildon owners, with recovery to our Billericay workshop quoted for your vehicle.",
+    "priceHooks": [
+      {
+        "label": "Land Rover Discovery Sport 204DTA original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-027",
+        "model": "Discovery Sport",
+        "engineCode": "204DTA",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      },
+      {
+        "label": "Jaguar XJ AJ126 supplied and fitted",
+        "service": "supply_and_fit",
+        "registerId": "R-JAG-026",
+        "model": "XJ",
+        "engineCode": "AJ126",
+        "priceGBPExVAT": 5550,
+        "priceGBP": 6660
+      },
+      {
+        "label": "Jaguar E-Pace 204DTD original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-019",
+        "model": "E-Pace",
+        "engineCode": "204DTD",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794
+      }
+    ],
+    "photoSlot": "approved Billericay workshop",
+    "photoPlacement": "right",
+    "leftCTA": "registration enquiry; no instant price",
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "JLR Engine Rebuilding and Replacement Support for Basildon",
+    "photoSlot": "approved genuine JLR engine photograph",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay, Essex",
+    "paragraphs": [
+      "For drivers in **Basildon**, we arrange specialist assessment and repair at our engine workshop in **Billericay, Essex**. We start with the engine already in your vehicle: retaining and rebuilding the original unit can avoid the uncertainty of an unverified donor, but suitability depends on the damage found.",
+      "Our service covers original-engine rebuilding with the agreed removal and refitting, plus a separately quoted compatible engine **supplied and fitted**. If a Basildon-area garage is undertaking its own installation, it may request **engine-only supply**; stock, condition, warranty and delivery are quoted rather than advertised at a fixed stock price.",
+      "We can discuss recovery from Laindon, Pitsea and nearby Wickford, with actual transport agreed in advance. The workshop is **not a local Basildon branch**. Both original-engine rebuilds and replacement engines supplied and fitted by us carry a **12-month unlimited-mileage warranty**, subject to written terms and the required first service. Engine-only donor warranty is quoted separately."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-027",
+      "model": "Discovery Sport",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-026",
+      "model": "XJ",
+      "engineCode": "AJ126",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-004",
+      "model": "Range Rover",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-019",
+      "model": "E-Pace",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-022",
+      "model": "Discovery",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-010",
+      "model": "XF",
+      "engineCode": "AJ126",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Basildon Engine Rebuild and Supply & Fit Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Basildon Vehicle Recovery, Workshop Handover and Return Delivery",
+    "paragraphs": [
+      "Basildon collections depend on the position and condition of the actual vehicle, not the city label. Some owners may be able to arrange workshop delivery rather than recovery, but a non-running vehicle must not be driven to save transport costs.",
+      "If a car is parked in a retail or employment estate, give the recovery operator the exact loading entrance and a contact authorised to release it. Describe the reason the car is not driveable, whether its steering and wheels are free, and whether keys and a collection contact are available.",
+      "Enquiries may come from Vange, Fryerns or neighbouring Wickford, Billericay, Langdon Hills. A customer sometimes wants the rebuilt car returned to a different location; give both postcodes so the outbound and return transport legs can be discussed separately.",
+      "For a vehicle unable to move under its own power, the recovery operator needs its condition and accurate loading address. A nearby workshop can alternatively discuss engine-only supply after exact fitment is confirmed. Independent recovery begins from £70 each way as a national starting rate, **not a guaranteed price for Basildon**. The third-party carrier quotes the job and our workshop adds no markup."
+    ],
+    "source": null,
+    "districts": [
+      "Laindon",
+      "Pitsea",
+      "Vange",
+      "Fryerns"
+    ],
+    "nearby": [
+      "Wickford",
+      "Billericay",
+      "Langdon Hills",
+      "Stanford-le-Hope"
+    ],
+    "type": "local handover options near the Essex workshop",
+    "accessSummary": "Some owners may be able to arrange workshop delivery rather than recovery, but a non-running vehicle must not be driven to save transport costs.",
+    "officialRule": null
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Land Rover Discovery Sport Replacement Engines Supplied & Fitted for Basildon",
+      "model": "Land Rover Discovery Sport",
+      "slug": "discovery-sport",
+      "url": "/models/land-rover-discovery-sport/",
+      "paragraphs": [
+        "A two-litre Ingenium code cannot be quoted from the model badge alone. Diesel and petrol versions have different assemblies; turbo, emissions and ancillary differences also matter.",
+        "For a vehicle being held at a garage in Pitsea, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **Discovery Sport 204DTA** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-027"
+    },
+    {
+      "heading": "Jaguar XJ Engine Rebuilding and Replacement in Basildon",
+      "model": "Jaguar XJ",
+      "slug": "xj",
+      "url": "/models/jaguar-xj/",
+      "paragraphs": [
+        "The XJ is not a single engine family: diesel, supercharged V6 and V8 applications need different parts and compatibility checks.",
+        "For a non-running Jaguar XJ around Vange, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **XJ AJ126** entry in the approved register, rebuilding the original engine starts from **£5,994**; a compatible supplied-and-fitted replacement starts from **£6,660**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-026"
+    },
+    {
+      "heading": "Range Rover PT204 Engine Rebuild or Fitted Replacement — Basildon",
+      "model": "Range Rover",
+      "slug": "range-rover",
+      "url": "/models/range-rover/",
+      "paragraphs": [
+        "The Range Rover badge spans different engines and generations. An L405 V6 diesel and a later Ingenium six-cylinder unit are materially different applications.",
+        "If the car is currently at an independent workshop near Fryerns, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **Range Rover PT204** entry in the approved register, rebuilding the original engine starts from **£5,994**; a compatible supplied-and-fitted replacement starts from **£6,660**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-004"
+    },
+    {
+      "heading": "Jaguar E-Pace Engine Replacement Prices for Basildon Owners",
+      "model": "Jaguar E-Pace",
+      "slug": "e-pace",
+      "url": "/models/jaguar-e-pace/",
+      "paragraphs": [
+        "For the E-Pace, distinguish 204DTD diesel, 204DTA and petrol or hybrid combustion engines by actual code. The hybrid system’s combined output is not the combustion engine’s output.",
+        "For a vehicle being held at a garage in Laindon, ask for its fault report and an exact list of parts already removed. A fitted replacement should never be treated as an engine-only purchase with free installation. For this **E-Pace 204DTD** entry in the approved register, rebuilding the original engine starts from **£4,794**; a compatible supplied-and-fitted replacement starts from **£5,340**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-019"
+    },
+    {
+      "heading": "Land Rover Discovery 204DTD Engine Services in Basildon",
+      "model": "Land Rover Discovery",
+      "slug": "discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "Discovery 4 V6 diesel applications and later Discovery 5 Ingenium engines must not be treated as interchangeable simply because an advert says “Discovery engine”.",
+        "For a non-running Land Rover Discovery around Pitsea, give the recovery operator its ground clearance, parking situation and whether it can be winched without running the engine. Keep the original diagnosis for the workshop. For this **Discovery 204DTD** entry in the approved register, rebuilding the original engine starts from **£5,394**; a compatible supplied-and-fitted replacement starts from **£5,994**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-LR-022"
+    },
+    {
+      "heading": "Jaguar XF AJ126 Engine Rebuild Prices in Basildon",
+      "model": "Jaguar XF",
+      "slug": "xf",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "The XF badge covers four-cylinder Ingenium units and other petrol and diesel families. The owner should verify engine code, generation and component specification before agreeing to a fitted replacement.",
+        "If the car is currently at an independent workshop near Vange, confirm who is responsible for removing the old unit, storing loose ancillaries and collecting the repaired vehicle; avoid overlapping labour in quotations. For this **XF AJ126** entry in the approved register, rebuilding the original engine starts from **£5,994**; a compatible supplied-and-fitted replacement starts from **£6,660**. Confirm the written scope and transport before booking."
+      ],
+      "priceRegisterId": "R-JAG-010"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "PT153 Engine Compatibility and Supply Enquiries in Basildon",
+      "engineCode": "PT153",
+      "url": "/engines/pt153/",
+      "paragraph": "The PT153 1.5-litre petrol application may be part of a plug-in hybrid system. Quote the combustion engine itself separately from vehicle-system power output. Its engine code, electric hardware interfaces and transfer components must be checked before recommending supply or rebuild. For a Basildon owner, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. If a garage has already dismantled the engine, ask it to identify components that will not accompany the car or replacement unit."
+    },
+    {
+      "heading": "AJ126 Engine Rebuild Pricing and Fitted-Replacement Checks",
+      "engineCode": "AJ126",
+      "url": null,
+      "paragraph": "An AJ126 supercharged V6 petrol should be identified by actual code and application. Other Jaguar petrol engines of the same nominal size do not automatically share its mechanical specification. A diagnosis of cooling, lubrication or internal mechanical damage should accompany the enquiry before approving an engine purchase. For a Basildon owner with a Jaguar XJ, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. An engine-only enquiry needs the receiving garage’s delivery postcode and its list of required ancillaries."
+    },
+    {
+      "heading": "PT204 Rebuilding and Matching Replacement Engines for Basildon",
+      "engineCode": "PT204",
+      "url": "/engines/pt204/",
+      "paragraph": "The PT204 is an Ingenium petrol family. Do not confuse it with a same-capacity diesel or assume all petrol variants share identical ancillaries and control systems. Confirm turbo, cooling and management configuration, the original engine ID and what parts will remain with the vehicle. For a Basildon owner with a Range Rover, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A rebuild assessment should explain why retaining the existing unit is mechanically suitable before cost alone is considered."
+    },
+    {
+      "heading": "224DT Engine Rebuild & Replacement Options for Basildon",
+      "engineCode": "224DT",
+      "url": "/engines/224dt/",
+      "paragraph": "Confirm the full engine reference and vehicle application. An engine code alone can cover build and ancillary distinctions. Any available replacement must be checked against the original equipment before a price or donor condition is agreed. For a Basildon owner, the original engine reference and faults should be supplied before any rebuild or replacement is proposed. A replacement quotation should record the donor specification and any hardware to be transferred from the failed engine."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-035",
+      "label": "Discovery Sport D200 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-d200/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-212",
+      "label": "E-Pace P300e (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-p300e/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-063",
+      "label": "Range Rover D350 (L460)",
+      "targetUrl": "/models/range-rover/l460-d350/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-050",
+      "label": "Range Rover 3.0 TDV6 (L405)",
+      "targetUrl": "/models/range-rover/l405-3-0-tdv6/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-053",
+      "label": "Range Rover 4.4 SDV8 (L405)",
+      "targetUrl": "/models/range-rover/l405-4-4-sdv8/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-028",
+      "label": "Discovery Sport 2.2 SD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-sd4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-169",
+      "label": "XJ 3.0 Supercharged 380 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0-supercharged-380/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-051",
+      "label": "Range Rover 3.0 SDV6 (L405)",
+      "targetUrl": "/models/range-rover/l405-3-0-sdv6/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-019",
+      "label": "Discovery Td6 (3.0 V6) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-165",
+      "label": "XJ 3.0d 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0d-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-144",
+      "label": "XF 2.2d 190 / 200 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-190-200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-155",
+      "label": "XF 30d 300 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-30d-300/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-164",
+      "label": "XJ 2.0 petrol 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-2-0-petrol-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-029",
+      "label": "Discovery Sport 2.0 eD4 / TD4 (Ingenium) (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-0-ed4-td4-ingenium/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-143",
+      "label": "XF 2.2d 163 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-163/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-027",
+      "label": "Discovery Sport 2.2 TD4 / eD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-td4-ed4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-204",
+      "label": "E-Pace D180 (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-d180/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-018",
+      "label": "Discovery SD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-sd4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-156",
+      "label": "XF D200 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-d200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-203",
+      "label": "E-Pace D150 (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-d150/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-174",
+      "label": "XK 5.0 V8 NA (X150)",
+      "targetUrl": "/models/jaguar-xk/x150-5-0-v8-na/",
+      "href": "/models/jaguar-xk/",
+      "parentModelUrl": "/models/jaguar-xk/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-023",
+      "label": "Discovery D250 (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-d250/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can you collect a non-running Jaguar or Land Rover from Basildon?",
+      "answer": "You can request separately quoted vehicle recovery from Basildon. Send the exact postcode, whether the car rolls, its access conditions and the receiving details. A third-party transporter confirms the price before booking; the £70 each-way starting rate is not a Basildon quote."
+    },
+    {
+      "question": "Do you have a Jaguar Land Rover workshop in Basildon?",
+      "answer": "No. The workshop is Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. This page explains service availability and transport for Basildon customers; it does not represent a local branch."
+    },
+    {
+      "question": "Which Basildon engine rebuild prices can I rely on?",
+      "answer": "The listed figures apply to identified model and engine-code combinations, not every badge or year. They are VAT-inclusive starting prices under the current city-page pricing brief. Confirm fault assessment, additional damage and transport in a written quotation."
+    },
+    {
+      "question": "Does a fitted replacement include the same warranty as rebuilding my original engine?",
+      "answer": "Yes. Both original-engine rebuilds and replacement engines supplied and fitted by our workshop carry a 12-month unlimited-mileage warranty, subject to written terms and the required first service. Engine-only donor warranty is separately quoted."
+    },
+    {
+      "question": "Can a garage near Basildon order only the engine?",
+      "answer": "Yes, subject to matching the original engine and current availability. Provide the registration, engine code, required parts and delivery postcode. We do not show an engine-only stock price; the written quote confirms condition, delivery and warranty."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Basildon JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Basildon Jaguar, Land Rover and Range Rover engine rebuilds and fitted replacements with example prices. Recovery to Billericay quoted separately.",
+  "distanceBlock": {
+    "title": "How far is Basildon from our Billericay workshop?",
+    "paragraph": "Billericay is only about 5 road miles from Basildon (approximate). That makes a drive-in assessment realistic for some cars, provided the engine is running safely; if oil pressure has dropped, the engine is knocking or it is overheating, stop driving and ask for recovery instead. Short-distance recovery starts from £70 each way, quoted for your actual address.",
+    "nearbyPages": [
+      {
+        "slug": "brentwood",
+        "city": "Brentwood",
+        "miles": 8
+      },
+      {
+        "slug": "grays",
+        "city": "Grays",
+        "miles": 10
+      },
+      {
+        "slug": "southend-on-sea",
+        "city": "Southend-on-Sea",
+        "miles": 10
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "wave2",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/basildon/#engine-rebuilding",
+      "name": "Basildon JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Basildon"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/basildon/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/basildon/#supply-and-fit",
+      "name": "Basildon JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Basildon"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/basildon/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/basildon/#engine-only",
+      "name": "Basildon JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Basildon"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave2",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: 5"
+}

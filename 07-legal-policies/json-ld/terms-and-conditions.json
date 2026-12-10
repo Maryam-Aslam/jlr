@@ -1,0 +1,13 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://jaguarlandroverspecialist.uk/terms-and-conditions/#webpage",
+  "url": "https://jaguarlandroverspecialist.uk/terms-and-conditions/",
+  "name": "Terms And Conditions | Jaguar Land Rover Specialist",
+  "description": "Information on terms and conditions for Jaguar Land Rover Specialist, including workshop services, engine-only supply and your legal rights.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "JLR Engine Specialists Ltd",
+    "url": "https://jaguarlandroverspecialist.uk/"
+  }
+}

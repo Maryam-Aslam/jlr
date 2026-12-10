@@ -1,0 +1,140 @@
+[
+  {
+    "from": "/engines/204dtf/",
+    "to": "/engines/204dtd/",
+    "permanent": true,
+    "reason": "confirmed alias"
+  },
+  {
+    "from": "/locations/stockport/",
+    "to": "/locations/manchester/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/halifax/",
+    "to": "/locations/bradford/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/woking/",
+    "to": "/locations/guildford/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/barry/",
+    "to": "/locations/cardiff/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/paisley/",
+    "to": "/locations/glasgow/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/lisburn/",
+    "to": "/locations/belfast/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/gravesend/",
+    "to": "/locations/dartford/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/epping/",
+    "to": "/locations/harlow/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/solihull/",
+    "to": "/locations/birmingham/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/dudley/",
+    "to": "/locations/wolverhampton/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/walsall/",
+    "to": "/locations/wolverhampton/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/west-bromwich/",
+    "to": "/locations/birmingham/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/neath/",
+    "to": "/locations/swansea/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/caerphilly/",
+    "to": "/locations/cardiff/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/east-kilbride/",
+    "to": "/locations/glasgow/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/hemel-hempstead/",
+    "to": "/locations/st-albans/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/nuneaton/",
+    "to": "/locations/coventry/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/oldham/",
+    "to": "/locations/manchester/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/rotherham/",
+    "to": "/locations/sheffield/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/cwmbran/",
+    "to": "/locations/newport-wales/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/port-talbot/",
+    "to": "/locations/swansea/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  },
+  {
+    "from": "/locations/hamilton/",
+    "to": "/locations/glasgow/",
+    "permanent": true,
+    "reason": "local service-area consolidation, at publication"
+  }
+]

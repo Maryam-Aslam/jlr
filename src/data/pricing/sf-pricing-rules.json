@@ -1,0 +1,116 @@
+﻿[
+    {
+        "_row":  2,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Effective 2026-11-10 (owner instruction). Applies to the JLR Specialist templates and every page generated from them. For these pages this tab supersedes the README \"Price basis\" note. The original Rebuild Price Register is unchanged.",
+        "col_2":  null,
+        "col_3":  null
+    },
+    {
+        "_row":  4,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Parameter / rule",
+        "col_2":  "Value",
+        "col_3":  "Notes"
+    },
+    {
+        "_row":  5,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Charm deduction £ (published rebuild price = workbook price minus this)",
+        "col_2":  5,
+        "col_3":  "Workbook £4,000 publishes as £3,995; £5,000 as £4,995. Bases already ending in 95 (e.g. £3,995) are published as they are, with no further deduction. Input."
+    },
+    {
+        "_row":  6,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Minimum supply \u0026 fit uplift over published rebuild price",
+        "col_2":  0.09,
+        "col_3":  "Owner allowed 9% to 12%. Input. Used by the band check on the register."
+    },
+    {
+        "_row":  7,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Target supply \u0026 fit uplift",
+        "col_2":  0.11,
+        "col_3":  "Aim for about 11%; the policy range is 10% to 12%, widened to 9% only if no valid price point fits."
+    },
+    {
+        "_row":  8,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Maximum supply \u0026 fit uplift",
+        "col_2":  0.12,
+        "col_3":  "Input. Used by the band check on the register."
+    },
+    {
+        "_row":  9,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Supply \u0026 fit price point rule",
+        "col_2":  "Ends in 50 or 95",
+        "col_3":  "Choose the allowed price point closest to the target uplift (e.g. £3,995 rebuild -\u003e £4,450; £4,495 -\u003e £4,995; £4,995 -\u003e £5,550). Never a round figure such as £4,000 or £4,500. Supply \u0026 fit prices on the register are inputs (blue); the check columns flag any outside the band."
+    },
+    {
+        "_row":  10,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Rebuild warranty text",
+        "col_2":  "12-month unlimited-mileage warranty on engine rebuilds, subject to the applicable terms and conditions",
+        "col_3":  "Rebuilding the customer\u0027s original engine only."
+    },
+    {
+        "_row":  11,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Supply \u0026 fit warranty text",
+        "col_2":  "Usually a 3-month warranty, depending on the engine and the donor or supplier; confirmed before the order is agreed",
+        "col_3":  "Never describe the 12-month unlimited-mileage warranty as applying to supply \u0026 fit."
+    },
+    {
+        "_row":  12,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Engine-only price text",
+        "col_2":  "Request Current Price \u0026 Availability",
+        "col_3":  "No engine-only price is ever published or estimated: availability changes prices considerably."
+    },
+    {
+        "_row":  13,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Engine-only warranty text",
+        "col_2":  "Confirmed with the quotation",
+        "col_3":  "Depends on the source of the engine."
+    },
+    {
+        "_row":  14,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Rebuild display format",
+        "col_2":  "Rebuild from £X",
+        "col_3":  "Use \"from\": these are starting prices. Additional damaged components (e.g. a replacement crankshaft) are priced separately after inspection. Collection and return are quoted separately."
+    },
+    {
+        "_row":  15,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Supply \u0026 fit display format",
+        "col_2":  "Supply \u0026 fit from £Y",
+        "col_3":  "Replacement engine supplied and fitted at the Billericay workshop. Additional faults found are quoted and agreed before work starts."
+    },
+    {
+        "_row":  16,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Publish gate",
+        "col_2":  "Gate result = PASS, or an APPROVE override, and no EXCLUDE override",
+        "col_3":  "HOLD, LEGACY and blank-price rows show \"Price on registration check\" unless the owner has set APPROVE. PASS-BROAD does not occur on JLR rows."
+    },
+    {
+        "_row":  17,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Owner approvals (10 Nov 2026)",
+        "col_2":  "R-LR-017, R-LR-018, R-LR-019 (Defender L663), R-LR-032 (Defender 2.2 Puma) and R-LR-031 (Freelander 2 2.2 diesel) set to APPROVE",
+        "col_3":  "Approved so model pages can show lower-end prices (owner: show the full range on every page). Exact codes on these rows are still VERIFY: confirm the mapping of each row to an engine before relying on a row-level price."
+    },
+    {
+        "_row":  18,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Tax presentation",
+        "col_2":  "No VAT wording on pages",
+        "col_3":  "Owner confirmed (2026-10-28) the workbook rebuild figures already include VAT. The supply \u0026 fit figures are derived from them; confirm they are consumer-total prices for the stated scope."
+    },
+    {
+        "_row":  19,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Known exclusion",
+        "col_2":  "R-JAG-011 (XF AJ133, 2015-2024) is excluded",
+        "col_3":  "The X260 XF had no V8. Correct the years before re-enabling. R-LR-025 (Discovery AJ133) is kept because European-market vehicles are serviced."
+    },
+    {
+        "_row":  20,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Not yet verified",
+        "col_2":  "Engine facts, years, outputs, chassis codes, failure patterns",
+        "col_3":  "Verify each engine and model against the dossiers before publishing its page."
+    },
+    {
+        "_row":  22,
+        "SUPPLY \u0026 FIT PRICING RULES: Jaguar Land Rover Specialist site (JLR rows only)":  "Legend: blue text = inputs (edit these); black = formulas; yellow fill = parameters the formulas read. Do not overwrite formulas.",
+        "col_2":  null,
+        "col_3":  null
+    }
+]

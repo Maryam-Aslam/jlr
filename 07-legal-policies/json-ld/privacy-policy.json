@@ -1,0 +1,13 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://jaguarlandroverspecialist.uk/privacy-policy/#webpage",
+  "url": "https://jaguarlandroverspecialist.uk/privacy-policy/",
+  "name": "Privacy Policy | Jaguar Land Rover Specialist",
+  "description": "Information on privacy policy for Jaguar Land Rover Specialist, including workshop services, engine-only supply and your legal rights.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "JLR Engine Specialists Ltd",
+    "url": "https://jaguarlandroverspecialist.uk/"
+  }
+}

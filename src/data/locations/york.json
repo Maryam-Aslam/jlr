@@ -1,0 +1,751 @@
+{
+  "slug": "york",
+  "city": "York",
+  "schemaVersion": "5.1-batch-02",
+  "nation": "England",
+  "region": "North Yorkshire",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/york/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "Batch 1 approved price register; latest owner instruction VAT-exclusive presentation; figures unchanged; advertising compliance not signed off | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in York",
+    "description": "JLR engine rebuilding and fitted replacements for York drivers, with vehicle recovery to our Billericay workshop by quotation.",
+    "priceHooks": [
+      {
+        "label": "Range Rover PT204 engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-004",
+        "engineCode": "PT204",
+        "model": "Range Rover",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Land Rover Discovery 204DTD engine supplied & fitted",
+        "service": "supply_and_fit",
+        "registerId": "R-LR-022",
+        "engineCode": "204DTD",
+        "model": "Discovery",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Jaguar XE 204DTA engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-002",
+        "engineCode": "204DTA",
+        "model": "XE",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      }
+    ],
+    "photoSlot": "REAL_BILLERICAY_WORKSHOP_IMAGE",
+    "photoPlacement": "right",
+    "leftCTA": {
+      "input": "UK vehicle registration",
+      "button": "Get My Engine Quote",
+      "nextStep": "validated CRM enquiry"
+    },
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "How York Owners Can Arrange a JLR Engine Rebuild",
+    "photoSlot": "REAL_JLR_ENGINE_IMAGE",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay",
+    "paragraphs": [
+      "For a failed JLR engine in York, we first assess whether the customer’s original unit can sensibly be rebuilt. Its starting package includes agreed removal and refitting. When damage makes that unsuitable, we can quote a compatible replacement supplied and fitted at our Essex workshop. Engine-only availability is quoted separately.",
+      "Work takes place at **Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex, CM11 1QE**, not in a York branch. Customers around historic centre and outlying residential suburbs can request separately quoted vehicle recovery and return delivery. A local garage with the engine already removed can instead enquire about engine-only delivery with documented fitment and warranty terms.",
+      "Original-engine rebuilding carries a **12-month unlimited-mileage warranty**, subject to terms. Donor and engine-only warranties differ and are confirmed on quotation. Third-party recovery starts from £70 each way nationally, never as a guaranteed York price, and the workshop adds no markup."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-004",
+      "model": "Range Rover",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-022",
+      "model": "Discovery",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-010",
+      "model": "Range Rover Velar",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-002",
+      "model": "XE",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-009",
+      "model": "XF",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-026",
+      "model": "XJ",
+      "engineCode": "AJ126",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "York Engine Rebuild & Replacement Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "York recovery, engine delivery and vehicle handover",
+    "paragraphs": [
+      "A York vehicle may be parked on the street, behind a gate or inside a dealership compound. At Acomb or Fulford, photographs of the approach and the vehicle condition are often more useful than an approximate map pin.",
+      "York City Council confirms footstreet vehicle restrictions in the pedestrian area. A breakdown outside a restricted frontage may require an agreed pickup on an accessible street rather than assuming a flatbed can enter. Share the actual parking level, surface, vehicle condition and safe loading point with the operator; a failed engine should not be run merely to move it for collection.",
+      "Enquiries also arise from Haxby, Selby, Tadcaster. The collection address and return address may differ, particularly if a garage is storing the car. Provide both postcodes so a transport quote can reflect the real journey.",
+      "Our engine workshop remains at Billericay in Essex. For a non-running car in York, ask for the full recovery and return quote before arranging the rebuild; neither journey is assumed to be included."
+    ],
+    "source": "https://www.york.gov.uk/CityCentreAccess",
+    "districts": [
+      "Acomb",
+      "Fulford",
+      "Clifton",
+      "Huntington"
+    ],
+    "nearby": [
+      "Haxby",
+      "Selby",
+      "Tadcaster",
+      "Easingwold"
+    ],
+    "type": "regulated-access",
+    "accessSummary": "a city-centre footstreet with controlled vehicle access",
+    "officialRule": "York City Council confirms footstreet vehicle restrictions in the pedestrian area. A breakdown outside a restricted frontage may require an agreed pickup on an accessible street rather than assuming a flatbed can enter."
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Range Rover PT204 Engine Rebuild Prices in York",
+      "model": "Range Rover",
+      "slug": "range-rover",
+      "url": "/models/range-rover/",
+      "paragraphs": [
+        "A written assessment can distinguish internal engine damage from separate induction or emissions issues. A donor must match the vehicle’s generation, electronics and ancillaries.",
+        "For a vehicle in Fulford, preparation matters before a recovery or engine quotation. If there is oil-pressure or bottom-end damage, a donor and a rebuild need different cost and condition checks; the decision should not be based on a headline badge. Price reference for this PT204: **£5,994 from rebuilding** or **£6,660 from replacement supply and fitting**. The registration determines whether those figures apply."
+      ],
+      "priceRegisterId": "R-LR-004"
+    },
+    {
+      "heading": "Land Rover Discovery Replacement Engine Supply & Fit for York",
+      "model": "Land Rover Discovery",
+      "slug": "land-rover-discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "The 204DTD has its own identification and compatibility requirements. Timing-related symptoms require diagnosis of damage, tensioning, lubrication and contamination. A replacement engine should not be chosen before its code, emissions configuration and external equipment are matched.",
+        "For a vehicle in Clifton, preparation matters before a recovery or engine quotation. Share the last workshop inspection report rather than relying on a dashboard warning alone. A replacement cannot be justified from a symptom without diagnosis. The price register lists **£5,394 from** for rebuilding this 204DTD, versus **£5,994 from** for a matched fitted unit. Confirm code and damage first."
+      ],
+      "priceRegisterId": "R-LR-022"
+    },
+    {
+      "heading": "Range Rover Velar Engine Rebuilding and Replacement — York",
+      "model": "Range Rover Velar",
+      "slug": "range-rover-velar",
+      "url": "/models/range-rover-velar/",
+      "paragraphs": [
+        "This Range Rover Velar application cannot be quoted by engine size alone. If a local garage has already dismantled the engine, request photographs and a list of components removed; that changes both repair scope and donor-supply requirements.",
+        "For a vehicle in Huntington, preparation matters before a recovery or engine quotation. Ask for the engine code on the removed unit and photographs of the identification label. A catalogue title is not an adequate substitute for verifying a donor. A selected PT204 rebuild can begin at **£5,394**. If rebuilding is unsuitable, a matched supply-and-fit quotation starts at **£5,994** for the listed application."
+      ],
+      "priceRegisterId": "R-LR-010"
+    },
+    {
+      "heading": "Jaguar XE 204DTA Engine Rebuild Prices in York",
+      "model": "Jaguar XE",
+      "slug": "jaguar-xe",
+      "url": "/models/jaguar-xe/",
+      "paragraphs": [
+        "Jaguar XE engine families include 2.0 Ingenium diesels and petrols as well as selected performance applications. A 2.0 diesel cannot be priced from a petrol-engine quotation.",
+        "For a vehicle in Acomb, preparation matters before a recovery or engine quotation. A no-start following overheating may require a more detailed inspection than a simple external fault. Do not keep cranking while arranging collection. Price reference for this 204DTA: **£5,394 from rebuilding** or **£5,994 from replacement supply and fitting**. The registration determines whether those figures apply."
+      ],
+      "priceRegisterId": "R-JAG-002"
+    },
+    {
+      "heading": "Jaguar XF Replacement Engine Supply & Fit for York",
+      "model": "Jaguar XF",
+      "slug": "jaguar-xf",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "Before approving an engine purchase, check whether the original problem is internal wear, timing-related damage, contamination or an external issue that can be repaired without replacing the whole engine.",
+        "For a vehicle in Fulford, preparation matters before a recovery or engine quotation. The supply-only route is suitable for customers who have an installation garage, but the donor, delivery and warranty must be agreed before payment. The price register lists **£5,994 from** for rebuilding this 306DT, versus **£6,660 from** for a matched fitted unit. Confirm code and damage first."
+      ],
+      "priceRegisterId": "R-JAG-009"
+    },
+    {
+      "heading": "Jaguar XJ Engine Rebuilding and Replacement — York",
+      "model": "Jaguar XJ",
+      "slug": "jaguar-xj",
+      "url": "/models/jaguar-xj/",
+      "paragraphs": [
+        "The AJ126 has its own identification and compatibility requirements. This engine family should not be confused with a 3.0 diesel. It needs its own cooling, lubrication and fitment assessment, particularly when the vehicle has an existing workshop diagnosis.",
+        "For a vehicle in Clifton, preparation matters before a recovery or engine quotation. Before the recovery booking, say whether a full-size transporter can turn, stop and access the vehicle without blocking a shared entrance. A selected AJ126 rebuild can begin at **£5,994**. If rebuilding is unsuitable, a matched supply-and-fit quotation starts at **£6,660** for the listed application."
+      ],
+      "priceRegisterId": "R-JAG-026"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "224DT 2.2 TD4 / SD4 diesel engine rebuild and replacement for York",
+      "engineCode": "224DT",
+      "url": "/engines/224dt/",
+      "paragraph": "Older 2.2 diesel vehicles deserve a condition-led assessment, including ancillary and turbocharger condition. Replacement specifications must reflect the actual model and original installation. For a York quote, provide the original code, registration, workshop diagnosis and whether the unit remains fitted. Engine-only pricing requires a current availability check."
+    },
+    {
+      "heading": "448DT 4.4 SDV8 diesel: compatibility and engine supply enquiries",
+      "engineCode": "448DT",
+      "url": "/engines/448dt/",
+      "paragraph": "The large diesel V8 is not the same engine as a BMW-sourced 4.4 petrol V8. A V8 marketing description cannot substitute for a verified code, model year and fitment record. For a York quote, provide the original code, registration, workshop diagnosis and whether the unit remains fitted. Engine-only pricing requires a current availability check."
+    },
+    {
+      "heading": "PT204 2.0 Ingenium petrol engine rebuild and replacement for York",
+      "engineCode": "PT204",
+      "url": "/engines/pt204/",
+      "paragraph": "Engine build and ancillary differences matter across Jaguar and Land Rover platforms. Petrol engine quotes must be kept separate from diesel engines with similar model badges. For a York quote, provide the original code, registration, workshop diagnosis and whether the unit remains fitted. Engine-only pricing requires a current availability check."
+    },
+    {
+      "heading": "AJ126 3.0 supercharged V6 petrol: compatibility and engine supply enquiries",
+      "engineCode": "AJ126",
+      "url": "/engines/306ps/",
+      "paragraph": "This engine family should not be confused with a 3.0 diesel. It needs its own cooling, lubrication and fitment assessment, particularly when the vehicle has an existing workshop diagnosis. For a York quote, provide the original code, registration, workshop diagnosis and whether the unit remains fitted. Engine-only pricing requires a current availability check."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-040",
+      "label": "Discovery Sport P300e (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-p300e/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-104",
+      "label": "Range Rover Evoque 2.2 eD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-ed4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-180",
+      "label": "F-Type 400 Sport (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-400-sport/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-082",
+      "label": "Range Rover Sport SVR 5.0 (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-svr-5-0/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-035",
+      "label": "Discovery Sport D200 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-d200/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-134",
+      "label": "XE 25d 240 (X760)",
+      "targetUrl": "/models/jaguar-xe/x760-25d-240/",
+      "href": "/models/jaguar-xe/",
+      "parentModelUrl": "/models/jaguar-xe/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-086",
+      "label": "Range Rover Sport P400e (L494)",
+      "targetUrl": "/models/range-rover-sport/l494-p400e/",
+      "href": "/models/range-rover-sport/",
+      "parentModelUrl": "/models/range-rover-sport/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-023",
+      "label": "Discovery D250 (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-d250/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-199",
+      "label": "F-Pace P400e (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-p400e/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-156",
+      "label": "XF D200 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-d200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-112",
+      "label": "Range Rover Evoque D165 (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-d165/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-063",
+      "label": "Range Rover D350 (L460)",
+      "targetUrl": "/models/range-rover/l460-d350/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-169",
+      "label": "XJ 3.0 Supercharged 380 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0-supercharged-380/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-203",
+      "label": "E-Pace D150 (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-d150/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-006",
+      "label": "Defender D300 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d300/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-041",
+      "label": "Freelander 2.2 TD4 (Freelander 2 (L359))",
+      "targetUrl": "/models/land-rover-freelander/l359-2-2-td4/",
+      "href": "/models/land-rover-freelander/",
+      "parentModelUrl": "/models/land-rover-freelander/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-051",
+      "label": "Range Rover 3.0 SDV6 (L405)",
+      "targetUrl": "/models/range-rover/l405-3-0-sdv6/",
+      "href": "/models/range-rover/",
+      "parentModelUrl": "/models/range-rover/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-004",
+      "label": "Defender D200 (3.0 I6 diesel) (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d200-3-0-i6-diesel/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-019",
+      "label": "Discovery Td6 (3.0 V6) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td6-3-0-v6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-120",
+      "label": "Range Rover Evoque P300e (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-p300e/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-028",
+      "label": "Discovery Sport 2.2 SD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-sd4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-009",
+      "label": "Defender P400 (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-p400/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How do you collect a non-running car from York?",
+      "answer": "Send the exact York postcode, car condition, access details and contact person. A third-party transporter quotes before booking; our workshop does not add a recovery markup. A £70 each-way minimum is not a fixed York recovery price."
+    },
+    {
+      "question": "Can a flatbed enter the York footstreets during restricted hours?",
+      "answer": "Not without checking applicable access restrictions and any authorisation. Provide the precise street and agree a legal loading point with the recovery operator."
+    },
+    {
+      "question": "Are you a Jaguar Land Rover garage in York?",
+      "answer": "No. Engine assessment, rebuilding and fitting take place at the Billericay, Essex workshop. The York page explains how to request vehicle transport or engine-only delivery."
+    },
+    {
+      "question": "Does a replacement engine have the same warranty as a rebuild?",
+      "answer": "No automatic equivalence applies. Rebuilding your existing engine carries a 12-month unlimited-mileage warranty subject to the agreed terms. Replacement and engine-only supply terms are confirmed on the respective quotation."
+    },
+    {
+      "question": "Can an independent garage near York order an engine only?",
+      "answer": "Yes, subject to current availability, code matching and a written quotation. No engine-only stock price is published. A garage should send the original engine reference, vehicle registration and list of components required."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "York JLR Engine Rebuilds & Replacement | Prices & Recovery",
+  "seoDescription": "York Jaguar, Land Rover and Range Rover engine rebuilds, fitted replacements and verified engine codes. UK workshop service, recovery quoted by postcode.",
+  "distanceBlock": {
+    "title": "How far is York from our Billericay workshop?",
+    "paragraph": "York is a long way from Billericay, roughly 215 road miles (approximate), so this is a planned recovery rather than a quick collection. The carrier prices distance, access and equipment; the £70 each way starting figure applies to short runs only. Ask for the outward and return legs in one written quotation so you can compare the total cost with the work quoted.",
+    "nearbyPages": [
+      {
+        "slug": "harrogate",
+        "city": "Harrogate",
+        "miles": 19
+      },
+      {
+        "slug": "leeds",
+        "city": "Leeds",
+        "miles": 22
+      },
+      {
+        "slug": "wakefield",
+        "city": "Wakefield",
+        "miles": 26
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "wave2",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/york/#engine-rebuilding",
+      "name": "York JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "York"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/york/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Discovery 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4495,
+          "price": 5394,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/york/#supply-and-fit",
+      "name": "York JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "York"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/york/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Discovery 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4995,
+          "price": 5994,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/york/#engine-only",
+      "name": "York JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "York"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave2",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: 215"
+}

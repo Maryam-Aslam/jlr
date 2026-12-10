@@ -1,0 +1,74 @@
+﻿[
+    {
+        "sheetName":  "README",
+        "slug":  "readme",
+        "file":  "readme.json",
+        "rowCount":  10
+    },
+    {
+        "sheetName":  "Rebuild Price Register",
+        "slug":  "rebuild-price-register",
+        "file":  "rebuild-price-register.json",
+        "rowCount":  179
+    },
+    {
+        "sheetName":  "Parts Reference",
+        "slug":  "parts-reference",
+        "file":  "parts-reference.json",
+        "rowCount":  15
+    },
+    {
+        "sheetName":  "Parts Summary",
+        "slug":  "parts-summary",
+        "file":  "parts-summary.json",
+        "rowCount":  4
+    },
+    {
+        "sheetName":  "Market Observations",
+        "slug":  "market-observations",
+        "file":  "market-observations.json",
+        "rowCount":  5
+    },
+    {
+        "sheetName":  "Live Price Check",
+        "slug":  "live-price-check",
+        "file":  "live-price-check.json",
+        "rowCount":  7
+    },
+    {
+        "sheetName":  "Engine Application Register",
+        "slug":  "engine-application-register",
+        "file":  "engine-application-register.json",
+        "rowCount":  29
+    },
+    {
+        "sheetName":  "Research Queue",
+        "slug":  "research-queue",
+        "file":  "research-queue.json",
+        "rowCount":  15
+    },
+    {
+        "sheetName":  "Open Decisions",
+        "slug":  "open-decisions",
+        "file":  "open-decisions.json",
+        "rowCount":  7
+    },
+    {
+        "sheetName":  "SF Pricing Rules",
+        "slug":  "sf-pricing-rules",
+        "file":  "sf-pricing-rules.json",
+        "rowCount":  19
+    },
+    {
+        "sheetName":  "SF Price Register",
+        "slug":  "sf-price-register",
+        "file":  "sf-price-register.json",
+        "rowCount":  61
+    },
+    {
+        "sheetName":  "SF Page Lookup",
+        "slug":  "sf-page-lookup",
+        "file":  "sf-page-lookup.json",
+        "rowCount":  23
+    }
+]

@@ -1,0 +1,13 @@
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://jaguarlandroverspecialist.uk/returns-and-cancellation/#webpage",
+  "url": "https://jaguarlandroverspecialist.uk/returns-and-cancellation/",
+  "name": "Returns And Cancellation | Jaguar Land Rover Specialist",
+  "description": "Information on returns and cancellation for Jaguar Land Rover Specialist, including workshop services, engine-only supply and your legal rights.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "JLR Engine Specialists Ltd",
+    "url": "https://jaguarlandroverspecialist.uk/"
+  }
+}

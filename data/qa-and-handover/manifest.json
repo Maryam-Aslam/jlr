@@ -1,0 +1,128 @@
+[
+  {
+    "sourceFile": "city-source-00-BATCH-05-QA.md",
+    "jsonFile": "city-source-00-batch-05-qa.json",
+    "extension": ".md",
+    "recordCount": 15
+  },
+  {
+    "sourceFile": "city-source-01-SOURCE-MANIFEST.csv",
+    "jsonFile": "city-source-01-source-manifest.json",
+    "extension": ".csv",
+    "recordCount": 450
+  },
+  {
+    "sourceFile": "city-source-02-BATCH-05-LAUNCH-GATES.md",
+    "jsonFile": "city-source-02-batch-05-launch-gates.json",
+    "extension": ".md",
+    "recordCount": 16
+  },
+  {
+    "sourceFile": "city-source-03-ALL-150-SLUGS.csv",
+    "jsonFile": "city-source-03-all-150-slugs.json",
+    "extension": ".csv",
+    "recordCount": 150
+  },
+  {
+    "sourceFile": "city-source-04-LAUNCH-PLAN.csv",
+    "jsonFile": "city-source-04-launch-plan.json",
+    "extension": ".csv",
+    "recordCount": 150
+  },
+  {
+    "sourceFile": "city-source-05-city-url-registry-additions.txt",
+    "jsonFile": "city-source-05-city-url-registry-additions.json",
+    "extension": ".txt",
+    "recordCount": 151
+  },
+  {
+    "sourceFile": "city-source-06-CHANGE-LOG.md",
+    "jsonFile": "city-source-06-change-log.json",
+    "extension": ".md",
+    "recordCount": 19
+  },
+  {
+    "sourceFile": "city-source-set_wave_live.py",
+    "jsonFile": "city-source-set-wave-live.json",
+    "extension": ".py",
+    "recordCount": 11
+  },
+  {
+    "sourceFile": "FINAL-FILE-MANIFEST.csv",
+    "jsonFile": "final-file-manifest.json",
+    "extension": ".csv",
+    "recordCount": 1309
+  },
+  {
+    "sourceFile": "FINAL-QA-REPORT.json",
+    "jsonFile": "final-qa-report.json",
+    "extension": ".json",
+    "recordCount": 1
+  },
+  {
+    "sourceFile": "inventory-before-legal.json",
+    "jsonFile": "inventory-before-legal.json",
+    "extension": ".json",
+    "recordCount": 450
+  },
+  {
+    "sourceFile": "LEGAL-SOURCE-REFERENCES.md",
+    "jsonFile": "legal-source-references.json",
+    "extension": ".md",
+    "recordCount": 14
+  },
+  {
+    "sourceFile": "price-conversions.json",
+    "jsonFile": "price-conversions.json",
+    "extension": ".json",
+    "recordCount": 14718
+  },
+  {
+    "sourceFile": "v14-source-ENGINE-RELEASE-DECISIONS.json",
+    "jsonFile": "v14-source-engine-release-decisions.json",
+    "extension": ".json",
+    "recordCount": 1
+  },
+  {
+    "sourceFile": "v14-source-MODEL-CTA-PRICING.csv",
+    "jsonFile": "v14-source-model-cta-pricing.json",
+    "extension": ".csv",
+    "recordCount": 17
+  },
+  {
+    "sourceFile": "v14-source-READ-ME-V14.md",
+    "jsonFile": "v14-source-read-me-v14.json",
+    "extension": ".md",
+    "recordCount": 52
+  },
+  {
+    "sourceFile": "variant-source-00-DEVELOPER-INTEGRATION.md",
+    "jsonFile": "variant-source-00-developer-integration.json",
+    "extension": ".md",
+    "recordCount": 14
+  },
+  {
+    "sourceFile": "variant-source-00-HERO-MIGRATION-CHANGELOG.csv",
+    "jsonFile": "variant-source-00-hero-migration-changelog.json",
+    "extension": ".csv",
+    "recordCount": 226
+  },
+  {
+    "sourceFile": "variant-source-00-QA-REPORT.md",
+    "jsonFile": "variant-source-00-qa-report.json",
+    "extension": ".md",
+    "recordCount": 33
+  },
+  {
+    "sourceFile": "variant-source-00-README.md",
+    "jsonFile": "variant-source-00-readme.json",
+    "extension": ".md",
+    "recordCount": 28
+  },
+  {
+    "sourceFile": "variant-source-meta-titles-and-descriptions.csv",
+    "jsonFile": "variant-source-meta-titles-and-descriptions.json",
+    "extension": ".csv",
+    "recordCount": 226
+  }
+]

@@ -1,0 +1,747 @@
+{
+  "schemaVersion": "5.1-batch-04",
+  "city": "Neath",
+  "slug": "neath",
+  "nation": "Wales",
+  "region": "Neath Port Talbot",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/neath/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "Matched to Batches 1-3 approved register IDs; current owner instruction is ex-VAT display in table notes; tax-basis compliance review outstanding | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Neath",
+    "description": "Specialist rebuilding and fitted replacement engines for Neath owners, with separately quoted vehicle recovery to our Billericay workshop.",
+    "priceHooks": [
+      {
+        "label": "Range Rover Velar 204DTD original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-008",
+        "model": "Range Rover Velar",
+        "engineCode": "204DTD",
+        "priceGBPExVAT": 3995,
+        "priceGBP": 4794
+      },
+      {
+        "label": "Jaguar XF 306DT engines supplied and fitted",
+        "service": "supply_and_fit",
+        "registerId": "R-JAG-009",
+        "model": "XF",
+        "engineCode": "306DT",
+        "priceGBPExVAT": 5550,
+        "priceGBP": 6660
+      },
+      {
+        "label": "Land Rover Discovery 204DTD original-engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-022",
+        "model": "Discovery",
+        "engineCode": "204DTD",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      }
+    ],
+    "photoSlot": "genuine approved Billericay workshop image",
+    "photoPlacement": "right",
+    "leftCTA": "registration form; no instant estimate",
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "Specialist JLR Engine Rebuilding and Replacement for Neath",
+    "photoSlot": "genuine JLR engine photograph",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay, Essex",
+    "paragraphs": [
+      "For **Neath** owners, the repair takes place at our JLR engine workshop in **Billericay, Essex**. The service can include rebuilding the customer's original engine, a correctly specified unit supplied and fitted, or engine-only supply to a third-party garage. We do not advertise a Neath workshop or keep a city-based stock list.",
+      "A working vehicle and one stopped at Bryncoch are different enquiries. Before choosing between rebuilding and replacing, send the registration, original engine identification, symptoms and any garage findings. A confirmed code matters more than a generic sales badge; an apparently suitable donor can still differ in peripherals and emissions equipment.",
+      "Collection can be discussed from Cimla and Briton Ferry, or a receiving garage around Port Talbot. Valley roads and hillside access can influence which recovery equipment is appropriate. Give any low bridge, restricted-turn or narrow access details you already know. Our own-engine rebuilds carry a 12-month unlimited-mileage warranty subject to written terms. Third-party recovery, supplied replacements and engine-only warranties are agreed separately."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-008",
+      "model": "Range Rover Velar",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-009",
+      "model": "XF",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-022",
+      "model": "Discovery",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-025",
+      "model": "XJ",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-012",
+      "model": "Range Rover Evoque",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-016",
+      "model": "F-Pace",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4995,
+      "rebuildPriceGBP": 5994,
+      "supplyFitPriceGBPExVAT": 5550,
+      "supplyFitPriceGBP": 6660,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Neath Engine Rebuild Prices and Supplied-and-Fitted Replacements",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Neath Vehicle Recovery, Collection Access and Return Delivery",
+    "paragraphs": [
+      "**Neath pickup planning:** Valley roads and hillside access can influence which recovery equipment is appropriate. Give any low bridge, restricted-turn or narrow access details you already know. We need the actual collection postcode and location, not only the nearest town. If access is controlled, send the release contact and any opening times before the vehicle is allocated to a recovery operator.",
+      "Enquiries from Bryncoch or Cimla are different from a vehicle stored at a workshop near Port Talbot. Confirm who holds the keys, what is dismantled and where the carrier can load. Tell the transporter whether the wheels roll freely, whether the steering lock can be released, and if the car is stored in a basement car park or on a steep incline. Changed loading conditions can alter a quotation.",
+      "Some hillside and valley-road pickups need extra access details before a vehicle transporter can be assigned. A written quotation should identify collection and return legs separately; an engine-only unit can instead be quoted for delivery to a garage around Skewen. We can consider enquiries from Briton Ferry, Tonna and neighbouring Resolven, Pontardawe. Verify the original engine code; registration-only matches do not guarantee fitment.",
+      "**Cost and handover:** an independent carrier advertises recovery from £70 each way as a nationwide starting point, not a guaranteed Neath fee. The carrier sets the actual distance- and equipment-based quote, and our workshop adds no markup. If the recovery route uses built-up restricted roads, the transporter must observe the applicable signed limits; the Welsh default on most restricted roads is 20 mph with exceptions. Agree return or alternative drop-off in writing."
+    ],
+    "source": "https://www.gov.wales/introducing-default-20mph-speed-limits",
+    "districts": [
+      "Bryncoch",
+      "Cimla",
+      "Briton Ferry",
+      "Tonna"
+    ],
+    "nearby": [
+      "Port Talbot",
+      "Skewen",
+      "Resolven",
+      "Pontardawe"
+    ],
+    "type": "welsh-valleys",
+    "accessSummary": "Valley roads and hillside access can influence which recovery equipment is appropriate. Give any low bridge, restricted-turn or narrow access details you already know.",
+    "officialRule": "If the recovery route uses built-up restricted roads, the transporter must observe the applicable signed limits; the Welsh default on most restricted roads is 20 mph with exceptions."
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Range Rover Velar Engine Rebuild and Replacement Prices in Neath",
+      "model": "Range Rover Velar",
+      "slug": "range-rover-velar",
+      "url": "/models/range-rover-velar/",
+      "paragraphs": [
+        "**Range Rover Velar 204DTD:** The 2.0-litre Ingenium diesel is a different engine family from the earlier 2.2 diesel and from the petrol units. Check the fitted code, timing condition and oil-history findings. An apparently cheaper engine-only unit can require extra components if the donor specification differs from the installed engine.",
+        "A vehicle that has overheated near Bryncoch should not be driven further simply to meet a transporter. Share the fault report and arrange safe loading if recovery is needed. For the approved **Range Rover Velar 204DTD** application, rebuilding the original engine starts from **£4,794**; supply and fit starts from **£5,340**."
+      ],
+      "priceRegisterId": "R-LR-008"
+    },
+    {
+      "heading": "Jaguar XF 306DT Engine Rebuilding for Neath Owners",
+      "model": "Jaguar XF",
+      "slug": "xf",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "**Jaguar XF 306DT:** The 3.0-litre V6 diesel has its own timing-belt and internal cam-chain arrangements. Confirm the original generation and the extent of any crankshaft or lubrication damage. Before transport or engine ordering, compare the VIN-supported configuration with the actual fitted engine label.",
+        "If a dealer or garage near Cimla has already priced a full engine change, provide the itemised scope so an original-engine rebuild can be compared fairly. For the approved **Jaguar XF 306DT** application, rebuilding the original engine starts from **£5,994**; supply and fit starts from **£6,660**."
+      ],
+      "priceRegisterId": "R-JAG-009"
+    },
+    {
+      "heading": "Land Rover Discovery Replacement Engine Supply & Fit near Neath",
+      "model": "Land Rover Discovery",
+      "slug": "discovery",
+      "url": "/models/land-rover-discovery/",
+      "paragraphs": [
+        "**Land Rover Discovery 204DTD:** The 2.0-litre Ingenium diesel is a different engine family from the earlier 2.2 diesel and from the petrol units. Check the fitted code, timing condition and oil-history findings. An engine quote should spell out whether any turbochargers, injectors or ancillaries from the original unit will be reused.",
+        "For a car parked in Briton Ferry, photograph its actual loading position and tell the carrier whether the handbrake, steering and wheels are free before recovery is booked. For the approved **Land Rover Discovery 204DTD** application, rebuilding the original engine starts from **£5,394**; supply and fit starts from **£5,994**."
+      ],
+      "priceRegisterId": "R-LR-022"
+    },
+    {
+      "heading": "Jaguar XJ Engine Repair Quotes for Neath Vehicles",
+      "model": "Jaguar XJ",
+      "slug": "xj",
+      "url": "/models/jaguar-xj/",
+      "paragraphs": [
+        "**Jaguar XJ 306DT:** The 3.0-litre V6 diesel has its own timing-belt and internal cam-chain arrangements. Confirm the original generation and the extent of any crankshaft or lubrication damage. Electrical and emissions compatibility should be part of any supplied-and-fitted replacement quotation.",
+        "A vehicle that has overheated near Tonna should not be driven further simply to meet a transporter. Share the fault report and arrange safe loading if recovery is needed. For the approved **Jaguar XJ 306DT** application, rebuilding the original engine starts from **£5,994**; supply and fit starts from **£6,660**."
+      ],
+      "priceRegisterId": "R-JAG-025"
+    },
+    {
+      "heading": "Range Rover Evoque 204DTD Fitted Replacement and Rebuild Options",
+      "model": "Range Rover Evoque",
+      "slug": "range-rover-evoque",
+      "url": "/models/range-rover-evoque/",
+      "paragraphs": [
+        "**Range Rover Evoque 204DTD:** The 2.0-litre Ingenium diesel is a different engine family from the earlier 2.2 diesel and from the petrol units. Check the fitted code, timing condition and oil-history findings. Check the timing system, oil history and original engine reference before considering a rebuilt unit or a sourced replacement.",
+        "If a dealer or garage near Bryncoch has already priced a full engine change, provide the itemised scope so an original-engine rebuild can be compared fairly. For the approved **Range Rover Evoque 204DTD** application, rebuilding the original engine starts from **£4,794**; supply and fit starts from **£5,340**."
+      ],
+      "priceRegisterId": "R-LR-012"
+    },
+    {
+      "heading": "Jaguar F-Pace Engine Rebuild Assessment and Prices for Neath",
+      "model": "Jaguar F-Pace",
+      "slug": "f-pace",
+      "url": "/models/jaguar-f-pace/",
+      "paragraphs": [
+        "**Jaguar F-Pace 306DT:** The 3.0-litre V6 diesel has its own timing-belt and internal cam-chain arrangements. Confirm the original generation and the extent of any crankshaft or lubrication damage. A supplied engine must be checked for ancillary and emissions compatibility with the receiving vehicle.",
+        "For a car parked in Cimla, photograph its actual loading position and tell the carrier whether the handbrake, steering and wheels are free before recovery is booked. For the approved **Jaguar F-Pace 306DT** application, rebuilding the original engine starts from **£5,994**; supply and fit starts from **£6,660**."
+      ],
+      "priceRegisterId": "R-JAG-016"
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "204DTD Engine Rebuild Enquiries for Neath",
+      "engineCode": "204DTD",
+      "url": "/engines/204dtd/",
+      "paragraph": "The 204DTD Ingenium diesel requires the original application to be checked against its timing system, lubrication history, emissions equipment and engine-control configuration. A claimed code match does not automatically include suitable sensors, mounts, turbocharger or transferred ancillaries. For an engine being inspected near Port Talbot, ask the garage to provide photographs of the original engine label and any dismantled parts, not just the customer's vehicle badge."
+    },
+    {
+      "heading": "306DT Replacement Engine Supply and Fit in Neath",
+      "engineCode": "306DT",
+      "url": "/engines/306dt/",
+      "paragraph": "The 306DT V6 diesel uses a front camshaft timing belt, a rear high-pressure fuel-pump belt and short internal cam-to-cam chains. For major engine failures, crankshaft and lubrication damage must be assessed separately from routine timing service. A Neath-area engine-only order to a third-party mechanic should specify delivery address, ancillaries and condition expectations; stock and courier terms are checked at quotation."
+    },
+    {
+      "heading": "204DTA Engine Compatibility Before Neath Collection",
+      "engineCode": "204DTA",
+      "url": "/engines/204dta/",
+      "paragraph": "The 204DTA twin-turbo Ingenium diesel needs its turbocharging layout and supporting pipework confirmed against the vehicle. Differences in emissions hardware and peripheral equipment can make a donor unsuitable despite matching cylinder capacity. If recovery is required from Briton Ferry, the engine assessment and third-party transport should be priced as separate activities; a donor is not automatically the quickest solution."
+    },
+    {
+      "heading": "DT306 Engine Rebuild Costs and Identification",
+      "engineCode": "DT306",
+      "url": "/engines/dt306/",
+      "paragraph": "The newer DT306 Ingenium six-cylinder diesel must not be confused with the earlier 306DT V6. Confirm the exact output, generation and emissions specification before considering a replacement. For an enquiry originating in Bryncoch, a written engine identification makes the rebuild-versus-replacement comparison more reliable than searching adverts by horsepower badge alone."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-188",
+      "label": "F-Pace 20d 180 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-180/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-035",
+      "label": "Discovery Sport D200 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-d200/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-143",
+      "label": "XF 2.2d 163 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-163/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-156",
+      "label": "XF D200 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-d200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-165",
+      "label": "XJ 3.0d 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0d-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-191",
+      "label": "F-Pace D165 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-d165/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-040",
+      "label": "Discovery Sport P300e (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-p300e/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-122",
+      "label": "Range Rover Velar D240 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d240/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-187",
+      "label": "F-Pace 20d 163 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-163/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-108",
+      "label": "Range Rover Evoque 2.0 eD4 / TD4 (Ingenium) (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-0-ed4-td4-ingenium/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-017",
+      "label": "Discovery TD4 (2.0 diesel) (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-td4-2-0-diesel/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-120",
+      "label": "Range Rover Evoque P300e (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-p300e/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-164",
+      "label": "XJ 2.0 petrol 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-2-0-petrol-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-027",
+      "label": "Discovery Sport 2.2 TD4 / eD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-td4-ed4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-015",
+      "label": "Discovery 3.0 SDV6 (Discovery 4 (L319))",
+      "targetUrl": "/models/land-rover-discovery/l319-3-0-sdv6/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-023",
+      "label": "Discovery D250 (Discovery 5 (L462))",
+      "targetUrl": "/models/land-rover-discovery/l462-d250/",
+      "href": "/models/land-rover-discovery/",
+      "parentModelUrl": "/models/land-rover-discovery/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-169",
+      "label": "XJ 3.0 Supercharged 380 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0-supercharged-380/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-199",
+      "label": "F-Pace P400e (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-p400e/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-028",
+      "label": "Discovery Sport 2.2 SD4 (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-2-sd4/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-029",
+      "label": "Discovery Sport 2.0 eD4 / TD4 (Ingenium) (L550)",
+      "targetUrl": "/models/land-rover-discovery-sport/l550-2-0-ed4-td4-ingenium/",
+      "href": "/models/land-rover-discovery-sport/",
+      "parentModelUrl": "/models/land-rover-discovery-sport/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-121",
+      "label": "Range Rover Velar D180 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d180/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-144",
+      "label": "XF 2.2d 190 / 200 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-190-200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    },
+    {
+      "id": "V-104",
+      "label": "Range Rover Evoque 2.2 eD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-ed4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "deep variant URL unverified; parent model fallback for publication"
+    },
+    {
+      "id": "V-105",
+      "label": "Range Rover Evoque 2.2 TD4 (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-2-td4/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "parent_model_fallback_until_deep_variant_published"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Can a non-running Jaguar or Land Rover be collected from Neath?",
+      "answer": "You can request a third-party recovery quotation from Neath. Give the exact postcode, vehicle condition and loading restrictions. The £70 each-way starting point is not a fixed Neath price; the transporter confirms the actual cost before booking."
+    },
+    {
+      "question": "Is there a Jaguar Land Rover Specialist workshop in Neath?",
+      "answer": "No. Repairs take place at Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex CM11 1QE. Neath is an area for which a customer may request recovery or engine delivery, not a separate workshop address."
+    },
+    {
+      "question": "How do I compare Neath engine rebuild and supply-and-fit prices?",
+      "answer": "Start with the exact engine code and vehicle application in the table; these are starting figures for those combinations only. The displayed price note confirms VAT-inclusive consumer starting prices. Confirm any additional repairs, fitted scope, recovery and return delivery in writing."
+    },
+    {
+      "question": "Does every replacement engine come with a 12-month unlimited-mileage warranty?",
+      "answer": "No. That warranty applies to rebuilding the customer’s original engine, subject to the written terms. Supplier and donor warranty for fitted replacements and engine-only units must be stated in the applicable quotation."
+    },
+    {
+      "question": "Can a garage in or around Neath order an engine without fitting?",
+      "answer": "Yes, subject to confirming the installed engine reference, required ancillaries, condition and stock. Give the receiving garage’s delivery postcode, particularly if it is near Port Talbot rather than Neath itself. Engine-only prices and delivery are provided by quotation."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Neath JLR Engine Rebuild & Replacement | Prices & Collection",
+  "seoDescription": "Neath Jaguar, Land Rover and Range Rover engine rebuilds, supply and fit, verified example prices and separately quoted recovery to our Essex workshop.",
+  "distanceBlock": {
+    "title": "How far is Neath from our Billericay workshop?",
+    "paragraph": "Billericay is about 225 road miles from Neath (approximate), which makes recovery a booked, long-distance job. A flatbed carrier quotes the outward journey and the return after the work, and the £70 each way starting figure should be read as the lowest short-distance rate, not the price for this route.",
+    "nearbyPages": [
+      {
+        "slug": "swansea",
+        "city": "Swansea",
+        "miles": 7
+      },
+      {
+        "slug": "bridgend",
+        "city": "Bridgend",
+        "miles": 15
+      },
+      {
+        "slug": "llanelli",
+        "city": "Llanelli",
+        "miles": 15
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "merge",
+    "mergeInto": "swansea"
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/neath/#engine-rebuilding",
+      "name": "Neath JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Neath"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/neath/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Velar 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/neath/#supply-and-fit",
+      "name": "Neath JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Neath"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/neath/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for Range Rover Velar 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/neath/#engine-only",
+      "name": "Neath JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Neath"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "merge",
+  "mergeInto": "swansea",
+  "approxRoadMiles": "unverified estimate: 225"
+}

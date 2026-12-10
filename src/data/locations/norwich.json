@@ -1,0 +1,757 @@
+{
+  "slug": "norwich",
+  "city": "Norwich",
+  "schemaVersion": "5.1-batch-01",
+  "nation": "England",
+  "region": "Norfolk",
+  "canonical": "https://jaguarlandroverspecialist.uk/locations/norwich/",
+  "robots": "noindex,follow",
+  "draft": true,
+  "sourcePricingVersion": "V5.1 owner-instructed VAT-exclusive display; numeric source register rows unchanged; commercial compliance review required | RELEASE TRANSFORMATION: base owner-declared ex VAT prices converted at 20% into consumer gross figures; final invoice and workbook sign-off required",
+  "hero": {
+    "h1": "Jaguar, Land Rover & Range Rover Engine Rebuilds in Norwich",
+    "description": "Specialist JLR engine rebuilding and fitted replacements for Norwich, with recovery to our Billericay workshop arranged by quotation.",
+    "priceHooks": [
+      {
+        "label": "Range Rover 306DT engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-LR-001",
+        "engineCode": "306DT",
+        "model": "Range Rover",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      },
+      {
+        "label": "Land Rover Discovery 204DTA supplied & fitted engines",
+        "service": "supply_and_fit",
+        "registerId": "R-LR-023",
+        "engineCode": "204DTA",
+        "model": "Discovery",
+        "priceGBPExVAT": 4995,
+        "priceGBP": 5994
+      },
+      {
+        "label": "Jaguar XF 204DTD engine rebuilds",
+        "service": "rebuild",
+        "registerId": "R-JAG-005",
+        "engineCode": "204DTD",
+        "model": "XF",
+        "priceGBPExVAT": 4495,
+        "priceGBP": 5394
+      }
+    ],
+    "photoSlot": "REAL_BILLERICAY_WORKSHOP_IMAGE",
+    "photoPlacement": "right",
+    "leftCTA": {
+      "input": "UK vehicle registration",
+      "button": "Get My Engine Quote",
+      "nextStep": "verified lead form with customer details and engine issue"
+    },
+    "vatNoteInHero": false
+  },
+  "secondaryFeature": {
+    "h2": "Norwich Engine Rebuilding, Replacement Fitting & Engine Supply",
+    "photoSlot": "REAL_JLR_ENGINE_IMAGE",
+    "photoPlacement": "left",
+    "copyPosition": "right",
+    "workshopCity": "Billericay",
+    "paragraphs": [
+      "A Norwich driver with a failed Jaguar, Land Rover or Range Rover engine has three different commercial routes to consider. We first discuss whether rebuilding the original unit is technically sensible. If inspection shows that a compatible replacement is more appropriate, we can quote supply and fitting at our specialist workshop. For independent garages that are handling installation themselves, we can also quote engine-only supply and delivery after checking the exact application.",
+      "The repair and installation work is carried out at **Unit A5, Windsor Road Commercial Estate, Ramsden Heath, Billericay, Essex, CM11 1QE**. There is no workshop in Norwich. Customers can ask for a third-party recovery and return quotation from Norwich and the surrounding Norfolk area, or discuss a direct handover when the vehicle is roadworthy. A recovery booking requires an exact postcode and vehicle condition; it is not included automatically in the advertised engine prices.",
+      "Your original-engine rebuild has a **12-month unlimited-mileage warranty**, subject to the written terms. A donor engine or engine-only supply has warranty terms confirmed on its own quotation, not automatically the rebuild warranty. The right engine code, year, vehicle and supplied components must be checked before ordering. We do not advertise a fixed engine-only stock price."
+    ]
+  },
+  "pricedApplications": [
+    {
+      "registerId": "R-LR-001",
+      "model": "Range Rover",
+      "engineCode": "306DT",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-023",
+      "model": "Discovery",
+      "engineCode": "204DTA",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-005",
+      "model": "XF",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-014",
+      "model": "Range Rover Evoque",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-LR-030",
+      "model": "Discovery Sport",
+      "engineCode": "PT204",
+      "rebuildPriceGBPExVAT": 4495,
+      "rebuildPriceGBP": 5394,
+      "supplyFitPriceGBPExVAT": 4995,
+      "supplyFitPriceGBP": 5994,
+      "vatIncluded": true
+    },
+    {
+      "registerId": "R-JAG-019",
+      "model": "E-Pace",
+      "engineCode": "204DTD",
+      "rebuildPriceGBPExVAT": 3995,
+      "rebuildPriceGBP": 4794,
+      "supplyFitPriceGBPExVAT": 4450,
+      "supplyFitPriceGBP": 5340,
+      "vatIncluded": true
+    }
+  ],
+  "priceTableSection": "Norwich Engine Rebuild & Replacement Prices by Model",
+  "displayPriceBasis": "Consumer display gross prices computed from owner-confirmed ex-VAT basis at standard UK 20%; accountant/source reconciliation required before launch.",
+  "pricingDisclaimer": "All displayed consumer starting prices include VAT (at 20% where applicable). Exact vehicle, engine, scope and additional transport or repairs must be confirmed in the written quotation.",
+  "local": {
+    "title": "Norwich vehicle recovery, return and collection access",
+    "paragraphs": [
+      "For a Norwich collection, the first useful detail is the exact location of the car, not merely the city. Access in Eaton, Lakenham and Sprowston can differ. Say whether it is at home, with a garage or in restricted parking. If the engine is locked or the vehicle cannot be moved into neutral, the recovery company must know before sending equipment. We never quote recovery from the city name alone.",
+      "The surrounding coverage includes enquiries from Wymondham, Dereham, Aylsham and Great Yarmouth. Give a postcode, contact number and description of the parking surface. Gated sites and sloping drives need an access check. Third-party recovery has no workshop markup. The £70 each-way figure is a starting minimum, not a quoted transport price from Norwich.",
+      "The recovery route may start on a Norfolk village road, a city terraced street or a private farm track. These are different loading jobs even when the destination workshop is the same. The operator still checks the actual route. Any vehicle return is separately quoted to the agreed delivery address.",
+      "If the engine has already been removed by a Norwich garage, ask whether the technician can supply the original engine reference and a record of any dismantling. Engine-only delivery may be preferable to moving a whole vehicle, but it is not automatically cheaper once donor equipment, fitting and warranty differences are considered. When the complete car is recovered to Billericay, the written proposal distinguishes assessment, the approved rebuild scope and any additional components we recommend after inspection."
+    ],
+    "source": "",
+    "districts": [
+      "Eaton",
+      "Lakenham",
+      "Sprowston",
+      "Thorpe St Andrew"
+    ],
+    "nearby": [
+      "Wymondham",
+      "Dereham",
+      "Aylsham",
+      "Great Yarmouth"
+    ],
+    "type": "regional",
+    "accessSummary": "Norfolk workshop-to-Essex transfer and rural access",
+    "officialRule": "The recovery route may start on a Norfolk village road, a city terraced street or a private farm track. These are different loading jobs even when the destination workshop is the same."
+  },
+  "featuredModelServices": [
+    {
+      "heading": "Range Rover Evoque Engine Rebuilds from Norwich",
+      "model": "Range Rover Evoque",
+      "slug": "range-rover-evoque",
+      "url": "/models/range-rover-evoque/",
+      "paragraphs": [
+        "The Evoque has used earlier 2.2 diesels, later 2.0 Ingenium engines and petrol or electrified arrangements. Similar model badges across production years can hide a materially different engine.",
+        "For a Range Rover Evoque held in Thorpe St Andrew or Great Yarmouth, request the original engine reference and report before agreeing any donor. A donor engine should be matched by code and version, including emission hardware and transferred equipment.",
+        "For the selected Range Rover Evoque PT204 engine, rebuilding starts from **£5,394** and a supplied-and-fitted replacement from **£5,994**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-LR-014"
+    },
+    {
+      "heading": "Discovery Sport Replacement Engines & Fitting for Norwich customers",
+      "model": "Discovery Sport",
+      "slug": "land-rover-discovery-sport",
+      "url": "/models/land-rover-discovery-sport/",
+      "paragraphs": [
+        "The Discovery Sport crosses a technical boundary between earlier 2.2 diesel cars and later Ingenium applications. A 2.0 diesel badge also conceals different outputs and associated equipment.",
+        "For a Discovery Sport held in Eaton or Dereham, request the original engine reference and report before agreeing any donor. When a vehicle is already with a local garage, arrange release of the keys, V5C where needed, and a named contact before an external operator collects it.",
+        "For the selected Discovery Sport PT204 engine, rebuilding starts from **£5,394** and a supplied-and-fitted replacement from **£5,994**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-LR-030"
+    },
+    {
+      "heading": "Jaguar E-Pace Engine Rebuild Prices in Norwich",
+      "model": "Jaguar E-Pace",
+      "slug": "jaguar-e-pace",
+      "url": "/models/jaguar-e-pace/",
+      "paragraphs": [
+        "E-Pace models include several Ingenium diesel and petrol outputs, and some electrified variants. A combined hybrid power figure cannot be used as the output of the combustion engine alone.",
+        "For a Jaguar E-Pace held in Lakenham or Great Yarmouth, request the original engine reference and report before agreeing any donor. The advertised rebuilding starting package relates to an identified engine and agreed baseline work.",
+        "For the selected Jaguar E-Pace 204DTD engine, rebuilding starts from **£4,794** and a supplied-and-fitted replacement from **£5,340**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-JAG-019"
+    },
+    {
+      "heading": "Jaguar XF Rebuild or Supply & Fit serving Norwich owners",
+      "model": "Jaguar XF",
+      "slug": "jaguar-xf",
+      "url": "/models/jaguar-xf/",
+      "paragraphs": [
+        "XF buyers encounter both four-cylinder Ingenium diesels and older V6 diesel or petrol units. Identical “XF engine” adverts may describe assemblies that cannot be interchanged.",
+        "For a Jaguar XF held in Sprowston or Dereham, request the original engine reference and report before agreeing any donor. If the car is not driveable, do not restart it repeatedly to move it closer to the recovery vehicle.",
+        "For the selected Jaguar XF 204DTD engine, rebuilding starts from **£5,394** and a supplied-and-fitted replacement from **£5,994**. Final price is confirmed after engine identification and damage assessment."
+      ],
+      "priceRegisterId": "R-JAG-005"
+    },
+    {
+      "heading": "Range Rover Velar Engine Rebuilds from Norwich",
+      "model": "Range Rover Velar",
+      "slug": "range-rover-velar",
+      "url": "/models/range-rover-velar/",
+      "paragraphs": [
+        "Velar engine enquiries need particular attention to D300 naming because different engine generations can appear under the same marketing badge. Petrol and diesel assemblies must also be treated separately.",
+        "For a Range Rover Velar held in Thorpe St Andrew or Great Yarmouth, request the original engine reference and report before agreeing any donor. For engine-only supply we do not publish a fixed stock price; availability, included ancillaries, delivery and the warranty are quoted for the exact application.",
+        "Because the Range Rover Velar engine family spans substantially different versions, we do not borrow a starting figure from an unrelated engine. Send the registration and engine identification for a quote with the full fitting and warranty terms."
+      ],
+      "priceRegisterId": null
+    },
+    {
+      "heading": "Jaguar F-Pace Replacement Engines & Fitting for Norwich customers",
+      "model": "Jaguar F-Pace",
+      "slug": "jaguar-f-pace",
+      "url": "/models/jaguar-f-pace/",
+      "paragraphs": [
+        "A four-cylinder F-Pace diesel is a completely different supply or rebuilding proposition from a V6 diesel or high-output petrol SVR application.",
+        "For a Jaguar F-Pace held in Eaton or Dereham, request the original engine reference and report before agreeing any donor. A local garage report is helpful evidence but cannot establish every internal repair operation before inspection.",
+        "Because the Jaguar F-Pace engine family spans substantially different versions, we do not borrow a starting figure from an unrelated engine. Send the registration and engine identification for a quote with the full fitting and warranty terms."
+      ],
+      "priceRegisterId": null
+    }
+  ],
+  "engineSpotlights": [
+    {
+      "heading": "DT306 Ingenium six-cylinder diesel fitment in Norwich",
+      "engineCode": "DT306",
+      "url": "/engines/dt306/",
+      "paragraph": "The later 3.0 Ingenium in-line six diesel is not the older 306DT V6. Marketing badges can overlap across generations; original identification is essential. For a Norwich vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    },
+    {
+      "heading": "PT204 Ingenium 2.0 petrol engine rebuilding for Norwich vehicle owners",
+      "engineCode": "PT204",
+      "url": "/engines/pt204/",
+      "paragraph": "Petrol Ingenium versions differ by output, application and associated systems. The correct unit is established before we quote a rebuild or search for a compatible replacement. For a Norwich vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    },
+    {
+      "heading": "204DTD 2.0 Ingenium diesel engine rebuilds in Norwich",
+      "engineCode": "204DTD",
+      "url": "/engines/204dtd/",
+      "paragraph": "A timing-system complaint does not establish how much internal damage exists. Inspection may need to consider lubrication, debris and downstream component damage before an original-engine rebuild is agreed. For a Norwich vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    },
+    {
+      "heading": "508PS 5.0 supercharged V8 rebuild and fitment for Norwich vehicle owners",
+      "engineCode": "508PS",
+      "url": "/engines/508ps/",
+      "paragraph": "Supercharged V8 applications cover different models and calibrations. We confirm complete assembly requirements and the donor warranty before any replacement is ordered. For a Norwich vehicle, provide the original engine reference. Rebuilding and engine-only supply are quoted as separate services."
+    }
+  ],
+  "modelLinks": [
+    {
+      "label": "Land Rover Defender engine rebuild & replacement",
+      "url": "/models/land-rover-defender/",
+      "description": "Puma diesel, modern Ingenium diesel and petrol, plus specialist V8 enquiries"
+    },
+    {
+      "label": "Land Rover Discovery engine rebuild & replacement",
+      "url": "/models/land-rover-discovery/",
+      "description": "Discovery 4 V6 diesel and Discovery 5 four-/six-cylinder choices"
+    },
+    {
+      "label": "Land Rover Discovery Sport engine rebuild & replacement",
+      "url": "/models/land-rover-discovery-sport/",
+      "description": "2.2 diesel, Ingenium and plug-in hybrid combustion engine checks"
+    },
+    {
+      "label": "Land Rover Freelander engine rebuild & replacement",
+      "url": "/models/land-rover-freelander/",
+      "description": "Freelander 2 diesel and selected older engine quotations"
+    },
+    {
+      "label": "Range Rover engine rebuild & replacement",
+      "url": "/models/range-rover/",
+      "description": "L405 and L460 diesel, petrol and electrified variants"
+    },
+    {
+      "label": "Range Rover Sport engine rebuild & replacement",
+      "url": "/models/range-rover-sport/",
+      "description": "TDV6, SDV6, SDV8, petrol V8 and newer engines"
+    },
+    {
+      "label": "Range Rover Evoque engine rebuild & replacement",
+      "url": "/models/range-rover-evoque/",
+      "description": "early 2.2 diesel, Ingenium and P300e combustion options"
+    },
+    {
+      "label": "Range Rover Velar engine rebuild & replacement",
+      "url": "/models/range-rover-velar/",
+      "description": "D180/D240, distinct D300 families, Ingenium petrol"
+    },
+    {
+      "label": "Jaguar XE engine rebuild & replacement",
+      "url": "/models/jaguar-xe/",
+      "description": "Ingenium diesel and petrol, selected performance applications"
+    },
+    {
+      "label": "Jaguar XF engine rebuild & replacement",
+      "url": "/models/jaguar-xf/",
+      "description": "2.0 diesels, V6 diesels and petrol engine replacements"
+    },
+    {
+      "label": "Jaguar XJ engine rebuild & replacement",
+      "url": "/models/jaguar-xj/",
+      "description": "V6 diesel, V6 petrol and V8 engine enquiries"
+    },
+    {
+      "label": "Jaguar XK engine rebuild & replacement",
+      "url": "/models/jaguar-xk/",
+      "description": "naturally aspirated and supercharged V8 engines"
+    },
+    {
+      "label": "Jaguar F-Type engine rebuild & replacement",
+      "url": "/models/jaguar-f-type/",
+      "description": "2.0 petrol, V6 supercharged and V8 options"
+    },
+    {
+      "label": "Jaguar F-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-f-pace/",
+      "description": "Ingenium, V6 diesel and high-performance petrol engines"
+    },
+    {
+      "label": "Jaguar E-Pace engine rebuild & replacement",
+      "url": "/models/jaguar-e-pace/",
+      "description": "D150/D180, petrol and P300e combustion-side enquiries"
+    },
+    {
+      "label": "Jaguar X-Type engine rebuild & replacement",
+      "url": "/models/jaguar-x-type/",
+      "description": "older diesel and V6 petrol engines; case-by-case"
+    },
+    {
+      "label": "Jaguar S-Type engine rebuild & replacement",
+      "url": "/models/jaguar-s-type/",
+      "description": "older V6, V8 and diesel engines; case-by-case"
+    }
+  ],
+  "engineReferences": [
+    {
+      "code": "22DT",
+      "url": "/engines/22dt/",
+      "description": "2.2 Puma diesel"
+    },
+    {
+      "code": "224DT",
+      "url": "/engines/224dt/",
+      "description": "2.2 TD4 / SD4 diesel"
+    },
+    {
+      "code": "204DTD",
+      "url": "/engines/204dtd/",
+      "description": "2.0 Ingenium diesel"
+    },
+    {
+      "code": "204DTA",
+      "url": "/engines/204dta/",
+      "description": "2.0 twin-turbo Ingenium diesel"
+    },
+    {
+      "code": "204DTF",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTH",
+      "url": null,
+      "description": "2.0 diesel catalogue reference; code confirmation required; registration-based verification required"
+    },
+    {
+      "code": "204DTY",
+      "url": "/engines/204dty/",
+      "description": "2.0 Ingenium diesel mild hybrid"
+    },
+    {
+      "code": "306DT",
+      "url": "/engines/306dt/",
+      "description": "3.0 TDV6 / SDV6 diesel"
+    },
+    {
+      "code": "448DT",
+      "url": "/engines/448dt/",
+      "description": "4.4 SDV8 diesel"
+    },
+    {
+      "code": "DT306",
+      "url": "/engines/dt306/",
+      "description": "3.0 Ingenium six-cylinder diesel"
+    },
+    {
+      "code": "204PT",
+      "url": "/engines/204pt/",
+      "description": "2.0 Ford-era turbo petrol"
+    },
+    {
+      "code": "PT204",
+      "url": "/engines/pt204/",
+      "description": "2.0 Ingenium petrol"
+    },
+    {
+      "code": "PT153",
+      "url": "/engines/pt153/",
+      "description": "1.5 Ingenium petrol, including PHEV combustion application"
+    },
+    {
+      "code": "PT306",
+      "url": "/engines/pt306/",
+      "description": "3.0 Ingenium six-cylinder petrol"
+    },
+    {
+      "code": "306PS",
+      "url": "/engines/306ps/",
+      "description": "3.0 supercharged V6 petrol"
+    },
+    {
+      "code": "508PN",
+      "url": "/engines/508pn/",
+      "description": "5.0 naturally aspirated V8 petrol"
+    },
+    {
+      "code": "508PS",
+      "url": "/engines/508ps/",
+      "description": "5.0 supercharged V8 petrol"
+    },
+    {
+      "code": "BMW 4.4 V8",
+      "url": "/engines/bmw-4-4-v8/",
+      "description": "BMW-sourced 4.4 twin-turbo petrol V8"
+    },
+    {
+      "code": "Volvo 3.2",
+      "url": null,
+      "description": "Volvo 3.2 Si6 petrol; selected older Freelander enquiries; registration-based verification required"
+    }
+  ],
+  "variantLinks": [
+    {
+      "id": "V-108",
+      "label": "Range Rover Evoque 2.0 eD4 / TD4 (Ingenium) (L538)",
+      "targetUrl": "/models/range-rover-evoque/l538-2-0-ed4-td4-ingenium/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-112",
+      "label": "Range Rover Evoque D165 (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-d165/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-120",
+      "label": "Range Rover Evoque P300e (L551)",
+      "targetUrl": "/models/range-rover-evoque/l551-p300e/",
+      "href": "/models/range-rover-evoque/",
+      "parentModelUrl": "/models/range-rover-evoque/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-121",
+      "label": "Range Rover Velar D180 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d180/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-122",
+      "label": "Range Rover Velar D240 (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d240/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-123",
+      "label": "Range Rover Velar D300 (3.0 V6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-v6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-125",
+      "label": "Range Rover Velar D300 (3.0 I6) (L560)",
+      "targetUrl": "/models/range-rover-velar/l560-d300-3-0-i6/",
+      "href": "/models/range-rover-velar/",
+      "parentModelUrl": "/models/range-rover-velar/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-143",
+      "label": "XF 2.2d 163 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-163/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-144",
+      "label": "XF 2.2d 190 / 200 (X250)",
+      "targetUrl": "/models/jaguar-xf/x250-2-2d-190-200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-155",
+      "label": "XF 30d 300 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-30d-300/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-156",
+      "label": "XF D200 (X260)",
+      "targetUrl": "/models/jaguar-xf/x260-d200/",
+      "href": "/models/jaguar-xf/",
+      "parentModelUrl": "/models/jaguar-xf/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-187",
+      "label": "F-Pace 20d 163 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-163/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-188",
+      "label": "F-Pace 20d 180 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-20d-180/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-191",
+      "label": "F-Pace D165 (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-d165/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-199",
+      "label": "F-Pace P400e (X761)",
+      "targetUrl": "/models/jaguar-f-pace/x761-p400e/",
+      "href": "/models/jaguar-f-pace/",
+      "parentModelUrl": "/models/jaguar-f-pace/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-203",
+      "label": "E-Pace D150 (X540)",
+      "targetUrl": "/models/jaguar-e-pace/x540-d150/",
+      "href": "/models/jaguar-e-pace/",
+      "parentModelUrl": "/models/jaguar-e-pace/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-165",
+      "label": "XJ 3.0d 240 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0d-240/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-169",
+      "label": "XJ 3.0 Supercharged 380 (X351)",
+      "targetUrl": "/models/jaguar-xj/x351-3-0-supercharged-380/",
+      "href": "/models/jaguar-xj/",
+      "parentModelUrl": "/models/jaguar-xj/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-174",
+      "label": "XK 5.0 V8 NA (X150)",
+      "targetUrl": "/models/jaguar-xk/x150-5-0-v8-na/",
+      "href": "/models/jaguar-xk/",
+      "parentModelUrl": "/models/jaguar-xk/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-175",
+      "label": "XK XKR 5.0 (X150)",
+      "targetUrl": "/models/jaguar-xk/x150-xkr-5-0/",
+      "href": "/models/jaguar-xk/",
+      "parentModelUrl": "/models/jaguar-xk/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-178",
+      "label": "F-Type 3.0 Supercharged 340 (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-3-0-supercharged-340/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-179",
+      "label": "F-Type S 380 (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-s-380/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-180",
+      "label": "F-Type 400 Sport (X152)",
+      "targetUrl": "/models/jaguar-f-type/x152-400-sport/",
+      "href": "/models/jaguar-f-type/",
+      "parentModelUrl": "/models/jaguar-f-type/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    },
+    {
+      "id": "V-002",
+      "label": "Defender D200 (2.0 diesel) (L663)",
+      "targetUrl": "/models/land-rover-defender/l663-d200-2-0-diesel/",
+      "href": "/models/land-rover-defender/",
+      "parentModelUrl": "/models/land-rover-defender/",
+      "linkState": "variant-authored-or-listed-in-upstream-inventory; not verified live; parent fallback used"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "How is recovery priced for Norwich and Wymondham?",
+      "answer": "Third-party recovery starts from £70 each way nationally. The actual Norwich quote depends on postcode, loading, distance and route. We add no markup and confirm costs before booking."
+    },
+    {
+      "question": "Can you collect a non-running car in Eaton?",
+      "answer": "Ask for a quote and share the exact location, whether the car rolls and whether a flatbed can safely reach it. The provider confirms acceptance."
+    },
+    {
+      "question": "Do you have a Norwich Jaguar or Range Rover workshop?",
+      "answer": "No. Repairs take place at our Billericay, Essex workshop; recovery or engine-only delivery can be discussed by quotation."
+    },
+    {
+      "question": "What does a Range Rover Evoque rebuild starting price cover?",
+      "answer": "Our approved starting rebuild package includes engine removal and refitting. Additional damage requires approval. Rebuilding carries a 12-month unlimited-mileage warranty, subject to terms."
+    },
+    {
+      "question": "Can a Norwich garage order a Discovery Sport engine only?",
+      "answer": "Yes, subject to fitment and availability. Send the registration, exact engine code and receiving garage address. Price, carriage and warranty are quoted individually."
+    }
+  ],
+  "workshopIsInCity": false,
+  "heroImage": null,
+  "engineImage": null,
+  "mediaApprovalRequired": true,
+  "seoTitle": "Norwich JLR Engine Rebuilds | Prices & Recovery",
+  "seoDescription": "Norwich Jaguar, Land Rover and Range Rover engine rebuilds and fitted replacements. Prices by model and engine code, workshop in Essex and recovery quoted.",
+  "distanceBlock": {
+    "title": "How far is Norwich from our Billericay workshop?",
+    "paragraph": "Norwich is roughly 100 road miles from our Billericay workshop (approximate). Recovery at this distance is normally by flatbed and is priced by distance, vehicle position and equipment, so the starting figure of £70 each way will not be the final price for this route. Ask for the outward and return legs in one written quotation so the total is clear before you agree.",
+    "nearbyPages": [
+      {
+        "slug": "ipswich",
+        "city": "Ipswich",
+        "miles": 40
+      },
+      {
+        "slug": "colchester",
+        "city": "Colchester",
+        "miles": 54
+      },
+      {
+        "slug": "cambridge",
+        "city": "Cambridge",
+        "miles": 58
+      }
+    ],
+    "alsoCovers": []
+  },
+  "launch": {
+    "status": "wave1",
+    "mergeInto": null
+  },
+  "schemaServices": [
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/norwich/#engine-rebuilding",
+      "name": "Norwich JLR original-engine rebuilding",
+      "serviceType": "Vehicle engine rebuilding, removal and refitting",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Norwich"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/norwich/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 3995,
+          "price": 4794,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/norwich/#supply-and-fit",
+      "name": "Norwich JLR replacement engine supplied and fitted",
+      "serviceType": "Replacement engine supply and fit",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Norwich"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": "https://jaguarlandroverspecialist.uk/locations/norwich/",
+        "priceCurrency": "GBP",
+        "description": "Example starting price for E-Pace 204DTD only; other engines are quoted separately. Displayed prices include VAT; the fixed price is confirmed after assessment.",
+        "priceSpecification": {
+          "@type": "PriceSpecification",
+          "priceExVAT": 4450,
+          "price": 5340,
+          "priceCurrency": "GBP",
+          "valueAddedTaxIncluded": true
+        }
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://jaguarlandroverspecialist.uk/locations/norwich/#engine-only",
+      "name": "Norwich JLR engine-only enquiries",
+      "serviceType": "Engine-only supply by quotation",
+      "provider": {
+        "@id": "https://jaguarlandroverspecialist.uk/#organization"
+      },
+      "areaServed": {
+        "@type": "Place",
+        "name": "Norwich"
+      }
+    }
+  ],
+  "releaseWarrantyPolicy": "Engine rebuild and supplied-and-fitted replacement: 12 months unlimited mileage subject to written terms, with first service within 2 months/2000 miles; engine-only warranty quoted per donor.",
+  "launchStatus": "wave1",
+  "mergeInto": null,
+  "approxRoadMiles": "unverified estimate: 100"
+}

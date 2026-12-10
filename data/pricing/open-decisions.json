@@ -1,0 +1,51 @@
+﻿[
+    {
+        "_row":  2,
+        "#":  "1",
+        "Decision needed from owner":  "Live-site \"From £\" prices vs workbook prices (BMW N57 live £2,800 vs £5,000; N47 £1,900 vs £2,000; N63 £4,500 vs £7,000; S55 £5,500 vs £7,000). Which governs for blogs?",
+        "Why it matters":  "A blog stating a price that contradicts the site is a credibility and consumer-pricing risk.",
+        "Default until decided":  "Use workbook figures; flag the contradiction in each brief; do not publish a price the live site contradicts without owner sign-off."
+    },
+    {
+        "_row":  3,
+        "#":  "2",
+        "Decision needed from owner":  "Are workbook figures starting prices (\"from\") or specific prices for the application?",
+        "Why it matters":  "Controls the wording: \"from £X\" vs \"£X\".",
+        "Default until decided":  "Use the supplied point amount only after the actual application, scope and conflicts pass. Do not assume from-price wording or a fixed individual quotation."
+    },
+    {
+        "_row":  4,
+        "#":  "3",
+        "Decision needed from owner":  "What does the rebuild price include? Removal and refitting, recovery, testing, replacement crankshaft, consumables?",
+        "Why it matters":  "Owner: crankshaft normally extra. Others not stated. Wording must not claim inclusions the service record does not support.",
+        "Default until decided":  "State only: rebuild price for the validated application; replacement crankshaft normally additional; other inclusions not claimed."
+    },
+    {
+        "_row":  5,
+        "#":  "4",
+        "Decision needed from owner":  "Turnaround wording. Live site: \"3-5 Days typical\". Owner brief: about 7-10 days typical, up to 2-week ramp queue, testing can add a day or two.",
+        "Why it matters":  "Numeric time statements are blocked until reconciled.",
+        "Default until decided":  "No numeric turnaround in blogs; principle wording only."
+    },
+    {
+        "_row":  6,
+        "#":  "5",
+        "Decision needed from owner":  "Live site says \"BMW-trained technicians\" and \"15+ years experience\", \"1,800+ BMW engines rebuilt\", \"up to 40% off dealership prices\". Owner clarification: team includes technicians with about 15-20 years of industry experience; business \"rebuilding engines since 2009\". Which statements are approved for blogs?",
+        "Why it matters":  "Earlier brand reference file banned \"{Brand}-trained technicians\"; the live site uses it. Unverified numeric claims.",
+        "Default until decided":  "Use only the approved sentence: \"Our specialist team includes technicians with 15-20 years of industry experience.\" Do not use \"BMW-trained\", \"1,800+\" or \"40% off\"."
+    },
+    {
+        "_row":  7,
+        "#":  "6",
+        "Decision needed from owner":  "Quoting sequence: registration quote, then inspection, then final price? When is a price fixed?",
+        "Why it matters":  "Live site says fixed-price quotations; earlier ideas said quote after inspection.",
+        "Default until decided":  "Describe no sequence."
+    },
+    {
+        "_row":  8,
+        "#":  "7",
+        "Decision needed from owner":  "Component-only service rates (timing chain job, oil cooler etc.). None exist in the workbook.",
+        "Why it matters":  "Component articles will give parts references and the supported rebuild route only; no invented fitted total.",
+        "Default until decided":  "As stated."
+    }
+]

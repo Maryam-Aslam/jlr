@@ -1,0 +1,67 @@
+﻿[
+    {
+        "_row":  2,
+        "Obs ID":  "M-001",
+        "Source":  "ClickMechanic price estimates",
+        "Source tier":  "B",
+        "Vehicle / job as published":  "BMW 3 Series timing belt/chain replacement (51 listings)",
+        "What it says (paraphrased)":  "Independent-garage estimates on the first page of listings run from about £273 to £1,233; franchise-dealer estimates from about £709 to £3,109. Combined third-party estimates, mixed engines, belt and chain.",
+        "Low £":  273,
+        "High £":  1233,
+        "Retrieved":  "2026-10-28",
+        "URL":  "https://www.clickmechanic.com/price-estimates/bmw/3-series/timing-belt-or-chain-replacement",
+        "Use rule":  "CONTEXT ONLY. Generic chain/belt estimate, not the workshop route; never place beside a garage price or imply the garage charges it."
+    },
+    {
+        "_row":  3,
+        "Obs ID":  "M-002",
+        "Source":  "ClickMechanic price estimates",
+        "Source tier":  "B",
+        "Vehicle / job as published":  "BMW 5 Series timing belt/chain replacement (46 listings)",
+        "What it says (paraphrased)":  "Independent estimates roughly £448 to £1,270; dealer estimates roughly £1,032 to £3,171.",
+        "Low £":  448,
+        "High £":  1270,
+        "Retrieved":  "2026-10-28",
+        "URL":  "https://www.clickmechanic.com/price-estimates/bmw/5-series/timing-belt-or-chain-replacement",
+        "Use rule":  "CONTEXT ONLY, as above."
+    },
+    {
+        "_row":  4,
+        "Obs ID":  "M-003",
+        "Source":  "ClickMechanic price estimates",
+        "Source tier":  "B",
+        "Vehicle / job as published":  "BMW 7 Series timing chain replacement (12 listings)",
+        "What it says (paraphrased)":  "Independent estimates roughly £571 to £958; dealer estimates roughly £1,308 to £2,729.",
+        "Low £":  571,
+        "High £":  958,
+        "Retrieved":  "2026-10-28",
+        "URL":  "https://www.clickmechanic.com/price-estimates/bmw/7-series/timing-belt-or-chain-replacement",
+        "Use rule":  "CONTEXT ONLY, as above."
+    },
+    {
+        "_row":  5,
+        "Obs ID":  "M-004",
+        "Source":  "Bumper (blog)",
+        "Source tier":  "C",
+        "Vehicle / job as published":  "Timing chain replacement, general UK",
+        "What it says (paraphrased)":  "States a typical UK range of about £900 to £2,000 and an average of about £800 to £1,400, varying by make and garage; lists BMW N47/N57 (2007-2014) among engines with known chain issues.",
+        "Low £":  900,
+        "High £":  2000,
+        "Retrieved":  "2026-10-28",
+        "URL":  "https://www.bumper.co/blog/timing-chain-replacement-cost",
+        "Use rule":  "CONTEXT ONLY. Finance-company blog; no methodology shown."
+    },
+    {
+        "_row":  6,
+        "Obs ID":  "M-005",
+        "Source":  "BMW forum posts (bimmerpost / bimmerownersclub)",
+        "Source tier":  "D",
+        "Vehicle / job as published":  "N47 chain jobs, owner anecdotes",
+        "What it says (paraphrased)":  "Owners report garage quotes from about £595 to £2,400, one job at about £855, one at about £2,700 all-in with a two-year warranty, and garages advising replacement of the crankshaft (about £1,000 extra) alongside the chain on a 2007 320d.",
+        "Low £":  595,
+        "High £":  2700,
+        "Retrieved":  "2026-10-28",
+        "URL":  "https://g42.bimmerpost.com/forums/showthread.php?p=14265955",
+        "Use rule":  "DISCOVERY ONLY (Tier D). Anecdotal. Supports a research lead that N47 chain jobs can involve the crankshaft; must be verified from workshop records or technical sources before use."
+    }
+]
