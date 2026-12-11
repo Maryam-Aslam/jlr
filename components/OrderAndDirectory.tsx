@@ -22,7 +22,7 @@ const WRAP =
 const MODEL_BASE = "/models";
 
 /**
- * Vehicle visual per body size using /newhero.png.
+ * Default vehicle visual per body size (used as fallback when no per-model image is supplied).
  */
 const VEHICLE_IMAGES: Record<
   "90" | "110" | "130",
@@ -58,6 +58,7 @@ export type OrderAndDirectoryDynamicData = {
   directoryHeadingItalic?: string;
   directoryIntro?: string;
   bodySizes?: readonly DirectoryBodyGroup[];
+  vehicleImages?: Partial<Record<"90" | "110" | "130", string>>;
 };
 
 const DEFAULT_STEPS: readonly OrderStepItem[] = [
@@ -573,84 +574,90 @@ export default function OrderAndDirectory({
           </div>
 
           <ul className="relative mt-5 grid min-w-0 gap-5 md:grid-cols-3">
-            {bodySizes.map((b) => (
-              <li
-                key={b.size}
-                className={`relative min-w-0 overflow-hidden rounded-[20px] px-5 pb-3.5 pt-5 sm:px-6 sm:pb-4 sm:pt-5 ${GLASS}`}
-              >
-                <span
-                  aria-hidden
-                  className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#08794D]"
-                />
+            {bodySizes.map((b) => {
+              const cardSrc =
+                data?.vehicleImages?.[b.size] ?? VEHICLE_IMAGES[b.size].src;
+              const { width, height } = VEHICLE_IMAGES[b.size];
 
-                <div className="flex flex-wrap items-center gap-3">
-                  <h3 className="font-serif text-[26px] font-medium leading-[1.2] text-[#121816] sm:text-[30px]">
-                    {shortModel} {b.size}
-                  </h3>
-                  <span className="rounded-full border border-[#08794D]/35 bg-[#08794D]/12 px-3 py-0.5 font-sans text-[12px] font-medium text-[#063C29] backdrop-blur-sm">
-                    L663
-                  </span>
-                </div>
-
-                <div className="relative mt-2 flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[14px] border border-[#063C29]/12 bg-transparent">
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute inset-x-[16%] bottom-[8%] h-[14%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(6,60,41,0.18)_0%,transparent_72%)] blur-md"
-                  />
-                  <Image
-                    src={VEHICLE_IMAGES[b.size].src}
-                    alt={`${modelName} ${b.size} in Keswick Green`}
-                    width={VEHICLE_IMAGES[b.size].width}
-                    height={VEHICLE_IMAGES[b.size].height}
-                    sizes="(min-width: 1280px) 440px, (min-width: 768px) 34vw, 94vw"
-                    style={{
-                      WebkitMaskImage:
-                        "radial-gradient(ellipse 84% 78% at 50% 50%, #000 72%, transparent 100%)",
-                      maskImage:
-                        "radial-gradient(ellipse 84% 78% at 50% 50%, #000 72%, transparent 100%)",
-                    }}
-                    className="relative h-full w-full object-contain px-5 py-1 mix-blend-multiply"
-                  />
-                </div>
-
-                <nav
-                  aria-label={`${shortModel} ${b.size} engine pages`}
-                  className="mt-1.5"
+              return (
+                <li
+                  key={b.size}
+                  className={`relative min-w-0 overflow-hidden rounded-[20px] px-5 pb-3.5 pt-5 sm:px-6 sm:pb-4 sm:pt-5 ${GLASS}`}
                 >
-                  <ul
-                    className={`grid gap-1.5 ${
-                      b.twoCol
-                        ? "grid-cols-1 min-[520px]:grid-cols-2 md:grid-cols-1 xl:grid-cols-2"
-                        : "grid-cols-1"
-                    }`}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-x-0 top-0 h-[3px] bg-[#08794D]"
+                  />
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <h3 className="font-serif text-[26px] font-medium leading-[1.2] text-[#121816] sm:text-[30px]">
+                      {shortModel} {b.size}
+                    </h3>
+                    <span className="rounded-full border border-[#08794D]/35 bg-[#08794D]/12 px-3 py-0.5 font-sans text-[12px] font-medium text-[#063C29] backdrop-blur-sm">
+                      L663
+                    </span>
+                  </div>
+
+                  <div className="relative mt-2 flex aspect-[16/9] items-center justify-center overflow-hidden rounded-[14px] border border-[#063C29]/12 bg-transparent">
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-[16%] bottom-[8%] h-[14%] rounded-[50%] bg-[radial-gradient(ellipse_at_center,rgba(6,60,41,0.18)_0%,transparent_72%)] blur-md"
+                    />
+                    <Image
+                      src={cardSrc}
+                      alt={`${modelName} ${b.size}`}
+                      width={width}
+                      height={height}
+                      sizes="(min-width: 1280px) 440px, (min-width: 768px) 34vw, 94vw"
+                      style={{
+                        WebkitMaskImage:
+                          "radial-gradient(ellipse 84% 78% at 50% 50%, #000 72%, transparent 100%)",
+                        maskImage:
+                          "radial-gradient(ellipse 84% 78% at 50% 50%, #000 72%, transparent 100%)",
+                      }}
+                      className="relative h-full w-full object-contain px-5 py-1 mix-blend-multiply"
+                    />
+                  </div>
+
+                  <nav
+                    aria-label={`${shortModel} ${b.size} engine pages`}
+                    className="mt-1.5"
                   >
-                    {b.models.map((m, i) => {
-                      const odd =
-                        b.twoCol &&
-                        b.models.length % 2 === 1 &&
-                        i === b.models.length - 1;
-                      return (
-                        <li
-                          key={m.slug}
-                          className={
-                            odd
-                              ? "min-[520px]:col-span-2 md:col-span-1 xl:col-span-2"
-                              : ""
-                          }
-                        >
-                          <Link
-                            href={`${MODEL_BASE}/${m.slug}`}
-                            className="flex min-h-[42px] items-center justify-center rounded-full border border-[#063C29]/18 bg-white/30 px-2.5 py-1.5 text-balance text-center font-sans text-[12.5px] font-medium leading-[1.35] text-[#063C29] shadow-[0_3px_10px_rgba(6,60,41,0.06)] backdrop-blur-md transition-colors hover:border-[#08794D]/50 hover:bg-white/45 hover:text-[#08794D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08794D] sm:text-[13px]"
+                    <ul
+                      className={`grid gap-1.5 ${
+                        b.twoCol
+                          ? "grid-cols-1 min-[520px]:grid-cols-2 md:grid-cols-1 xl:grid-cols-2"
+                          : "grid-cols-1"
+                      }`}
+                    >
+                      {b.models.map((m, i) => {
+                        const odd =
+                          b.twoCol &&
+                          b.models.length % 2 === 1 &&
+                          i === b.models.length - 1;
+                        return (
+                          <li
+                            key={m.slug}
+                            className={
+                              odd
+                                ? "min-[520px]:col-span-2 md:col-span-1 xl:col-span-2"
+                                : ""
+                            }
                           >
-                            {formatVariantLabel(b.size, m.engine)}
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </nav>
-              </li>
-            ))}
+                            <Link
+                              href={`${MODEL_BASE}/${m.slug}`}
+                              className="flex min-h-[42px] items-center justify-center rounded-full border border-[#063C29]/18 bg-white/30 px-2.5 py-1.5 text-balance text-center font-sans text-[12.5px] font-medium leading-[1.35] text-[#063C29] shadow-[0_3px_10px_rgba(6,60,41,0.06)] backdrop-blur-md transition-colors hover:border-[#08794D]/50 hover:bg-white/45 hover:text-[#08794D] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#08794D] sm:text-[13px]"
+                            >
+                              {formatVariantLabel(b.size, m.engine)}
+                            </Link>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </nav>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </div>

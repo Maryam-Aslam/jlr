@@ -34,6 +34,8 @@ export type FitmentStepItem = {
   icon?: "car" | "file" | "globe" | "shield";
   title: string;
   text: string;
+  imageSrc?: string;
+  imageAlt?: string;
 };
 
 export type FeatureKey = "get" | "best" | "price" | "warranty";
@@ -42,6 +44,8 @@ export type ServiceRouteItem = {
   id: string;
   name: string;
   recommended?: boolean;
+  imageSrc?: string;
+  imageAlt?: string;
   values: Record<FeatureKey, string | null>;
 };
 
@@ -52,6 +56,8 @@ export type FitmentAndRoutesDynamicData = {
   rebuildReasons?: readonly string[];
   rebuildCaveat?: string;
   priceNote?: string;
+  stepImages?: readonly string[];
+  routeImages?: Partial<Record<string, string>>;
 };
 
 const DEFAULT_STEPS: readonly FitmentStepItem[] = [
@@ -141,9 +147,6 @@ function stepIcon(kind?: FitmentStepItem["icon"]): LucideIcon {
   return Car;
 }
 
-/**
- * Full-bleed layered British Racing Green & sage top border wave.
- */
 function TopSectionDivider({ className = "" }: { className?: string }) {
   return (
     <div
@@ -201,9 +204,6 @@ function TopSectionDivider({ className = "" }: { className?: string }) {
   );
 }
 
-/**
- * Full-bleed layered British Racing Green & sage bottom wave border without flat overlay edges.
- */
 function BottomSectionDivider({ className = "" }: { className?: string }) {
   return (
     <div
@@ -446,7 +446,9 @@ export default function FitmentAndRoutes({
         </div>
       )}
 
-      <div className={`${WRAP} relative z-10 pb-2 pt-3 sm:pb-3 sm:pt-4 lg:pb-4 lg:pt-5`}>
+      <div
+        className={`${WRAP} relative z-10 pb-2 pt-3 sm:pb-3 sm:pt-4 lg:pb-4 lg:pt-5`}
+      >
         {/* PART 1: EXACT FITMENT VERIFICATION */}
         <div className="relative">
           <HexDecor
@@ -470,6 +472,7 @@ export default function FitmentAndRoutes({
 
             {steps.map((step, i) => {
               const Icon = stepIcon(step.icon);
+              const stepImg = step.imageSrc ?? data?.stepImages?.[i];
               return (
                 <li
                   key={`${step.title}-${i}`}
@@ -489,6 +492,18 @@ export default function FitmentAndRoutes({
                       aria-hidden
                       className="pointer-events-none absolute inset-x-0 top-0 h-[5px] bg-[linear-gradient(90deg,#0A3821_0%,#174F31_55%,#0A3821_100%)]"
                     />
+
+                    {stepImg && (
+                      <div className="relative mb-3.5 h-32 w-full overflow-hidden rounded-xl border border-[#0A3821]/15 bg-[#F4F6F5]/70">
+                        <Image
+                          src={stepImg}
+                          alt={step.imageAlt ?? `${modelName} — ${step.title}`}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                          className="object-contain p-2"
+                        />
+                      </div>
+                    )}
 
                     <div className="flex items-center justify-between gap-3 sm:block">
                       <Icon
@@ -564,17 +579,31 @@ export default function FitmentAndRoutes({
                   >
                     Feature
                   </th>
-                  {routes.map((r) => (
-                    <th
-                      key={r.id}
-                      scope="col"
-                      className={`px-5 pb-3.5 pt-7 align-bottom lg:px-6 ${TH_SERIF} ${
-                        r.recommended ? "" : "border-l border-[#0A3821]/15"
-                      }`}
-                    >
-                      {r.name}
-                    </th>
-                  ))}
+                  {routes.map((r) => {
+                    const routeImg = r.imageSrc ?? data?.routeImages?.[r.id];
+                    return (
+                      <th
+                        key={r.id}
+                        scope="col"
+                        className={`px-5 pb-3.5 pt-7 align-bottom lg:px-6 ${TH_SERIF} ${
+                          r.recommended ? "" : "border-l border-[#0A3821]/15"
+                        }`}
+                      >
+                        {routeImg && (
+                          <div className="relative mb-3 h-28 w-full overflow-hidden rounded-xl border border-[#0A3821]/15 bg-[#F4F6F5]/70">
+                            <Image
+                              src={routeImg}
+                              alt={r.imageAlt ?? `${modelName} — ${r.name}`}
+                              fill
+                              sizes="25vw"
+                              className="object-contain p-2"
+                            />
+                          </div>
+                        )}
+                        <div>{r.name}</div>
+                      </th>
+                    );
+                  })}
                 </tr>
               </thead>
               <tbody>
@@ -623,51 +652,65 @@ export default function FitmentAndRoutes({
           </div>
 
           <ul className="mt-5 grid gap-4 md:hidden">
-            {routes.map((r) => (
-              <li
-                key={r.id}
-                className={`relative min-w-0 rounded-[18px] p-5 ${GLASS} ${
-                  r.recommended ? "border-[#0A3821]/45 pt-6" : ""
-                }`}
-              >
-                {r.recommended && (
-                  <RecommendedBadge className="absolute left-4 top-0 -translate-y-1/2" />
-                )}
-                <h3 className="font-serif text-[22px] font-semibold leading-[1.25] text-[#1B1C1C]">
-                  {r.name}
-                </h3>
-                <dl className="mt-3 divide-y divide-[#0A3821]/15">
-                  {FEATURES.map((f) => {
-                    const Icon = f.icon;
-                    return (
-                      <div
-                        key={f.key}
-                        className="flex items-start gap-3 py-2.5 last:pb-0"
-                      >
-                        <Icon
-                          size={22}
-                          strokeWidth={1.6}
-                          aria-hidden
-                          className="mt-0.5 shrink-0 text-[#0A3821]"
-                        />
-                        <div className="min-w-0">
-                          <dt className="font-serif text-[17px] font-semibold leading-[1.25] text-[#1B1C1C]">
-                            {f.label}
-                          </dt>
-                          <dd className="mt-0.5">
-                            <RouteValue
-                              route={r}
-                              feature={f.key}
-                              modelName={modelName}
-                            />
-                          </dd>
+            {routes.map((r) => {
+              const routeImg = r.imageSrc ?? data?.routeImages?.[r.id];
+              return (
+                <li
+                  key={r.id}
+                  className={`relative min-w-0 rounded-[18px] p-5 ${GLASS} ${
+                    r.recommended ? "border-[#0A3821]/45 pt-6" : ""
+                  }`}
+                >
+                  {r.recommended && (
+                    <RecommendedBadge className="absolute left-4 top-0 -translate-y-1/2" />
+                  )}
+                  {routeImg && (
+                    <div className="relative mb-3 h-32 w-full overflow-hidden rounded-xl border border-[#0A3821]/15 bg-[#F4F6F5]/70">
+                      <Image
+                        src={routeImg}
+                        alt={r.imageAlt ?? `${modelName} — ${r.name}`}
+                        fill
+                        sizes="100vw"
+                        className="object-contain p-2"
+                      />
+                    </div>
+                  )}
+                  <h3 className="font-serif text-[22px] font-semibold leading-[1.25] text-[#1B1C1C]">
+                    {r.name}
+                  </h3>
+                  <dl className="mt-3 divide-y divide-[#0A3821]/15">
+                    {FEATURES.map((f) => {
+                      const Icon = f.icon;
+                      return (
+                        <div
+                          key={f.key}
+                          className="flex items-start gap-3 py-2.5 last:pb-0"
+                        >
+                          <Icon
+                            size={22}
+                            strokeWidth={1.6}
+                            aria-hidden
+                            className="mt-0.5 shrink-0 text-[#0A3821]"
+                          />
+                          <div className="min-w-0">
+                            <dt className="font-serif text-[17px] font-semibold leading-[1.25] text-[#1B1C1C]">
+                              {f.label}
+                            </dt>
+                            <dd className="mt-0.5">
+                              <RouteValue
+                                route={r}
+                                feature={f.key}
+                                modelName={modelName}
+                              />
+                            </dd>
+                          </div>
                         </div>
-                      </div>
-                    );
-                  })}
-                </dl>
-              </li>
-            ))}
+                      );
+                    })}
+                  </dl>
+                </li>
+              );
+            })}
           </ul>
 
           <div

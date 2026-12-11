@@ -52,6 +52,9 @@ type ModelImages = {
   saleCar?: string; // DefenderEngineSale (falls back to heroCar)
   catalogueCar?: string; // DefenderEngineCatalogue (falls back to heroCar)
   repairsCar?: string; // RelatedRepairsAndFaqs (falls back to heroCar)
+  variant90Car?: string; // OrderAndDirectory card 90
+  variant110Car?: string; // OrderAndDirectory card 110
+  variant130Car?: string; // OrderAndDirectory card 130
 };
 
 const MODEL_IMAGES: Record<string, ModelImages> = {
@@ -59,20 +62,27 @@ const MODEL_IMAGES: Record<string, ModelImages> = {
     heroCar: "/images/front.png",
     glanceStage: "/images/Land-Rover-Defender-PNG-HD.png",
     rebuildCar: "/images/maintwo.png",
+    variant90Car: "/images/first.png",
+    variant110Car: "/images/second.png",
+    variant130Car: "/images/third.png",
   },
   "range-rover-sport": {
     heroCar: "/images/range-rover-sport-front-angle.webp",
     glanceStage: "/images/range-rover-sport-black-front-angle.webp",
     rebuildCar: "/images/range-rover-sport-back.webp",
     saleCar: "/images/range-rover-sport-front.webp",
-    // catalogueCar / repairsCar not set: they reuse heroCar
+    variant90Car: "/images/range-rover-sport-front-angle.webp",
+    variant110Car: "/images/range-rover-sport-black-front-angle.webp",
+    variant130Car: "/images/range-rover-sport-back.webp",
   },
 
   "range-rover": {
     heroCar: "/images/range-rover-side.webp",
     glanceStage: "/images/range-rover-back.webp",
     rebuildCar: "/images/range-rover-front.webp",
-    // saleCar / catalogueCar / repairsCar not set: they reuse heroCar
+    variant90Car: "/images/range-rover-front.webp",
+    variant110Car: "/images/range-rover-side.webp",
+    variant130Car: "/images/range-rover-back.webp",
   },
 
   "range-rover-evoque": {
@@ -82,6 +92,9 @@ const MODEL_IMAGES: Record<string, ModelImages> = {
     saleCar: "/images/evoque-front.webp",
     catalogueCar: "/images/evoque-s-front-angle.webp",
     repairsCar: "/images/evoque-se-back.webp",
+    variant90Car: "/images/evoque-se-front-angle.webp",
+    variant110Car: "/images/evoque-side.webp",
+    variant130Car: "/images/evoque-se-back.webp",
   },
 
   "range-rover-velar": {
@@ -89,7 +102,9 @@ const MODEL_IMAGES: Record<string, ModelImages> = {
     glanceStage: "/images/range-rover-velar-side.webp",
     rebuildCar: "/images/range-rover-velar-back.webp",
     saleCar: "/images/range-rover-velar-front.webp",
-    // catalogueCar / repairsCar not set: they reuse heroCar
+    variant90Car: "/images/range-rover-velar-front-angle.webp",
+    variant110Car: "/images/range-rover-velar-side.webp",
+    variant130Car: "/images/range-rover-velar-back.webp",
   },
 
   "land-rover-discovery-sport": {
@@ -97,7 +112,9 @@ const MODEL_IMAGES: Record<string, ModelImages> = {
     glanceStage: "/images/discovery-sport-side.webp",
     rebuildCar: "/images/discovery-sport-back.webp",
     saleCar: "/images/discovery-sport-front.webp",
-    // catalogueCar / repairsCar not set: they reuse heroCar
+    variant90Car: "/images/discovery-sport-front-angle.webp",
+    variant110Car: "/images/discovery-sport-side.webp",
+    variant130Car: "/images/discovery-sport-back.webp",
   },
 
   "land-rover-freelander": {
@@ -105,7 +122,9 @@ const MODEL_IMAGES: Record<string, ModelImages> = {
     glanceStage: "/images/freelander-side.webp",
     rebuildCar: "/images/freelander-back.webp",
     saleCar: "/images/freelander-front.webp",
-    // catalogueCar / repairsCar not set: they reuse heroCar
+    variant90Car: "/images/freelander-front-angle.webp",
+    variant110Car: "/images/freelander-side.webp",
+    variant130Car: "/images/freelander-back.webp",
   },
 
   "land-rover-discovery": {
@@ -114,6 +133,9 @@ const MODEL_IMAGES: Record<string, ModelImages> = {
     rebuildCar: "/images/discovery-side.webp",
     saleCar: "/images/discovery-front.webp",
     catalogueCar: "/images/discovery-back.webp",
+    variant90Car: "/images/discovery-front-angle.webp",
+    variant110Car: "/images/discovery-hse-front-angle.webp",
+    variant130Car: "/images/discovery-back.webp",
   },
 };
 
@@ -121,6 +143,9 @@ const DEFAULT_IMAGES: ModelImages = {
   heroCar: "/images/front.png",
   glanceStage: "/images/Land-Rover-Defender-PNG-HD.png",
   rebuildCar: "/images/maintwo.png",
+  variant90Car: "/images/first.png",
+  variant110Car: "/images/second.png",
+  variant130Car: "/images/third.png",
 };
 
 /**
@@ -149,6 +174,18 @@ export function getModelImages(slug: string, parentSlug?: string) {
     saleCar: safeImage(raw.saleCar ?? raw.heroCar, DEFAULT_IMAGES.heroCar),
     catalogueCar: safeImage(raw.catalogueCar ?? raw.heroCar, DEFAULT_IMAGES.heroCar),
     repairsCar: safeImage(raw.repairsCar ?? raw.heroCar, DEFAULT_IMAGES.heroCar),
+    variant90Car: safeImage(
+      raw.variant90Car ?? raw.heroCar,
+      DEFAULT_IMAGES.variant90Car ?? DEFAULT_IMAGES.heroCar
+    ),
+    variant110Car: safeImage(
+      raw.variant110Car ?? raw.glanceStage,
+      DEFAULT_IMAGES.variant110Car ?? DEFAULT_IMAGES.glanceStage
+    ),
+    variant130Car: safeImage(
+      raw.variant130Car ?? raw.rebuildCar,
+      DEFAULT_IMAGES.variant130Car ?? DEFAULT_IMAGES.rebuildCar
+    ),
   };
 }
 
@@ -433,6 +470,11 @@ export function buildTemplateData(model: ModelData): TemplateData {
     },
     orderAndDirectory: {
       modelName: model.title,
+      vehicleImages: {
+        "90": images.variant90Car,
+        "110": images.variant110Car,
+        "130": images.variant130Car,
+      },
     },
     relatedRepairsAndFaqs: {
       modelName: model.title,
